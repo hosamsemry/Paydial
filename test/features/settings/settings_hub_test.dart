@@ -28,7 +28,6 @@ void main() {
     'settings_nav_budget_money': 'Cycle & Currency',
     'settings_nav_language_appearance': 'Language & Appearance',
     'settings_nav_security': 'Privacy & Security',
-    'settings_nav_smart_detection': 'Smart Detection',
     'settings_nav_reminders': 'Reminders',
     'settings_nav_backup': 'Backup & Export',
     'settings_nav_about': 'About Paydial',
@@ -135,8 +134,8 @@ void main() {
     expect(find.text('Cycle starts on day 25 · SAR (ر.س)'), findsOneWidget);
     expect(find.text('English · Dark'), findsOneWidget);
     expect(find.text('No PIN lock'), findsOneWidget);
-    // Smart detection and reminders are off by default.
-    expect(find.text('Off'), findsNWidgets(2));
+    // Reminders are off by default.
+    expect(find.text('Off'), findsOneWidget);
   });
 
   testWidgets('calendar-month cycles and PIN + biometrics are summarized',

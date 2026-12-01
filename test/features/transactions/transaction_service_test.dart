@@ -10,7 +10,6 @@ import 'package:money_tracker/core/providers/savings_providers.dart';
 import 'package:money_tracker/core/providers/transaction_providers.dart';
 import 'package:money_tracker/features/categories/data/category_repository.dart';
 import 'package:money_tracker/features/categories/domain/category.dart';
-import 'package:money_tracker/features/smart_detection/presentation/smart_detection_providers.dart';
 import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
 import 'package:money_tracker/features/transactions/domain/transaction_service.dart';
 import '../../test_helper.dart';
@@ -120,57 +119,7 @@ void main() {
     return budgets[savings.id]?.inMinorUnits ?? 0;
   }
 
-  group('confirming a detected bank alert', () {
-    test('fires the over-budget alert like a manual expense would', () async {
-      await boot(startDay: 1);
-      final date = DateTime(2026, 11, 10);
-      await service().add(
-        type: TransactionType.expense,
-        amount: const Money.fromMinorUnits(90000),
-        categoryId: food.id,
-        date: date,
-      );
-      expect(notifications.titles, [_nearLimitTitle]);
-
-      final repo = container.read(pendingTransactionRepositoryProvider);
-      final pending = await repo.ingestMessage(
-        'Your card was debited with EGP 200.00 at Carrefour on 10/11 Ref# 5551234',
-      );
-      expect(pending, isNotNull);
-
-      await container.read(smartDetectionCoordinatorProvider).confirmPending(
-            pending: pending!,
-            type: TransactionType.expense,
-            amount: pending.amount,
-            categoryId: food.id,
-            date: date,
-            note: pending.note,
-          );
-
-      expect(notifications.titles, [_nearLimitTitle, _overBudgetTitle]);
-      expect(await repo.getPendingTransactions(), isEmpty);
-    });
-
-    test('creates cycles with the user start day, not the default 25th',
-        () async {
-      await boot(startDay: 1);
-      final repo = container.read(pendingTransactionRepositoryProvider);
-      final pending = await repo.ingestMessage(
-        'Your card was debited with EGP 50.00 at Uber on 12/03 Ref# 777001',
-      );
-
-      await container.read(smartDetectionCoordinatorProvider).confirmPending(
-            pending: pending!,
-            type: TransactionType.expense,
-            amount: pending.amount,
-            categoryId: transport.id,
-            date: DateTime(2026, 3, 12),
-            note: pending.note,
-          );
-
-      expect(await cycleRanges(), ['2026-03-01_2026-03-31']);
-    });
-
+  group('budget cycle creation', () {
     test('honours a custom payday start day', () async {
       await boot(startDay: 10);
       await service().add(

@@ -11,8 +11,6 @@ import 'package:money_tracker/core/providers/database_providers.dart';
 import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
 import 'package:money_tracker/features/categories/data/category_repository.dart';
 import 'package:money_tracker/features/categories/domain/category.dart';
-import 'package:money_tracker/features/smart_detection/data/pending_transaction_repository.dart';
-import 'package:money_tracker/features/smart_detection/presentation/pending_transactions_sheet.dart';
 import 'package:money_tracker/features/transactions/data/transaction_repository.dart';
 import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
 import 'package:money_tracker/features/transactions/presentation/add_edit_transaction_dialog.dart';
@@ -241,72 +239,6 @@ void main() {
           .toList();
 
       expect(chipLabels, equals(['Utilities', 'Bills', 'Food']));
-    },
-  );
-
-  testWidgets(
-    'PendingTransactionsSheet displays category chips sorted by selection frequency',
-    (tester) async {
-      await categoryRepo.createCategory(
-        name: 'Bills',
-        type: CategoryType.expense,
-      );
-      final transport = await categoryRepo.createCategory(
-        name: 'Transport',
-        type: CategoryType.expense,
-      );
-      final utilities = await categoryRepo.createCategory(
-        name: 'Utilities',
-        type: CategoryType.expense,
-      );
-
-      await txRepo.addTransaction(
-        type: TransactionType.expense,
-        amount: const Money.fromMinorUnits(1000),
-        categoryId: utilities.id,
-        date: DateTime(2026, 11, 20),
-      );
-      await txRepo.addTransaction(
-        type: TransactionType.expense,
-        amount: const Money.fromMinorUnits(1000),
-        categoryId: utilities.id,
-        date: DateTime(2026, 11, 20),
-      );
-      await txRepo.addTransaction(
-        type: TransactionType.expense,
-        amount: const Money.fromMinorUnits(1000),
-        categoryId: transport.id,
-        date: DateTime(2026, 11, 20),
-      );
-
-      final pendingRepo = PendingTransactionRepository(db);
-      final pending = await pendingRepo.ingestMessage(
-        'IPN transfer sent with amount of EGP 100.00 from 5561 on 18/11 at 03:49 PM. Ref# 18369757.',
-        sourcePackage: 'test',
-      );
-      expect(pending, isNotNull);
-
-      final container = ProviderContainer(
-        overrides: [databaseProvider.overrideWithValue(db)],
-      );
-      addTearDown(container.dispose);
-      await container.read(categoriesProvider.future);
-
-      await tester.pumpWidget(
-        buildLocalizedTestApp(container, const PendingTransactionsSheet()),
-      );
-      await tester.pumpAndSettle();
-
-      final chipLabels = tester
-          .widgetList<ChoiceChip>(find.byType(ChoiceChip))
-          .map((chip) => (chip.label as Text).data)
-          .where(
-            (label) =>
-                label == 'Utilities' || label == 'Transport' || label == 'Bills',
-          )
-          .toList();
-
-      expect(chipLabels, equals(['Utilities', 'Transport', 'Bills']));
     },
   );
 }

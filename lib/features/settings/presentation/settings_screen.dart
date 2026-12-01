@@ -7,14 +7,12 @@ import 'package:money_tracker/core/providers/cycle_providers.dart';
 import 'package:money_tracker/core/providers/reminder_provider.dart';
 import 'package:money_tracker/core/providers/theme_provider.dart';
 import 'package:money_tracker/features/settings/presentation/settings_providers.dart';
-import 'package:money_tracker/features/smart_detection/presentation/smart_detection_providers.dart';
 import 'package:money_tracker/features/settings/presentation/pages/about_settings_page.dart';
 import 'package:money_tracker/features/settings/presentation/pages/backup_export_settings_page.dart';
 import 'package:money_tracker/features/settings/presentation/pages/budget_money_settings_page.dart';
 import 'package:money_tracker/features/settings/presentation/pages/language_appearance_settings_page.dart';
 import 'package:money_tracker/features/settings/presentation/pages/reminders_settings_page.dart';
 import 'package:money_tracker/features/settings/presentation/pages/security_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/pages/smart_detection_settings_page.dart';
 import 'package:money_tracker/features/settings/presentation/widgets/backup_nudge_card.dart';
 import 'package:money_tracker/features/settings/presentation/widgets/settings_nav_tile.dart';
 import 'package:money_tracker/features/settings/presentation/widgets/settings_page_scaffold.dart';
@@ -65,14 +63,6 @@ class SettingsScreen extends ConsumerWidget {
             security.pinEnabled ? l10n.pinOnSummary : l10n.pinOffSummary,
             if (security.biometricsEnabled) l10n.biometricOnSummary,
           ]);
-
-    final detectionOn =
-        ref.watch(smartDetectionEnabledProvider).asData?.value ?? false;
-    final watchedCount =
-        ref.watch(watchedSourceAppsProvider).asData?.value.length ?? 0;
-    final detectionSummary = detectionOn
-        ? join([l10n.statusOn, l10n.sourceAppsSubtitle(watchedCount)])
-        : l10n.statusOff;
 
     final lastBackup = ref.watch(lastBackupAtProvider);
     final backupSummary = lastBackup.hasValue
@@ -129,14 +119,6 @@ class SettingsScreen extends ConsumerWidget {
                 title: context.l10n.settingsPrivacySecurityTitle,
                 summary: securitySummary,
                 onTap: () => open(const SecuritySettingsPage()),
-              ),
-              const Divider(height: 1),
-              SettingsNavTile(
-                key: const ValueKey('settings_nav_smart_detection'),
-                icon: Icons.mark_chat_read_outlined,
-                title: context.l10n.settingsSmartDetectionTitle,
-                summary: detectionSummary,
-                onTap: () => open(const SmartDetectionSettingsPage()),
               ),
               const Divider(height: 1),
               SettingsNavTile(
