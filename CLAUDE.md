@@ -3,20 +3,20 @@
 Project context for Claude Code. Keep this updated when architecture changes.
 
 ## What it is
-**Paydial** (Arabic «باي دايل», formerly SpendWise) is an offline-first personal finance + **cycle budgeting** app for Android, built with Flutter. It has one user, no backend and no telemetry, and all data stays in local SQLite. It's bilingual (English / Arabic with RTL). The target market is Egypt/GCC: EGP is the default currency, and the bank SMS parser covers InstaPay/IPN, CIB, NBE, Banque Misr, AAIB, QNB and wallets.
+**Paydial** (Arabic «باي دايل», formerly SpendWise) is an offline-first personal finance + **cycle budgeting** app for Android, built with Flutter. It has one user, no backend and no telemetry, and all data stays in local SQLite. It's bilingual (English / Arabic with RTL). The target market is Egypt/GCC, with EGP as the default currency.
 
 - Dart package: `money_tracker` · App label: `Paydial` · App ID (Android applicationId / iOS bundle id): `com.paydial.app`, permanent once on Google Play. Earlier IDs were `com.spendwise.app` (until 2026-11-28, app called SpendWise) and `com.personal.money_tracker` (until 2026-11-25). Each is a separate app on devices, so moving over means backup → install → restore.
 - **Old names that must stay**: backups from SpendWise/money_tracker must keep restoring (`compatibleAppNames` in `backup_data.dart`), the encrypted-backup format id stays `spendwise-encrypted-backup` (golden test), and `ExportFileStore`'s legacy cleanup still matches `SpendWise_*`/`spendwise_*` files. The keystore file/alias keep their `spendwise` names (renaming them changes nothing for users).
 - Version is in `pubspec.yaml` (currently `2.1.0+5`). Dart SDK `^3.10.4`.
-- `money_tracker_app_spec.md` is the original product spec. The app has since grown past it (Arabic, multi-currency, savings vault, smart detection), so **the code is the source of truth**.
+- `money_tracker_app_spec.md` is the original product spec. The app has since grown past it (Arabic, multi-currency, savings vault), so **the code is the source of truth**.
 - `README.md` is the public, marketing-style overview.
 
 ## Commands
 ```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs --force-jit   # after editing any Drift table / AppDatabase (AOT mode fails on this toolchain)
-flutter test                                               # full suite (~40 test files)
-flutter test test/features/smart_detection/                # single folder/file
+flutter test                                               # full suite
+flutter test test/features/bills/                          # single folder/file
 flutter analyze
 flutter build apk --release --target-platform android-arm64 --split-per-abi --obfuscate --split-debug-info=build/symbols
 tool/build_release.sh                                      # same build, then copies it to Paydial-<version>-arm64.apk in the root
@@ -61,16 +61,11 @@ lib/
                   SavingsSyncService, cycle closeout card (sweep split), GoalsScreen (from the dashboard vault card)
     settings/     SettingsScreen = short hub (reached from the dashboard header, not a nav tab): backup nudge,
                   rows with live summaries (settings_providers.dart), each opening presentation/pages/*:
-                  budget_money, language_appearance, security, smart_detection, reminders, backup_export, about.
+                  budget_money, language_appearance, security, reminders, backup_export, about.
                   Shared widgets: SettingsPageScaffold, SettingsNavTile, BackupNudgeCard
-    smart_detection/ Bank SMS/notification parsing → pending confirm-first queue (see below)
     transactions/ TransactionModel, TransactionRepository, TransactionsScreen (filters), AddEditTransactionDialog
 android/app/src/main/kotlin/com/paydial/app/
-    MainActivity.kt                       FlutterFragmentActivity (needed for local_auth), MethodChannel, ACTION_SEND handling
-    TransactionNotificationListener.kt    NotificationListenerService: OTP/declined filter → source-app gate → keyword/strict filter
-    SourceAppPolicy.kt                    Classifies the posting app (watched / SMS / other) + native strict check
-    SmartDetectionStorage.kt              SharedPreferences: alert queue (while Flutter isn't running),
-                                          mirrored watched/dismissed apps, suggested apps
+    MainActivity.kt                       FlutterFragmentActivity (needed for local_auth), recent-apps privacy channel
 ```
 Nav tabs (index order): 0 Dashboard, 1 Transactions, 2 Budgets, 3 Insights (Reports). Switch tabs via `currentNavigationIndexProvider`.
 
@@ -95,7 +90,7 @@ Nav tabs (index order): 0 Dashboard, 1 Transactions, 2 Budgets, 3 Insights (Repo
 - **Restore is verbatim**: never substitute defaults for saved budgets, because past cycles are frozen snapshots. `syncCategoriesForCycle` only *adds* rows for missing categories and never changes existing budgets, including zeros.
 - **Restore is undoable**: `BackupService.restoreFromBackup` first saves the current data as a safety snapshot (`SafetySnapshotStore`, app support dir `safety_snapshots/`, last 3 kept) and aborts if that fails. `undoLastRestore` puts the newest snapshot back verbatim (PIN included, `last_backup_at` kept) and deletes it; the Backup page shows "Undo last restore" while one exists. The snapshot is on by default; the restore dialog's "Keep a safety copy" checkbox lets the user opt out (`takeSafetySnapshot: false`), and the warning then says the restore can't be undone. Separately, `openConnection` keeps a raw copy of the database before any schema upgrade (`snapshotBeforeUpgrade`, `safety_snapshots/pre_upgrade_v<N>_<time>.sqlite`, last 2 kept; no UI, for recovery). Add-column upgrade steps must skip columns that already exist.
 
-`app_settings` keys: `last_backup_at` (device-local, kept on restore), `app_language`, `theme_mode`, `primary_currency`, `budget_cycle_start_day`, `pin_enabled`, `pin_hash`, `pin_failed_attempts`, `pin_lockout_until`, `biometrics_enabled`, `daily_reminder_enabled`, `daily_reminder_time`, `category_selection_counts` (JSON map), `savings_vault_*` (last_swept_cycle_id, last_sweep_amount_minor, last_swept_at, swept_cycles, dismissed_cycles), `smart_detection_enabled`, `smart_detection_pending_json`, `smart_detection_seen_refs_json`, `smart_detection_merchant_categories_json`, `smart_detection_watched_apps_json` (list of {packageName,label}), `smart_detection_dismissed_apps_json` (list of package names).
+`app_settings` keys: `last_backup_at` (device-local, kept on restore), `app_language`, `theme_mode`, `primary_currency`, `budget_cycle_start_day`, `pin_enabled`, `pin_hash`, `pin_failed_attempts`, `pin_lockout_until`, `biometrics_enabled`, `daily_reminder_enabled`, `daily_reminder_time`, `category_selection_counts` (JSON map), `savings_vault_*` (last_swept_cycle_id, last_sweep_amount_minor, last_swept_at, swept_cycles, dismissed_cycles).
 
 ## Core domain rules (don't break these)
 - **Money is always int minor units** (`Money.fromMinorUnits`, `inMinorUnits`). Never use doubles for amounts. Max is 999,999,999 major units. `Money.parse` accepts Arabic digits and currency symbols.
@@ -129,27 +124,7 @@ Nav tabs (index order): 0 Dashboard, 1 Transactions, 2 Budgets, 3 Insights (Repo
 ## App lifecycle (`main.dart`)
 On start, and on resume from real background (paused/hidden → resumed; transient `inactive` is ignored):
 1. Re-check the PIN lock.
-2. Run `smartDetectionCoordinator.syncFromNative()` and refresh notification-access status.
-3. Run `_reconcileLifecycle()` (only once per calendar day on resume): seed default categories (by language), unarchive categories, get/create the current cycle, sync categories into it, sync the savings budget, schedule the cycle-start reminder, reschedule bill reminders, then trigger a refresh. This step is skipped entirely until the cycle start day is configured.
-
-## Smart detection (Android only, confirm-first)
-1. `TransactionNotificationListener` (needs notification-access permission) drops the app's own and ongoing notifications and OTP/declined/failed messages. It then **gates by source app** (`SourceAppPolicy`, generic, with no hardcoded bank list):
-   - **watched** (apps the user approved in Settings → Bank & Wallet Apps): normal digit + keyword filter.
-   - **SMS** (the device's default SMS app plus Google/Samsung/AOSP messaging): must also pass the **strict check**, meaning a currency-tied amount **and** an account/instrument marker (card, account, ref, balance, IPN/InstaPay, wallet, POS/ATM, بطاقة/حساب/مرجع/رصيد/محفظة…).
-   - **other** (chat, email, shopping, news…): never queued. If the text looks financial, the app is recorded as a **suggestion** that the user can watch or ignore.
-   - Each queued alert carries `sourceKind` (`watched`/`sms`). Rejected notifications are dropped silently: there is **no diagnostic log**. It was removed on purpose, and `purgeLegacyDiagnostics` deletes old data. Don't reintroduce one.
-   - If the app is in the foreground, the alert is pushed live via MethodChannel `com.paydial.app/smart_detection` (`onAlertDetected`).
-   - Otherwise it's queued in `SmartDetectionStorage` (max 50, with a 30s dedup window).
-2. ACTION_SEND text/plain (sharing an SMS to the app) arrives via `onSharedText` / `consumeSharedText`. Users can also paste an SMS manually.
-3. Dart side: `SmartDetectionChannel` → `SmartDetectionCoordinator` → `PendingTransactionRepository.ingestMessage`.
-   - Parsing uses the offline regex-based `BankMessageParser` (Arabic + English: amount, type, merchant, reference, date).
-   - The coordinator passes `strict: true` unless the alert is `watched` **and** its package is still watched. That covers SMS, unknown kinds (alerts queued before gating) and apps unwatched since queuing. Shared and pasted text is always lenient, because the user chose it.
-   - **The strict regexes exist twice**: in `BankMessageParser` (`_instrumentPatterns`, currency-anchored `_amountPatterns`) and in `SourceAppPolicy.kt`. Change both together.
-   - Watched/dismissed apps live in `app_settings` via `SourceAppRepository` (so they're included in backups). They're pushed to native with `setSourcePolicy` on every `syncFromNative` and every change. Suggestions are native-only (`getSuggestedApps`); `suggestedSourceAppsProvider` filters out watched and dismissed apps.
-   - It dedups by signature: the reference number, otherwise type + amount + day + merchant, plus the stated time when the message has one (`ParsedBankMessage.hasExplicitTime`). It suggests a category from the learned merchant→category map.
-4. Pending items show in `PendingTransactionsBanner`/`Sheet`. Confirming calls `SmartDetectionCoordinator.confirmPending`, which runs `TransactionService.add` (so alerts and savings apply as for manual entries) and then `PendingTransactionRepository.markConfirmed` (learn merchant, record dedup signature, dequeue). Nothing is auto-inserted.
-
-Method channel methods: `isNotificationAccessEnabled`, `openNotificationAccessSettings`, `setSmartDetectionEnabled`, `consumePendingNativeAlerts`, `consumeSharedText`, `setSourcePolicy`, `getSuggestedApps`.
+2. Run `_reconcileLifecycle()` (only once per calendar day on resume): seed default categories (by language), unarchive categories, get/create the current cycle, sync categories into it, sync the savings budget, schedule the cycle-start reminder, reschedule bill reminders, then trigger a refresh. This step is skipped entirely until the cycle start day is configured.
 
 ## Security
 - **App lock is an overlay**: `MaterialApp.builder` stacks `_LockOverlay` (its own Navigator plus `PinLockScreen`) above the root Navigator whenever `isAppLockedProvider` is true. Never gate security by swapping `home`: routes, dialogs and sheets pushed earlier would stay on top. While locked, `didPopRoute` swallows the back gesture. Nothing renders until the first PIN check completes, and the app locks on `paused`/`hidden`, not only on resume.
@@ -171,7 +146,6 @@ Method channel methods: `isNotificationAccessEnabled`, `openNotificationAccessSe
   - A golden v1 envelope test must keep passing.
 - **Export files**: write through `ExportFileStore` (a cache `exports/` folder, pruned after 1h, plus a one-time removal of legacy exports in documents). Never write exports to the documents folder.
 - **CSV**: free-text cells go through `_escapeText` (prefixes `= + - @ \t \r` with `'`). Never pass numeric cells through it.
-- **Detection privacy**: the only notification text the app stores is the queued alert itself. Suggestions carry no text, and there is no diagnostic log.
 - **SQL**: use drift expressions or bound variables (e.g. `like(..., escapeChar:)`), never string-built `CustomExpression`s.
 
 ## Conventions
@@ -179,6 +153,6 @@ Method channel methods: `isNotificationAccessEnabled`, `openNotificationAccessSe
 - Colors must work in light **and** dark themes. Several tests assert theme-adaptive colors (`*_theme_test.dart`). Theme is "Pine" (`app/theme/app_theme.dart`): one builder (`AppTheme._build`) makes both modes from `AppColors`/`AppColorsDark`, so add new component styling there once. Single accent pine `#0F6B5C`/`#66D1B9` (also income); brick = overspent, amber = warning, steel blue = savings (`context.savingsColor`); neutral surfaces with hairline borders, no gradients, glows or purple. Use `context.xxxColor` getters (incl. `onPrimaryColor`, `onOverspentColor`, `onSavingsColor` for text on filled colours) and `context.chartPalette` for category charts; never hardcode `Color(0x…)`/`Colors.*` in widgets.
 - Commits follow Conventional Commits: `feat(scope): …`, `fix(scope): …`, `refactor`, `chore`. Scopes are typically the feature name. Issues are referenced as `(closes #N)`.
 - **Split work into focused commits by concern** (e.g. parser + tests, native Android, Dart data layer, UI + l10n, docs). Never put all changed files in one commit.
-- Domain services (`BudgetCalculationService`, `BudgetCycleCalculator`, `BankMessageParser`, `Money`) are pure and unit-tested. Keep logic there rather than in widgets.
+- Domain services (`BudgetCalculationService`, `BudgetCycleCalculator`, `Money`) are pure and unit-tested. Keep logic there rather than in widgets.
 - Big screen files (reports, budgets, dashboard) still mix UI with some orchestration, such as budget, category and savings-vault edits. Transaction writes are centralized in `TransactionService`. Check the screen before assuming a non-transaction repo method handles every side effect.
 - Add or update tests under `test/` mirroring `lib/`. Cross-feature flows are in `test/features/end_to_end_flow_test.dart`, `audit_regression_test.dart`, and `test/widget_test.dart`.

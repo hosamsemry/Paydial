@@ -62,13 +62,6 @@
 - **Safe to Spend After Bills**: Unpaid bills due before the cycle ends are set aside from your daily safe-to-spend, so money already promised is never shown as free.
 - **Reminders**: A notification on the due date or 1, 3 or 7 days before, plus a monthly total of what your bills cost.
 
-### 📩 Smart Bank Message Detection (Android)
-- **Confirm-First**: Bank SMS and banking-app notifications become pending transactions you confirm or dismiss. Nothing is added without your tap.
-- **Egypt & GCC Banks**: An offline parser reads Arabic and English messages from InstaPay/IPN, CIB, NBE, Banque Misr, AAIB, QNB and mobile wallets: amount, type, merchant, reference and date.
-- **You Choose the Sources**: Only apps you approve are read normally. SMS must pass a strict check (a currency amount plus a card, account or reference marker), and chat, email and shopping apps are never read. Apps that look financial are suggested for you to approve or ignore.
-- **Learns Your Categories**: Confirmed merchants are remembered and suggested next time, and duplicate messages are detected by reference number or amount, day and merchant.
-- **Share or Paste**: Share an SMS to Paydial or paste it in by hand. No message text is stored beyond the pending queue.
-
 ### 📊 Insights
 - **Cash Flow**: Income vs. expenses across the last six cycles.
 - **Category Breakdown**: An animated donut chart of where the money went.
@@ -88,7 +81,7 @@
 
 ### 🎛️ Look & Settings
 - **Light & Dark Themes**: Quiet neutral surfaces with a single pine accent, in a soft off-white light mode and a soft charcoal dark mode, following the system or set by hand.
-- **Settings at a Glance**: A short settings hub where each row shows its current value (cycle start and currency, language and theme, lock, smart detection, reminders, last backup), with details on focused sub-pages.
+- **Settings at a Glance**: A short settings hub where each row shows its current value (cycle start and currency, language and theme, lock, reminders, last backup), with details on focused sub-pages.
 
 ---
 
@@ -119,7 +112,6 @@ lib/
     ├── reports/          # Month-over-Month Cash Flow comparisons and category distribution
     ├── savings/          # Savings vault ledger, goals, surplus closeout split, and income rebalancing
     ├── settings/         # Settings hub with live summaries and grouped sub-pages
-    ├── smart_detection/  # Bank SMS / notification parsing and the confirm-first queue
     └── transactions/     # Transaction ledger, date-grouped filtering, and add/edit modals
 ```
 
