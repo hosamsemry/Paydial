@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/date/budget_cycle.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/money/money.dart';
@@ -681,7 +682,9 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
     return summaryAsync.when(
       skipLoadingOnReload: true,
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) => Center(child: Text('${context.l10n.error}: $err')),
+      error: (err, stack) => AppErrorState(
+        onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
+      ),
       data: (summary) {
         if (summary.categoryBudgets.isEmpty) {
           return Center(
@@ -949,7 +952,9 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
     return incomeCategoriesAsync.when(
       skipLoadingOnReload: true,
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, s) => Center(child: Text('${context.l10n.error}: $e')),
+      error: (e, s) => AppErrorState(
+        onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
+      ),
       data: (incomeCategories) {
         if (incomeCategories.isEmpty) {
           return Center(

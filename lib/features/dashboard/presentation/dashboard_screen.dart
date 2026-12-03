@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/alert_dismissal_provider.dart';
 import 'package:money_tracker/core/providers/currency_provider.dart';
@@ -86,8 +87,9 @@ class DashboardScreen extends ConsumerWidget {
       ),
       body: currentCycleAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) =>
-            Center(child: Text('${context.l10n.error}: $err')),
+        error: (err, stack) => AppErrorState(
+          onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
+        ),
         data: (currentCycle) {
           final cycle = (overrideCycle != null &&
                   allCycles.any((c) => c.id == overrideCycle.id))
@@ -120,7 +122,10 @@ class DashboardScreen extends ConsumerWidget {
                 summaryAsync.when(
                   skipLoadingOnReload: true,
                   loading: () => const Center(child: LinearProgressIndicator()),
-                  error: (err, _) => Text('${context.l10n.error}: $err'),
+                  error: (err, _) => AppErrorState.inline(
+                    onRetry: () =>
+                        ref.read(refreshTriggerProvider.notifier).trigger(),
+                  ),
                   data: (summary) {
                     final overspentBudgets = summary.categoryBudgets
                         .where((b) => b.isAtOrOverLimit)
@@ -557,7 +562,10 @@ class DashboardScreen extends ConsumerWidget {
 
                 recentTxsAsync.when(
                   loading: () => const LinearProgressIndicator(),
-                  error: (e, s) => Text('${context.l10n.error}: $e'),
+                  error: (e, s) => AppErrorState.inline(
+                    onRetry: () =>
+                        ref.read(refreshTriggerProvider.notifier).trigger(),
+                  ),
                   data: (txs) {
                     if (txs.isEmpty) {
                       return Card(

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/date/budget_cycle.dart';
 import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
@@ -137,8 +138,10 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       loading: () => const Center(
                         child: CircularProgressIndicator(),
                       ),
-                      error: (err, stack) => Center(
-                        child: Text('${context.l10n.error}: $err'),
+                      error: (err, stack) => AppErrorState(
+                        onRetry: () => ref
+                            .read(refreshTriggerProvider.notifier)
+                            .trigger(),
                       ),
                       data: (summary) {
                         return allCyclesAsync.when(
@@ -146,8 +149,10 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           loading: () => const Center(
                             child: CircularProgressIndicator(),
                           ),
-                          error: (e, _) => Center(
-                            child: Text('${context.l10n.error}: $e'),
+                          error: (e, _) => AppErrorState(
+                            onRetry: () => ref
+                                .read(refreshTriggerProvider.notifier)
+                                .trigger(),
                           ),
                           data: (cycles) {
                             return _buildFluidInsightsPage(
@@ -847,7 +852,10 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     final prevCycle = prevCycleAsync.value;
     if (prevCycle == null) {
       return prevCycleAsync.hasError
-          ? Text('${context.l10n.error}: ${prevCycleAsync.error}')
+          ? AppErrorState.inline(
+              onRetry: () =>
+                  ref.read(refreshTriggerProvider.notifier).trigger(),
+            )
           : const Center(child: CircularProgressIndicator());
     }
     final prevSummaryAsync = ref.watch(cycleSummaryProvider(prevCycle));
@@ -861,7 +869,9 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
 
     return prevSummaryAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) => Text('${context.l10n.error}: $err'),
+      error: (err, stack) => AppErrorState.inline(
+        onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
+      ),
       data: (prevSummary) {
         final currentSpentMinor = currentSummary.totalSpent.inMinorUnits;
         final prevSpentMinor = prevSummary.totalSpent.inMinorUnits;

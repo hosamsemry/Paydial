@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/date/budget_cycle.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/currency_provider.dart';
@@ -21,11 +22,8 @@ class CycleSummaryScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(context.l10n.cycleSummaryTitle)),
       body: summaryAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(
-          child: Text(
-            '${context.l10n.error}: $err',
-            style: TextStyle(color: context.textPrimary),
-          ),
+        error: (err, stack) => AppErrorState(
+          onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
         ),
         data: (summary) {
           final isNetPositive = summary.netRemainingTotal.inMinorUnits >= 0;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/bill_providers.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
@@ -33,7 +34,9 @@ class BillsScreen extends ConsumerWidget {
       body: overviewAsync.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('${l10n.error}: $e')),
+        error: (e, _) => AppErrorState(
+          onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
+        ),
         data: (overview) {
           if (overview.items.isEmpty) return const _EmptyBills();
           return ListView(
@@ -347,7 +350,10 @@ class _BillDetailsSheet extends ConsumerWidget {
           const SizedBox(height: 4),
           historyAsync.when(
             loading: () => const LinearProgressIndicator(),
-            error: (e, _) => Text('${l10n.error}: $e'),
+            error: (e, _) => AppErrorState.inline(
+              onRetry: () =>
+                  ref.read(refreshTriggerProvider.notifier).trigger(),
+            ),
             data: (history) {
               if (history.isEmpty) {
                 return Padding(

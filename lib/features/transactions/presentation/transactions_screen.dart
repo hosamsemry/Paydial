@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
 import 'package:money_tracker/core/providers/daily_spending_provider.dart';
@@ -403,8 +404,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                       return txsAsync.when(
                         loading: () =>
                             const Center(child: CircularProgressIndicator()),
-                        error: (err, stack) =>
-                            Center(child: Text('${context.l10n.error}: $err')),
+                        error: (err, stack) => AppErrorState(
+                          onRetry: () => ref
+                              .read(refreshTriggerProvider.notifier)
+                              .trigger(),
+                        ),
                         data: (transactions) {
                           if (transactions.isEmpty) {
                             return Center(

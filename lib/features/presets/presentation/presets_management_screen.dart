@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
@@ -89,7 +90,9 @@ class _PresetsManagementScreenState
                   const SizedBox(height: 16),
                   categoriesAsync.when(
                     loading: () => const LinearProgressIndicator(),
-                    error: (e, _) => Text('${context.l10n.error}: $e'),
+                    error: (e, _) => AppErrorState.inline(
+                      onRetry: () => ref.invalidate(allCategoriesProvider),
+                    ),
                     data: (cats) {
                       final filtered = cats
                           .where(
@@ -241,7 +244,9 @@ class _PresetsManagementScreenState
       ),
       body: presetsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('${context.l10n.error}: $e')),
+        error: (e, _) => AppErrorState(
+          onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
+        ),
         data: (presets) {
           if (presets.isEmpty) {
             return Center(

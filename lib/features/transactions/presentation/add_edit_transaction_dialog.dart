@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/money/math_expression_evaluator.dart';
 import 'package:money_tracker/core/money/money.dart';
@@ -473,7 +474,9 @@ class _AddEditTransactionDialogState
               key: _categoriesKey,
               child: categoriesAsync.when(
                 loading: () => const LinearProgressIndicator(),
-                error: (e, _) => Text('${context.l10n.error}: $e'),
+                error: (e, _) => AppErrorState.inline(
+                  onRetry: () => ref.invalidate(allCategoriesProvider),
+                ),
                 data: (categories) {
                   // Filter categories matching current transaction type
                   final typeFiltered = categories.where((c) {

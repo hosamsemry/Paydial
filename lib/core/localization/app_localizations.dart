@@ -42,6 +42,10 @@ class AppLocalizations {
   String get reset => isArabic ? 'إعادة ضبط' : 'Reset';
   String get recorded => isArabic ? 'المسجل' : 'Recorded';
   String get error => isArabic ? 'خطأ' : 'Error';
+  String get somethingWentWrong => isArabic
+      ? 'تعذر تحميل البيانات. حاول مرة أخرى.'
+      : "Couldn't load data. Please try again.";
+  String get retry => isArabic ? 'إعادة المحاولة' : 'Retry';
   String get today => isArabic ? 'اليوم' : 'Today';
   String get yesterday => isArabic ? 'أمس' : 'Yesterday';
   String get uncategorized => isArabic ? 'غير مصنف' : 'Uncategorized';
