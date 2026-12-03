@@ -50,7 +50,8 @@
 ### ⚡ Speed & Daily Workflow
 - **Daily Safe-to-Spend**: The dashboard shows how much you can spend today to finish the cycle on budget, with a pace gauge that warns when you are spending faster than planned. The Savings envelope is left out so it is never treated as spending money. Today's allowance is set as of the morning, so spending it doesn't shrink it, and moving money into Savings or paying a bill doesn't count as today's spending.
 - **1-Tap Quick Presets**: Pin frequent expenses and income sources (e.g., "Coffee", "Salary", "Metro") for rapid 1-tap logging directly from the dashboard.
-- **Instant SnackBar Undo**: Deleted transactions and preset logs can be instantly restored in a single tap.
+- **Fast Search, Filtering & Sorting**: Unified search + filter bar with a dedicated filter sheet (Type toggle, category chips, 1-tap date presets like *Today* and *Last 7 days*, and sorting by date or amount), removable active-filter pills, and a live filtered totals bar.
+- **Instant SnackBar Undo**: Deleted transactions, preset logs, and budget rebalances can be instantly restored in a single tap.
 - **Proactive Threshold Alerts**: Local Android notifications when a category reaches 80% and 100% of its budget. Alerts are re-checked whenever a budget is edited, and fire again if spending drops back under a threshold and crosses it later.
 - **Reminders**: An optional daily evening reminder to log the day's spending, and a reminder on your cycle start day.
 
@@ -61,6 +62,12 @@
 - **Pause and Resume**: Pausing hides a bill from due lists, reminders and safe-to-spend. Resuming skips only the dates missed while it was paused; anything already overdue stays overdue.
 - **Safe to Spend After Bills**: Unpaid bills due before the cycle ends are set aside from your daily safe-to-spend, so money already promised is never shown as free.
 - **Reminders**: A notification on the due date or 1, 3 or 7 days before, plus a monthly total of what your bills cost.
+
+### 🧠 Offline Smart Coach (Zero Cloud, Zero AI)
+Paydial surfaces proactive, plain-language guidance using pure local math on your SQLite history — fast, deterministic, and completely private:
+- **Payday Runway & Burn-Rate Forecast**: Predicts whether you'll finish the cycle with a surplus or shortfall, estimates how many days before payday your budget runs out, suggests a concrete daily spending cap, and catches fast-burning envelopes weeks before the 80% warning fires. Fixed obligations (Rent, bills, subscriptions, and Savings) are automatically separated from daily variable spending so one-off monthly payments never skew your forecast.
+- **Pattern Detector & Smart Nudges**: Automatically spots untracked monthly bills across cycles (1-tap opens a pre-filled recurring bill), repeated purchases worth saving as 1-tap presets, category pace anomalies compared to the same point in prior cycles, and weekend spending habits — each quietly dismissible.
+- **Smart Budget Auto-Tuner**: Analyzes your last 2–3 full closed cycles using median spending (outlier-resistant) to propose clean envelope adjustments and zero-sum swaps (*"Move 600 EGP from Shopping → Food"*), with per-category checkboxes and 1-tap Undo.
 
 ### 📊 Insights
 - **Cash Flow**: Income vs. expenses across the last six cycles.
@@ -79,8 +86,9 @@
 - **Backup Reminder**: Settings shows when you last backed up and nudges you when a backup is overdue.
 - **CSV Spreadsheets**: Export clean transaction ledgers and category cycle breakdowns formatted for spreadsheet analysis (Excel, Google Sheets).
 
-### 🎛️ Look & Settings
+### 🎛️ Look, Accessibility & Settings
 - **Light & Dark Themes**: Quiet neutral surfaces with a single pine accent, in a soft off-white light mode and a soft charcoal dark mode, following the system or set by hand.
+- **Crafted Mobile Ergonomics**: Tabular numerals (`tnum`) for crisp aligned monetary columns, full Arabic RTL layout and chevron mirroring, 48dp touch targets and tooltips, Android reduced-motion support, smooth keyboard flows, and recoverable error states with Retry.
 - **Settings at a Glance**: A short settings hub where each row shows its current value (cycle start and currency, language and theme, lock, reminders, last backup), with details on focused sub-pages.
 
 ---
@@ -91,9 +99,9 @@ Paydial is structured following **Clean Architecture** and **Domain-Driven Desig
 
 ```text
 lib/
-├── app/                  # Main navigation shell, route scaffolding, and theme system
+├── app/                  # Main navigation shell, floating dock, AppErrorState, and Pine theme system
 ├── core/                 # Shared foundation across all feature modules
-│   ├── database/         # SQLite tables, connection layer, and Drift migrations (v1-v6)
+│   ├── database/         # SQLite tables, connection layer, and Drift migrations (v1-v7)
 │   ├── date/             # BudgetCycle value object and cyclic calendar calculation engine
 │   ├── localization/     # Bilingual AppLocalizations dictionary (English & Arabic RTL)
 │   ├── money/            # Exact Money value object and BODMAS math expression parser
@@ -103,16 +111,16 @@ lib/
 └── features/             # Independent, domain-isolated feature slices
     ├── backup/           # JSON database export/import and schema validation
     ├── bills/            # Recurring bills & subscriptions, reminders, and the due-soon card
-    ├── budgets/          # Category budget tracking, cycle summaries, and threshold monitoring
+    ├── budgets/          # Category budget tracking, Auto-Tuner, cycle summaries, and threshold monitoring
     ├── categories/       # Category domain model, icon/color customization, and starter seeds
-    ├── dashboard/        # Dashboard overview, cycle progress, and 1-tap preset bar
+    ├── dashboard/        # Dashboard overview, cycle progress, forecast/nudges, and 1-tap preset bar
     ├── export/           # Spreadsheet-ready CSV export engine
     ├── onboarding/       # Language selection, welcome tour, and initial cycle wizard
     ├── presets/          # User-defined transaction shortcuts with category cascades
-    ├── reports/          # Month-over-Month Cash Flow comparisons and category distribution
+    ├── reports/          # Insights charts, Payday Forecast engine, and offline Pattern Detector
     ├── savings/          # Savings vault ledger, goals, surplus closeout split, and income rebalancing
     ├── settings/         # Settings hub with live summaries and grouped sub-pages
-    └── transactions/     # Transaction ledger, date-grouped filtering, and add/edit modals
+    └── transactions/     # Transaction ledger, unified search/filter sheet, sorting, and add/edit modals
 ```
 
 ### Core Libraries

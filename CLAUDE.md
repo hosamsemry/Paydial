@@ -7,7 +7,7 @@ Project context for Claude Code. Keep this updated when architecture changes.
 
 - Dart package: `money_tracker` · App label: `Paydial` · App ID (Android applicationId / iOS bundle id): `com.paydial.app`, permanent once on Google Play. Earlier IDs were `com.spendwise.app` (until 2026-11-28, app called SpendWise) and `com.personal.money_tracker` (until 2026-11-25). Each is a separate app on devices, so moving over means backup → install → restore.
 - **Old names that must stay**: backups from SpendWise/money_tracker must keep restoring (`compatibleAppNames` in `backup_data.dart`), the encrypted-backup format id stays `spendwise-encrypted-backup` (golden test), and `ExportFileStore`'s legacy cleanup still matches `SpendWise_*`/`spendwise_*` files. The keystore file/alias keep their `spendwise` names (renaming them changes nothing for users).
-- Version is in `pubspec.yaml` (currently `2.1.0+5`). Dart SDK `^3.10.4`.
+- Version is in `pubspec.yaml` (currently `2.3.0+13`). Dart SDK `^3.10.4`.
 - `money_tracker_app_spec.md` is the original product spec. The app has since grown past it (Arabic, multi-currency, savings vault), so **the code is the source of truth**.
 - `README.md` is the public, marketing-style overview.
 
@@ -35,7 +35,7 @@ Flutter (Material 3) · **Riverpod 3** (`flutter_riverpod`, using `Notifier`/`As
 ```
 lib/
   main.dart                     App root: ProviderScope, lifecycle observer, gating (lock → language → cycle setup → shell)
-  app/                          MainNavigationShell (IndexedStack, 4 tabs), FloatingDockNavBar, theme/app_theme.dart (light+dark)
+  app/                          MainNavigationShell (IndexedStack, 4 tabs), FloatingDockNavBar, AppErrorState, theme/app_theme.dart (light+dark)
   core/
     database/                   AppDatabase (schemaVersion 7), tables/*, connection (money_tracker.sqlite in app docs dir; copies the file before a schema upgrade)
                                 app_database.g.dart is GENERATED, never hand-edit
@@ -49,21 +49,23 @@ lib/
     bills/        Recurring bills & subscriptions (confirm-first, see below): BillSchedule (pure dates), RecurringBillRepository,
                   BillService, LocalBillReminderScheduler, BillsScreen (from the Budgets app bar), DueBillsCard (dashboard)
     backup/       JSON full-DB export/import (BackupService, BackupData), optional keep-current-PIN on restore
-    budgets/      BudgetCycleRepository, BudgetCalculationService (pure), ThresholdMonitor, CycleSummary/CategoryBudget,
-                  BudgetsScreen (envelope manager), CycleSummaryScreen, InitialCycleSetupScreen (onboarding: start day + currency)
+    budgets/      BudgetCycleRepository, BudgetCalculationService (pure), ThresholdMonitor, BudgetAutoTunerService (pure), CycleSummary/CategoryBudget,
+                  BudgetsScreen (envelope manager + Auto-Tune banner/sheet), CycleSummaryScreen, InitialCycleSetupScreen (onboarding: start day + currency)
     categories/   Category model (expense|income), CategoryRepository (seeding, archive, delete, selection-frequency sort)
     dashboard/    DashboardScreen, hero card (balance_hero_card), near-limit / overspent alert cards, cycle switcher
     export/       CsvExportService (UTF-8 BOM for Excel, localized headers/categories)
     onboarding/   LanguageSelectionScreen
     presets/      1-tap transaction presets (TransactionPreset, PresetRepository, management screen)
-    reports/      "Insights" tab: cash-flow bar chart, animated category donut chart, cycle-over-cycle (hand-drawn, no chart lib)
+    reports/      "Insights" tab: cash-flow bar chart, animated category donut chart, cycle-over-cycle (hand-drawn, no chart lib),
+                  CycleForecastService + PaydayForecastCard (dashboard), SpendingPatternService + SmartNudgesCard (dashboard + insights)
     savings/      SavingsVaultRepository (movement ledger), SavingsGoalRepository, SavingsGoalService, SavingsPlanner (pure),
                   SavingsSyncService, cycle closeout card (sweep split), GoalsScreen (from the dashboard vault card)
     settings/     SettingsScreen = short hub (reached from the dashboard header, not a nav tab): backup nudge,
                   rows with live summaries (settings_providers.dart), each opening presentation/pages/*:
                   budget_money, language_appearance, security, reminders, backup_export, about.
                   Shared widgets: SettingsPageScaffold, SettingsNavTile, BackupNudgeCard
-    transactions/ TransactionModel, TransactionRepository, TransactionsScreen (filters), AddEditTransactionDialog
+    transactions/ TransactionModel, TransactionRepository, TransactionsScreen (unified search + filter bar, active pills, filtered summary bar),
+                  TransactionsFilterSheet (type/date presets/category chips/sort + live count), AddEditTransactionDialog
 android/app/src/main/kotlin/com/paydial/app/
     MainActivity.kt                       FlutterFragmentActivity (needed for local_auth), recent-apps privacy channel
 ```
@@ -90,7 +92,7 @@ Nav tabs (index order): 0 Dashboard, 1 Transactions, 2 Budgets, 3 Insights (Repo
 - **Restore is verbatim**: never substitute defaults for saved budgets, because past cycles are frozen snapshots. `syncCategoriesForCycle` only *adds* rows for missing categories and never changes existing budgets, including zeros.
 - **Restore is undoable**: `BackupService.restoreFromBackup` first saves the current data as a safety snapshot (`SafetySnapshotStore`, app support dir `safety_snapshots/`, last 3 kept) and aborts if that fails. `undoLastRestore` puts the newest snapshot back verbatim (PIN included, `last_backup_at` kept) and deletes it; the Backup page shows "Undo last restore" while one exists. The snapshot is on by default; the restore dialog's "Keep a safety copy" checkbox lets the user opt out (`takeSafetySnapshot: false`), and the warning then says the restore can't be undone. Separately, `openConnection` keeps a raw copy of the database before any schema upgrade (`snapshotBeforeUpgrade`, `safety_snapshots/pre_upgrade_v<N>_<time>.sqlite`, last 2 kept; no UI, for recovery). Add-column upgrade steps must skip columns that already exist.
 
-`app_settings` keys: `last_backup_at` (device-local, kept on restore), `app_language`, `theme_mode`, `primary_currency`, `budget_cycle_start_day`, `pin_enabled`, `pin_hash`, `pin_failed_attempts`, `pin_lockout_until`, `biometrics_enabled`, `daily_reminder_enabled`, `daily_reminder_time`, `category_selection_counts` (JSON map), `savings_vault_*` (last_swept_cycle_id, last_sweep_amount_minor, last_swept_at, swept_cycles, dismissed_cycles).
+`app_settings` keys: `last_backup_at` (device-local, kept on restore), `app_language`, `theme_mode`, `primary_currency`, `budget_cycle_start_day`, `pin_enabled`, `pin_hash`, `pin_failed_attempts`, `pin_lockout_until`, `biometrics_enabled`, `daily_reminder_enabled`, `daily_reminder_time`, `category_selection_counts` (JSON map), `dismissed_smart_nudges` (JSON list of dismissed nudge IDs), `savings_vault_*` (last_swept_cycle_id, last_sweep_amount_minor, last_swept_at, swept_cycles, dismissed_cycles).
 
 ## Core domain rules (don't break these)
 - **Money is always int minor units** (`Money.fromMinorUnits`, `inMinorUnits`). Never use doubles for amounts. Max is 999,999,999 major units. `Money.parse` accepts Arabic digits and currency symbols.
@@ -114,11 +116,15 @@ Nav tabs (index order): 0 Dashboard, 1 Transactions, 2 Budgets, 3 Insights (Repo
 - **Expense needs a category** (DB CHECK: category_id or category_name). Income category is optional.
 - Deleting a category nulls `category_id` on transactions/presets (the name is kept) and removes its budgets. The lifecycle reconcile **unarchives all categories** on each run.
 - Categories are sorted by selection frequency (`category_selection_counts`, incremented on new tx).
+- **Local smart coaching (pure, deterministic, 100% offline)**:
+  - **Payday forecast (`CycleForecastService`)**: projects active-cycle surplus/shortfall, runway days, daily cap, and early per-category burn-rate warnings (`>= 110%` projected, `>= 2` distinct spending days, `elapsedDays >= 2`). Separates variable daily burn from fixed obligations (`isFixedExpenseCategoryName`, bill-linked categories, historically once-per-cycle categories over `>= 2` prior cycles, single lump payments `>= 50%` of budget, and Savings) so Rent/bills never distort daily projections.
+  - **Pattern detector (`SpendingPatternService`)**: detects hidden monthly bills (1 tx/cycle, ±3 days, ±15% across `>= 2` cycles; 1-tap pre-fills `BillFormSheet` advancing recently paid bills to next month), 1-tap preset candidates (`>= 3` matches in 45 days, ±5% amount), pace anomalies (`>= +35%` vs same elapsed day over `>= 2` non-zero full baseline cycles), and Thu–Sat weekend habits (`>= 65%` over `>= 6` txs in 60 days). Dismissals persist in `dismissed_smart_nudges`.
+  - **Budget auto-tuner (`BudgetAutoTunerService`)**: compares current budgets against exact median spending over the last 2–3 full closed cycles (`>= 25` days, `>= 3` expenses), rounds targets to clean increments, never zeroes out inactive envelopes (caps trims at 50% with a 15% buffer), pairs overspenders/underspenders into zero-sum swaps, and supports verbatim Undo (restoring both cycle and default budgets, re-syncing Savings, and re-evaluating alerts).
 
 ## State management pattern
 - Repos and services are plain `Provider`s in `core/providers/database_providers.dart`, `savings_providers.dart` and `transaction_providers.dart` (`transactionServiceProvider`). `budgetCycleRepositoryProvider` rebuilds when the start day changes.
 - Read models are `FutureProvider`s that `ref.watch(refreshTriggerProvider)`. **After any write, call `ref.read(refreshTriggerProvider.notifier).trigger()`** to refresh the UI. This is the app-wide invalidation mechanism. There are no Drift streams.
-- UI selection state: `selectedCycleProvider` (Budgets/Reports/Summary), `dashboardCycleProvider` (hero card cycle switcher, null = current), plus transaction filters (type/category/note search/date range) in `transaction_providers.dart`.
+- UI selection state: `selectedCycleProvider` (Budgets/Reports/Summary), `dashboardCycleProvider` (hero card cycle switcher, null = current), plus transaction filters/sort (`transactionTypeFilterProvider`, `categoryFilterProvider`, `noteSearchQueryProvider`, `dateRangeFilterProvider`, `transactionSortOrderProvider`) in `transaction_providers.dart`.
 - `isAppLockedProvider` gates the PIN screen.
 
 ## App lifecycle (`main.dart`)
@@ -151,6 +157,7 @@ On start, and on resume from real background (paused/hidden → resumed; transie
 ## Conventions
 - Every user-visible string is a getter in `AppLocalizations` with both `en` and `ar` text. Use `context.l10n.xxx` and never hardcode strings. Remember RTL and Arabic numerals.
 - Colors must work in light **and** dark themes. Several tests assert theme-adaptive colors (`*_theme_test.dart`). Theme is "Pine" (`app/theme/app_theme.dart`): one builder (`AppTheme._build`) makes both modes from `AppColors`/`AppColorsDark`, so add new component styling there once. Single accent pine `#0F6B5C`/`#66D1B9` (also income); brick = overspent, amber = warning, steel blue = savings (`context.savingsColor`); neutral surfaces with hairline borders, no gradients, glows or purple. Use `context.xxxColor` getters (incl. `onPrimaryColor`, `onOverspentColor`, `onSavingsColor` for text on filled colours) and `context.chartPalette` for category charts; never hardcode `Color(0x…)`/`Colors.*` in widgets.
+- **UI/UX standards**: `AppTheme._build` enables tabular numerals (`FontFeature.tabularFigures()`) globally for aligned amounts. Use `context.reduceMotion` / `context.motionDuration(...)` on animations (`MediaQuery.disableAnimationsOf`), directional alignments (`AlignmentDirectional` / `EdgeInsetsDirectional`) and mirrored chevrons for RTL, 48×48dp touch targets and localized tooltips on icon-only buttons, `textInputAction` + `ScrollViewKeyboardDismissBehavior.onDrag` on forms, and `AppErrorState` (with Retry) instead of raw `'Error: $err'` strings.
 - Commits follow Conventional Commits: `feat(scope): …`, `fix(scope): …`, `refactor`, `chore`. Scopes are typically the feature name. Issues are referenced as `(closes #N)`.
 - **Split work into focused commits by concern** (e.g. parser + tests, native Android, Dart data layer, UI + l10n, docs). Never put all changed files in one commit.
 - Domain services (`BudgetCalculationService`, `BudgetCycleCalculator`, `Money`) are pure and unit-tested. Keep logic there rather than in widgets.
