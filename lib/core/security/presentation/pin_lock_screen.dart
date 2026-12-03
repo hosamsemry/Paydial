@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
@@ -100,6 +101,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
     if (_lockoutSeconds > 0) return;
     if (_enteredPin.length >= 4) return;
 
+    HapticFeedback.selectionClick();
     setState(() {
       _errorMessage = null;
       _enteredPin += digit;
@@ -113,6 +115,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
   void _onBackspacePressed() {
     if (_lockoutSeconds > 0) return;
     if (_enteredPin.isNotEmpty) {
+      HapticFeedback.selectionClick();
       setState(() {
         _errorMessage = null;
         _enteredPin = _enteredPin.substring(0, _enteredPin.length - 1);
@@ -126,6 +129,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
       final result = await security.attemptPin(pin);
       if (!mounted) return;
       if (result.success) {
+        HapticFeedback.lightImpact();
         _lockoutTimer?.cancel();
         ref.read(isAppLockedProvider.notifier).state = false;
         widget.onUnlocked?.call();
@@ -137,9 +141,11 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
         );
       }
     } else if (widget.mode == PinMode.create) {
+      HapticFeedback.lightImpact();
       widget.onPinCreated?.call(pin);
     } else if (widget.mode == PinMode.confirm) {
       if (pin == widget.pinToConfirm) {
+        HapticFeedback.lightImpact();
         widget.onPinCreated?.call(pin);
       } else {
         if (mounted) _triggerError(context.l10n.pinsDoNotMatch);
@@ -148,6 +154,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
   }
 
   void _startLockout(Duration duration) {
+    HapticFeedback.heavyImpact();
     _lockoutTimer?.cancel();
     final seconds = (duration.inMilliseconds / 1000).ceil().clamp(1, 1 << 30);
     setState(() {
@@ -178,6 +185,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
   }
 
   void _triggerError(String message) {
+    HapticFeedback.heavyImpact();
     setState(() {
       _errorMessage = message;
       _enteredPin = '';
@@ -294,37 +302,55 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: List.generate(4, (index) {
                             final isFilled = index < _enteredPin.length;
-                            return Container(
-                              margin: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                              ),
-                              width: 18,
-                              height: 18,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: _errorMessage != null
-                                    ? context.overspentColor
-                                    : isFilled
-                                    ? primaryColor
-                                    : dotEmptyColor,
+                            final size = isFilled ? 18.0 : 14.0;
+                            return SizedBox(
+                              width: 38,
+                              height: 22,
+                              child: Center(
+                                child: AnimatedContainer(
+                                  duration: context.motionDuration(
+                                    const Duration(milliseconds: 140),
+                                  ),
+                                  curve: Curves.easeOutCubic,
+                                  width: size,
+                                  height: size,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: _errorMessage != null
+                                        ? context.overspentColor
+                                        : isFilled
+                                        ? primaryColor
+                                        : dotEmptyColor,
+                                  ),
+                                ),
                               ),
                             );
                           }),
                         ),
                       ),
 
-                      if (_errorMessage != null) ...[
-                        const SizedBox(height: 16),
-                        Text(
-                          _errorMessage!,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: context.overspentColor,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        height: 40,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          child: Center(
+                            child: _errorMessage == null
+                                ? const SizedBox.shrink()
+                                : Text(
+                                    _errorMessage!,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: context.overspentColor,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                  ),
                           ),
                         ),
-                      ],
+                      ),
 
                       const Spacer(flex: 2),
 
@@ -344,21 +370,34 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                               children: [
                                 if (_canUseBiometrics &&
                                     widget.mode == PinMode.unlock)
-                                  SizedBox(
-                                    width: 72,
-                                    height: 72,
-                                    child: InkWell(
-                                      onTap: _lockoutSeconds > 0
-                                          ? null
-                                          : _authenticateWithBiometrics,
-                                      borderRadius: BorderRadius.circular(36),
-                                      child: Center(
-                                        child: Icon(
-                                          Icons.fingerprint,
-                                          size: 32,
-                                          color: _lockoutSeconds > 0
-                                              ? textColor.withValues(alpha: 0.3)
-                                              : primaryColor,
+                                  Tooltip(
+                                    message: context.l10n.pinBiometricTooltip,
+                                    child: Semantics(
+                                      button: true,
+                                      label: context.l10n.pinBiometricTooltip,
+                                      child: SizedBox(
+                                        width: 72,
+                                        height: 72,
+                                        child: Material(
+                                          color: Colors.transparent,
+                                          shape: const CircleBorder(),
+                                          clipBehavior: Clip.antiAlias,
+                                          child: InkWell(
+                                            onTap: _lockoutSeconds > 0
+                                                ? null
+                                                : _authenticateWithBiometrics,
+                                            child: Center(
+                                              child: Icon(
+                                                Icons.fingerprint,
+                                                size: 32,
+                                                color: _lockoutSeconds > 0
+                                                    ? textColor.withValues(
+                                                        alpha: 0.3,
+                                                      )
+                                                    : primaryColor,
+                                              ),
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -366,17 +405,28 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                                 else
                                   const SizedBox(width: 72, height: 72),
                                 _buildKeypadButton('0'),
-                                SizedBox(
-                                  width: 72,
-                                  height: 72,
-                                  child: InkWell(
-                                    onTap: _onBackspacePressed,
-                                    borderRadius: BorderRadius.circular(36),
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.backspace_outlined,
-                                        size: 26,
-                                        color: textColor,
+                                Tooltip(
+                                  message: context.l10n.pinBackspaceTooltip,
+                                  child: Semantics(
+                                    button: true,
+                                    label: context.l10n.pinBackspaceTooltip,
+                                    child: SizedBox(
+                                      width: 72,
+                                      height: 72,
+                                      child: Material(
+                                        color: Colors.transparent,
+                                        shape: const CircleBorder(),
+                                        clipBehavior: Clip.antiAlias,
+                                        child: InkWell(
+                                          onTap: _onBackspacePressed,
+                                          child: Center(
+                                            child: Icon(
+                                              Icons.backspace_outlined,
+                                              size: 26,
+                                              color: textColor,
+                                            ),
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -410,23 +460,23 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
     final btnBg = context.surfaceVariantColor;
     final textColor = context.textPrimary;
 
-    return Container(
+    return SizedBox(
       width: 72,
       height: 72,
-      decoration: BoxDecoration(
+      child: Material(
         color: btnBg,
-        shape: BoxShape.circle,
-      ),
-      child: InkWell(
-        onTap: () => _onDigitPressed(digit),
-        borderRadius: BorderRadius.circular(36),
-        child: Center(
-          child: Text(
-            digit,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w500,
-              color: textColor,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _onDigitPressed(digit),
+          child: Center(
+            child: Text(
+              digit,
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w500,
+                color: textColor,
+              ),
             ),
           ),
         ),
