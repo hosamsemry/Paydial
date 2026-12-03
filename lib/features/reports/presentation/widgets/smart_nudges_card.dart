@@ -13,7 +13,7 @@ import 'package:money_tracker/features/transactions/domain/transaction_model.dar
 
 /// Quiet, dismissible card showing locally detected spending patterns with
 /// 1-tap actions (add recurring bill, save preset, or inspect category).
-class SmartNudgesCard extends ConsumerWidget {
+class SmartNudgesCard extends ConsumerStatefulWidget {
   final int maxVisible;
   final bool isAmountsHidden;
 
@@ -24,7 +24,14 @@ class SmartNudgesCard extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SmartNudgesCard> createState() => _SmartNudgesCardState();
+}
+
+class _SmartNudgesCardState extends ConsumerState<SmartNudgesCard> {
+  final Set<String> _busyNudgeIds = {};
+
+  @override
+  Widget build(BuildContext context) {
     final nudgesAsync = ref.watch(smartNudgesProvider);
 
     return nudgesAsync.when(
@@ -33,15 +40,14 @@ class SmartNudgesCard extends ConsumerWidget {
       error: (_, _) => const SizedBox.shrink(),
       data: (nudges) {
         if (nudges.isEmpty) return const SizedBox.shrink();
-        final shown = nudges.take(maxVisible).toList();
-        return _buildCard(context, ref, shown);
+        final shown = nudges.take(widget.maxVisible).toList();
+        return _buildCard(context, shown);
       },
     );
   }
 
   Widget _buildCard(
     BuildContext context,
-    WidgetRef ref,
     List<SmartNudge> nudges,
   ) {
     final l10n = context.l10n;
@@ -87,7 +93,8 @@ class SmartNudgesCard extends ConsumerWidget {
               ],
               _NudgeItem(
                 nudge: nudges[i],
-                isAmountsHidden: isAmountsHidden,
+                isAmountsHidden: widget.isAmountsHidden,
+                isBusy: _busyNudgeIds.contains(nudges[i].id),
                 onAction: () => _handleAction(context, nudges[i]),
                 onDismiss: () {
                   HapticFeedback.selectionClick();
@@ -105,6 +112,7 @@ class SmartNudgesCard extends ConsumerWidget {
   }
 
   Future<void> _handleAction(BuildContext context, SmartNudge nudge) async {
+    if (_busyNudgeIds.contains(nudge.id)) return;
     HapticFeedback.selectionClick();
     final container = ProviderScope.containerOf(context, listen: false);
     final l10n = context.l10n;
@@ -119,56 +127,65 @@ class SmartNudgesCard extends ConsumerWidget {
           initialDueDate: nudge.nextSuggestedDueDate,
         );
       case PresetSuggestionNudge():
-        final repo = container.read(presetRepositoryProvider);
-        final messenger = ScaffoldMessenger.of(context);
-        final undoLabel = l10n.undo;
-        final savedMsg = l10n.nudgePresetSaved(nudge.title);
-        final created = await repo.createPreset(
-          title: nudge.title,
-          type: TransactionType.expense,
-          categoryId: nudge.categoryId,
-          amount: nudge.amount,
-          note: nudge.title,
-        );
-        container.read(refreshTriggerProvider.notifier).trigger();
-        messenger
-          ..clearSnackBars()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(savedMsg),
-              action: SnackBarAction(
-                label: undoLabel,
-                onPressed: () async {
-                  HapticFeedback.lightImpact();
-                  await repo.deletePreset(created.id);
-                  container.read(refreshTriggerProvider.notifier).trigger();
-                },
-              ),
-            ),
+        setState(() => _busyNudgeIds.add(nudge.id));
+        try {
+          final repo = container.read(presetRepositoryProvider);
+          final messenger = ScaffoldMessenger.of(context);
+          final undoLabel = l10n.undo;
+          final savedMsg = l10n.nudgePresetSaved(nudge.title);
+          final created = await repo.createPreset(
+            title: nudge.title,
+            type: TransactionType.expense,
+            categoryId: nudge.categoryId,
+            amount: nudge.amount,
+            note: nudge.title,
           );
+          container.read(refreshTriggerProvider.notifier).trigger();
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(savedMsg),
+                action: SnackBarAction(
+                  label: undoLabel,
+                  onPressed: () async {
+                    HapticFeedback.lightImpact();
+                    await repo.deletePreset(created.id);
+                    container.read(refreshTriggerProvider.notifier).trigger();
+                  },
+                ),
+              ),
+            );
+        } finally {
+          if (mounted) setState(() => _busyNudgeIds.remove(nudge.id));
+        }
       case PaceAnomalyNudge():
-        container
-            .read(categoryFilterProvider.notifier)
-            .set(nudge.categoryId);
-        container.read(currentNavigationIndexProvider.notifier).setIndex(1);
+        _inspectCategory(container, nudge.categoryId);
       case WeekendHabitNudge():
-        container
-            .read(categoryFilterProvider.notifier)
-            .set(nudge.categoryId);
-        container.read(currentNavigationIndexProvider.notifier).setIndex(1);
+        _inspectCategory(container, nudge.categoryId);
     }
+  }
+
+  void _inspectCategory(ProviderContainer container, String categoryId) {
+    container.read(transactionTypeFilterProvider.notifier).set(null);
+    container.read(noteSearchQueryProvider.notifier).set('');
+    container.read(dateRangeFilterProvider.notifier).set(null);
+    container.read(categoryFilterProvider.notifier).set(categoryId);
+    container.read(currentNavigationIndexProvider.notifier).setIndex(1);
   }
 }
 
 class _NudgeItem extends StatelessWidget {
   final SmartNudge nudge;
   final bool isAmountsHidden;
+  final bool isBusy;
   final VoidCallback onAction;
   final VoidCallback onDismiss;
 
   const _NudgeItem({
     required this.nudge,
     required this.isAmountsHidden,
+    required this.isBusy,
     required this.onAction,
     required this.onDismiss,
   });
@@ -246,7 +263,7 @@ class _NudgeItem extends StatelessWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: OutlinedButton(
                   key: ValueKey('nudge_action_${nudge.id}'),
-                  onPressed: onAction,
+                  onPressed: isBusy ? null : onAction,
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,

@@ -253,7 +253,11 @@ class SpendingPatternService {
       if (!daysConsistent) continue;
 
       final latest = txs.last;
-      final nextDue = _nextMonthlyDate(today, anchorDay);
+      final nextDue = _nextMonthlyDateAfter(
+        today: today,
+        latestPaidDate: latest.date,
+        targetDay: anchorDay,
+      );
 
       results.add(
         RecurringBillNudge(
@@ -461,11 +465,11 @@ class SpendingPatternService {
       if ((currentDaysByCat[catId]?.length ?? 0) < 2) continue;
 
       final priorSamples = priorTotalsByCat[catId] ?? const [];
-      final nonZeroCount = priorSamples.where((v) => v > 0).length;
-      if (nonZeroCount < 2) continue;
+      final nonZeroSamples = priorSamples.where((v) => v > 0).toList();
+      if (nonZeroSamples.length < 2) continue;
 
       final avgMinor =
-          priorSamples.fold<int>(0, (s, v) => s + v) ~/ priorSamples.length;
+          nonZeroSamples.fold<int>(0, (s, v) => s + v) ~/ nonZeroSamples.length;
       if (avgMinor <= 0) continue;
 
       final excessMinor = currentMinor - avgMinor;
@@ -569,10 +573,27 @@ class SpendingPatternService {
     return '${d.year}-${d.month}';
   }
 
-  static DateTime _nextMonthlyDate(DateTime today, int targetDay) {
+  static DateTime _nextMonthlyDateAfter({
+    required DateTime today,
+    required DateTime latestPaidDate,
+    required int targetDay,
+  }) {
     DateTime clamped(int year, int month, int day) {
       final lastDay = DateTime(year, month + 1, 0).day;
       return DateTime(year, month, day.clamp(1, lastDay));
+    }
+
+    final latestDay = DateTime(
+      latestPaidDate.year,
+      latestPaidDate.month,
+      latestPaidDate.day,
+    );
+    // If the latest payment was already made within the last 15 days (including
+    // today), schedule the next bill for the following month rather than today.
+    final daysSinceLastPaid =
+        BudgetCycleCalculator.calendarDaysBetween(latestDay, today);
+    if (daysSinceLastPaid >= 0 && daysSinceLastPaid <= 15) {
+      return clamped(latestDay.year, latestDay.month + 1, targetDay);
     }
 
     final thisMonth = clamped(today.year, today.month, targetDay);

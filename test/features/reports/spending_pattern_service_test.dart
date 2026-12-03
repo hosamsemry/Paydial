@@ -91,6 +91,23 @@ void main() {
       expect(billNudge.cycleCount, 3);
       expect(billNudge.typicalDayOfMonth, 5);
       expect(billNudge.estimatedAmount, Money.fromMajorUnits(455));
+      // Paid Nov 5 -> today is Nov 12 (within 15 days) -> next due is Dec 5.
+      expect(billNudge.nextSuggestedDueDate, DateTime(2026, 12, 5));
+
+      // Even on the exact day it was paid (Nov 5), next due advances to Dec 5, not today.
+      final onPaidDay = service.detect(
+        currentCycle: cycleNov,
+        allCycles: allCycles,
+        allTransactions: txs,
+        existingBills: const [],
+        billPaymentTransactionIds: const {},
+        existingPresets: const [],
+        today: DateTime(2026, 11, 5),
+      );
+      expect(
+        onPaidDay.whereType<RecurringBillNudge>().single.nextSuggestedDueDate,
+        DateTime(2026, 12, 5),
+      );
 
       // Once tracked as an active RecurringBill, it disappears.
       final trackedBill = RecurringBill(
