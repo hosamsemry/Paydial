@@ -340,6 +340,14 @@ void main() {
       expect(fixed, contains('rent'));
       expect(fixed, contains('internet'));
       expect(fixed, isNot(contains('food')));
+
+      // A category appearing once in only a single prior cycle must NOT be branded fixed.
+      final singleCycleOnly = CycleForecastService.detectFixedCategories(
+        priorCycleTransactions: [
+          [makeExpense(id: 'only1', major: 100, date: DateTime(2026, 10, 29), categoryId: 'coffee', categoryName: 'Coffee')],
+        ],
+      );
+      expect(singleCycleOnly, isNot(contains('coffee')));
     });
 
     test('never flags Rent, Arabic إيجار, or Subscriptions even with multiple payments', () {

@@ -107,6 +107,8 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                 Expanded(
                   child: Text(
                     l10n.paydayForecastTitle.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
@@ -115,12 +117,18 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                     ),
                   ),
                 ),
-                Text(
-                  l10n.forecastCurrentPaceLabel(paceStr),
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: context.textSecondary,
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    l10n.forecastCurrentPaceLabel(paceStr),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w600,
+                      color: context.textSecondary,
+                    ),
                   ),
                 ),
               ],
@@ -138,8 +146,10 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
               ),
             ),
 
-            // Coaching pill when off-track
-            if (!onTrack && forecast.recommendedDailyCap != null) ...[
+            // Coaching pill when off-track (hide if cap is 0 — already depleted)
+            if (!onTrack &&
+                forecast.recommendedDailyCap != null &&
+                forecast.recommendedDailyCap!.inMinorUnits > 0) ...[
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.symmetric(
@@ -279,13 +289,14 @@ class _CategoryBurnRow extends StatelessWidget {
                       color: context.textPrimary,
                     ),
                   ),
-                  Text(
-                    l10n.forecastCategoryCapSuggestion(capStr),
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: context.textSecondary,
+                  if (forecast.suggestedDailyCap.inMinorUnits > 0)
+                    Text(
+                      l10n.forecastCategoryCapSuggestion(capStr),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.textSecondary,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

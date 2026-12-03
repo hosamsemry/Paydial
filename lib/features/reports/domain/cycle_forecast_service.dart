@@ -161,14 +161,15 @@ class CycleForecastService {
   /// Detects categories that behave like fixed once-per-cycle bills (e.g. Rent,
   /// Internet, Tuition) based on prior recorded cycles.
   ///
-  /// A category is considered fixed if it appeared in at least one prior cycle
-  /// and never had more than 1 expense transaction in any prior cycle where it
-  /// appeared (or is linked to an active recurring bill).
+  /// A category is considered historically fixed if it appeared in at least 2
+  /// prior cycles and never had more than 1 expense transaction in any of them,
+  /// OR if it is linked to an active recurring bill.
   static Set<String> detectFixedCategories({
     required List<List<TransactionModel>> priorCycleTransactions,
     Set<String> recurringBillCategoryIds = const {},
   }) {
     final maxCountByCategory = <String, int>{};
+    final cyclesSeenByCategory = <String, int>{};
 
     for (final cycleTxs in priorCycleTransactions) {
       final countsThisCycle = <String, int>{};
@@ -181,6 +182,8 @@ class CycleForecastService {
         countsThisCycle[catId] = (countsThisCycle[catId] ?? 0) + 1;
       }
       for (final entry in countsThisCycle.entries) {
+        cyclesSeenByCategory[entry.key] =
+            (cyclesSeenByCategory[entry.key] ?? 0) + 1;
         final prevMax = maxCountByCategory[entry.key] ?? 0;
         if (entry.value > prevMax) {
           maxCountByCategory[entry.key] = entry.value;
@@ -190,7 +193,7 @@ class CycleForecastService {
 
     final fixed = <String>{...recurringBillCategoryIds};
     for (final entry in maxCountByCategory.entries) {
-      if (entry.value == 1) {
+      if (entry.value == 1 && (cyclesSeenByCategory[entry.key] ?? 0) >= 2) {
         fixed.add(entry.key);
       }
     }
@@ -309,7 +312,11 @@ class CycleForecastService {
       final catName = nameByCategory[catId] ?? '';
 
       final isFixedByName = isFixedExpenseCategoryName(catName);
-      final isHistoricalFixed = fixedCategoryIds.contains(catId);
+      final distinctDays = catDistinctDays[catId]?.length ?? 0;
+      // If a historically once-per-cycle category is now being spent across
+      // >= 3 distinct days this cycle, treat it as active variable spending.
+      final isHistoricalFixed =
+          fixedCategoryIds.contains(catId) && distinctDays < 3;
       final isSingleLargeLump =
           count <= 1 && budget > 0 && spent * 100 >= budget * _lumpSumBudgetPercent;
 
