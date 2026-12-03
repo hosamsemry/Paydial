@@ -92,6 +92,7 @@ class _ExportBackupDialogState extends State<_ExportBackupDialog> {
                 obscureText: _obscure,
                 autocorrect: false,
                 enableSuggestions: false,
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
                   labelText: l10n.backupPasswordLabel,
                   suffixIcon: IconButton(
@@ -108,6 +109,7 @@ class _ExportBackupDialogState extends State<_ExportBackupDialog> {
                 obscureText: _obscure,
                 autocorrect: false,
                 enableSuggestions: false,
+                textInputAction: TextInputAction.done,
                 decoration: InputDecoration(
                   labelText: l10n.backupPasswordConfirmLabel,
                   errorText: _error,
@@ -220,6 +222,7 @@ class _UnlockBackupDialogState extends State<_UnlockBackupDialog> {
             autofocus: true,
             autocorrect: false,
             enableSuggestions: false,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
               labelText: l10n.backupPasswordLabel,
               errorText: _error,

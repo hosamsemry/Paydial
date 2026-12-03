@@ -185,6 +185,7 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.fromLTRB(
           20,
           0,
@@ -229,6 +230,7 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
               key: const ValueKey('bill_title_field'),
               controller: _title,
               textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 labelText: l10n.billTitleLabel,
                 hintText: l10n.billTitleHint,
@@ -239,6 +241,8 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
             TextField(
               key: const ValueKey('bill_amount_field'),
               controller: _amount,
+              textInputAction: TextInputAction.done,
+              onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 labelText: l10n.amountLabelWithCurrency,

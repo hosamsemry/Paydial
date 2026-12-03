@@ -156,6 +156,7 @@ class _AddEditTransactionDialogState
             children: [
               TextField(
                 controller: nameController,
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
                   labelText: context.l10n.categoryNameLabel,
                   hintText: context.l10n.groceriesHint,
@@ -166,6 +167,7 @@ class _AddEditTransactionDialogState
               const SizedBox(height: 16),
               TextField(
                 controller: budgetController,
+                textInputAction: TextInputAction.done,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
@@ -376,6 +378,7 @@ class _AddEditTransactionDialogState
       ),
       child: SingleChildScrollView(
         controller: _scrollController,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -447,6 +450,7 @@ class _AddEditTransactionDialogState
               key: _amountKey,
               focusNode: _amountFocus,
               controller: _amountController,
+              textInputAction: TextInputAction.next,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
@@ -603,6 +607,8 @@ class _AddEditTransactionDialogState
             // Note field
             TextField(
               controller: _noteController,
+              textInputAction: TextInputAction.done,
+              onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
               decoration: InputDecoration(
                 labelText: context.l10n.noteOptional,
                 hintText: context.l10n.noteHint,

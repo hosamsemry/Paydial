@@ -197,6 +197,7 @@ class _MoneySheetState extends State<_MoneySheet> {
               key: const ValueKey('savings_amount_field'),
               controller: _amount,
               autofocus: true,
+              textInputAction: TextInputAction.done,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 labelText: l10n.amountLabelWithCurrency,

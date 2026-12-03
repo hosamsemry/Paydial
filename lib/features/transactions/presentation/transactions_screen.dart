@@ -194,6 +194,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
               child: TextField(
                 controller: _searchController,
                 autofocus: _isSearchVisible && searchQuery.isEmpty,
+                textInputAction: TextInputAction.search,
+                onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
                 decoration: InputDecoration(
                   hintText: context.l10n.searchNotesHint,
                   prefixIcon: const Icon(Icons.search, size: 20),
@@ -443,6 +445,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                           final dayGroups = groupTransactionsByDay(transactions);
 
                           return ListView.builder(
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
                             padding: EdgeInsets.fromLTRB(
                               16,
                               8,

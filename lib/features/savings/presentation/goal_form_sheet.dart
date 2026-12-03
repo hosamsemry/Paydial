@@ -177,6 +177,7 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.fromLTRB(
           20,
           0,
@@ -196,6 +197,7 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
               key: const ValueKey('goal_name_field'),
               controller: _name,
               textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.next,
               decoration: InputDecoration(labelText: l10n.goalNameLabel, hintText: l10n.goalNameHint, errorText: _nameError),
             ),
             const SizedBox(height: 12),
@@ -219,6 +221,7 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
             TextField(
               key: const ValueKey('goal_target_field'),
               controller: _target,
+              textInputAction: TextInputAction.next,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(labelText: l10n.goalTargetLabel, errorText: _targetError),
             ),
@@ -240,6 +243,8 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
             TextField(
               key: const ValueKey('goal_plan_field'),
               controller: _plan,
+              textInputAction: TextInputAction.done,
+              onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 labelText: l10n.goalMonthlyPlanLabel,
@@ -265,6 +270,8 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
               TextField(
                 key: const ValueKey('goal_starting_field'),
                 controller: _starting,
+                textInputAction: TextInputAction.done,
+                onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(

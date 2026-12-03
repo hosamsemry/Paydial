@@ -75,10 +75,12 @@ class _PresetsManagementScreenState
                       errorText: errorMessage,
                     ),
                     autofocus: preset == null,
+                    textInputAction: TextInputAction.next,
                   ),
                   const SizedBox(height: 16),
                   TextField(
                     controller: amountController,
+                    textInputAction: TextInputAction.next,
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
@@ -134,6 +136,7 @@ class _PresetsManagementScreenState
                   const SizedBox(height: 16),
                   TextField(
                     controller: noteController,
+                    textInputAction: TextInputAction.done,
                     decoration: InputDecoration(
                       labelText: context.l10n.defaultNoteOptional,
                       hintText: context.l10n.dailyCommuteHint,
