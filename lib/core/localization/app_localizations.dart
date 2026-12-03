@@ -1043,6 +1043,42 @@ class AppLocalizations {
     return '$count budget ${count == 1 ? 'improvement' : 'improvements'} found from your last $cycles cycles';
   }
   String get autoTuneReviewAction => isArabic ? 'مراجعة' : 'Review';
+
+  // Transactions Filter Redesign
+  String get filtersSheetTitle =>
+      isArabic ? 'تصفية المعاملات' : 'Filter Transactions';
+  String get filterTypeSection => isArabic ? 'النوع' : 'Type';
+  String get filterCategorySection => isArabic ? 'الفئة' : 'Category';
+  String get filterDateSection => isArabic ? 'الفترة' : 'Date';
+  String get filterSortSection => isArabic ? 'الترتيب' : 'Sort by';
+  String get datePresetFullCycle => isArabic ? 'الدورة كاملة' : 'Full cycle';
+  String get datePresetLast7Days => isArabic ? 'آخر ٧ أيام' : 'Last 7 days';
+  String get datePresetCustom => isArabic ? 'تاريخ مخصص…' : 'Custom range…';
+  String get sortNewest => isArabic ? 'الأحدث' : 'Newest';
+  String get sortOldest => isArabic ? 'الأقدم' : 'Oldest';
+  String get sortHighestAmount => isArabic ? 'الأعلى مبلغاً' : 'Highest';
+  String get sortLowestAmount => isArabic ? 'الأقل مبلغاً' : 'Lowest';
+  String get clearAllFilters => isArabic ? 'مسح الكل' : 'Clear all';
+  String get noMatchingTransactionsHint => isArabic
+      ? 'جرّب تعديل البحث أو إزالة بعض الفلاتر'
+      : 'Try adjusting your search or clearing some filters';
+  String matchingTransactionsCount(int count) {
+    if (isArabic) {
+      if (count == 1) return 'معاملة واحدة';
+      if (count == 2) return 'معاملتين';
+      if (count <= 10) return '$count معاملات';
+      return '$count معاملة';
+    }
+    return '$count ${count == 1 ? 'transaction' : 'transactions'}';
+  }
+  String showMatchingTransactions(int count) {
+    if (count == 0) {
+      return isArabic ? 'لا توجد معاملات مطابقة' : 'No matching transactions';
+    }
+    return isArabic
+        ? 'عرض ${matchingTransactionsCount(count)}'
+        : 'Show ${matchingTransactionsCount(count)}';
+  }
 }
 
 class _AppLocalizationsDelegate
