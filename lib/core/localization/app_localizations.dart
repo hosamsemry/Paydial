@@ -939,6 +939,42 @@ class AppLocalizations {
       : '$category may run out $days ${days == 1 ? 'day' : 'days'} early';
   String forecastCategoryCapSuggestion(String amount) =>
       isArabic ? 'الحد المقترح: $amount/يوم' : 'Try $amount/day';
+
+  // Smart Pattern Detector & Nudges
+  String get smartInsightsTitle =>
+      isArabic ? 'ملاحظات ذكية' : 'Smart Insights';
+  String nudgeRecurringBillBody(
+    String title,
+    String amount,
+    int dayOfMonth,
+    int cycleCount,
+  ) =>
+      isArabic
+          ? 'دفعت "$title" (~$amount) قرب يوم $dayOfMonth في $cycleCount دورات — هل تريد تحويلها لفاتورة متكررة؟'
+          : 'You paid "$title" (~$amount) around day $dayOfMonth across $cycleCount cycles — track it as a recurring bill?';
+  String get nudgeAddAsBill =>
+      isArabic ? 'إضافة كفاتورة' : 'Add as bill';
+  String nudgePresetBody(String title, String amount, int occurrences) =>
+      isArabic
+          ? 'سجلت "$title" ($amount) $occurrences مرات مؤخراً — احفظها كاختصار بنقرة واحدة؟'
+          : 'You logged "$title" ($amount) $occurrences times recently — save as a 1-tap preset?';
+  String get nudgeSavePreset =>
+      isArabic ? 'حفظ كاختصار' : 'Save preset';
+  String nudgePresetSaved(String title) => isArabic
+      ? 'تم حفظ "$title" في الاختصارات السريعة'
+      : 'Saved "$title" to Quick Presets';
+  String nudgePaceAnomalyBody(
+    String category,
+    int percentAbove,
+    int elapsedDays,
+  ) =>
+      isArabic
+          ? 'إنفاقك في "$category" أعلى بـ $percentAbove% من معتادك بحلول اليوم $elapsedDays من الدورة.'
+          : '$category is $percentAbove% higher than your usual pace by day $elapsedDays.';
+  String nudgeWeekendHabitBody(String category, int weekendPercent) => isArabic
+      ? '$weekendPercent% من مصروفات "$category" تكون في عطلة نهاية الأسبوع (الخميس–السبت).'
+      : '$weekendPercent% of your $category spending happens Thu–Sat.';
+  String get nudgeInspect => isArabic ? 'عرض التفاصيل' : 'Inspect';
 }
 
 class _AppLocalizationsDelegate

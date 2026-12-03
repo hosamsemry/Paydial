@@ -5,6 +5,7 @@ import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/money/math_expression_evaluator.dart';
+import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/bill_providers.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
 import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
@@ -16,13 +17,24 @@ Future<void> showBillForm(
   BuildContext context, {
   RecurringBill? bill,
   DateTime? nextDue,
+  String? initialTitle,
+  Money? initialAmount,
+  String? initialCategoryId,
+  DateTime? initialDueDate,
 }) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
-    builder: (_) => BillFormSheet(bill: bill, nextDue: nextDue),
+    builder: (_) => BillFormSheet(
+      bill: bill,
+      nextDue: nextDue,
+      initialTitle: initialTitle,
+      initialAmount: initialAmount,
+      initialCategoryId: initialCategoryId,
+      initialDueDate: initialDueDate,
+    ),
   );
 }
 
@@ -31,8 +43,20 @@ const List<int?> _reminderChoices = [null, 0, 1, 3, 7];
 class BillFormSheet extends ConsumerStatefulWidget {
   final RecurringBill? bill;
   final DateTime? nextDue;
+  final String? initialTitle;
+  final Money? initialAmount;
+  final String? initialCategoryId;
+  final DateTime? initialDueDate;
 
-  const BillFormSheet({super.key, this.bill, this.nextDue});
+  const BillFormSheet({
+    super.key,
+    this.bill,
+    this.nextDue,
+    this.initialTitle,
+    this.initialAmount,
+    this.initialCategoryId,
+    this.initialDueDate,
+  });
 
   @override
   ConsumerState<BillFormSheet> createState() => _BillFormSheetState();
@@ -61,16 +85,22 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
     super.initState();
     final b = widget.bill;
     final now = DateTime.now();
-    _title = TextEditingController(text: b?.title ?? '');
+    _title = TextEditingController(text: b?.title ?? widget.initialTitle ?? '');
+    final seedAmount = b?.amount ?? widget.initialAmount;
     _amount = TextEditingController(
-      text: b == null ? '' : b.amount.toFormattedString(includeCurrency: false),
+      text: seedAmount == null
+          ? ''
+          : seedAmount.toFormattedString(includeCurrency: false),
     );
     _note = TextEditingController(text: b?.note ?? '');
     _type = b?.type ?? TransactionType.expense;
-    _categoryId = b?.categoryId;
+    _categoryId = b?.categoryId ?? widget.initialCategoryId;
     _isVariable = b?.isVariable ?? false;
     _frequency = b?.frequency ?? BillFrequency.monthly;
-    _dueDate = widget.nextDue ?? b?.anchorDate ?? DateTime(now.year, now.month, now.day);
+    _dueDate = widget.nextDue ??
+        b?.anchorDate ??
+        widget.initialDueDate ??
+        DateTime(now.year, now.month, now.day);
     _remindDaysBefore = b == null ? 1 : b.remindDaysBefore;
   }
 

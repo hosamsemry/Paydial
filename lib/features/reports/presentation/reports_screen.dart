@@ -14,6 +14,7 @@ import 'package:money_tracker/core/providers/transaction_providers.dart';
 import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
 import 'package:money_tracker/features/reports/presentation/widgets/cash_flow_bar_chart.dart';
 import 'package:money_tracker/features/reports/presentation/widgets/category_donut_chart.dart';
+import 'package:money_tracker/features/reports/presentation/widgets/smart_nudges_card.dart';
 import 'package:money_tracker/features/transactions/presentation/add_edit_transaction_dialog.dart';
 
 class ReportsScreen extends ConsumerStatefulWidget {
@@ -247,6 +248,8 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
         24 + MediaQuery.of(context).padding.bottom,
       ),
       children: [
+        if (showAll) const SmartNudgesCard(maxVisible: 3),
+
         // Section 1: Multi-Cycle Cash Flow Trend
         if (showAll || _selectedFilterIndex == 1) ...[
           _buildSectionHeader(

@@ -16,6 +16,7 @@ import 'package:money_tracker/features/budgets/presentation/cycle_summary_screen
 import 'package:money_tracker/features/presets/domain/transaction_preset.dart';
 import 'package:money_tracker/features/presets/presentation/presets_management_screen.dart';
 import 'package:money_tracker/features/reports/presentation/widgets/payday_forecast_card.dart';
+import 'package:money_tracker/features/reports/presentation/widgets/smart_nudges_card.dart';
 import 'package:money_tracker/core/providers/savings_providers.dart';
 import 'package:money_tracker/features/savings/presentation/cycle_closeout_card.dart';
 import 'package:money_tracker/features/savings/presentation/savings_vault_card.dart';
@@ -211,8 +212,13 @@ class DashboardScreen extends ConsumerWidget {
                           },
                         ),
                         const SizedBox(height: 16),
-                        if (!isHistoricalCycle)
+                        if (!isHistoricalCycle) ...[
                           PaydayForecastCard(isAmountsHidden: isAmountsHidden),
+                          SmartNudgesCard(
+                            maxVisible: 1,
+                            isAmountsHidden: isAmountsHidden,
+                          ),
+                        ],
                         const SavingsVaultCard(),
                         const SizedBox(height: 16),
 
