@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
@@ -55,6 +56,7 @@ class _InitialCycleSetupScreenState
     if (day == null || _isSaving) return;
 
     final isArabic = context.l10n.isArabic;
+    HapticFeedback.mediumImpact();
     setState(() => _isSaving = true);
 
     try {
@@ -144,13 +146,47 @@ class _InitialCycleSetupScreenState
         : null;
 
     return Scaffold(
+      backgroundColor: context.surfaceColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 12),
+              // 2-step onboarding progress indicator (Step 2 of 2)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 28,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: context.primaryColor,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Container(
+                    width: 28,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: context.primaryColor,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                context.l10n.onboardingStepLabel(2, 2),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: context.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 16),
               Center(
                 child: Container(
                   width: 72,
@@ -191,12 +227,16 @@ class _InitialCycleSetupScreenState
               // Option 1: Calendar Month Card
               InkWell(
                 onTap: () {
+                  HapticFeedback.selectionClick();
                   setState(() {
                     _selectedMode = _CycleMode.calendarMonth;
                   });
                 },
                 borderRadius: BorderRadius.circular(16),
-                child: Container(
+                child: AnimatedContainer(
+                  duration: context.motionDuration(
+                    const Duration(milliseconds: 200),
+                  ),
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: _selectedMode == _CycleMode.calendarMonth
@@ -263,13 +303,17 @@ class _InitialCycleSetupScreenState
               // Option 2: Custom Payday Cycle Card
               InkWell(
                 onTap: () {
+                  HapticFeedback.selectionClick();
                   setState(() {
                     _selectedMode = _CycleMode.customPayday;
                     _selectedCustomDay ??= 25; // Convenient initial day once mode selected
                   });
                 },
                 borderRadius: BorderRadius.circular(16),
-                child: Container(
+                child: AnimatedContainer(
+                  duration: context.motionDuration(
+                    const Duration(milliseconds: 200),
+                  ),
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: _selectedMode == _CycleMode.customPayday
@@ -554,6 +598,7 @@ class _InitialCycleSetupScreenState
                           ),
                           onSelected: (selected) {
                             if (selected) {
+                              HapticFeedback.selectionClick();
                               setState(() => _selectedCurrency = currency);
                             }
                           },

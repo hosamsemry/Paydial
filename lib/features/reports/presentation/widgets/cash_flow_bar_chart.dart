@@ -1,6 +1,7 @@
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/core/money/money.dart';
@@ -217,8 +218,15 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                     '$label: ${context.l10n.incomeLabel} ${s.totalIncome.toFormattedString()}, ${context.l10n.expensesLabel} ${s.totalSpent.toFormattedString()}',
                 child: InkWell(
                   borderRadius: BorderRadius.circular(8),
-                  onTap: () => setState(() => _selectedCycleIndex = index),
-                  child: Container(
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _selectedCycleIndex = index);
+                  },
+                  child: AnimatedContainer(
+                    duration: context.motionDuration(
+                      const Duration(milliseconds: 220),
+                    ),
+                    curve: Curves.easeOutCubic,
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
@@ -242,7 +250,11 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             // Income Bar
-                            Container(
+                            AnimatedContainer(
+                              duration: context.motionDuration(
+                                const Duration(milliseconds: 260),
+                              ),
+                              curve: Curves.easeOutCubic,
                               width: 14,
                               height: incomeHeight,
                               decoration: BoxDecoration(
@@ -254,7 +266,11 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                             ),
                             const SizedBox(width: 3),
                             // Expense Bar
-                            Container(
+                            AnimatedContainer(
+                              duration: context.motionDuration(
+                                const Duration(milliseconds: 260),
+                              ),
+                              curve: Curves.easeOutCubic,
                               width: 14,
                               height: expenseHeight,
                               decoration: BoxDecoration(
