@@ -11,10 +11,9 @@ import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/money/math_expression_evaluator.dart';
 import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/providers/savings_providers.dart';
 import 'package:money_tracker/core/providers/transaction_providers.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
+import 'package:money_tracker/features/budgets/domain/category_budget.dart';
+import 'package:money_tracker/features/budgets/presentation/widgets/category_budget_sheets.dart';
 import 'package:money_tracker/features/categories/domain/category.dart';
 import 'package:money_tracker/features/presets/domain/transaction_preset.dart';
 import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
@@ -41,7 +40,7 @@ class AddEditTransactionDialog extends ConsumerStatefulWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      showDragHandle: true,
       builder: (ctx) => AddEditTransactionDialog(
         initialTransaction: transaction,
         initialPreset: preset,
@@ -73,6 +72,10 @@ class _AddEditTransactionDialogState
   final _categoriesKey = GlobalKey();
   double _lastKeyboardInset = 0;
 
+  Money? _liveExpressionPreview;
+
+  static final RegExp _operatorPattern = RegExp(r'[+\-*/×÷]');
+
   @override
   void initState() {
     super.initState();
@@ -86,6 +89,7 @@ class _AddEditTransactionDialogState
           ? preset.amount.toFormattedString(includeCurrency: false)
           : '',
     );
+    _amountController.addListener(_onAmountChanged);
     _noteController = TextEditingController(
       text: tx?.note ?? preset?.note ?? '',
     );
@@ -93,8 +97,41 @@ class _AddEditTransactionDialogState
     _selectedDate = tx?.date ?? DateTime.now();
   }
 
+  void _onAmountChanged() {
+    final text = _amountController.text.trim();
+    Money? next;
+    if (text.isNotEmpty && _operatorPattern.hasMatch(text)) {
+      final evaluated = MathExpressionEvaluator.tryEvaluate(text);
+      if (evaluated != null && evaluated.inMinorUnits > 0) {
+        next = evaluated;
+      }
+    }
+    if (next != _liveExpressionPreview) {
+      setState(() => _liveExpressionPreview = next);
+    }
+  }
+
+  void _insertMathOperator(String op) {
+    HapticFeedback.selectionClick();
+    final value = _amountController.value;
+    final text = value.text;
+    final selection = value.selection;
+    final start = selection.isValid ? selection.start : text.length;
+    final end = selection.isValid ? selection.end : text.length;
+    final updated = text.replaceRange(start, end, op);
+    _amountController.value = TextEditingValue(
+      text: updated,
+      selection: TextSelection.collapsed(offset: start + op.length),
+    );
+    _amountFocus.requestFocus();
+  }
+
+  static bool _sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
   @override
   void dispose() {
+    _amountController.removeListener(_onAmountChanged);
     _amountController.dispose();
     _noteController.dispose();
     _scrollController.dispose();
@@ -134,129 +171,28 @@ class _AddEditTransactionDialogState
     }
   }
 
-  void _showQuickAddCategoryDialog(
+  Future<void> _showQuickAddCategorySheet(
     BuildContext context,
     CategoryType categoryType,
-  ) {
-    final nameController = TextEditingController();
-    final budgetController = TextEditingController();
-    String? errorMessage;
-
-    showDialog(
-      context: context,
-      builder: (dialogCtx) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: Text(
-            categoryType == CategoryType.expense
-                ? context.l10n.newExpenseCategory
-                : context.l10n.newIncomeCategory,
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameController,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: context.l10n.categoryNameLabel,
-                  hintText: context.l10n.groceriesHint,
-                  errorText: errorMessage,
-                ),
-                autofocus: true,
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: budgetController,
-                textInputAction: TextInputAction.done,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: categoryType == CategoryType.expense
-                      ? context.l10n.defaultAllocationLabel
-                      : context.l10n.expectedIncomeLabel,
-                  hintText: '0.00',
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogCtx),
-              child: Text(context.l10n.cancel),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                final name = nameController.text.trim();
-                if (name.isEmpty) {
-                  setDialogState(() => errorMessage = context.l10n.nameRequired);
-                  return;
-                }
-
-                Money budget = const Money.zero();
-                final budgetText = budgetController.text.trim();
-                if (budgetText.isNotEmpty) {
-                  final p = Money.tryParse(budgetText);
-                  if (p == null) {
-                    setDialogState(() => errorMessage = context.l10n.enterValidAmount);
-                    return;
-                  }
-                  if (p.isNegative) {
-                    setDialogState(
-                      () => errorMessage = context.l10n.amountCannotBeNegative,
-                    );
-                    return;
-                  }
-                  budget = p;
-                }
-
-                final categoryRepo = ref.read(categoryRepositoryProvider);
-                try {
-                  final created = await categoryRepo.createCategory(
-                    name: name,
-                    type: categoryType,
-                    defaultBudget: budget,
-                  );
-                  if (categoryType == CategoryType.expense &&
-                      name.toLowerCase() != 'savings' &&
-                      name != 'مدخرات') {
-                    final cycle = await ref
-                        .read(budgetCycleRepositoryProvider)
-                        .getCycleForDateOrNull(DateTime.now());
-                    if (cycle != null) {
-                      await ref
-                          .read(savingsSyncServiceProvider)
-                          .syncSavingsBudgetForCycle(cycleId: cycle.id);
-                    }
-                  }
-                  ref.read(refreshTriggerProvider.notifier).trigger();
-                  if (mounted) {
-                    setState(() {
-                      _selectedCategoryId = created.id;
-                      _categoryError = null;
-                      if (categoryType.isIncome &&
-                          _amountController.text.trim().isEmpty &&
-                          created.defaultBudget.inMinorUnits > 0) {
-                        _amountController.text = created.defaultBudget
-                            .toFormattedString(includeCurrency: false);
-                      }
-                    });
-                  }
-                  if (dialogCtx.mounted) Navigator.pop(dialogCtx);
-                } on DuplicateCategoryNameException catch (e) {
-                  setDialogState(() => errorMessage = e.message);
-                } catch (e) {
-                  setDialogState(
-                    () => errorMessage = context.l10n.failedToCreate(e.toString()),
-                  );
-                }
-              },
-              child: Text(context.l10n.create),
-            ),
-          ],
-        ),
-      ),
+  ) async {
+    final created = await showAddCategorySheet(
+      context,
+      initialType: categoryType,
+      lockType: true,
     );
+    if (created != null && mounted) {
+      setState(() {
+        _selectedCategoryId = created.id;
+        _categoryError = null;
+        if (categoryType.isIncome &&
+            _amountController.text.trim().isEmpty &&
+            created.defaultBudget.inMinorUnits > 0) {
+          _amountController.text = created.defaultBudget.toFormattedString(
+            includeCurrency: false,
+          );
+        }
+      });
+    }
   }
 
   Money? _tryParseAmountOrExpression(String input) {
@@ -353,27 +289,36 @@ class _AddEditTransactionDialogState
       }
     }
     final categoriesAsync = ref.watch(categoriesProvider);
+    final currentCycle = ref.watch(currentCycleProvider).asData?.value;
+    final activeSummary = currentCycle != null
+        ? ref.watch(cycleSummaryProvider(currentCycle)).asData?.value
+        : null;
+    CategoryBudget? selectedEnvelope;
+    if (_type == TransactionType.expense &&
+        _selectedCategoryId != null &&
+        activeSummary != null) {
+      for (final b in activeSummary.categoryBudgets) {
+        if (b.categoryId == _selectedCategoryId &&
+            b.budgetedAmount.inMinorUnits > 0) {
+          selectedEnvelope = b;
+          break;
+        }
+      }
+    }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: context.surfaceColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(
-          top: BorderSide(
-            color: context.isDark
-                ? context.accentColor.withValues(alpha: 0.3)
-                : context.borderColor,
-            width: 1.5,
-          ),
-        ),
-      ),
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    final isToday = _sameDay(_selectedDate, today);
+    final isYesterday = _sameDay(_selectedDate, yesterday);
+
+    return Padding(
       padding: EdgeInsets.only(
-        top: 12,
         left: 20,
         right: 20,
         bottom:
-            MediaQuery.of(context).viewInsets.bottom +
-            MediaQuery.of(context).padding.bottom +
+            MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom +
             20,
       ),
       child: SingleChildScrollView(
@@ -383,17 +328,6 @@ class _AddEditTransactionDialogState
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 16),
-                decoration: BoxDecoration(
-                  color: context.textTertiary.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -416,7 +350,7 @@ class _AddEditTransactionDialogState
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             // Segmented toggle: Expense / Income
             SegmentedButton<TransactionType>(
@@ -424,16 +358,17 @@ class _AddEditTransactionDialogState
                 ButtonSegment(
                   value: TransactionType.expense,
                   label: Text(context.l10n.expense),
-                  icon: Icon(Icons.arrow_upward, size: 18),
+                  icon: const Icon(Icons.arrow_upward, size: 18),
                 ),
                 ButtonSegment(
                   value: TransactionType.income,
                   label: Text(context.l10n.income),
-                  icon: Icon(Icons.arrow_downward, size: 18),
+                  icon: const Icon(Icons.arrow_downward, size: 18),
                 ),
               ],
               selected: {_type},
               onSelectionChanged: (set) {
+                HapticFeedback.selectionClick();
                 final newType = set.first;
                 setState(() {
                   _type = newType;
@@ -443,9 +378,9 @@ class _AddEditTransactionDialogState
                 });
               },
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
-            // Amount field
+            // Amount field with live math preview + compact operator buttons
             TextField(
               key: _amountKey,
               focusNode: _amountFocus,
@@ -468,10 +403,67 @@ class _AddEditTransactionDialogState
                   fontWeight: FontWeight.bold,
                   color: context.primaryColor,
                 ),
+                suffix: _liveExpressionPreview == null
+                    ? null
+                    : Container(
+                        key: const ValueKey('amount_math_preview'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: context.primaryLightColor,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '= ${_liveExpressionPreview!.toFormattedString(includeCurrency: false)}',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: context.primaryColor,
+                          ),
+                        ),
+                      ),
                 errorText: _amountError,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                for (final op in const [
+                  ('+', '+'),
+                  ('−', '-'),
+                  ('×', '*'),
+                  ('÷', '/'),
+                ]) ...[
+                  Material(
+                    color: context.surfaceVariantColor,
+                    borderRadius: BorderRadius.circular(8),
+                    child: InkWell(
+                      key: ValueKey('math_op_${op.$2}'),
+                      borderRadius: BorderRadius.circular(8),
+                      onTap: () => _insertMathOperator(op.$2),
+                      child: SizedBox(
+                        width: 48,
+                        height: 36,
+                        child: Center(
+                          child: Text(
+                            op.$1,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: context.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+              ],
+            ),
+            const SizedBox(height: 14),
 
             // Category selector (Required for expense; optional for income)
             KeyedSubtree(
@@ -512,12 +504,22 @@ class _AddEditTransactionDialogState
                             ),
                           ),
                           if (_categoryError != null)
-                            Text(
-                              _categoryError!,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: context.overspentColor,
-                                fontWeight: FontWeight.bold,
+                            Flexible(
+                              child: Text(
+                                _categoryError!,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: context.overspentColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            )
+                          else if (selectedEnvelope != null)
+                            Flexible(
+                              child: _buildEnvelopeCue(
+                                context,
+                                selectedEnvelope,
                               ),
                             ),
                         ],
@@ -532,6 +534,7 @@ class _AddEditTransactionDialogState
                               label: Text(context.l10n.uncategorized),
                               selected: _selectedCategoryId == null,
                               onSelected: (_) {
+                                HapticFeedback.selectionClick();
                                 setState(() {
                                   _selectedCategoryId = null;
                                   _categoryError = null;
@@ -554,6 +557,7 @@ class _AddEditTransactionDialogState
                                     : context.textPrimary,
                               ),
                               onSelected: (selected) {
+                                HapticFeedback.selectionClick();
                                 setState(() {
                                   _selectedCategoryId = selected ? cat.id : null;
                                   _categoryError = null;
@@ -573,7 +577,7 @@ class _AddEditTransactionDialogState
                           ActionChip(
                             avatar: const Icon(Icons.add, size: 16),
                             label: Text(context.l10n.newLabel),
-                            onPressed: () => _showQuickAddCategoryDialog(
+                            onPressed: () => _showQuickAddCategorySheet(
                               context,
                               categoryType,
                             ),
@@ -587,14 +591,48 @@ class _AddEditTransactionDialogState
             ),
             const SizedBox(height: 16),
 
-            // Date picker field
+            // 1-tap quick date pills + Date picker field
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _buildDatePill(
+                  key: const ValueKey('tx_date_today'),
+                  label: context.l10n.today,
+                  selected: isToday,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _selectedDate = today);
+                  },
+                ),
+                _buildDatePill(
+                  key: const ValueKey('tx_date_yesterday'),
+                  label: context.l10n.yesterday,
+                  selected: isYesterday,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _selectedDate = yesterday);
+                  },
+                ),
+                _buildDatePill(
+                  key: const ValueKey('tx_date_pick'),
+                  label: (!isToday && !isYesterday)
+                      ? DateFormat('d MMM').format(_selectedDate)
+                      : context.l10n.pickDateShort,
+                  icon: Icons.calendar_today_outlined,
+                  selected: !isToday && !isYesterday,
+                  onTap: _pickDate,
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
             InkWell(
               onTap: _pickDate,
               borderRadius: BorderRadius.circular(12),
               child: InputDecorator(
                 decoration: InputDecoration(
                   labelText: context.l10n.transactionDate,
-                  suffixIcon: Icon(Icons.calendar_today_outlined, size: 20),
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 20),
                 ),
                 child: Text(
                   DateFormat('EEEE, d MMMM yyyy').format(_selectedDate),
@@ -651,6 +689,95 @@ class _AddEditTransactionDialogState
                     ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEnvelopeCue(BuildContext context, CategoryBudget envelope) {
+    final isOver = envelope.isOverspent;
+    final isWarning =
+        !isOver && (envelope.isNearLimit || envelope.isLimitReached);
+    final color = isOver
+        ? context.overspentColor
+        : isWarning
+            ? context.warningColor
+            : context.primaryColor;
+    final bg = isOver
+        ? context.overspentLightColor
+        : isWarning
+            ? context.warningLightColor
+            : context.primaryLightColor;
+    final label = isOver
+        ? context.l10n.envelopeOverByShort(
+            Money.fromMinorUnits(-envelope.remainingAmount.inMinorUnits)
+                .toFormattedString(),
+          )
+        : context.l10n.envelopeRemainingShort(
+            envelope.remainingAmount.toFormattedString(),
+          );
+    return Container(
+      key: const ValueKey('tx_envelope_cue'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: color,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDatePill({
+    required Key key,
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+    IconData? icon,
+  }) {
+    return Material(
+      color: selected ? context.primaryLightColor : context.surfaceColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+        side: BorderSide(
+          color: selected ? context.primaryColor : context.borderColor,
+        ),
+      ),
+      child: InkWell(
+        key: key,
+        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(
+                  icon,
+                  size: 14,
+                  color: selected ? context.primaryColor : context.textSecondary,
+                ),
+                const SizedBox(width: 5),
+              ],
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected ? context.primaryColor : context.textPrimary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

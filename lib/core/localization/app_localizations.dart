@@ -1151,6 +1151,13 @@ class AppLocalizations {
   String get exportCycleSummaryCsvSubtitle => isArabic
       ? 'تفاصيل ميزانيات الفئات وصافي الرصيد للدورة الحالية'
       : 'Category budget breakdown and net balance summary';
+
+  // Transaction sheet quick helpers
+  String get pickDateShort => isArabic ? 'تاريخ آخر' : 'Pick date';
+  String envelopeRemainingShort(String amount) =>
+      isArabic ? 'المتبقي $amount' : '$amount left';
+  String envelopeOverByShort(String amount) =>
+      isArabic ? 'تجاوز $amount' : 'Over by $amount';
 }
 
 class _AppLocalizationsDelegate
