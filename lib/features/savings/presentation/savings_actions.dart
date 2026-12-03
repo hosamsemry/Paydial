@@ -63,7 +63,6 @@ Future<void> showSavingsMoneySheet(
   final container = ProviderScope.containerOf(context, listen: false);
   final messenger = ScaffoldMessenger.of(context);
   final l10n = context.l10n;
-  final undoColor = context.primaryColor;
 
   final result = await showModalBottomSheet<_MoneyInput>(
     context: context,
@@ -103,7 +102,6 @@ Future<void> showSavingsMoneySheet(
       duration: const Duration(seconds: 4),
       action: SnackBarAction(
         label: l10n.undo,
-        textColor: undoColor,
         onPressed: () async {
           final undone = await service.undo(done);
           container.read(refreshTriggerProvider.notifier).trigger();

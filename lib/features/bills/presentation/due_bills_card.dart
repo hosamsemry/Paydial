@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/bill_providers.dart';
+import 'package:money_tracker/core/providers/privacy_provider.dart';
 import 'package:money_tracker/features/bills/presentation/bill_actions.dart';
 import 'package:money_tracker/features/bills/presentation/bills_screen.dart';
 
@@ -15,6 +16,7 @@ class DueBillsCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final isAmountsHidden = ref.watch(dashboardAmountsHiddenProvider);
     final dueAsync = ref.watch(billsDueSoonProvider);
     return dueAsync.when(
       skipLoadingOnReload: true,
@@ -29,7 +31,7 @@ class DueBillsCard extends ConsumerWidget {
         return Container(
           key: const ValueKey('due_bills_card'),
           margin: const EdgeInsets.only(bottom: 16),
-          padding: const EdgeInsets.fromLTRB(14, 8, 8, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 8, 6),
           decoration: BoxDecoration(
             color: context.isDark ? accent.withValues(alpha: 0.08) : context.surfaceColor,
             borderRadius: BorderRadius.circular(16),
@@ -65,7 +67,8 @@ class DueBillsCard extends ConsumerWidget {
                   ),
                 ],
               ),
-              for (final due in shown) BillDueTile(due: due),
+              for (final due in shown)
+                BillDueTile(due: due, isAmountsHidden: isAmountsHidden),
             ],
           ),
         );

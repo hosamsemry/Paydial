@@ -56,7 +56,7 @@ class _SmartNudgesCardState extends ConsumerState<SmartNudgesCard> {
       key: const ValueKey('smart_nudges_card'),
       margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 8, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -78,7 +78,7 @@ class _SmartNudgesCardState extends ConsumerState<SmartNudgesCard> {
                 Text(
                   l10n.smartInsightsTitle.toUpperCase(),
                   style: TextStyle(
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: context.primaryColor,

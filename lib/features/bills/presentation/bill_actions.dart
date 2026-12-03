@@ -38,7 +38,6 @@ Future<void> payBillDue(BuildContext context, BillDue due) async {
   final container = ProviderScope.containerOf(context, listen: false);
   final messenger = ScaffoldMessenger.of(context);
   final l10n = context.l10n;
-  final undoColor = context.primaryColor;
   Money? amount;
   if (due.bill.isVariable) {
     amount = await _askAmount(context, due);
@@ -56,7 +55,6 @@ Future<void> payBillDue(BuildContext context, BillDue due) async {
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
           label: l10n.undo,
-          textColor: undoColor,
           onPressed: () async {
             await service.undoPay(tx);
             container.read(refreshTriggerProvider.notifier).trigger();
@@ -80,7 +78,6 @@ Future<void> skipBillDue(BuildContext context, BillDue due) async {
   final container = ProviderScope.containerOf(context, listen: false);
   final messenger = ScaffoldMessenger.of(context);
   final l10n = context.l10n;
-  final undoColor = context.primaryColor;
   final service = container.read(billServiceProvider);
   await service.skip(due);
   HapticFeedback.selectionClick();
@@ -92,7 +89,6 @@ Future<void> skipBillDue(BuildContext context, BillDue due) async {
       duration: const Duration(seconds: 4),
       action: SnackBarAction(
         label: l10n.undo,
-        textColor: undoColor,
         onPressed: () async {
           await service.undoSkip(due);
           container.read(refreshTriggerProvider.notifier).trigger();
@@ -151,7 +147,12 @@ Future<Money?> _askAmount(BuildContext context, BillDue due) {
 /// One unpaid due date with Skip and Paid buttons.
 class BillDueTile extends StatelessWidget {
   final BillDue due;
-  const BillDueTile({super.key, required this.due});
+  final bool isAmountsHidden;
+  const BillDueTile({
+    super.key,
+    required this.due,
+    this.isAmountsHidden = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -193,7 +194,10 @@ class BillDueTile extends StatelessWidget {
                     text: context.l10n.billDueLabel(days),
                     style: TextStyle(color: dueColor, fontWeight: FontWeight.w600),
                   ),
-                  TextSpan(text: ' · ${billAmountText(context, bill)}'),
+                  TextSpan(
+                    text:
+                        ' · ${isAmountsHidden ? '••••' : billAmountText(context, bill)}',
+                  ),
                 ]),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

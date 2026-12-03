@@ -22,7 +22,7 @@ class BackupNudgeCard extends StatelessWidget {
       key: const ValueKey('backup_nudge_card'),
       color: context.warningLightColor,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

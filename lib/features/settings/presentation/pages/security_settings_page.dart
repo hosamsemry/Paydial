@@ -115,48 +115,51 @@ class _SecuritySettingsPageState extends ConsumerState<SecuritySettingsPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            CircleAvatar(
-                              backgroundColor: isPinEnabled
-                                  ? context.primaryLightColor
-                                  : context.surfaceVariantColor,
-                              child: Icon(
-                                isPinEnabled
-                                    ? Icons.lock_rounded
-                                    : Icons.lock_open_rounded,
-                                color: isPinEnabled
-                                    ? context.primaryColor
-                                    : context.textSecondary,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.l10n.pinLock,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w600,
-                                    color: context.textPrimary,
-                                  ),
-                                ),
-                                Text(
+                        Expanded(
+                          child: Row(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: isPinEnabled
+                                    ? context.primaryLightColor
+                                    : context.surfaceVariantColor,
+                                child: Icon(
                                   isPinEnabled
-                                      ? (context.l10n.isArabic
-                                            ? 'التطبيق محمي برمز PIN مكون من 4 أرقام'
-                                            : 'App is protected with a 4-digit PIN')
-                                      : context.l10n.pinLockSubtitle,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: context.textSecondary,
-                                  ),
+                                      ? Icons.lock_rounded
+                                      : Icons.lock_open_rounded,
+                                  color: isPinEnabled
+                                      ? context.primaryColor
+                                      : context.textSecondary,
                                 ),
-                              ],
-                            ),
-                          ],
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      context.l10n.pinLock,
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                        color: context.textPrimary,
+                                      ),
+                                    ),
+                                    Text(
+                                      isPinEnabled
+                                          ? context.l10n.pinProtectedSubtitle
+                                          : context.l10n.pinLockSubtitle,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: context.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 8),
                         Switch.adaptive(
                           value: isPinEnabled,
                           onChanged: (val) => _handlePinToggle(val),
@@ -177,24 +180,29 @@ class _SecuritySettingsPageState extends ConsumerState<SecuritySettingsPage> {
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.fingerprint,
-                                    size: 20,
-                                    color: context.primaryColor,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    context.l10n.biometricLock,
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                      color: context.textPrimary,
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.fingerprint,
+                                      size: 20,
+                                      color: context.primaryColor,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        context.l10n.biometricLock,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                          color: context.textPrimary,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
+                              const SizedBox(width: 8),
                               Switch.adaptive(
                                 value: isBioEnabled,
                                 activeTrackColor: context.primaryColor,
@@ -203,12 +211,9 @@ class _SecuritySettingsPageState extends ConsumerState<SecuritySettingsPage> {
                                     biometricServiceProvider,
                                   );
                                   final unsupportedNotice =
-                                      context.l10n.isArabic
-                                      ? 'المصادقة البيومترية غير مدعومة أو غير مفعلة على هذا الجهاز.'
-                                      : 'Biometric authentication is not supported or enrolled on this device.';
-                                  final reasonStr = context.l10n.isArabic
-                                      ? 'تأكيد البصمة لتمكين الفتح السريع'
-                                      : 'Confirm biometrics to enable quick unlock';
+                                      context.l10n.biometricsUnsupportedNotice;
+                                  final reasonStr =
+                                      context.l10n.biometricEnableReason;
                                   if (val) {
                                     final supported = await bioService
                                         .isDeviceSupported();
@@ -238,28 +243,33 @@ class _SecuritySettingsPageState extends ConsumerState<SecuritySettingsPage> {
                       ),
                       const Divider(),
                       const SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          TextButton.icon(
-                            icon: const Icon(Icons.pin_outlined, size: 18),
-                            key: const ValueKey('change_pin_button'),
-                            label: Text(context.l10n.changePin),
-                            onPressed: _changePin,
-                          ),
-                          TextButton.icon(
-                            icon: Icon(
-                              Icons.lock_open_rounded,
-                              size: 18,
-                              color: context.overspentColor,
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            TextButton.icon(
+                              icon: const Icon(Icons.pin_outlined, size: 18),
+                              key: const ValueKey('change_pin_button'),
+                              label: Text(context.l10n.changePin),
+                              onPressed: _changePin,
                             ),
-                            label: Text(
-                              context.l10n.disablePin,
-                              style: TextStyle(color: context.overspentColor),
+                            TextButton.icon(
+                              icon: Icon(
+                                Icons.lock_open_rounded,
+                                size: 18,
+                                color: context.overspentColor,
+                              ),
+                              label: Text(
+                                context.l10n.disablePin,
+                                style: TextStyle(color: context.overspentColor),
+                              ),
+                              onPressed: () => _handlePinToggle(false),
                             ),
-                            onPressed: () => _handlePinToggle(false),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ],

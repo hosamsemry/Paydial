@@ -45,7 +45,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     final txService = container.read(transactionServiceProvider);
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
-    final accentColor = context.accentColor;
 
     await txService.delete(tx);
     container.read(refreshTriggerProvider.notifier).trigger();
@@ -63,7 +62,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
           label: l10n.undo,
-          textColor: accentColor,
           onPressed: () async {
             HapticFeedback.lightImpact();
             await txService.restore(tx);
@@ -94,7 +92,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
 
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
-    final accentColor = context.accentColor;
     messenger.clearSnackBars();
     messenger.showSnackBar(
       SnackBar(
@@ -102,7 +99,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
           label: l10n.undo,
-          textColor: accentColor,
           onPressed: () {
             HapticFeedback.lightImpact();
             container
@@ -643,7 +639,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                       Text(
                         DateFormat('d MMM yyyy').format(group.date),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: context.textSecondary.withValues(alpha: 0.7),
                         ),
                       ),
@@ -666,7 +662,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                           ),
                         ),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: context.textPrimary,
                         ),
@@ -689,7 +685,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                           ),
                         ),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: context.incomeColor,
                         ),

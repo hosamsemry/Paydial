@@ -239,7 +239,7 @@ class DashboardScreen extends ConsumerWidget {
                                         Text(
                                           context.l10n.quickPresets,
                                           style: TextStyle(
-                                            fontSize: 11.5,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                             letterSpacing: 0.5,
                                             color: context.textSecondary,
@@ -313,7 +313,7 @@ class DashboardScreen extends ConsumerWidget {
                                             ),
                                             tooltip: context.l10n.tapToRecordInstantly,
                                             label: Text(
-                                              '${p.title} • ${p.amount.toFormattedString(includeCurrency: false)}',
+                                              '${p.title} • ${isAmountsHidden ? '••••' : p.amount.toFormattedString(includeCurrency: false)}',
                                               style: const TextStyle(fontSize: 12),
                                             ),
                                             onPressed: () =>
@@ -480,15 +480,20 @@ class DashboardScreen extends ConsumerWidget {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  Text(
-                                                    context.l10n.localizedCategoryName(b.categoryName),
-                                                    style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontSize: 14,
-                                                      color: context.textPrimary,
+                                                  Expanded(
+                                                    child: Text(
+                                                      context.l10n.localizedCategoryName(b.categoryName),
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                      style: TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        fontSize: 14,
+                                                        color: context.textPrimary,
+                                                      ),
                                                     ),
                                                   ),
+                                                  const SizedBox(width: 12),
                                                   Text(
                                                     isAmountsHidden
                                                         ? '•••• / ••••'
@@ -646,7 +651,7 @@ class DashboardScreen extends ConsumerWidget {
                             subtitle: Text(
                               DateFormat('d MMM').format(tx.date),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 color: context.textSecondary,
                               ),
                             ),
@@ -803,7 +808,7 @@ class _DashboardCycleSwitcherBar extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.6,
                         color: context.textSecondary,

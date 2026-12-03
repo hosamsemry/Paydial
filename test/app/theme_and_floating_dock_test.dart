@@ -89,6 +89,18 @@ void main() {
         expect(tt.labelSmall?.fontSize, greaterThanOrEqualTo(12));
       }
     });
+
+    test('SnackBarTheme achieves WCAG AA (>= 4.5:1) for action text in light and dark', () {
+      for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
+        final snack = theme.snackBarTheme;
+        expect(snack.backgroundColor, isNotNull);
+        expect(snack.actionTextColor, isNotNull);
+        expect(
+          _contrastRatio(snack.actionTextColor!, snack.backgroundColor!),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+    });
   });
 
   group('FloatingDockNavBar', () {

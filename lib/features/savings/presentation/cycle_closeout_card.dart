@@ -6,6 +6,7 @@ import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
 import 'package:money_tracker/core/money/math_expression_evaluator.dart';
 import 'package:money_tracker/core/money/money.dart';
+import 'package:money_tracker/core/providers/privacy_provider.dart';
 import 'package:money_tracker/core/providers/savings_providers.dart';
 import 'package:money_tracker/features/savings/domain/savings_goal.dart';
 import 'package:money_tracker/features/savings/presentation/savings_actions.dart';
@@ -96,12 +97,16 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
 
   @override
   Widget build(BuildContext context) {
+    final isAmountsHidden = ref.watch(dashboardAmountsHiddenProvider);
     final cycle = closeout.cycle;
     final surplus = closeout.surplus;
     final overview = ref.watch(savingsOverviewProvider).value;
     final split = _split(overview);
     final goalNames = {for (final g in overview?.goals ?? const <GoalOverviewItem>[]) g.goal.goal.id: g.goal.goal.name};
     final hasGoals = overview?.activeGoals.isNotEmpty ?? false;
+    final surplusLabel = isAmountsHidden
+        ? '••••'
+        : surplus.toFormattedString(currencySymbol: context.l10n.currencySymbol);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
@@ -135,11 +140,9 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.l10n.isArabic
-                            ? 'اختتام الدورة — الفائض غير المنفق'
-                            : 'CYCLE CLOSED — UNSPENT SURPLUS',
+                        context.l10n.cycleClosedSurplusHeader,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.6,
                           color: context.savingsColor,
@@ -159,9 +162,7 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
             ),
             const SizedBox(height: 12),
             Text(
-              context.l10n.isArabic
-                  ? 'وفرت ${surplus.toFormattedString(currencySymbol: context.l10n.currencySymbol)} من دورتك السابقة!'
-                  : 'You saved ${surplus.toFormattedString(currencySymbol: context.l10n.currencySymbol)} from your last budget cycle!',
+              context.l10n.cycleClosedSurplusHeadline(surplusLabel),
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
@@ -170,9 +171,7 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
             ),
             const SizedBox(height: 4),
             Text(
-              context.l10n.isArabic
-                  ? 'حوّل هذا الفائض إلى خزينة المدخرات الدائمة لحفظ تقدمك المالي.'
-                  : 'Sweep this surplus into your Lifetime Savings Vault to preserve your hard-earned progress.',
+              context.l10n.cycleClosedSurplusBody,
               style: TextStyle(
                 fontSize: 12,
                 color: context.textSecondary,
@@ -200,7 +199,9 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
                         ),
                       ),
                       Text(
-                        entry.value.toFormattedString(),
+                        isAmountsHidden
+                            ? '••••'
+                            : entry.value.toFormattedString(),
                         style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.textPrimary),
                       ),
                     ],

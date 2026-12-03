@@ -260,7 +260,7 @@ class _GoalCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         onTap: () => _GoalDetailsSheet.show(context, item.goal.goal.id),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 6, 14),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 6, 14),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -292,7 +292,7 @@ class _GoalCard extends StatelessWidget {
                             ),
                             child: Text(
                               status.text,
-                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: status.color),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: status.color),
                             ),
                           ),
                       ],

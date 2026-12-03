@@ -7,10 +7,19 @@ import 'package:money_tracker/core/database/app_database.dart';
 import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/database_providers.dart';
 import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
+import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
 import 'package:money_tracker/features/categories/data/category_repository.dart';
 import 'package:money_tracker/features/categories/domain/category.dart';
 import 'package:money_tracker/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:money_tracker/features/dashboard/presentation/widgets/balance_hero_card.dart';
+import 'package:money_tracker/core/date/budget_cycle.dart';
+import 'package:money_tracker/core/providers/bill_providers.dart';
+import 'package:money_tracker/core/providers/privacy_provider.dart';
+import 'package:money_tracker/core/providers/savings_providers.dart';
+import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
+import 'package:money_tracker/features/bills/presentation/due_bills_card.dart';
+import 'package:money_tracker/features/presets/data/preset_repository.dart';
+import 'package:money_tracker/features/savings/presentation/cycle_closeout_card.dart';
 import 'package:money_tracker/features/savings/presentation/savings_vault_card.dart';
 import 'package:money_tracker/features/transactions/data/transaction_repository.dart';
 import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
@@ -187,6 +196,108 @@ void main() {
         find.descendant(of: heroFinder, matching: find.textContaining('1,234')),
         findsNWidgets(2),
       );
+    },
+  );
+
+  testWidgets(
+    'Privacy mode also masks DueBillsCard, CycleCloseoutCard, and Quick Presets',
+    (tester) async {
+      final db = await createSeededDb();
+      addTearDown(db.close);
+
+      final presetRepo = PresetRepository(db);
+      await presetRepo.createPreset(
+        title: 'Coffee',
+        type: TransactionType.expense,
+        amount: const Money.fromMinorUnits(7500), // 75 EGP
+      );
+
+      final today = DateTime.now();
+      final dueBill = BillDue(
+        bill: RecurringBill(
+          id: 'b1',
+          title: 'Internet',
+          type: TransactionType.expense,
+          amount: const Money.fromMinorUnits(45000), // 450 EGP
+          isVariable: false,
+          frequency: BillFrequency.monthly,
+          anchorDate: today,
+          isActive: true,
+          createdAt: today,
+          updatedAt: today,
+        ),
+        dueDate: DateTime(today.year, today.month, today.day),
+      );
+      final prevCycle = BudgetCycle(
+        id: 'prev',
+        startDate: DateTime(2026, 1, 1),
+        endDate: DateTime(2026, 1, 31),
+      );
+      final closeout = CycleCloseoutInfo(
+        cycle: prevCycle,
+        surplus: const Money.fromMinorUnits(320000), // 3,200 EGP
+        summary: CycleSummary(
+          cycle: prevCycle,
+          totalIncome: const Money.fromMinorUnits(500000),
+          totalBudgeted: const Money.fromMinorUnits(500000),
+          totalSpent: const Money.fromMinorUnits(180000),
+          positiveUnusedTotal: const Money.fromMinorUnits(320000),
+          netRemainingTotal: const Money.fromMinorUnits(320000),
+          overspentCategoriesCount: 0,
+          categoryBudgets: const [],
+        ),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            billsDueSoonProvider.overrideWith((_) async => [dueBill]),
+          ],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: Scaffold(
+              body: ListView(
+                children: [
+                  const DueBillsCard(),
+                  CycleCloseoutCard(closeout: closeout),
+                  SizedBox(
+                    height: 600,
+                    child: DashboardScreen(
+                      onNavigateToTransactions: () {},
+                      onNavigateToBudgets: () {},
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Initially visible
+      expect(find.textContaining('450'), findsWidgets);
+      expect(find.textContaining('3,200'), findsOneWidget);
+      expect(find.textContaining('Coffee • 75'), findsOneWidget);
+
+      // Toggle privacy mode on via provider
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(DueBillsCard).first),
+      );
+      container.read(dashboardAmountsHiddenProvider.notifier).toggle();
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('450'), findsNothing);
+      expect(find.textContaining('3,200'), findsNothing);
+      expect(find.textContaining('Coffee • 75'), findsNothing);
+      expect(find.textContaining('Coffee • ••••'), findsOneWidget);
     },
   );
 }
