@@ -96,10 +96,10 @@ class CycleForecastService {
   /// preventing noisy Day-1 extrapolations.
   static const int minElapsedDays = 2;
 
-  /// Minimum non-bill transactions in a category before projecting its daily
-  /// burn rate. Prevents one-off payments (like Rent) from appearing as
-  /// "burning faster than planned".
-  static const int minTransactionsForCategoryBurn = 2;
+  /// Minimum distinct spending days in a category before projecting its daily
+  /// burn rate. Prevents one-off payments or same-day lump purchases from
+  /// appearing as "burning faster than planned".
+  static const int minSpendingDaysForCategoryBurn = 2;
 
   /// A single transaction consuming >= 50% of its category's budget is treated
   /// as a lump-sum/fixed payment rather than a daily spending rate.
@@ -108,6 +108,55 @@ class CycleForecastService {
   /// A category must project at least 110% of its budget to trigger an early
   /// burn-rate warning (avoids nagging over tiny 1–5% variance).
   static const int _categoryOverrunThresholdPercent = 110;
+
+  static const List<String> _fixedCategoryKeywords = [
+    // English fixed obligations
+    'rent',
+    'housing',
+    'mortgage',
+    'subscription',
+    'bill',
+    'utilit',
+    'internet',
+    'wifi',
+    'insurance',
+    'tuition',
+    'installment',
+    'loan',
+    'membership',
+    'electric',
+    'water',
+    'gas bill',
+    // Arabic fixed obligations
+    'إيجار',
+    'ايجار',
+    'سكن',
+    'فواتير',
+    'فاتورة',
+    'اشتراك',
+    'أقساط',
+    'اقساط',
+    'قسط',
+    'تأمين',
+    'تامين',
+    'إنترنت',
+    'انترنت',
+    'كهرباء',
+    'مياه',
+    'قرض',
+  ];
+
+  /// Returns true for categories that represent fixed/periodic obligations
+  /// (Rent, Subscriptions, Bills, Installments, etc.) rather than variable
+  /// day-to-day spending.
+  static bool isFixedExpenseCategoryName(String name) {
+    final normalized = name.trim().toLowerCase();
+    if (normalized.isEmpty) return false;
+    for (final keyword in _fixedCategoryKeywords) {
+      if (normalized.contains(keyword)) return true;
+    }
+    return false;
+  }
 
   /// Detects categories that behave like fixed once-per-cycle bills (e.g. Rent,
   /// Internet, Tuition) based on prior recorded cycles.
@@ -195,11 +244,13 @@ class CycleForecastService {
     var nonSavingsBudgetMinor = 0;
     var nonSavingsSpentMinor = 0;
     final budgetByCategory = <String, int>{};
+    final nameByCategory = <String, String>{};
     for (final b in summary.categoryBudgets) {
       if (isSavingsCategoryName(b.categoryName)) continue;
       nonSavingsBudgetMinor += b.budgetedAmount.inMinorUnits;
       nonSavingsSpentMinor += b.spentAmount.inMinorUnits;
       budgetByCategory[b.categoryId] = b.budgetedAmount.inMinorUnits;
+      nameByCategory[b.categoryId] = b.categoryName;
     }
 
     final poolMinor = nonSavingsBudgetMinor > 0
@@ -213,6 +264,7 @@ class CycleForecastService {
     // separate one-off/fixed lump payments (e.g. Rent) from daily variable burn.
     final catSpentMinor = <String, int>{};
     final catTxCount = <String, int>{};
+    final catDistinctDays = <String, Set<DateTime>>{};
     var uncategorizedDayToDayMinor = 0;
 
     for (final tx in cycleTransactions) {
@@ -227,18 +279,24 @@ class CycleForecastService {
       final amt = tx.amount.inMinorUnits;
       final catId = tx.categoryId;
       if (catId == null) {
-        uncategorizedDayToDayMinor += amt;
+        if (catName == null || !isFixedExpenseCategoryName(catName)) {
+          uncategorizedDayToDayMinor += amt;
+        }
       } else {
+        if (catName != null) {
+          nameByCategory.putIfAbsent(catId, () => catName);
+        }
         catSpentMinor[catId] = (catSpentMinor[catId] ?? 0) + amt;
         catTxCount[catId] = (catTxCount[catId] ?? 0) + 1;
+        catDistinctDays.putIfAbsent(catId, () => <DateTime>{}).add(txDate);
       }
     }
 
-    // Identify lump-sum / fixed categories in the current cycle:
-    // A category with a single expense this cycle that either:
-    //  1) is a historically fixed/bill category (<= 1 tx per prior cycle), OR
-    //  2) consumes >= 50% of its envelope budget in that single payment.
-    // Its spend still counts in already-spent totals, but is NOT extrapolated
+    // Identify fixed / lump-sum categories in the current cycle:
+    //  1) Named fixed obligations (Rent, Subscriptions, Bills, Installments…)
+    //  2) Categories linked to active recurring bills or historically once-per-cycle
+    //  3) A single payment consuming >= 50% of its envelope budget
+    // Their spend still counts in already-spent totals, but is NOT extrapolated
     // across the remaining days of the cycle.
     final lumpSumCategoryIds = <String>{};
     var dayToDaySpentMinor = uncategorizedDayToDayMinor;
@@ -248,13 +306,14 @@ class CycleForecastService {
       final spent = entry.value;
       final count = catTxCount[catId] ?? 0;
       final budget = budgetByCategory[catId] ?? 0;
+      final catName = nameByCategory[catId] ?? '';
 
-      final isSingleTx = count <= 1;
+      final isFixedByName = isFixedExpenseCategoryName(catName);
       final isHistoricalFixed = fixedCategoryIds.contains(catId);
       final isSingleLargeLump =
-          isSingleTx && budget > 0 && spent * 100 >= budget * _lumpSumBudgetPercent;
+          count <= 1 && budget > 0 && spent * 100 >= budget * _lumpSumBudgetPercent;
 
-      if (isSingleTx && (isHistoricalFixed || isSingleLargeLump)) {
+      if (isFixedByName || isHistoricalFixed || isSingleLargeLump) {
         lumpSumCategoryIds.add(catId);
         continue;
       }
@@ -307,18 +366,19 @@ class CycleForecastService {
     }
 
     // Per-category burn-rate early warnings:
-    // Only for variable (non-fixed, non-lump-sum) categories with >= 2
-    // non-bill transactions that are NOT already at/over 100%.
+    // Only for variable (non-fixed, non-lump-sum) categories with spending
+    // across >= 2 distinct calendar days that are NOT already at/over 100%.
     final atRisk = <CategoryBurnForecast>[];
     if (remainingDaysAfterToday > 0) {
       for (final b in summary.categoryBudgets) {
         if (isSavingsCategoryName(b.categoryName)) continue;
+        if (isFixedExpenseCategoryName(b.categoryName)) continue;
         if (b.budgetedAmount.inMinorUnits <= 0) continue;
         if (b.isAtOrOverLimit) continue;
         if (lumpSumCategoryIds.contains(b.categoryId)) continue;
 
-        final count = catTxCount[b.categoryId] ?? 0;
-        if (count < minTransactionsForCategoryBurn) continue;
+        final distinctDays = catDistinctDays[b.categoryId]?.length ?? 0;
+        if (distinctDays < minSpendingDaysForCategoryBurn) continue;
 
         final catSpentDayToDay = catSpentMinor[b.categoryId] ?? 0;
         if (catSpentDayToDay <= 0) continue;

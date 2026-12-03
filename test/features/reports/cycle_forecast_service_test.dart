@@ -341,5 +341,128 @@ void main() {
       expect(fixed, contains('internet'));
       expect(fixed, isNot(contains('food')));
     });
+
+    test('never flags Rent, Arabic إيجار, or Subscriptions even with multiple payments', () {
+      final summary = makeSummary(
+        budgets: [
+          CategoryBudget(
+            categoryId: 'rent',
+            categoryName: 'Rent',
+            budgetedAmount: Money.fromMajorUnits(5000),
+            spentAmount: Money.fromMajorUnits(3500),
+          ),
+          CategoryBudget(
+            categoryId: 'sub',
+            categoryName: 'AI Subscription',
+            budgetedAmount: Money.fromMajorUnits(1000),
+            spentAmount: Money.fromMajorUnits(700),
+          ),
+          CategoryBudget(
+            categoryId: 'food',
+            categoryName: 'Food',
+            budgetedAmount: Money.fromMajorUnits(4000),
+            spentAmount: Money.fromMajorUnits(300),
+          ),
+        ],
+      );
+      final txs = [
+        // Two Rent payments on different days (e.g., partial rent + maintenance)
+        makeExpense(
+          id: 'r1',
+          major: 2500,
+          date: DateTime(2026, 11, 2),
+          categoryId: 'rent',
+          categoryName: 'Rent',
+        ),
+        makeExpense(
+          id: 'r2',
+          major: 1000,
+          date: DateTime(2026, 11, 4),
+          categoryId: 'rent',
+          categoryName: 'Rent',
+        ),
+        // Two AI Subscription payments on different days
+        makeExpense(
+          id: 's1',
+          major: 400,
+          date: DateTime(2026, 11, 1),
+          categoryId: 'sub',
+          categoryName: 'AI Subscription',
+        ),
+        makeExpense(
+          id: 's2',
+          major: 300,
+          date: DateTime(2026, 11, 3),
+          categoryId: 'sub',
+          categoryName: 'AI Subscription',
+        ),
+        makeExpense(id: 'f1', major: 150, date: DateTime(2026, 11, 2)),
+        makeExpense(id: 'f2', major: 150, date: DateTime(2026, 11, 4)),
+      ];
+
+      final forecast = service.compute(
+        cycle: cycle,
+        summary: summary,
+        cycleTransactions: txs,
+        billPaymentTransactionIds: const {},
+        committedBills: const Money.zero(),
+        today: DateTime(2026, 11, 5),
+      )!;
+
+      // Only Food (300 / 5 days = 60/day) counts as daily burn.
+      expect(forecast.dailyBurnRate, Money.fromMajorUnits(60));
+      expect(forecast.atRiskCategories, isEmpty);
+      expect(CycleForecastService.isFixedExpenseCategoryName('إيجار'), isTrue);
+      expect(CycleForecastService.isFixedExpenseCategoryName('اشتراكات ذكاء اصطناعي'), isTrue);
+      expect(CycleForecastService.isFixedExpenseCategoryName('Food'), isFalse);
+    });
+
+    test('requires spending on at least 2 distinct days before flagging a category', () {
+      final summary = makeSummary(
+        budgets: [
+          CategoryBudget(
+            categoryId: 'shop',
+            categoryName: 'Shopping',
+            budgetedAmount: Money.fromMajorUnits(2000),
+            spentAmount: Money.fromMajorUnits(1200),
+          ),
+          CategoryBudget(
+            categoryId: 'food',
+            categoryName: 'Food',
+            budgetedAmount: Money.fromMajorUnits(8000),
+            spentAmount: Money.fromMajorUnits(200),
+          ),
+        ],
+      );
+      // Both Shopping transactions happened on the same single day (Nov 2).
+      final txs = [
+        makeExpense(
+          id: 'sh1',
+          major: 600,
+          date: DateTime(2026, 11, 2),
+          categoryId: 'shop',
+          categoryName: 'Shopping',
+        ),
+        makeExpense(
+          id: 'sh2',
+          major: 600,
+          date: DateTime(2026, 11, 2),
+          categoryId: 'shop',
+          categoryName: 'Shopping',
+        ),
+        makeExpense(id: 'f1', major: 200, date: DateTime(2026, 11, 3)),
+      ];
+
+      final forecast = service.compute(
+        cycle: cycle,
+        summary: summary,
+        cycleTransactions: txs,
+        billPaymentTransactionIds: const {},
+        committedBills: const Money.zero(),
+        today: DateTime(2026, 11, 4),
+      )!;
+
+      expect(forecast.atRiskCategories, isEmpty);
+    });
   });
 }
