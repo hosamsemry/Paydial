@@ -375,7 +375,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 10.5,
+            fontSize: 11.5,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.2,
             color: context.textSecondary,
@@ -401,7 +401,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 11,
             color: context.textTertiary,
             fontWeight: FontWeight.w500,
           ),

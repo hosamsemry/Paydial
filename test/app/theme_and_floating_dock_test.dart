@@ -70,6 +70,25 @@ void main() {
       expect(inputTheme.fillColor, isNot(AppColorsDark.dialogSurface));
       expect(inputTheme.floatingLabelStyle?.color, AppColorsDark.primary);
     });
+
+    test('Light and dark textThemes enable tabular figures and readable floor', () {
+      for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
+        final tt = theme.textTheme;
+        for (final style in [
+          tt.displaySmall,
+          tt.headlineMedium,
+          tt.titleMedium,
+          tt.bodyMedium,
+          tt.labelSmall,
+        ]) {
+          expect(
+            style?.fontFeatures,
+            contains(const FontFeature.tabularFigures()),
+          );
+        }
+        expect(tt.labelSmall?.fontSize, greaterThanOrEqualTo(12));
+      }
+    });
   });
 
   group('FloatingDockNavBar', () {

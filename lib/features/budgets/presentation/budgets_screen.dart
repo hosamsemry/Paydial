@@ -827,7 +827,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                                     child: Text(
                                       'Cycle',
                                       style: TextStyle(
-                                        fontSize: 9.5,
+                                        fontSize: 11,
                                         fontWeight: FontWeight.bold,
                                         color: context.primaryColor,
                                       ),

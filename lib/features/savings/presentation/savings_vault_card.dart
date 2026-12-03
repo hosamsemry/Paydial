@@ -63,7 +63,7 @@ class SavingsVaultCard extends ConsumerWidget {
                         Text(
                           context.l10n.lifetimeSavingsVault.toUpperCase(),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.6,
                             color: context.savingsColor,

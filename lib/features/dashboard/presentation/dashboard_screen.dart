@@ -225,7 +225,7 @@ class DashboardScreen extends ConsumerWidget {
                                         Text(
                                           context.l10n.quickPresets,
                                           style: TextStyle(
-                                            fontSize: 10,
+                                            fontSize: 11.5,
                                             fontWeight: FontWeight.bold,
                                             letterSpacing: 0.5,
                                             color: context.textSecondary,
@@ -777,9 +777,9 @@ class _DashboardCycleSwitcherBar extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 9.5,
+                        fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 0.8,
+                        letterSpacing: 0.6,
                         color: context.textSecondary,
                       ),
                     ),

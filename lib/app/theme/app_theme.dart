@@ -204,6 +204,7 @@ class AppTheme {
           color: color,
           letterSpacing: spacing,
           height: height,
+          fontFeatures: const [FontFeature.tabularFigures()],
         );
 
     OutlineInputBorder inputBorder(Color color, double width) =>
@@ -266,7 +267,7 @@ class AppTheme {
         bodySmall: t(12, FontWeight.w400, p.textSecondary, height: 1.35),
         labelLarge: t(14, FontWeight.w600, p.textPrimary),
         labelMedium: t(12, FontWeight.w500, p.textSecondary),
-        labelSmall: t(11, FontWeight.w500, p.textSecondary, spacing: 0.2),
+        labelSmall: t(12, FontWeight.w500, p.textSecondary, spacing: 0.2),
       ),
       iconTheme: IconThemeData(color: p.textSecondary, size: 22),
       textSelectionTheme: TextSelectionThemeData(
@@ -565,6 +566,7 @@ class AppTheme {
 
 extension ThemeContextExt on BuildContext {
   bool get isDark => Theme.of(this).brightness == Brightness.dark;
+  TextTheme get textTheme => Theme.of(this).textTheme;
 
   Color get textPrimary =>
       isDark ? AppColorsDark.textPrimary : AppColors.textPrimary;

@@ -139,7 +139,7 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
                             ? 'اختتام الدورة — الفائض غير المنفق'
                             : 'CYCLE CLOSED — UNSPENT SURPLUS',
                         style: TextStyle(
-                          fontSize: 10.5,
+                          fontSize: 11.5,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.6,
                           color: context.savingsColor,

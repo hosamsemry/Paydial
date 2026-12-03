@@ -1034,7 +1034,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                         Text(
                           context.l10n.totalSpendingVariance,
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.5,
                             color: context.textSecondary,
@@ -1135,7 +1135,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.prevPrefix(prevSummary.totalSpent.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 11,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1172,7 +1172,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.prevPrefix(prevSummary.totalIncome.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 11,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1211,7 +1211,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.prevPrefix(prevSummary.netRemainingTotal.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 11,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1281,7 +1281,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                                           ? '-${(-diffMinor / 100).toStringAsFixed(0)} ${context.l10n.currencySymbol} (${catPctChange != null ? "-${catPctChange.abs().toStringAsFixed(0)}%" : ""} ↘)'
                                           : context.l10n.sameBadge)),
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 11,
                                 fontWeight: FontWeight.bold,
                                 color: prevMinor == 0
                                     ? context.savingsColor
