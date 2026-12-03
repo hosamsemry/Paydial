@@ -231,7 +231,8 @@ class DashboardScreen extends ConsumerWidget {
                                             color: context.textSecondary,
                                           ),
                                         ),
-                                        GestureDetector(
+                                        InkWell(
+                                          borderRadius: BorderRadius.circular(8),
                                           onTap: () {
                                             HapticFeedback.selectionClick();
                                             Navigator.push(
@@ -242,12 +243,18 @@ class DashboardScreen extends ConsumerWidget {
                                               ),
                                             );
                                           },
-                                          child: Text(
-                                            context.l10n.manage,
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w600,
-                                              color: context.primaryColor,
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 4,
+                                            ),
+                                            child: Text(
+                                              context.l10n.manage,
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                                color: context.primaryColor,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -853,9 +860,8 @@ class _DashboardCycleSwitcherBar extends StatelessWidget {
             ? context.primaryColor
             : context.textTertiary.withValues(alpha: 0.35),
       ),
-      visualDensity: VisualDensity.compact,
       padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
     );
   }
 }

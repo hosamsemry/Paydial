@@ -175,7 +175,7 @@ class _LanguageSelectionScreenState
       },
       borderRadius: BorderRadius.circular(16),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
+        duration: context.motionDuration(const Duration(milliseconds: 200)),
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: isChosen

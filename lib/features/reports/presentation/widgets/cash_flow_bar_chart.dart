@@ -212,72 +212,79 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
 
               final label = DateFormat('MMM yy').format(s.cycle.startDate);
 
-              return GestureDetector(
-                onTap: () => setState(() => _selectedCycleIndex = index),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: isSelected
-                        ? (isDark
-                              ? AppColorsDark.primary.withValues(alpha: 0.12)
-                              : AppColors.primary.withValues(alpha: 0.08))
-                        : Colors.transparent,
-                    border: isSelected
-                        ? Border.all(
-                            color: isDark
-                                ? AppColorsDark.primary.withValues(alpha: 0.35)
-                                : AppColors.primary.withValues(alpha: 0.25),
-                          )
-                        : null,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          // Income Bar
-                          Container(
-                            width: 14,
-                            height: incomeHeight,
-                            decoration: BoxDecoration(
-                              color: incomeColor,
-                              borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(4),
+              return Semantics(
+                button: true,
+                selected: isSelected,
+                label:
+                    '$label: ${context.l10n.incomeLabel} ${s.totalIncome.toFormattedString()}, ${context.l10n.expensesLabel} ${s.totalSpent.toFormattedString()}',
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => setState(() => _selectedCycleIndex = index),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: isSelected
+                          ? (isDark
+                                ? AppColorsDark.primary.withValues(alpha: 0.12)
+                                : AppColors.primary.withValues(alpha: 0.08))
+                          : Colors.transparent,
+                      border: isSelected
+                          ? Border.all(
+                              color: isDark
+                                  ? AppColorsDark.primary.withValues(alpha: 0.35)
+                                  : AppColors.primary.withValues(alpha: 0.25),
+                            )
+                          : null,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            // Income Bar
+                            Container(
+                              width: 14,
+                              height: incomeHeight,
+                              decoration: BoxDecoration(
+                                color: incomeColor,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(4),
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 3),
-                          // Expense Bar
-                          Container(
-                            width: 14,
-                            height: expenseHeight,
-                            decoration: BoxDecoration(
-                              color: expenseColor,
-                              borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(4),
+                            const SizedBox(width: 3),
+                            // Expense Bar
+                            Container(
+                              width: 14,
+                              height: expenseHeight,
+                              decoration: BoxDecoration(
+                                color: expenseColor,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(4),
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: isSelected
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                          color: isSelected
-                              ? (isDark
-                                    ? AppColorsDark.textPrimary
-                                    : AppColors.textPrimary)
-                              : textSecondary,
+                          ],
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 8),
+                        Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: isSelected
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                            color: isSelected
+                                ? (isDark
+                                      ? AppColorsDark.textPrimary
+                                      : AppColors.textPrimary)
+                                : textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );

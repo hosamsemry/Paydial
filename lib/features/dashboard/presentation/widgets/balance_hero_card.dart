@@ -36,24 +36,26 @@ class BalanceHeroCard extends StatelessWidget {
     required TextStyle style,
     TextOverflow? overflow,
   }) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 180),
-      switchInCurve: Curves.easeOut,
-      switchOutCurve: Curves.easeIn,
-      layoutBuilder: (currentChild, previousChildren) {
-        return Stack(
-          alignment: AlignmentDirectional.centerStart,
-          children: [
-            ...previousChildren,
-            ?currentChild,
-          ],
-        );
-      },
-      child: Text(
-        text,
-        key: ValueKey('${keySuffix}_$isAmountsHidden'),
-        style: style,
-        overflow: overflow,
+    return Builder(
+      builder: (context) => AnimatedSwitcher(
+        duration: context.motionDuration(const Duration(milliseconds: 180)),
+        switchInCurve: Curves.easeOut,
+        switchOutCurve: Curves.easeIn,
+        layoutBuilder: (currentChild, previousChildren) {
+          return Stack(
+            alignment: AlignmentDirectional.centerStart,
+            children: [
+              ...previousChildren,
+              ?currentChild,
+            ],
+          );
+        },
+        child: Text(
+          text,
+          key: ValueKey('${keySuffix}_$isAmountsHidden'),
+          style: style,
+          overflow: overflow,
+        ),
       ),
     );
   }

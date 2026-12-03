@@ -199,6 +199,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                   suffixIcon: searchQuery.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear, size: 18),
+                          tooltip: context.l10n.clearSearch,
                           onPressed: () {
                             _searchController.clear();
                             ref.read(noteSearchQueryProvider.notifier).set('');
@@ -659,6 +660,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                                                 size: 20,
                                                 color: context.overspentColor,
                                               ),
+                                              tooltip: context.l10n.delete,
                                               onPressed: () =>
                                                   _deleteTransactionWithUndo(
                                                     context,

@@ -71,7 +71,9 @@ class SavingsVaultCard extends ConsumerWidget {
                         ),
                         const SizedBox(height: 2),
                         AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 180),
+                          duration: context.motionDuration(
+                            const Duration(milliseconds: 180),
+                          ),
                           child: Text(
                             isAmountsHidden
                                 ? '••••••'

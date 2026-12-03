@@ -60,7 +60,9 @@ class FloatingDockNavBar extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
+                            duration: context.motionDuration(
+                              const Duration(milliseconds: 200),
+                            ),
                             curve: Curves.easeOutCubic,
                             width: 56,
                             height: 30,

@@ -568,6 +568,13 @@ extension ThemeContextExt on BuildContext {
   bool get isDark => Theme.of(this).brightness == Brightness.dark;
   TextTheme get textTheme => Theme.of(this).textTheme;
 
+  /// Whether the platform requests reduced motion (Android "Remove animations").
+  bool get reduceMotion => MediaQuery.disableAnimationsOf(this);
+
+  /// Returns [Duration.zero] when reduced motion is enabled.
+  Duration motionDuration(Duration normal) =>
+      reduceMotion ? Duration.zero : normal;
+
   Color get textPrimary =>
       isDark ? AppColorsDark.textPrimary : AppColors.textPrimary;
   Color get textSecondary =>

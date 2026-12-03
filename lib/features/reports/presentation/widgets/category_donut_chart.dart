@@ -89,6 +89,19 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = context.reduceMotion;
+    _revealController.duration =
+        reduced ? Duration.zero : const Duration(milliseconds: 650);
+    _selectionController.duration =
+        reduced ? Duration.zero : const Duration(milliseconds: 240);
+    if (reduced && _revealController.isAnimating) {
+      _revealController.value = 1.0;
+    }
+  }
+
+  @override
   void didUpdateWidget(covariant CategoryDonutChart oldWidget) {
     super.didUpdateWidget(oldWidget);
 
@@ -220,56 +233,62 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
             SizedBox(
               width: _chartSize,
               height: _chartSize,
-              child: GestureDetector(
-                key: const ValueKey('category_donut_chart_gesture'),
-                behavior: HitTestBehavior.opaque,
-                onTapUp: _handleTapUp,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    AnimatedBuilder(
-                      animation: Listenable.merge([
-                        _revealAnimation,
-                        _selectionAnimation,
-                      ]),
-                      builder: (context, _) {
-                        return CustomPaint(
-                          size: const Size(_chartSize, _chartSize),
-                          painter: _DonutChartPainter(
-                            ranges: ranges,
-                            selectedCategoryId: widget.selectedCategoryId,
-                            revealProgress: _revealAnimation.value,
-                            selectionProgress: _selectionAnimation.value,
-                            baseStrokeWidth: _baseStrokeWidth,
-                            selectedStrokeWidth: _selectedStrokeWidth,
-                            selectedPopOut: _selectedPopOut,
-                            trackColor: context.surfaceVariantColor,
-                            isDark: isDark,
-                          ),
-                        );
-                      },
-                    ),
-
-                    // Center Callout
-                    SizedBox(
-                      width: _chartSize - (_selectedStrokeWidth * 2) - 24,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        switchInCurve: Curves.easeOutCubic,
-                        switchOutCurve: Curves.easeInCubic,
-                        transitionBuilder: (child, anim) => FadeTransition(
-                          opacity: anim,
-                          child: ScaleTransition(
-                            scale: Tween<double>(begin: 0.92, end: 1.0).animate(anim),
-                            child: child,
-                          ),
-                        ),
-                        child: selectedSlice == null
-                            ? _buildTotalCallout(context)
-                            : _buildSelectedSliceCallout(context, selectedSlice),
+              child: Semantics(
+                label:
+                    '${context.l10n.totalCycleExpenses}: ${widget.totalSpent.toFormattedString()}',
+                child: GestureDetector(
+                  key: const ValueKey('category_donut_chart_gesture'),
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: _handleTapUp,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      AnimatedBuilder(
+                        animation: Listenable.merge([
+                          _revealAnimation,
+                          _selectionAnimation,
+                        ]),
+                        builder: (context, _) {
+                          return CustomPaint(
+                            size: const Size(_chartSize, _chartSize),
+                            painter: _DonutChartPainter(
+                              ranges: ranges,
+                              selectedCategoryId: widget.selectedCategoryId,
+                              revealProgress: _revealAnimation.value,
+                              selectionProgress: _selectionAnimation.value,
+                              baseStrokeWidth: _baseStrokeWidth,
+                              selectedStrokeWidth: _selectedStrokeWidth,
+                              selectedPopOut: _selectedPopOut,
+                              trackColor: context.surfaceVariantColor,
+                              isDark: isDark,
+                            ),
+                          );
+                        },
                       ),
-                    ),
-                  ],
+
+                      // Center Callout
+                      SizedBox(
+                        width: _chartSize - (_selectedStrokeWidth * 2) - 24,
+                        child: AnimatedSwitcher(
+                          duration: context.motionDuration(
+                            const Duration(milliseconds: 220),
+                          ),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          transitionBuilder: (child, anim) => FadeTransition(
+                            opacity: anim,
+                            child: ScaleTransition(
+                              scale: Tween<double>(begin: 0.92, end: 1.0).animate(anim),
+                              child: child,
+                            ),
+                          ),
+                          child: selectedSlice == null
+                              ? _buildTotalCallout(context)
+                              : _buildSelectedSliceCallout(context, selectedSlice),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -287,19 +306,26 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
                     widget.selectedCategoryId != null && !isSelected;
 
                 return AnimatedOpacity(
-                  duration: const Duration(milliseconds: 200),
+                  duration: context.motionDuration(
+                    const Duration(milliseconds: 200),
+                  ),
                   opacity: isDimmed ? 0.52 : 1.0,
-                  child: InkWell(
-                    key: ValueKey('donut_legend_${slice.categoryId}'),
-                    borderRadius: BorderRadius.circular(20),
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      widget.onCategorySelected(
-                        isSelected ? null : slice.categoryId,
-                      );
-                    },
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
+                  child: Semantics(
+                    button: true,
+                    selected: isSelected,
+                    child: InkWell(
+                      key: ValueKey('donut_legend_${slice.categoryId}'),
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        widget.onCategorySelected(
+                          isSelected ? null : slice.categoryId,
+                        );
+                      },
+                      child: AnimatedContainer(
+                        duration: context.motionDuration(
+                          const Duration(milliseconds: 200),
+                        ),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
                         vertical: 5,
@@ -355,7 +381,8 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
                       ),
                     ),
                   ),
-                );
+                ),
+              );
               }).toList(),
             ),
           ],

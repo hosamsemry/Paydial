@@ -96,6 +96,7 @@ class _ExportBackupDialogState extends State<_ExportBackupDialog> {
                   labelText: l10n.backupPasswordLabel,
                   suffixIcon: IconButton(
                     icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                    tooltip: _obscure ? l10n.showPassword : l10n.hidePassword,
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),
                 ),
@@ -224,6 +225,7 @@ class _UnlockBackupDialogState extends State<_UnlockBackupDialog> {
               errorText: _error,
               suffixIcon: IconButton(
                 icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                tooltip: _obscure ? l10n.showPassword : l10n.hidePassword,
                 onPressed: () => setState(() => _obscure = !_obscure),
               ),
             ),

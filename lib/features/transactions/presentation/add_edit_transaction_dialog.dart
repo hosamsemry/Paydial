@@ -407,6 +407,7 @@ class _AddEditTransactionDialogState
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
+                  tooltip: context.l10n.close,
                   onPressed: () => Navigator.pop(context),
                 ),
               ],

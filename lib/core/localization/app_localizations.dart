@@ -22,6 +22,10 @@ class AppLocalizations {
   String get appName => isArabic ? 'باي دايل' : 'Paydial';
   String get currencySymbol => Money.currentCurrency.symbol(isArabic: isArabic);
   String get cancel => isArabic ? 'إلغاء' : 'Cancel';
+  String get close => isArabic ? 'إغلاق' : 'Close';
+  String get clearSearch => isArabic ? 'مسح البحث' : 'Clear search';
+  String get showPassword => isArabic ? 'إظهار كلمة المرور' : 'Show password';
+  String get hidePassword => isArabic ? 'إخفاء كلمة المرور' : 'Hide password';
   String get save => isArabic ? 'حفظ' : 'Save';
   String get delete => isArabic ? 'حذف' : 'Delete';
   String get edit => isArabic ? 'تعديل' : 'Edit';

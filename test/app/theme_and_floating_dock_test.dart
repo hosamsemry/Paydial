@@ -153,5 +153,29 @@ void main() {
         expect(find.byIcon(Icons.grid_view_outlined), findsOneWidget);
       }
     });
+
+    testWidgets('Respects MediaQuery disableAnimations (reduced motion)', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: Scaffold(
+              body: const SizedBox.shrink(),
+              bottomNavigationBar: FloatingDockNavBar(
+                selectedIndex: 0,
+                onDestinationSelected: (_) {},
+                items: items,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final container = tester.widget<AnimatedContainer>(
+        find.byType(AnimatedContainer).first,
+      );
+      expect(container.duration, Duration.zero);
+    });
   });
 }

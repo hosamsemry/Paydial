@@ -230,6 +230,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                             padding: const EdgeInsets.only(left: 12, top: 8),
                             child: IconButton(
                               icon: const Icon(Icons.close),
+                              tooltip: context.l10n.cancel,
                               onPressed: widget.onCancel,
                             ),
                           ),
@@ -283,7 +284,9 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                         animation: _shakeController,
                         builder: (context, child) {
                           final offset = (_shakeController.value * 6 * 3.14159);
-                          final dx = _shakeController.isAnimating
+                          final dx =
+                              (_shakeController.isAnimating &&
+                                  !context.reduceMotion)
                               ? (8 *
                                     (1 - _shakeController.value) *
                                     math.sin(offset))
