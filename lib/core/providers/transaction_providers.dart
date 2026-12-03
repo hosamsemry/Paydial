@@ -7,6 +7,14 @@ import 'cycle_providers.dart';
 import 'database_providers.dart';
 import 'savings_providers.dart';
 
+/// Sort order for the Transactions list.
+enum TransactionSortOrder {
+  newestFirst,
+  oldestFirst,
+  highestAmount,
+  lowestAmount,
+}
+
 /// Use this for every transaction write so cycle, savings and threshold
 /// side effects always run. See [TransactionService].
 final transactionServiceProvider = Provider<TransactionService>((ref) {
@@ -64,7 +72,49 @@ final dateRangeFilterProvider =
       DateRangeFilterNotifier.new,
     );
 
-/// Transactions in a given cycle, optionally filtered by type, category, note search, or date range
+class TransactionSortOrderNotifier extends Notifier<TransactionSortOrder> {
+  @override
+  TransactionSortOrder build() => TransactionSortOrder.newestFirst;
+  void set(TransactionSortOrder order) => state = order;
+}
+
+final transactionSortOrderProvider =
+    NotifierProvider<TransactionSortOrderNotifier, TransactionSortOrder>(
+      TransactionSortOrderNotifier.new,
+    );
+
+/// Sorts [transactions] according to [order] deterministically.
+List<TransactionModel> sortTransactions(
+  List<TransactionModel> transactions,
+  TransactionSortOrder order,
+) {
+  final list = List<TransactionModel>.from(transactions);
+  list.sort((a, b) {
+    final cmp = switch (order) {
+      TransactionSortOrder.newestFirst => b.date.compareTo(a.date),
+      TransactionSortOrder.oldestFirst => a.date.compareTo(b.date),
+      TransactionSortOrder.highestAmount => b.amount.compareTo(a.amount),
+      TransactionSortOrder.lowestAmount => a.amount.compareTo(b.amount),
+    };
+    if (cmp != 0) return cmp;
+    return b.createdAt.compareTo(a.createdAt);
+  });
+  return list;
+}
+
+/// Unfiltered transactions for a given cycle (used for live filter counts).
+final rawCycleTransactionsProvider =
+    FutureProvider.family<List<TransactionModel>, BudgetCycle>((
+      ref,
+      cycle,
+    ) async {
+      ref.watch(refreshTriggerProvider);
+      final txRepo = ref.watch(transactionRepositoryProvider);
+      return txRepo.getTransactionsForCycle(cycle);
+    });
+
+/// Transactions in a given cycle, optionally filtered by type, category, note search, or date range,
+/// and sorted according to [transactionSortOrderProvider].
 final transactionsForCycleProvider =
     FutureProvider.family<List<TransactionModel>, BudgetCycle>((
       ref,
@@ -76,8 +126,9 @@ final transactionsForCycleProvider =
       final catFilter = ref.watch(categoryFilterProvider);
       final searchNote = ref.watch(noteSearchQueryProvider);
       final dateRange = ref.watch(dateRangeFilterProvider);
+      final sortOrder = ref.watch(transactionSortOrderProvider);
 
-      return txRepo.getTransactionsForCycle(
+      final txs = await txRepo.getTransactionsForCycle(
         cycle,
         type: typeFilter,
         categoryId: catFilter,
@@ -85,6 +136,7 @@ final transactionsForCycleProvider =
         startDate: dateRange?.start,
         endDate: dateRange?.end,
       );
+      return sortTransactions(txs, sortOrder);
     });
 
 /// All expense transactions for a given cycle, independent of TransactionsScreen filters.

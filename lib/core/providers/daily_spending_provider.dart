@@ -173,10 +173,11 @@ final todaySpendingSummaryProvider =
   );
 });
 
-/// Groups transactions chronologically by day and calculates daily totals
+/// Groups transactions chronologically by day and calculates daily totals.
 List<DayGroupedTransactions> groupTransactionsByDay(
-  List<TransactionModel> transactions,
-) {
+  List<TransactionModel> transactions, {
+  bool descending = true,
+}) {
   if (transactions.isEmpty) return const [];
 
   final Map<DateTime, List<TransactionModel>> map = {};
@@ -186,9 +187,8 @@ List<DayGroupedTransactions> groupTransactionsByDay(
     map.putIfAbsent(dayKey, () => []).add(tx);
   }
 
-  // Sort groups descending by date (newest days first)
   final sortedDates = map.keys.toList()
-    ..sort((a, b) => b.compareTo(a));
+    ..sort((a, b) => descending ? b.compareTo(a) : a.compareTo(b));
 
   return sortedDates.map((date) {
     final txs = map[date]!;
