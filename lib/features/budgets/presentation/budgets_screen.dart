@@ -11,6 +11,7 @@ import 'package:money_tracker/core/providers/database_providers.dart';
 import 'package:money_tracker/core/providers/savings_providers.dart';
 import 'package:money_tracker/features/bills/presentation/bills_screen.dart';
 import 'package:money_tracker/features/budgets/domain/category_budget.dart';
+import 'package:money_tracker/features/budgets/presentation/widgets/budget_auto_tune_sheet.dart';
 import 'package:money_tracker/features/categories/data/category_repository.dart';
 import 'package:money_tracker/features/categories/domain/category.dart';
 
@@ -558,6 +559,16 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
       appBar: AppBar(
         title: Text(context.l10n.navBudgets),
         actions: [
+          if (activeCycle != null)
+            IconButton(
+              key: const ValueKey('budgets_auto_tune_btn'),
+              icon: const Icon(Icons.tune_rounded),
+              tooltip: context.l10n.autoTuneBudgetsTitle,
+              onPressed: () => showBudgetAutoTuneSheet(
+                context,
+                cycle: activeCycle,
+              ),
+            ),
           IconButton(
             key: const ValueKey('budgets_open_bills'),
             icon: const Icon(Icons.receipt_long_rounded),
@@ -743,9 +754,12 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
             16,
             24 + MediaQuery.of(context).padding.bottom,
           ),
-          itemCount: summary.categoryBudgets.length + 1,
+          itemCount: summary.categoryBudgets.length + 2,
           itemBuilder: (context, index) {
-            if (index == summary.categoryBudgets.length) {
+            if (index == 0) {
+              return BudgetAutoTuneBanner(cycle: activeCycle);
+            }
+            if (index == summary.categoryBudgets.length + 1) {
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: OutlinedButton.icon(
@@ -759,7 +773,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
               );
             }
 
-            final b = summary.categoryBudgets[index];
+            final b = summary.categoryBudgets[index - 1];
             final category = categoriesMap[b.categoryId] ??
                 Category(
                   id: b.categoryId,

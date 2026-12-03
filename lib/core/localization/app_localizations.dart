@@ -975,6 +975,56 @@ class AppLocalizations {
       ? '$weekendPercent% من مصروفات "$category" تكون في عطلة نهاية الأسبوع (الخميس–السبت).'
       : '$weekendPercent% of your $category spending happens Thu–Sat.';
   String get nudgeInspect => isArabic ? 'عرض التفاصيل' : 'Inspect';
+
+  // Smart Budget Auto-Tuner
+  String get autoTuneBudgetsTitle =>
+      isArabic ? 'ضبط الميزانية تلقائياً' : 'Auto-Tune Budgets';
+  String autoTuneSubtitle(int cycles) => isArabic
+      ? 'بناءً على إنفاقك الفعلي في آخر $cycles دورات مكتملة'
+      : 'Based on your actual spending across the last $cycles closed cycles';
+  String get autoTuneNotEnoughHistoryTitle =>
+      isArabic ? 'تحتاج دورات أكثر' : 'More history needed';
+  String get autoTuneNotEnoughHistoryBody => isArabic
+      ? 'أكمل دورتين ميزانية على الأقل ليتمكن باي دايل من تحليل عاداتك واقتراح تعديلات دقيقة للميزانية.'
+      : 'Complete at least 2 budget cycles so Paydial can learn your real spending pattern and suggest accurate adjustments.';
+  String get autoTuneAlreadyBalancedTitle =>
+      isArabic ? 'ميزانيتك متوازنة بالفعل!' : 'Your budgets look well-balanced!';
+  String autoTuneAlreadyBalancedBody(int cycles) => isArabic
+      ? 'تخصيصاتك الحالية متوافقة مع إنفاقك المعتاد خلال آخر $cycles دورات.'
+      : 'Your current envelopes already match your typical spending across the last $cycles cycles.';
+  String get autoTuneSwapsHeader =>
+      isArabic ? 'تحويلات مقترحة بدون زيادة الإجمالي' : 'Suggested zero-sum swaps';
+  String autoTuneSwapLine(String amount, String fromCat, String toCat) => isArabic
+      ? 'انقل $amount من "$fromCat" إلى "$toCat"'
+      : 'Move $amount from $fromCat → $toCat';
+  String get autoTuneReviewHeader =>
+      isArabic ? 'مراجعة التعديلات' : 'Review envelope changes';
+  String autoTuneReasonOver(String median, int over, int total) => isArabic
+      ? 'المعتاد: $median · تجاوزت الحد في $over من $total دورات'
+      : 'Typical: $median · over budget in $over/$total cycles';
+  String autoTuneReasonUnder(String median, int under, int total) => isArabic
+      ? 'المعتاد: $median · فائض في $under من $total دورات'
+      : 'Typical: $median · unused in $under/$total cycles';
+  String autoTuneReasonTypical(String median) =>
+      isArabic ? 'الإنفاق المعتاد: $median' : 'Typical spend: $median';
+  String get autoTuneUpdateDefaults => isArabic
+      ? 'تطبيق التعديل على الدورات القادمة أيضاً'
+      : 'Also update default budgets for future cycles';
+  String get autoTuneNetBalanced =>
+      isArabic ? 'صافي التغيير: ٠ (متوازن تماماً)' : 'Net change: 0 (fully balanced)';
+  String autoTuneNetDelta(String signedAmount) => isArabic
+      ? 'صافي التغيير في الميزانيات: $signedAmount'
+      : 'Net budget change: $signedAmount';
+  String autoTuneApplyButton(int count) => isArabic
+      ? 'تطبيق $count تعديلات'
+      : 'Apply $count ${count == 1 ? 'change' : 'changes'}';
+  String autoTuneAppliedSnackbar(int count) => isArabic
+      ? 'تم تحديث $count فئات في الميزانية'
+      : 'Updated $count budget ${count == 1 ? 'envelope' : 'envelopes'}';
+  String autoTuneBannerText(int count, int cycles) => isArabic
+      ? '$count تعديلات مقترحة لميزانيتك بناءً على آخر $cycles دورات'
+      : '$count budget improvements found from your last $cycles cycles';
+  String get autoTuneReviewAction => isArabic ? 'مراجعة' : 'Review';
 }
 
 class _AppLocalizationsDelegate

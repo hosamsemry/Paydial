@@ -1,0 +1,114 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:money_tracker/core/date/budget_cycle.dart';
+import 'package:money_tracker/core/money/money.dart';
+import 'package:money_tracker/core/providers/cycle_providers.dart';
+import 'package:money_tracker/core/providers/database_providers.dart';
+import 'package:money_tracker/core/providers/savings_providers.dart';
+import 'package:money_tracker/features/budgets/domain/budget_auto_tuner_service.dart';
+import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
+
+final budgetAutoTunerServiceProvider = Provider<BudgetAutoTunerService>((ref) {
+  return const BudgetAutoTunerService();
+});
+
+/// Computes a [BudgetTunePlan] for [activeCycle] using up to 3 most recent
+/// closed recorded cycles.
+final budgetAutoTunePlanProvider =
+    FutureProvider.family<BudgetTunePlan, BudgetCycle>((ref, activeCycle) async {
+      ref.watch(refreshTriggerProvider);
+      final cycleRepo = ref.watch(budgetCycleRepositoryProvider);
+      final txRepo = ref.watch(transactionRepositoryProvider);
+      final catRepo = ref.watch(categoryRepositoryProvider);
+      final calcService = ref.watch(budgetCalculationServiceProvider);
+      final tuner = ref.watch(budgetAutoTunerServiceProvider);
+
+      final allCycles = await cycleRepo.getAllCycles();
+      final allCategories = await catRepo.getAllCategories(includeInactive: true);
+
+      final activeBudgetMap = await cycleRepo.getCycleBudgets(activeCycle.id);
+      final activeTxs = await txRepo.getTransactionsForCycle(activeCycle);
+      final activeSummary = calcService.calculateCycleSummary(
+        cycle: activeCycle,
+        categories: allCategories,
+        budgetMap: activeBudgetMap,
+        transactions: activeTxs,
+      );
+
+      final closedCycles = allCycles
+          .where((c) => c.endDate.isBefore(activeCycle.startDate))
+          .toList()
+        ..sort((a, b) => b.startDate.compareTo(a.startDate));
+
+      final closedSummaries = <CycleSummary>[];
+      for (final closed in closedCycles.take(3)) {
+        final bMap = await cycleRepo.getCycleBudgets(closed.id);
+        final txs = await txRepo.getTransactionsForCycle(closed);
+        closedSummaries.add(
+          calcService.calculateCycleSummary(
+            cycle: closed,
+            categories: allCategories,
+            budgetMap: bMap,
+            transactions: txs,
+          ),
+        );
+      }
+
+      return tuner.analyze(
+        currentBudgets: activeSummary.categoryBudgets,
+        closedCycleSummaries: closedSummaries,
+      );
+    });
+
+/// Applies a set of selected [BudgetAdjustment]s to [cycle], syncs Savings,
+/// re-evaluates threshold alerts, and returns a snapshot of the previous
+/// budgets so the caller can support 1-tap Undo.
+Future<Map<String, Money>> applyBudgetAdjustments({
+  required ProviderContainer container,
+  required BudgetCycle cycle,
+  required List<BudgetAdjustment> adjustments,
+  required bool updateDefaultAllocations,
+}) async {
+  final cycleRepo = container.read(budgetCycleRepositoryProvider);
+  final previous = <String, Money>{};
+
+  for (final adj in adjustments) {
+    previous[adj.categoryId] = adj.currentBudget;
+    await cycleRepo.updateCategoryBudget(
+      cycleId: cycle.id,
+      categoryId: adj.categoryId,
+      budgetAmount: adj.suggestedBudget,
+      updateDefaultAllocation: updateDefaultAllocations,
+    );
+  }
+
+  await container
+      .read(savingsSyncServiceProvider)
+      .syncSavingsBudgetForCycle(cycleId: cycle.id);
+  await container.read(budgetAlertServiceProvider).reevaluate(cycle);
+  container.read(refreshTriggerProvider.notifier).trigger();
+
+  return previous;
+}
+
+/// Restores budgets captured by [applyBudgetAdjustments].
+Future<void> revertBudgetAdjustments({
+  required ProviderContainer container,
+  required BudgetCycle cycle,
+  required Map<String, Money> previousBudgets,
+  required bool updateDefaultAllocations,
+}) async {
+  final cycleRepo = container.read(budgetCycleRepositoryProvider);
+  for (final entry in previousBudgets.entries) {
+    await cycleRepo.updateCategoryBudget(
+      cycleId: cycle.id,
+      categoryId: entry.key,
+      budgetAmount: entry.value,
+      updateDefaultAllocation: updateDefaultAllocations,
+    );
+  }
+  await container
+      .read(savingsSyncServiceProvider)
+      .syncSavingsBudgetForCycle(cycleId: cycle.id);
+  await container.read(budgetAlertServiceProvider).reevaluate(cycle);
+  container.read(refreshTriggerProvider.notifier).trigger();
+}
