@@ -71,20 +71,33 @@ final budgetAutoTunePlanProvider =
       );
     });
 
+/// Snapshot of a category's budgets before Auto-Tune so Undo restores both
+/// the cycle allocation and the category's default budget verbatim.
+typedef BudgetUndoSnapshot = Map<String, ({Money cycleBudget, Money? defaultBudget})>;
+
 /// Applies a set of selected [BudgetAdjustment]s to [cycle], syncs Savings,
 /// re-evaluates threshold alerts, and returns a snapshot of the previous
-/// budgets so the caller can support 1-tap Undo.
-Future<Map<String, Money>> applyBudgetAdjustments({
+/// budgets so the caller can support verbatim 1-tap Undo.
+Future<BudgetUndoSnapshot> applyBudgetAdjustments({
   required ProviderContainer container,
   required BudgetCycle cycle,
   required List<BudgetAdjustment> adjustments,
   required bool updateDefaultAllocations,
 }) async {
   final cycleRepo = container.read(budgetCycleRepositoryProvider);
-  final previous = <String, Money>{};
+  final catRepo = container.read(categoryRepositoryProvider);
+  final allCats = await catRepo.getAllCategories(includeInactive: true);
+  final defaultById = <String, Money>{
+    for (final c in allCats) c.id: c.defaultBudget,
+  };
+
+  final previous = <String, ({Money cycleBudget, Money? defaultBudget})>{};
 
   for (final adj in adjustments) {
-    previous[adj.categoryId] = adj.currentBudget;
+    previous[adj.categoryId] = (
+      cycleBudget: adj.currentBudget,
+      defaultBudget: defaultById[adj.categoryId],
+    );
     await cycleRepo.updateCategoryBudget(
       cycleId: cycle.id,
       categoryId: adj.categoryId,
@@ -102,21 +115,28 @@ Future<Map<String, Money>> applyBudgetAdjustments({
   return previous;
 }
 
-/// Restores budgets captured by [applyBudgetAdjustments].
+/// Restores budgets captured by [applyBudgetAdjustments] verbatim.
 Future<void> revertBudgetAdjustments({
   required ProviderContainer container,
   required BudgetCycle cycle,
-  required Map<String, Money> previousBudgets,
+  required BudgetUndoSnapshot previousBudgets,
   required bool updateDefaultAllocations,
 }) async {
   final cycleRepo = container.read(budgetCycleRepositoryProvider);
+  final catRepo = container.read(categoryRepositoryProvider);
   for (final entry in previousBudgets.entries) {
     await cycleRepo.updateCategoryBudget(
       cycleId: cycle.id,
       categoryId: entry.key,
-      budgetAmount: entry.value,
-      updateDefaultAllocation: updateDefaultAllocations,
+      budgetAmount: entry.value.cycleBudget,
+      updateDefaultAllocation: false,
     );
+    if (updateDefaultAllocations && entry.value.defaultBudget != null) {
+      await catRepo.updateCategory(
+        id: entry.key,
+        defaultBudget: entry.value.defaultBudget!,
+      );
+    }
   }
   await container
       .read(savingsSyncServiceProvider)

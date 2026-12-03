@@ -1015,15 +1015,33 @@ class AppLocalizations {
   String autoTuneNetDelta(String signedAmount) => isArabic
       ? 'صافي التغيير في الميزانيات: $signedAmount'
       : 'Net budget change: $signedAmount';
-  String autoTuneApplyButton(int count) => isArabic
-      ? 'تطبيق $count تعديلات'
-      : 'Apply $count ${count == 1 ? 'change' : 'changes'}';
-  String autoTuneAppliedSnackbar(int count) => isArabic
-      ? 'تم تحديث $count فئات في الميزانية'
-      : 'Updated $count budget ${count == 1 ? 'envelope' : 'envelopes'}';
-  String autoTuneBannerText(int count, int cycles) => isArabic
-      ? '$count تعديلات مقترحة لميزانيتك بناءً على آخر $cycles دورات'
-      : '$count budget improvements found from your last $cycles cycles';
+  String autoTuneApplyButton(int count) {
+    if (isArabic) {
+      if (count == 1) return 'تطبيق تعديل واحد';
+      if (count == 2) return 'تطبيق تعديلين';
+      return 'تطبيق $count تعديلات';
+    }
+    return 'Apply $count ${count == 1 ? 'change' : 'changes'}';
+  }
+  String autoTuneAppliedSnackbar(int count) {
+    if (isArabic) {
+      if (count == 1) return 'تم تحديث فئة واحدة في الميزانية';
+      if (count == 2) return 'تم تحديث فئتين في الميزانية';
+      return 'تم تحديث $count فئات في الميزانية';
+    }
+    return 'Updated $count budget ${count == 1 ? 'envelope' : 'envelopes'}';
+  }
+  String autoTuneBannerText(int count, int cycles) {
+    if (isArabic) {
+      final changes = count == 1
+          ? 'تعديل واحد مقترح'
+          : count == 2
+              ? 'تعديلان مقترحان'
+              : '$count تعديلات مقترحة';
+      return '$changes لميزانيتك بناءً على آخر $cycles دورات';
+    }
+    return '$count budget ${count == 1 ? 'improvement' : 'improvements'} found from your last $cycles cycles';
+  }
   String get autoTuneReviewAction => isArabic ? 'مراجعة' : 'Review';
 }
 
