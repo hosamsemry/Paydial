@@ -908,6 +908,37 @@ class AppLocalizations {
       isArabic ? 'عرض المعاملات' : 'View Transactions';
   String get dismissAlert => isArabic ? 'إخفاء التنبيه' : 'Dismiss Alert';
   String andMoreCount(int count) => isArabic ? '+$count أخرى' : '+$count more';
+
+  // Payday Forecast & Burn-Rate Coach
+  String get paydayForecastTitle =>
+      isArabic ? 'توقعات نهاية الدورة' : 'Payday Forecast';
+  String _arDayUnit(int n) {
+    if (n == 1) return 'يوم';
+    if (n == 2) return 'يومين';
+    if (n <= 10) return 'أيام';
+    return 'يوماً';
+  }
+  String forecastOnTrackHeadline(String amount) => isArabic
+      ? 'بالمعدل الحالي، سيتبقى معك $amount قبل نهاية الدورة.'
+      : 'At this pace, you\'ll finish with $amount left before payday.';
+  String forecastShortfallHeadline(String amount, int days) => isArabic
+      ? 'بالمعدل الحالي، ستتجاوز الميزانية بـ $amount — وقد ينفد الرصيد قبل النهاية بـ ${days == 2 ? 'يومين' : '$days ${_arDayUnit(days)}'}.'
+      : 'At this pace, you\'ll run $amount short — running out $days ${days == 1 ? 'day' : 'days'} before payday.';
+  String forecastShortfallNoDaysHeadline(String amount) => isArabic
+      ? 'بالمعدل الحالي، ستتجاوز الميزانية بـ $amount مع نهاية الدورة.'
+      : 'At this pace, you\'ll finish $amount over budget.';
+  String forecastDailyCapTip(String amount) => isArabic
+      ? 'حاول الالتزام بـ $amount/يوم للبقاء ضمن الميزانية'
+      : 'Aim for $amount/day to stay on track';
+  String forecastCurrentPaceLabel(String amount) =>
+      isArabic ? 'معدلك اليومي: $amount/يوم' : 'Daily pace: $amount/day';
+  String get forecastBurningFastHeader =>
+      isArabic ? 'فئات تُستهلك بسرعة' : 'Burning faster than planned';
+  String forecastCategoryEarlyWarning(String category, int days) => isArabic
+      ? '$category قد تنفد قبل النهاية بـ ${days == 2 ? 'يومين' : '$days ${_arDayUnit(days)}'}'
+      : '$category may run out $days ${days == 1 ? 'day' : 'days'} early';
+  String forecastCategoryCapSuggestion(String amount) =>
+      isArabic ? 'الحد المقترح: $amount/يوم' : 'Try $amount/day';
 }
 
 class _AppLocalizationsDelegate
