@@ -29,15 +29,17 @@ class CategoryBurnForecast {
 
 /// Deterministic end-of-cycle runway and burn-rate forecast for the active cycle.
 ///
-/// Separates day-to-day spending from fixed bill payments and Savings transfers
-/// so paying rent on Day 1 doesn't distort the daily burn projection.
+/// Separates day-to-day spending from fixed/lump-sum payments (bills, rent,
+/// once-per-cycle expenses, and Savings transfers) so paying rent early in the
+/// cycle never distorts the daily burn projection or triggers burn-rate alerts.
 class CycleForecast {
   final BudgetCycle cycle;
   final int elapsedDays;
   final int totalDays;
   final int remainingDaysAfterToday;
 
-  /// Average day-to-day spending per elapsed day (excludes bills & Savings).
+  /// Average day-to-day spending per elapsed day (excludes bills, lump-sum
+  /// fixed expenses, and Savings).
   final Money dailyBurnRate;
 
   /// Projected end-of-cycle balance vs spending pool:
@@ -59,7 +61,7 @@ class CycleForecast {
   /// Daily spending cap over the remaining days to finish on budget (only when off-track).
   final Money? recommendedDailyCap;
 
-  /// Non-overspent envelopes burning fast enough to run out before payday (soonest first).
+  /// Non-overspent variable envelopes burning fast enough to run out before payday (soonest first).
   final List<CategoryBurnForecast> atRiskCategories;
 
   const CycleForecast({
@@ -94,9 +96,57 @@ class CycleForecastService {
   /// preventing noisy Day-1 extrapolations.
   static const int minElapsedDays = 2;
 
+  /// Minimum non-bill transactions in a category before projecting its daily
+  /// burn rate. Prevents one-off payments (like Rent) from appearing as
+  /// "burning faster than planned".
+  static const int minTransactionsForCategoryBurn = 2;
+
+  /// A single transaction consuming >= 50% of its category's budget is treated
+  /// as a lump-sum/fixed payment rather than a daily spending rate.
+  static const int _lumpSumBudgetPercent = 50;
+
   /// A category must project at least 110% of its budget to trigger an early
   /// burn-rate warning (avoids nagging over tiny 1–5% variance).
   static const int _categoryOverrunThresholdPercent = 110;
+
+  /// Detects categories that behave like fixed once-per-cycle bills (e.g. Rent,
+  /// Internet, Tuition) based on prior recorded cycles.
+  ///
+  /// A category is considered fixed if it appeared in at least one prior cycle
+  /// and never had more than 1 expense transaction in any prior cycle where it
+  /// appeared (or is linked to an active recurring bill).
+  static Set<String> detectFixedCategories({
+    required List<List<TransactionModel>> priorCycleTransactions,
+    Set<String> recurringBillCategoryIds = const {},
+  }) {
+    final maxCountByCategory = <String, int>{};
+
+    for (final cycleTxs in priorCycleTransactions) {
+      final countsThisCycle = <String, int>{};
+      for (final tx in cycleTxs) {
+        if (tx.type != TransactionType.expense) continue;
+        final catId = tx.categoryId;
+        if (catId == null) continue;
+        final catName = tx.categoryName;
+        if (catName != null && isSavingsCategoryName(catName)) continue;
+        countsThisCycle[catId] = (countsThisCycle[catId] ?? 0) + 1;
+      }
+      for (final entry in countsThisCycle.entries) {
+        final prevMax = maxCountByCategory[entry.key] ?? 0;
+        if (entry.value > prevMax) {
+          maxCountByCategory[entry.key] = entry.value;
+        }
+      }
+    }
+
+    final fixed = <String>{...recurringBillCategoryIds};
+    for (final entry in maxCountByCategory.entries) {
+      if (entry.value == 1) {
+        fixed.add(entry.key);
+      }
+    }
+    return fixed;
+  }
 
   /// Computes a [CycleForecast] for [cycle] as of [today].
   ///
@@ -104,7 +154,7 @@ class CycleForecastService {
   /// - [today] is outside [cycle],
   /// - fewer than [minElapsedDays] have elapsed,
   /// - no spending pool (budgets or income) exists, or
-  /// - no day-to-day spending has been recorded yet.
+  /// - no variable day-to-day spending (nor committed bills) exists yet.
   CycleForecast? compute({
     required BudgetCycle cycle,
     required CycleSummary summary,
@@ -112,6 +162,7 @@ class CycleForecastService {
     required Set<String> billPaymentTransactionIds,
     required Money committedBills,
     required DateTime today,
+    Set<String> fixedCategoryIds = const {},
   }) {
     final todayDate = DateTime(today.year, today.month, today.day);
     final start = DateTime(
@@ -143,10 +194,12 @@ class CycleForecastService {
     // (falling back to cycle income when budgets haven't been allocated yet).
     var nonSavingsBudgetMinor = 0;
     var nonSavingsSpentMinor = 0;
+    final budgetByCategory = <String, int>{};
     for (final b in summary.categoryBudgets) {
       if (isSavingsCategoryName(b.categoryName)) continue;
       nonSavingsBudgetMinor += b.budgetedAmount.inMinorUnits;
       nonSavingsSpentMinor += b.spentAmount.inMinorUnits;
+      budgetByCategory[b.categoryId] = b.budgetedAmount.inMinorUnits;
     }
 
     final poolMinor = nonSavingsBudgetMinor > 0
@@ -156,9 +209,11 @@ class CycleForecastService {
       return null;
     }
 
-    // Day-to-day expenses up to today (excluding Savings transfers & bill payments).
-    var dayToDaySpentMinor = 0;
-    final catDayToDayMinor = <String, int>{};
+    // Group non-bill, non-Savings expenses up to today by category so we can
+    // separate one-off/fixed lump payments (e.g. Rent) from daily variable burn.
+    final catSpentMinor = <String, int>{};
+    final catTxCount = <String, int>{};
+    var uncategorizedDayToDayMinor = 0;
 
     for (final tx in cycleTransactions) {
       if (tx.type != TransactionType.expense) continue;
@@ -170,11 +225,40 @@ class CycleForecastService {
       if (txDate.isAfter(todayDate)) continue;
 
       final amt = tx.amount.inMinorUnits;
-      dayToDaySpentMinor += amt;
       final catId = tx.categoryId;
-      if (catId != null) {
-        catDayToDayMinor[catId] = (catDayToDayMinor[catId] ?? 0) + amt;
+      if (catId == null) {
+        uncategorizedDayToDayMinor += amt;
+      } else {
+        catSpentMinor[catId] = (catSpentMinor[catId] ?? 0) + amt;
+        catTxCount[catId] = (catTxCount[catId] ?? 0) + 1;
       }
+    }
+
+    // Identify lump-sum / fixed categories in the current cycle:
+    // A category with a single expense this cycle that either:
+    //  1) is a historically fixed/bill category (<= 1 tx per prior cycle), OR
+    //  2) consumes >= 50% of its envelope budget in that single payment.
+    // Its spend still counts in already-spent totals, but is NOT extrapolated
+    // across the remaining days of the cycle.
+    final lumpSumCategoryIds = <String>{};
+    var dayToDaySpentMinor = uncategorizedDayToDayMinor;
+
+    for (final entry in catSpentMinor.entries) {
+      final catId = entry.key;
+      final spent = entry.value;
+      final count = catTxCount[catId] ?? 0;
+      final budget = budgetByCategory[catId] ?? 0;
+
+      final isSingleTx = count <= 1;
+      final isHistoricalFixed = fixedCategoryIds.contains(catId);
+      final isSingleLargeLump =
+          isSingleTx && budget > 0 && spent * 100 >= budget * _lumpSumBudgetPercent;
+
+      if (isSingleTx && (isHistoricalFixed || isSingleLargeLump)) {
+        lumpSumCategoryIds.add(catId);
+        continue;
+      }
+      dayToDaySpentMinor += spent;
     }
 
     if (dayToDaySpentMinor <= 0 && committedBills.inMinorUnits <= 0) {
@@ -222,15 +306,21 @@ class CycleForecastService {
       }
     }
 
-    // Per-category burn-rate early warnings (only for categories NOT already at/over 100%).
+    // Per-category burn-rate early warnings:
+    // Only for variable (non-fixed, non-lump-sum) categories with >= 2
+    // non-bill transactions that are NOT already at/over 100%.
     final atRisk = <CategoryBurnForecast>[];
     if (remainingDaysAfterToday > 0) {
       for (final b in summary.categoryBudgets) {
         if (isSavingsCategoryName(b.categoryName)) continue;
         if (b.budgetedAmount.inMinorUnits <= 0) continue;
         if (b.isAtOrOverLimit) continue;
+        if (lumpSumCategoryIds.contains(b.categoryId)) continue;
 
-        final catSpentDayToDay = catDayToDayMinor[b.categoryId] ?? 0;
+        final count = catTxCount[b.categoryId] ?? 0;
+        if (count < minTransactionsForCategoryBurn) continue;
+
+        final catSpentDayToDay = catSpentMinor[b.categoryId] ?? 0;
         if (catSpentDayToDay <= 0) continue;
 
         final projectedCatRemaining = _divRoundHalfUp(

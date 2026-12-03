@@ -197,7 +197,8 @@ void main() {
         ],
       );
       final txs = [
-        makeExpense(id: 't1', major: 2000, date: DateTime(2026, 11, 8)),
+        makeExpense(id: 't1', major: 1000, date: DateTime(2026, 11, 4)),
+        makeExpense(id: 't2', major: 1000, date: DateTime(2026, 11, 8)),
       ];
 
       final forecast = service.compute(
@@ -239,7 +240,8 @@ void main() {
         ],
       );
       final txs = [
-        makeExpense(id: 't1', major: 1000, date: DateTime(2026, 11, 4)),
+        makeExpense(id: 't1', major: 600, date: DateTime(2026, 11, 2)),
+        makeExpense(id: 't2', major: 400, date: DateTime(2026, 11, 4)),
       ];
 
       final forecast = service.compute(
@@ -257,6 +259,87 @@ void main() {
       expect(foodRisk.categoryId, 'food');
       expect(foodRisk.daysBeforePayday, 20);
       expect(foodRisk.suggestedDailyCap, Money.fromMajorUnits(40));
+    });
+
+    test('treats a manual one-off Rent payment as fixed (not daily burn)', () {
+      // Day 3 of 30 (27 days left).
+      // User paid Rent = 4,000 (1 tx, 80% of 5,000 Rent budget) manually (NOT via Bills),
+      // plus 2 small Food expenses totaling 300 (100/day).
+      // Rent must NOT appear in atRiskCategories and must NOT inflate dailyBurnRate!
+      final summary = makeSummary(
+        budgets: [
+          CategoryBudget(
+            categoryId: 'rent',
+            categoryName: 'Rent',
+            budgetedAmount: Money.fromMajorUnits(5000),
+            spentAmount: Money.fromMajorUnits(4000),
+          ),
+          CategoryBudget(
+            categoryId: 'food',
+            categoryName: 'Food & Dining',
+            budgetedAmount: Money.fromMajorUnits(5000),
+            spentAmount: Money.fromMajorUnits(300),
+          ),
+        ],
+      );
+      final txs = [
+        makeExpense(
+          id: 'rent_manual',
+          major: 4000,
+          date: DateTime(2026, 11, 2),
+          categoryId: 'rent',
+          categoryName: 'Rent',
+        ),
+        makeExpense(id: 'f1', major: 150, date: DateTime(2026, 11, 1)),
+        makeExpense(id: 'f2', major: 150, date: DateTime(2026, 11, 3)),
+      ];
+
+      final forecast = service.compute(
+        cycle: cycle,
+        summary: summary,
+        cycleTransactions: txs,
+        billPaymentTransactionIds: const {},
+        committedBills: const Money.zero(),
+        today: DateTime(2026, 11, 3),
+      )!;
+
+      expect(forecast.dailyBurnRate, Money.fromMajorUnits(100));
+      // Projected total = 4,300 already spent + 100 * 27 = 7,000 vs 10,000 pool => +3,000 surplus
+      expect(forecast.isOnTrack, isTrue);
+      expect(forecast.projectedSurplus, Money.fromMajorUnits(3000));
+      expect(forecast.atRiskCategories, isEmpty);
+    });
+
+    test('detectFixedCategories identifies once-per-cycle categories from history', () {
+      final priorCycle1 = [
+        makeExpense(
+          id: 'p1_rent',
+          major: 4000,
+          date: DateTime(2026, 10, 2),
+          categoryId: 'rent',
+          categoryName: 'Rent',
+        ),
+        makeExpense(id: 'p1_f1', major: 100, date: DateTime(2026, 10, 2)),
+        makeExpense(id: 'p1_f2', major: 120, date: DateTime(2026, 10, 5)),
+      ];
+      final priorCycle2 = [
+        makeExpense(
+          id: 'p2_rent',
+          major: 4000,
+          date: DateTime(2026, 9, 3),
+          categoryId: 'rent',
+          categoryName: 'Rent',
+        ),
+      ];
+
+      final fixed = CycleForecastService.detectFixedCategories(
+        priorCycleTransactions: [priorCycle1, priorCycle2],
+        recurringBillCategoryIds: {'internet'},
+      );
+
+      expect(fixed, contains('rent'));
+      expect(fixed, contains('internet'));
+      expect(fixed, isNot(contains('food')));
     });
   });
 }
