@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/app/widgets/app_error_state.dart';
+import 'package:money_tracker/app/widgets/app_skeleton.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/alert_dismissal_provider.dart';
 import 'package:money_tracker/core/providers/currency_provider.dart';
@@ -88,7 +89,8 @@ class DashboardScreen extends ConsumerWidget {
         ],
       ),
       body: currentCycleAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        skipLoadingOnReload: true,
+        loading: () => const AppSkeletonList(itemCount: 4, itemHeight: 96),
         error: (err, stack) => AppErrorState(
           onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
         ),
@@ -123,7 +125,13 @@ class DashboardScreen extends ConsumerWidget {
                 // 1. Financial Pulse Hero Card & Summary Metrics
                 summaryAsync.when(
                   skipLoadingOnReload: true,
-                  loading: () => const Center(child: LinearProgressIndicator()),
+                  loading: () => const Column(
+                    children: [
+                      AppSkeletonBox(height: 170, borderRadius: 20),
+                      SizedBox(height: 16),
+                      AppSkeletonBox(height: 82, borderRadius: 16),
+                    ],
+                  ),
                   error: (err, _) => AppErrorState.inline(
                     onRetry: () =>
                         ref.read(refreshTriggerProvider.notifier).trigger(),
@@ -227,6 +235,7 @@ class DashboardScreen extends ConsumerWidget {
                           builder: (context, ref, _) {
                             final presetsAsync = ref.watch(allPresetsProvider);
                             return presetsAsync.when(
+                              skipLoadingOnReload: true,
                               loading: () => const SizedBox.shrink(),
                               error: (err, stack) => const SizedBox.shrink(),
                               data: (presets) {
@@ -414,12 +423,16 @@ class DashboardScreen extends ConsumerWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              context.l10n.categoryBudgets,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: context.textPrimary,
+                            Expanded(
+                              child: Text(
+                                context.l10n.categoryBudgets,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: context.textPrimary,
+                                ),
                               ),
                             ),
                             TextButton(
@@ -469,78 +482,109 @@ class DashboardScreen extends ConsumerWidget {
 
                                         return Padding(
                                           padding: const EdgeInsets.only(
-                                            bottom: 12,
+                                            bottom: 8,
                                           ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    child: Text(
-                                                      context.l10n.localizedCategoryName(b.categoryName),
-                                                      maxLines: 1,
-                                                      overflow: TextOverflow.ellipsis,
-                                                      style: TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        fontSize: 14,
-                                                        color: context.textPrimary,
-                                                      ),
-                                                    ),
+                                          child: InkWell(
+                                            key: ValueKey(
+                                              'dashboard_budget_row_${b.categoryId}',
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              AppTheme.radiusSmall,
+                                            ),
+                                            onTap: () {
+                                              HapticFeedback.selectionClick();
+                                              ref
+                                                  .read(
+                                                    selectedCycleProvider
+                                                        .notifier,
+                                                  )
+                                                  .select(cycle);
+                                              ref
+                                                  .read(
+                                                    categoryFilterProvider
+                                                        .notifier,
+                                                  )
+                                                  .set(b.categoryId);
+                                              onNavigateToTransactions();
+                                            },
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 4,
+                                                    horizontal: 2,
                                                   ),
-                                                  const SizedBox(width: 12),
-                                                  Text(
-                                                    isAmountsHidden
-                                                        ? '•••• / ••••'
-                                                        : '${b.spentAmount.toFormattedString(includeCurrency: false)} / ${b.budgetedAmount.toFormattedString(includeCurrency: false)}',
-                                                    style: TextStyle(
-                                                      fontSize: 12,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      color: isOver
-                                                          ? context.overspentColor
-                                                          : context.textSecondary,
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Text(
+                                                          context.l10n.localizedCategoryName(b.categoryName),
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow.ellipsis,
+                                                          style: TextStyle(
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontSize: 14,
+                                                            color: context.textPrimary,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 12),
+                                                      Text(
+                                                        isAmountsHidden
+                                                            ? '•••• / ••••'
+                                                            : '${b.spentAmount.toFormattedString(includeCurrency: false)} / ${b.budgetedAmount.toFormattedString(includeCurrency: false)}',
+                                                        style: TextStyle(
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          color: isOver
+                                                              ? context.overspentColor
+                                                              : context.textSecondary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  const SizedBox(height: 6),
+                                                  ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(4),
+                                                    child: LinearProgressIndicator(
+                                                      value: hasBudget
+                                                          ? (pct! / 100.0).clamp(
+                                                              0.0,
+                                                              1.0,
+                                                            )
+                                                          : (b
+                                                                        .spentAmount
+                                                                        .inMinorUnits >
+                                                                    0
+                                                                ? 1.0
+                                                                : 0.0),
+                                                      backgroundColor:
+                                                          context.surfaceVariantColor,
+                                                      valueColor:
+                                                          AlwaysStoppedAnimation<
+                                                            Color
+                                                          >(
+                                                            isOver
+                                                                ? context.overspentColor
+                                                                : (b.isNearLimit
+                                                                    ? context.warningColor
+                                                                    : context.accentColor),
+                                                          ),
+                                                      minHeight: 6,
                                                     ),
                                                   ),
                                                 ],
                                               ),
-                                              const SizedBox(height: 6),
-                                              ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                                child: LinearProgressIndicator(
-                                                  value: hasBudget
-                                                      ? (pct! / 100.0).clamp(
-                                                          0.0,
-                                                          1.0,
-                                                        )
-                                                      : (b
-                                                                    .spentAmount
-                                                                    .inMinorUnits >
-                                                                0
-                                                            ? 1.0
-                                                            : 0.0),
-                                                  backgroundColor:
-                                                      context.surfaceVariantColor,
-                                                  valueColor:
-                                                      AlwaysStoppedAnimation<
-                                                        Color
-                                                      >(
-                                                        isOver
-                                                            ? context.overspentColor
-                                                            : (b.isNearLimit
-                                                                ? context.warningColor
-                                                                : context.accentColor),
-                                                      ),
-                                                  minHeight: 6,
-                                                ),
-                                              ),
-                                            ],
+                                            ),
                                           ),
                                         );
                                       }).toList();
@@ -558,12 +602,16 @@ class DashboardScreen extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      context.l10n.recentTransactions,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: context.textPrimary,
+                    Expanded(
+                      child: Text(
+                        context.l10n.recentTransactions,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: context.textPrimary,
+                        ),
                       ),
                     ),
                     TextButton(
@@ -575,7 +623,11 @@ class DashboardScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
 
                 recentTxsAsync.when(
-                  loading: () => const LinearProgressIndicator(),
+                  skipLoadingOnReload: true,
+                  loading: () => const AppSkeletonBox(
+                    height: 150,
+                    borderRadius: 16,
+                  ),
                   error: (e, s) => AppErrorState.inline(
                     onRetry: () =>
                         ref.read(refreshTriggerProvider.notifier).trigger(),
@@ -609,6 +661,7 @@ class DashboardScreen extends ConsumerWidget {
 
                     return Card(
                       child: ListView.separated(
+                        primary: false,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: txs.length,
@@ -649,7 +702,11 @@ class DashboardScreen extends ConsumerWidget {
                               ),
                             ),
                             subtitle: Text(
-                              DateFormat('d MMM').format(tx.date),
+                              tx.note != null && tx.note!.trim().isNotEmpty
+                                  ? '${DateFormat('d MMM').format(tx.date)} · ${tx.note!.trim()}'
+                                  : DateFormat('d MMM').format(tx.date),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: context.textSecondary,

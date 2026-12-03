@@ -102,13 +102,29 @@ void main() {
       expect(navigatedToTransactions, isTrue);
       expect(container.read(categoryFilterProvider), food.id);
 
-      // 2. Scroll to Recent Transactions and tap the transaction -> opens AddEditTransactionDialog
+      // 2. Scroll to Category Budget Progress row and tap -> filters transactions by category
+      navigatedToTransactions = false;
+      container.read(categoryFilterProvider.notifier).set(null);
+      final budgetRow = find.byKey(ValueKey('dashboard_budget_row_${food.id}'));
+      await tester.scrollUntilVisible(
+        budgetRow,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(budgetRow);
+      await tester.pumpAndSettle();
+      expect(navigatedToTransactions, isTrue);
+      expect(container.read(categoryFilterProvider), food.id);
+
+      // 3. Scroll to Recent Transactions: note is shown in subtitle, tap opens edit sheet
       await tester.scrollUntilVisible(
         find.text('-1,250.00'),
         150,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
+      expect(find.textContaining('Big Grocery Haul'), findsOneWidget);
       await tester.tap(find.text('-1,250.00'));
       await tester.pumpAndSettle();
 

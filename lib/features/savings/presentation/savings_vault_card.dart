@@ -19,6 +19,7 @@ class SavingsVaultCard extends ConsumerWidget {
     final topGoal = ref.watch(savingsOverviewProvider).value?.activeGoals.firstOrNull;
 
     return vaultAsync.when(
+      skipLoadingOnReload: true,
       loading: () => const SizedBox.shrink(),
       error: (e, s) => const SizedBox.shrink(),
       data: (vault) {
