@@ -81,7 +81,7 @@ class _BudgetMoneySettingsPageState
                   Text(
                     dialogContentCtx.l10n.quickPresets,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.8,
                       color: dialogContentCtx.textSecondary,
@@ -116,7 +116,7 @@ class _BudgetMoneySettingsPageState
                   Text(
                     dialogContentCtx.l10n.customStartDayHeader,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.8,
                       color: dialogContentCtx.textSecondary,
@@ -179,7 +179,7 @@ class _BudgetMoneySettingsPageState
                         Text(
                           dialogContentCtx.l10n.cyclePreviewHeader,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: dialogContentCtx.textSecondary,
                           ),
@@ -206,7 +206,7 @@ class _BudgetMoneySettingsPageState
                                   selectedDay - 1,
                                 ),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: dialogContentCtx.textSecondary,
                           ),
                         ),

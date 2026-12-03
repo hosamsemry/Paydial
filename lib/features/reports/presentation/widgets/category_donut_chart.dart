@@ -359,7 +359,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
                           Text(
                             slice.label,
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
@@ -370,7 +370,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
                           Text(
                             '${slice.percentage.toStringAsFixed(0)}%',
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: isSelected
                                   ? slice.color
@@ -402,7 +402,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 11.5,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.2,
             color: context.textSecondary,
@@ -428,7 +428,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             color: context.textTertiary,
             fontWeight: FontWeight.w500,
           ),

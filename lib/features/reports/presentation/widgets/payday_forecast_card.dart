@@ -110,7 +110,7 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.5,
                       color: statusColor,
@@ -125,7 +125,7 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: context.textSecondary,
                     ),

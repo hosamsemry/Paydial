@@ -136,7 +136,7 @@ class BalanceHeroCard extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       letterSpacing: 0.8,
                                       color: textSecondary,
@@ -221,7 +221,7 @@ class BalanceHeroCard extends StatelessWidget {
                                                             ),
                                                   ),
                                     style: TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       letterSpacing: -0.2,
                                       color: !isNetPositive
@@ -335,7 +335,7 @@ class BalanceHeroCard extends StatelessWidget {
                                       ? context.l10n.avgDailySpend
                                       : context.l10n.todaysSpending,
                                   style: TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: textSecondary,
                                   ),
@@ -385,7 +385,7 @@ class BalanceHeroCard extends StatelessWidget {
                                                           .transactionCountToday,
                                                     ))),
                                   style: TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     color: (!isHistoricalCycle &&
                                             daily.isOverDailyPace)
                                         ? warningColor
@@ -413,7 +413,7 @@ class BalanceHeroCard extends StatelessWidget {
                                 Text(
                                   context.l10n.cycleSpent,
                                   style: TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: textSecondary,
                                   ),
@@ -442,7 +442,7 @@ class BalanceHeroCard extends StatelessWidget {
                                         )
                                       : context.l10n.noBudgetSetShort,
                                   style: TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     color: textMuted,
                                   ),
                                   overflow: TextOverflow.ellipsis,

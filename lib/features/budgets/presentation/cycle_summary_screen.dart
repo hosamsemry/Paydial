@@ -73,7 +73,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                             Text(
                               context.l10n.budgetCyclePeriod.toUpperCase(),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.6,
                                 color: context.primaryColor,
@@ -188,7 +188,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                 Text(
                                   context.l10n.positiveUnusedDesc,
                                   style: TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     color: context.textSecondary,
                                   ),
                                 ),
@@ -229,7 +229,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                 Text(
                                   context.l10n.netRemainingDesc,
                                   style: TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     color: context.textSecondary,
                                   ),
                                 ),

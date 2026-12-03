@@ -475,7 +475,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           sharePct.toStringAsFixed(1),
                         ),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: isSelected
                               ? sliceColor
                               : context.textSecondary,
@@ -574,7 +574,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                         child: Text(
                           '${filtered.length}',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: selectedSlice?.color ?? context.primaryColor,
                           ),
@@ -662,7 +662,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                             ? '$catLabel • ${DateFormat('d MMM').format(tx.date)}'
                             : DateFormat('d MMM').format(tx.date),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: context.textSecondary,
                         ),
                       ),
@@ -701,7 +701,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       Text(
                         context.l10n.totalBudgetedLabel,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: context.textSecondary,
                         ),
                       ),
@@ -730,7 +730,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       Text(
                         context.l10n.totalActualSpent,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: context.textSecondary,
                         ),
                       ),
@@ -791,7 +791,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                               ? context.l10n.overAmount((-b.remainingAmount).toFormattedString())
                               : context.l10n.underAmount(b.remainingAmount.toFormattedString()),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: isOver
                                 ? context.overspentColor
@@ -1047,7 +1047,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                         Text(
                           context.l10n.totalSpendingVariance,
                           style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.5,
                             color: context.textSecondary,
@@ -1075,7 +1075,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                                 ? '-${spendPctChange.abs().toStringAsFixed(1)}% ↘'
                                 : context.l10n.spendDecreased,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
                               color: spentDeltaMinor > 0
                                   ? context.overspentColor
@@ -1131,7 +1131,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.expensesLabel,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1148,7 +1148,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.prevPrefix(prevSummary.totalSpent.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1168,7 +1168,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.incomeLabel,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1185,7 +1185,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.prevPrefix(prevSummary.totalIncome.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1205,7 +1205,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.netSavingsLabel,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1224,7 +1224,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.prevPrefix(prevSummary.netRemainingTotal.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
@@ -1294,7 +1294,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                                           ? '-${(-diffMinor / 100).toStringAsFixed(0)} ${context.l10n.currencySymbol} (${catPctChange != null ? "-${catPctChange.abs().toStringAsFixed(0)}%" : ""} ↘)'
                                           : context.l10n.sameBadge)),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 color: prevMinor == 0
                                     ? context.savingsColor
@@ -1315,7 +1315,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.currentPrefix(cat.currentSpent.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: context.textPrimary,
                             ),
@@ -1323,7 +1323,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Text(
                             context.l10n.previousPrefix(cat.prevSpent.toFormattedString()),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
