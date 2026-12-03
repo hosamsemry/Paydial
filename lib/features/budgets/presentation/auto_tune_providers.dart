@@ -1,11 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/core/date/budget_cycle.dart';
+import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
 import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
 import 'package:money_tracker/core/providers/database_providers.dart';
 import 'package:money_tracker/core/providers/savings_providers.dart';
 import 'package:money_tracker/features/budgets/domain/budget_auto_tuner_service.dart';
 import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
+import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
 
 final budgetAutoTunerServiceProvider = Provider<BudgetAutoTunerService>((ref) {
   return const BudgetAutoTunerService();
@@ -34,15 +36,25 @@ final budgetAutoTunePlanProvider =
         transactions: activeTxs,
       );
 
-      final closedCycles = allCycles
-          .where((c) => c.endDate.isBefore(activeCycle.startDate))
-          .toList()
+      final closedCycles = allCycles.where((c) {
+        if (!c.endDate.isBefore(activeCycle.startDate)) return false;
+        final days =
+            BudgetCycleCalculator.calendarDaysBetween(c.startDate, c.endDate) +
+                1;
+        return days >= BudgetAutoTunerService.minCycleDays;
+      }).toList()
         ..sort((a, b) => b.startDate.compareTo(a.startDate));
 
+      // Take up to 3 most recent closed cycles that actually had spending activity
+      // (skipping empty cycles created when browsing history).
       final closedSummaries = <CycleSummary>[];
-      for (final closed in closedCycles.take(3)) {
-        final bMap = await cycleRepo.getCycleBudgets(closed.id);
+      for (final closed in closedCycles) {
+        if (closedSummaries.length >= 3) break;
         final txs = await txRepo.getTransactionsForCycle(closed);
+        final expenseCount =
+            txs.where((t) => t.type == TransactionType.expense).length;
+        if (expenseCount < 3) continue;
+        final bMap = await cycleRepo.getCycleBudgets(closed.id);
         closedSummaries.add(
           calcService.calculateCycleSummary(
             cycle: closed,

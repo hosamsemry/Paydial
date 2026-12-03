@@ -63,7 +63,7 @@ void main() {
 
     test('pairs chronic overspender with chronic underspender as zero-sum swap', () {
       // Food budgeted 2,000, spent 2,600 / 2,600 / 2,650 -> median 2,600 (+600)
-      // Shopping budgeted 2,000, spent 1,200 / 1,250 / 1,250 -> median 1,250 * 1.1 = 1,375 -> rounds to 1,400 (-600)
+      // Shopping budgeted 2,000, spent 1,200 / 1,200 / 1,200 -> median 1,200 * 1.15 = 1,380 -> rounds to 1,400 (-600)
       // Savings must always be ignored.
       final current = [
         cb('food', 'Food', 2000, 0),
@@ -78,12 +78,12 @@ void main() {
         ]),
         makeClosedCycle('c2', [
           cb('food', 'Food', 2000, 2600),
-          cb('shop', 'Shopping', 2000, 1250),
+          cb('shop', 'Shopping', 2000, 1200),
           cb('sav', 'Savings', 5000, 0),
         ]),
         makeClosedCycle('c3', [
           cb('food', 'Food', 2000, 2650),
-          cb('shop', 'Shopping', 2000, 1250),
+          cb('shop', 'Shopping', 2000, 1200),
           cb('sav', 'Savings', 5000, 0),
         ]),
       ];
@@ -137,6 +137,73 @@ void main() {
       expect(BudgetAutoTunerService.roundToNiceMinor(143700), 145000); // 1437 -> 1450
       expect(BudgetAutoTunerService.roundToNiceMinor(26100), 25000); // 261 -> 250
       expect(BudgetAutoTunerService.roundToNiceMinor(7300), 7000); // 73 -> 70
+    });
+
+    test('ignores empty ghost cycles, truncated cycles, and never zeroes out inactive envelopes', () {
+      final truncated = CycleSummary(
+        cycle: BudgetCycle(
+          id: 'short',
+          startDate: DateTime(2026, 10, 1),
+          endDate: DateTime(2026, 10, 10), // only 10 days -> truncated
+        ),
+        totalIncome: Money.fromMajorUnits(5000),
+        totalBudgeted: Money.fromMajorUnits(3000),
+        totalSpent: Money.fromMajorUnits(500),
+        netRemainingTotal: Money.fromMajorUnits(2500),
+        positiveUnusedTotal: Money.fromMajorUnits(2500),
+        overspentCategoriesCount: 0,
+        categoryBudgets: [cb('food', 'Food', 3000, 500)],
+      );
+      final emptyGhost = makeClosedCycle('ghost', [
+        cb('food', 'Food', 3000, 0),
+        cb('medical', 'Medical', 1000, 0),
+      ]);
+
+      // Only 1 real full cycle + 1 ghost + 1 truncated -> not enough history!
+      final planNotEnough = service.analyze(
+        currentBudgets: [cb('food', 'Food', 3000, 0), cb('medical', 'Medical', 1000, 0)],
+        closedCycleSummaries: [
+          makeClosedCycle('real1', [cb('food', 'Food', 3000, 2900), cb('medical', 'Medical', 1000, 0)]),
+          truncated,
+          emptyGhost,
+        ],
+      );
+      expect(planNotEnough.hasEnoughHistory, isFalse);
+
+      // Even with 2 real full cycles where Medical had 0 spend, Medical is NEVER zeroed out.
+      final planNoZero = service.analyze(
+        currentBudgets: [cb('food', 'Food', 3000, 0), cb('medical', 'Medical', 1000, 0)],
+        closedCycleSummaries: [
+          makeClosedCycle('real1', [cb('food', 'Food', 3000, 2950), cb('medical', 'Medical', 1000, 0)]),
+          makeClosedCycle('real2', [cb('food', 'Food', 3000, 3000), cb('medical', 'Medical', 1000, 0)]),
+        ],
+      );
+      expect(planNoZero.isAlreadyBalanced, isTrue);
+      expect(planNoZero.adjustments, isEmpty);
+    });
+
+    test('uses exact 2-cycle median and compares against current budget (not stale old budgets)', () {
+      // 2 closed cycles: spent 1,000 and 2,500 -> exact median = 1,750 (NOT 2,500!).
+      // Current budget is 2,000 -> must NOT falsely suggest increasing to 2,500.
+      final plan = service.analyze(
+        currentBudgets: [cb('food', 'Food', 2000, 0)],
+        closedCycleSummaries: [
+          makeClosedCycle('c1', [cb('food', 'Food', 1000, 1000)]),
+          makeClosedCycle('c2', [cb('food', 'Food', 1000, 2500)]),
+        ],
+      );
+      expect(plan.isAlreadyBalanced, isTrue);
+
+      // User already lowered Shopping budget from old 5,000 -> current 2,000, and spent 1,900.
+      // Must NOT suggest trimming again based on the stale 5,000 past budget!
+      final alreadyFixed = service.analyze(
+        currentBudgets: [cb('shop', 'Shopping', 2000, 0)],
+        closedCycleSummaries: [
+          makeClosedCycle('c1', [cb('shop', 'Shopping', 5000, 1900)]),
+          makeClosedCycle('c2', [cb('shop', 'Shopping', 5000, 1950)]),
+        ],
+      );
+      expect(alreadyFixed.isAlreadyBalanced, isTrue);
     });
   });
 }

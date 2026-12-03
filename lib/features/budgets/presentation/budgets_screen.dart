@@ -554,12 +554,15 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
     final allCategoriesAsync = ref.watch(allCategoriesProvider);
 
     final activeCycle = selectedCycle ?? currentCycleAsync.value;
+    final isCurrentCycle = activeCycle != null &&
+        (currentCycleAsync.value == null ||
+            activeCycle.id == currentCycleAsync.value!.id);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.navBudgets),
         actions: [
-          if (activeCycle != null)
+          if (isCurrentCycle)
             IconButton(
               key: const ValueKey('budgets_auto_tune_btn'),
               icon: const Icon(Icons.tune_rounded),
@@ -757,6 +760,10 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
           itemCount: summary.categoryBudgets.length + 2,
           itemBuilder: (context, index) {
             if (index == 0) {
+              final currentId = ref.watch(currentCycleProvider).value?.id;
+              if (currentId != null && activeCycle.id != currentId) {
+                return const SizedBox.shrink();
+              }
               return BudgetAutoTuneBanner(cycle: activeCycle);
             }
             if (index == summary.categoryBudgets.length + 1) {
