@@ -20,184 +20,13 @@ class PresetsManagementScreen extends ConsumerStatefulWidget {
 
 class _PresetsManagementScreenState
     extends ConsumerState<PresetsManagementScreen> {
-  void _showAddEditPresetDialog([TransactionPreset? preset]) {
-    final titleController = TextEditingController(text: preset?.title ?? '');
-    final amountController = TextEditingController(
-      text: preset != null
-          ? preset.amount.toFormattedString(includeCurrency: false)
-          : '',
-    );
-    final noteController = TextEditingController(text: preset?.note ?? '');
-    TransactionType type = preset?.type ?? TransactionType.expense;
-    String? selectedCategoryId = preset?.categoryId;
-    String? errorMessage;
-
-    showDialog(
+  void _showAddEditPresetSheet([TransactionPreset? preset]) {
+    showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setDialogState) {
-          final categoriesAsync = ref.watch(categoriesProvider);
-
-          return AlertDialog(
-            title: Text(preset != null ? context.l10n.editQuickPreset : context.l10n.newQuickPreset),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SegmentedButton<TransactionType>(
-                    segments: [
-                      ButtonSegment(
-                        value: TransactionType.expense,
-                        label: Text(context.l10n.expense),
-                        icon: Icon(Icons.arrow_upward, size: 16),
-                      ),
-                      ButtonSegment(
-                        value: TransactionType.income,
-                        label: Text(context.l10n.income),
-                        icon: Icon(Icons.arrow_downward, size: 16),
-                      ),
-                    ],
-                    selected: {type},
-                    onSelectionChanged: (set) {
-                      setDialogState(() {
-                        type = set.first;
-                        selectedCategoryId = null;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: titleController,
-                    decoration: InputDecoration(
-                      labelText: context.l10n.presetTitleLabel,
-                      hintText: context.l10n.presetTitleHint,
-                      errorText: errorMessage,
-                    ),
-                    autofocus: preset == null,
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: amountController,
-                    textInputAction: TextInputAction.next,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(
-                      labelText: context.l10n.amountLabelWithCurrency,
-                      prefixText: '${context.l10n.currencySymbol} ',
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  categoriesAsync.when(
-                    loading: () => const LinearProgressIndicator(),
-                    error: (e, _) => AppErrorState.inline(
-                      onRetry: () => ref.invalidate(allCategoriesProvider),
-                    ),
-                    data: (cats) {
-                      final filtered = cats
-                          .where(
-                            (c) => type == TransactionType.expense
-                                ? c.type.isExpense
-                                : c.type.isIncome,
-                          )
-                          .toList();
-
-                      final validCategoryId = filtered.any(
-                        (c) => c.id == selectedCategoryId,
-                      )
-                          ? selectedCategoryId
-                          : null;
-
-                      return DropdownButtonFormField<String?>(
-                        initialValue: validCategoryId,
-                        decoration: InputDecoration(
-                          labelText: context.l10n.categoryLabelOptional,
-                        ),
-                        items: [
-                          DropdownMenuItem<String?>(
-                            value: null,
-                            child: Text(context.l10n.noCategory),
-                          ),
-                          ...filtered.map(
-                            (c) => DropdownMenuItem<String?>(
-                              value: c.id,
-                              child: Text(context.l10n.localizedCategoryName(c.name)),
-                            ),
-                          ),
-                        ],
-                        onChanged: (val) {
-                          setDialogState(() => selectedCategoryId = val);
-                        },
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: noteController,
-                    textInputAction: TextInputAction.done,
-                    decoration: InputDecoration(
-                      labelText: context.l10n.defaultNoteOptional,
-                      hintText: context.l10n.dailyCommuteHint,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: Text(context.l10n.cancel),
-              ),
-              ElevatedButton(
-                onPressed: () async {
-                  final title = titleController.text.trim();
-                  if (title.isEmpty) {
-                    setDialogState(() => errorMessage = context.l10n.titleRequired);
-                    return;
-                  }
-                  final amount = Money.tryParse(amountController.text.trim());
-                  if (amount == null || amount.inMinorUnits <= 0) {
-                    setDialogState(
-                      () =>
-                          errorMessage = context.l10n.enterAmountGreaterThanZero,
-                    );
-                    return;
-                  }
-
-                  final repo = ref.read(presetRepositoryProvider);
-                  try {
-                    if (preset == null) {
-                      await repo.createPreset(
-                        title: title,
-                        type: type,
-                        categoryId: selectedCategoryId,
-                        amount: amount,
-                        note: noteController.text,
-                      );
-                    } else {
-                      await repo.updatePreset(
-                        id: preset.id,
-                        title: title,
-                        type: type,
-                        categoryId: selectedCategoryId,
-                        amount: amount,
-                        note: noteController.text,
-                      );
-                    }
-                    ref.read(refreshTriggerProvider.notifier).trigger();
-                    if (ctx.mounted) Navigator.pop(ctx);
-                  } catch (e) {
-                    setDialogState(() => errorMessage = context.l10n.failedToSave(e.toString()));
-                  }
-                },
-                child: Text(preset != null ? context.l10n.update : context.l10n.save),
-              ),
-            ],
-          );
-        },
-      ),
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => _PresetFormSheet(preset: preset),
     );
   }
 
@@ -240,7 +69,7 @@ class _PresetsManagementScreenState
       floatingActionButton: FloatingActionButton(
         heroTag: 'presets_add_fab',
         tooltip: context.l10n.addPresetTooltip,
-        onPressed: () => _showAddEditPresetDialog(),
+        onPressed: () => _showAddEditPresetSheet(),
         child: const Icon(Icons.add),
       ),
       body: presetsAsync.when(
@@ -280,7 +109,7 @@ class _PresetsManagementScreenState
                     ),
                     const SizedBox(height: 24),
                     ElevatedButton.icon(
-                      onPressed: () => _showAddEditPresetDialog(),
+                      onPressed: () => _showAddEditPresetSheet(),
                       icon: const Icon(Icons.add),
                       label: Text(context.l10n.createFirstPreset),
                     ),
@@ -363,7 +192,7 @@ class _PresetsManagementScreenState
                         IconButton(
                           icon: const Icon(Icons.edit_outlined, size: 20),
                           tooltip: context.l10n.edit,
-                          onPressed: () => _showAddEditPresetDialog(p),
+                          onPressed: () => _showAddEditPresetSheet(p),
                         ),
                         IconButton(
                           icon: Icon(
@@ -382,6 +211,288 @@ class _PresetsManagementScreenState
             },
           );
         },
+      ),
+    );
+  }
+}
+
+class _PresetFormSheet extends ConsumerStatefulWidget {
+  final TransactionPreset? preset;
+  const _PresetFormSheet({this.preset});
+
+  @override
+  ConsumerState<_PresetFormSheet> createState() => _PresetFormSheetState();
+}
+
+class _PresetFormSheetState extends ConsumerState<_PresetFormSheet> {
+  late final TextEditingController _titleController;
+  late final TextEditingController _amountController;
+  late final TextEditingController _noteController;
+  late TransactionType _type;
+  String? _selectedCategoryId;
+  String? _titleError;
+  String? _amountError;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final p = widget.preset;
+    _titleController = TextEditingController(text: p?.title ?? '');
+    _amountController = TextEditingController(
+      text: p != null
+          ? p.amount.toFormattedString(includeCurrency: false)
+          : '',
+    );
+    _noteController = TextEditingController(text: p?.note ?? '');
+    _type = p?.type ?? TransactionType.expense;
+    _selectedCategoryId = p?.categoryId;
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _amountController.dispose();
+    _noteController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_saving) return;
+    setState(() {
+      _titleError = null;
+      _amountError = null;
+    });
+
+    final title = _titleController.text.trim();
+    if (title.isEmpty) {
+      setState(() => _titleError = context.l10n.titleRequired);
+      return;
+    }
+
+    final amount = Money.tryParse(_amountController.text.trim());
+    if (amount == null || amount.inMinorUnits <= 0) {
+      setState(() => _amountError = context.l10n.enterAmountGreaterThanZero);
+      return;
+    }
+
+    setState(() => _saving = true);
+    try {
+      final repo = ref.read(presetRepositoryProvider);
+      if (widget.preset == null) {
+        await repo.createPreset(
+          title: title,
+          type: _type,
+          categoryId: _selectedCategoryId,
+          amount: amount,
+          note: _noteController.text,
+        );
+      } else {
+        await repo.updatePreset(
+          id: widget.preset!.id,
+          title: title,
+          type: _type,
+          categoryId: _selectedCategoryId,
+          amount: amount,
+          note: _noteController.text,
+        );
+      }
+      ref.read(refreshTriggerProvider.notifier).trigger();
+      HapticFeedback.mediumImpact();
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _titleError = context.l10n.failedToSave(e.toString()));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final categoriesAsync = ref.watch(categoriesProvider);
+    final bottomInset =
+        MediaQuery.viewInsetsOf(context).bottom +
+        MediaQuery.paddingOf(context).bottom;
+
+    return SingleChildScrollView(
+      key: const ValueKey('preset_form_sheet'),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + bottomInset),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  widget.preset != null
+                      ? context.l10n.editQuickPreset
+                      : context.l10n.newQuickPreset,
+                  style: TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
+                    color: context.textPrimary,
+                  ),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close),
+                tooltip: context.l10n.close,
+                onPressed: () => Navigator.pop(context),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SegmentedButton<TransactionType>(
+            segments: [
+              ButtonSegment(
+                value: TransactionType.expense,
+                label: Text(context.l10n.expense),
+                icon: const Icon(Icons.arrow_upward, size: 16),
+              ),
+              ButtonSegment(
+                value: TransactionType.income,
+                label: Text(context.l10n.income),
+                icon: const Icon(Icons.arrow_downward, size: 16),
+              ),
+            ],
+            selected: {_type},
+            onSelectionChanged: (set) {
+              HapticFeedback.selectionClick();
+              setState(() {
+                _type = set.first;
+                _selectedCategoryId = null;
+              });
+            },
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _titleController,
+            autofocus: widget.preset == null,
+            textInputAction: TextInputAction.next,
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            decoration: InputDecoration(
+              labelText: context.l10n.presetTitleLabel,
+              hintText: context.l10n.presetTitleHint,
+              errorText: _titleError,
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _amountController,
+            textInputAction: TextInputAction.next,
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: context.l10n.amountLabelWithCurrency,
+              prefixText: '${context.l10n.currencySymbol} ',
+              errorText: _amountError,
+            ),
+          ),
+          const SizedBox(height: 16),
+          categoriesAsync.when(
+            loading: () => const LinearProgressIndicator(),
+            error: (e, _) => AppErrorState.inline(
+              onRetry: () => ref.invalidate(allCategoriesProvider),
+            ),
+            data: (cats) {
+              final filtered = cats
+                  .where(
+                    (c) => _type == TransactionType.expense
+                        ? c.type.isExpense
+                        : c.type.isIncome,
+                  )
+                  .toList();
+
+              final validCategoryId = filtered.any(
+                (c) => c.id == _selectedCategoryId,
+              )
+                  ? _selectedCategoryId
+                  : null;
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.categoryLabelOptional,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: context.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      ChoiceChip(
+                        label: Text(context.l10n.noCategory),
+                        selected: validCategoryId == null,
+                        onSelected: (_) {
+                          HapticFeedback.selectionClick();
+                          setState(() => _selectedCategoryId = null);
+                        },
+                      ),
+                      for (final c in filtered)
+                        ChoiceChip(
+                          label: Text(context.l10n.localizedCategoryName(c.name)),
+                          selected: validCategoryId == c.id,
+                          selectedColor: context.primaryLightColor,
+                          labelStyle: TextStyle(
+                            fontWeight: validCategoryId == c.id
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            color: validCategoryId == c.id
+                                ? context.primaryColor
+                                : context.textPrimary,
+                          ),
+                          onSelected: (selected) {
+                            HapticFeedback.selectionClick();
+                            setState(
+                              () => _selectedCategoryId = selected ? c.id : null,
+                            );
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _noteController,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _save(),
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            decoration: InputDecoration(
+              labelText: context.l10n.defaultNoteOptional,
+              hintText: context.l10n.dailyCommuteHint,
+            ),
+          ),
+          const SizedBox(height: 24),
+          ElevatedButton(
+            onPressed: _saving ? null : _save,
+            child: _saving
+                ? SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: context.onPrimaryColor,
+                    ),
+                  )
+                : Text(
+                    widget.preset != null
+                        ? context.l10n.update
+                        : context.l10n.save,
+                  ),
+          ),
+        ],
       ),
     );
   }
