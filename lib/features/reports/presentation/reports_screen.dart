@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/app/widgets/app_error_state.dart';
+import 'package:money_tracker/app/widgets/app_skeleton.dart';
+import 'package:money_tracker/app/widgets/cycle_selector_bar.dart';
 import 'package:money_tracker/core/date/budget_cycle.dart';
 import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
@@ -53,50 +55,14 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                 ? activeCycle
                 : cycles.first;
 
-            return Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 8,
-              ),
-              // Light: blend with the paper app bar; dark keeps the lifted surface.
-              color: context.isDark ? context.surfaceColor : context.backgroundColor,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    context.l10n.reportCycleLabel,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: context.textSecondary,
-                    ),
-                  ),
-                  DropdownButton<String>(
-                    value: current.id,
-                    underline: const SizedBox.shrink(),
-                    icon: const Icon(Icons.keyboard_arrow_down),
-                    items: cycles.map((c) {
-                      return DropdownMenuItem(
-                        value: c.id,
-                        child: Text(
-                          c.formattedRange,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (id) {
-                      if (id == null) return;
-                      final found = cycles.firstWhere((c) => c.id == id);
-                      setState(() => _selectedDonutCategoryId = null);
-                      ref
-                          .read(selectedCycleProvider.notifier)
-                          .select(found);
-                    },
-                  ),
-                ],
-              ),
+            return CycleSelectorBar(
+              cycles: cycles,
+              selectedCycle: current,
+              currentCycleId: currentCycleAsync.asData?.value.id,
+              onCycleSelected: (c) {
+                setState(() => _selectedDonutCategoryId = null);
+                ref.read(selectedCycleProvider.notifier).select(c);
+              },
             );
           },
         ),
@@ -127,7 +93,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
         // 3. Fluid Page or Filtered Section View
         Expanded(
           child: activeCycle == null
-              ? const Center(child: CircularProgressIndicator())
+              ? const AppSkeletonList(itemCount: 4, itemHeight: 110)
               : Consumer(
                   builder: (context, ref, _) {
                     final summaryAsync = ref.watch(
@@ -136,9 +102,8 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
 
                     return summaryAsync.when(
                       skipLoadingOnReload: true,
-                      loading: () => const Center(
-                        child: CircularProgressIndicator(),
-                      ),
+                      loading: () =>
+                          const AppSkeletonList(itemCount: 4, itemHeight: 110),
                       error: (err, stack) => AppErrorState(
                         onRetry: () => ref
                             .read(refreshTriggerProvider.notifier)
@@ -147,8 +112,9 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       data: (summary) {
                         return allCyclesAsync.when(
                           skipLoadingOnReload: true,
-                          loading: () => const Center(
-                            child: CircularProgressIndicator(),
+                          loading: () => const AppSkeletonList(
+                            itemCount: 4,
+                            itemHeight: 110,
                           ),
                           error: (e, _) => AppErrorState(
                             onRetry: () => ref
@@ -617,6 +583,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
             else
               Card(
                 child: ListView.separated(
+                  primary: false,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: filtered.length,

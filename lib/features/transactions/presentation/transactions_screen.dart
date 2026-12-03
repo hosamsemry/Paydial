@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/app/widgets/app_error_state.dart';
+import 'package:money_tracker/app/widgets/app_skeleton.dart';
+import 'package:money_tracker/app/widgets/cycle_selector_bar.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
@@ -205,6 +207,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         children: [
           // Cycle Selector Header
           allCyclesAsync.when(
+            skipLoadingOnReload: true,
             loading: () => const SizedBox.shrink(),
             error: (e, s) => const SizedBox.shrink(),
             data: (cycles) {
@@ -214,48 +217,12 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                   ? activeCycle
                   : cycles.first;
 
-              return Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 6,
-                ),
-                color: context.isDark
-                    ? context.surfaceColor
-                    : context.backgroundColor,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.l10n.cycleLabel,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: context.textSecondary,
-                      ),
-                    ),
-                    DropdownButton<String>(
-                      value: current.id,
-                      underline: const SizedBox.shrink(),
-                      icon: const Icon(Icons.keyboard_arrow_down),
-                      items: cycles.map((c) {
-                        return DropdownMenuItem(
-                          value: c.id,
-                          child: Text(
-                            c.formattedRange,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13,
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (id) {
-                        if (id == null) return;
-                        final found = cycles.firstWhere((c) => c.id == id);
-                        ref.read(selectedCycleProvider.notifier).select(found);
-                      },
-                    ),
-                  ],
-                ),
+              return CycleSelectorBar(
+                cycles: cycles,
+                selectedCycle: current,
+                currentCycleId: currentCycleAsync.asData?.value.id,
+                onCycleSelected: (c) =>
+                    ref.read(selectedCycleProvider.notifier).select(c),
               );
             },
           ),
@@ -441,7 +408,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
           // Transactions List (+ live filtered summary when filtered/searched)
           Expanded(
             child: activeCycle == null
-                ? const Center(child: CircularProgressIndicator())
+                ? const AppSkeletonList(itemCount: 5, itemHeight: 68)
                 : Consumer(
                     builder: (context, ref, child) {
                       final txsAsync = ref.watch(
@@ -451,7 +418,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                       return txsAsync.when(
                         skipLoadingOnReload: true,
                         loading: () =>
-                            const Center(child: CircularProgressIndicator()),
+                            const AppSkeletonList(itemCount: 5, itemHeight: 68),
                         error: (err, stack) => AppErrorState(
                           onRetry: () => ref
                               .read(refreshTriggerProvider.notifier)

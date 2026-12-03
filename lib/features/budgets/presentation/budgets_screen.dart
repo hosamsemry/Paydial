@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/app/widgets/app_error_state.dart';
+import 'package:money_tracker/app/widgets/app_skeleton.dart';
+import 'package:money_tracker/app/widgets/cycle_selector_bar.dart';
 import 'package:money_tracker/core/date/budget_cycle.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
@@ -152,7 +154,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
       ),
       body: Column(
         children: [
-          // 1. Cycle Switcher Dropdown
+          // 1. Cycle Switcher
           allCyclesAsync.when(
             skipLoadingOnReload: true,
             loading: () => const SizedBox.shrink(),
@@ -164,47 +166,12 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                   ? activeCycle
                   : cycles.first;
 
-              return Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                // Light: blend with the paper app bar; dark keeps the lifted surface.
-                color: context.isDark ? context.surfaceColor : context.backgroundColor,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.l10n.budgetCycleLabel,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: context.textSecondary,
-                      ),
-                    ),
-                    DropdownButton<String>(
-                      value: current.id,
-                      underline: const SizedBox.shrink(),
-                      icon: const Icon(Icons.keyboard_arrow_down),
-                      items: cycles.map((c) {
-                        return DropdownMenuItem(
-                          value: c.id,
-                          child: Text(
-                            c.formattedRange,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13,
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (id) {
-                        if (id == null) return;
-                        final found = cycles.firstWhere((c) => c.id == id);
-                        ref.read(selectedCycleProvider.notifier).select(found);
-                      },
-                    ),
-                  ],
-                ),
+              return CycleSelectorBar(
+                cycles: cycles,
+                selectedCycle: current,
+                currentCycleId: currentCycleAsync.asData?.value.id,
+                onCycleSelected: (c) =>
+                    ref.read(selectedCycleProvider.notifier).select(c),
               );
             },
           ),
@@ -240,7 +207,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
           // 3. Envelope List
           Expanded(
             child: activeCycle == null
-                ? const Center(child: CircularProgressIndicator())
+                ? const AppSkeletonList(itemCount: 5, itemHeight: 76)
                 : _selectedType == CategoryType.expense
                     ? _buildExpenseEnvelopesList(activeCycle, allCategoriesAsync)
                     : _buildIncomeSourcesList(activeCycle, allCategoriesAsync),
@@ -258,7 +225,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
 
     return summaryAsync.when(
       skipLoadingOnReload: true,
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const AppSkeletonList(itemCount: 5, itemHeight: 76),
       error: (err, stack) => AppErrorState(
         onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
       ),

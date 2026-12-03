@@ -1158,6 +1158,16 @@ class AppLocalizations {
       isArabic ? 'المتبقي $amount' : '$amount left';
   String envelopeOverByShort(String amount) =>
       isArabic ? 'تجاوز $amount' : 'Over by $amount';
+
+  // Cycle selector, PIN accessibility, and onboarding step indicator
+  String get selectCycleTitle =>
+      isArabic ? 'اختر دورة الميزانية' : 'Select Budget Cycle';
+  String get currentCycleBadge => isArabic ? 'الحالية' : 'Current';
+  String get pinBackspaceTooltip => isArabic ? 'مسح رقم' : 'Delete digit';
+  String get pinBiometricTooltip =>
+      isArabic ? 'الفتح بالبصمة' : 'Unlock with biometrics';
+  String onboardingStepLabel(int step, int total) =>
+      isArabic ? 'الخطوة $step من $total' : 'Step $step of $total';
 }
 
 class _AppLocalizationsDelegate
