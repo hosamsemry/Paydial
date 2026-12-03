@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
@@ -766,7 +766,9 @@ class _DashboardCycleSwitcherBar extends StatelessWidget {
           _buildArrowButton(
             context,
             key: const ValueKey('hero_prev_cycle_btn'),
-            icon: Icons.chevron_left_rounded,
+            icon: Directionality.of(context) == TextDirection.rtl
+                ? Icons.chevron_right_rounded
+                : Icons.chevron_left_rounded,
             tooltip: context.l10n.previousCycleTooltip,
             onTap: onPreviousCycle,
           ),
@@ -835,7 +837,9 @@ class _DashboardCycleSwitcherBar extends StatelessWidget {
           _buildArrowButton(
             context,
             key: const ValueKey('hero_next_cycle_btn'),
-            icon: Icons.chevron_right_rounded,
+            icon: Directionality.of(context) == TextDirection.rtl
+                ? Icons.chevron_left_rounded
+                : Icons.chevron_right_rounded,
             tooltip: context.l10n.nextCycleTooltip,
             onTap: onNextCycle,
           ),

@@ -350,7 +350,12 @@ class _BudgetMoneySettingsPageState
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(Icons.chevron_right, color: context.textSecondary),
+                Icon(
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.chevron_left
+                      : Icons.chevron_right,
+                  color: context.textSecondary,
+                ),
               ],
             ),
             onTap: () => _showCycleStartDayDialog(context, startDay),

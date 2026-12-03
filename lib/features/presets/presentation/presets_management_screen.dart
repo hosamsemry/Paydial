@@ -313,8 +313,8 @@ class _PresetsManagementScreenState
                 key: ValueKey('preset_${p.id}'),
                 direction: DismissDirection.endToStart,
                 background: Container(
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.only(right: 20),
+                  alignment: AlignmentDirectional.centerEnd,
+                  padding: const EdgeInsetsDirectional.only(end: 20),
                   decoration: BoxDecoration(
                     color: context.overspentColor,
                     borderRadius: BorderRadius.circular(12),

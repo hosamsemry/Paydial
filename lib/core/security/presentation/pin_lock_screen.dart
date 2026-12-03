@@ -225,9 +225,12 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                     children: [
                       if (widget.onCancel != null)
                         Align(
-                          alignment: Alignment.topLeft,
+                          alignment: AlignmentDirectional.topStart,
                           child: Padding(
-                            padding: const EdgeInsets.only(left: 12, top: 8),
+                            padding: const EdgeInsetsDirectional.only(
+                              start: 12,
+                              top: 8,
+                            ),
                             child: IconButton(
                               icon: const Icon(Icons.close),
                               tooltip: context.l10n.cancel,

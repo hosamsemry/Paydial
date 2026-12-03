@@ -299,7 +299,7 @@ class BalanceHeroCard extends StatelessWidget {
                           height: 6,
                           color: progressTrackColor,
                           child: FractionallySizedBox(
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             widthFactor: summary.totalBudgeted.inMinorUnits > 0
                                 ? (summary.totalSpent.inMinorUnits /
                                         summary.totalBudgeted.inMinorUnits)

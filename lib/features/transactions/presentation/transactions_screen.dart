@@ -559,8 +559,10 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                                         key: ValueKey('tx_${tx.id}'),
                                         direction: DismissDirection.endToStart,
                                         background: Container(
-                                          alignment: Alignment.centerRight,
-                                          padding: const EdgeInsets.only(right: 20),
+                                          alignment: AlignmentDirectional.centerEnd,
+                                          padding: const EdgeInsetsDirectional.only(
+                                            end: 20,
+                                          ),
                                           decoration: BoxDecoration(
                                             color: context.overspentColor,
                                             borderRadius: BorderRadius.circular(12),

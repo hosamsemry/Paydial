@@ -339,7 +339,9 @@ class OverspentAlertCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Icon(
-                  Icons.chevron_right_rounded,
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.chevron_left_rounded
+                      : Icons.chevron_right_rounded,
                   size: 18,
                   color: context.overspentColor.withValues(alpha: 0.8),
                 ),

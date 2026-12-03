@@ -469,7 +469,7 @@ class CycleSummaryScreen extends ConsumerWidget {
             const SizedBox(height: 10),
             FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Text(
                 amount,
                 style: TextStyle(
