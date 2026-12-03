@@ -456,11 +456,11 @@ void main() {
         Money.fromMajorUnits(8000),
       );
 
-      // 4. In unified Budgets screen, add a new expense category "Gym" with initial budget 200 EGP via UI dialog
+      // 4. In unified Budgets screen, add a new expense category "Gym" with initial budget 200 EGP via UI sheet
       await tester.tap(find.byTooltip('Add Category'));
       await tester.pumpAndSettle();
       final addDialogFields = find.descendant(
-        of: find.byType(AlertDialog),
+        of: find.byKey(const ValueKey('add_category_sheet')),
         matching: find.byType(TextField),
       );
       await tester.enterText(addDialogFields.at(0), 'Gym');
