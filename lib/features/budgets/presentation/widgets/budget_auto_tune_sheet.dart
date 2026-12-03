@@ -61,7 +61,7 @@ class BudgetAutoTuneBanner extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
-                      Icons.tune_rounded,
+                      Icons.auto_fix_high_rounded,
                       size: 16,
                       color: context.primaryColor,
                     ),

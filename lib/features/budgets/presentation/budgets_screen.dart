@@ -565,7 +565,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
           if (isCurrentCycle)
             IconButton(
               key: const ValueKey('budgets_auto_tune_btn'),
-              icon: const Icon(Icons.tune_rounded),
+              icon: const Icon(Icons.auto_fix_high_rounded),
               tooltip: context.l10n.autoTuneBudgetsTitle,
               onPressed: () => showBudgetAutoTuneSheet(
                 context,
