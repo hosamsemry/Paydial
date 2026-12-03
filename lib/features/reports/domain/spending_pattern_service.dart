@@ -99,8 +99,9 @@ class WeekendHabitNudge extends SmartNudge {
 class SpendingPatternService {
   const SpendingPatternService();
 
-  static const int _billAmountTolerancePercent = 20;
-  static const int _billDayTolerance = 5;
+  static const int _billAmountTolerancePercent = 15;
+  static const int _billDayTolerance = 3;
+  static const int _minBaselineCycleDays = 25;
   static const int _presetMinOccurrences = 3;
   static const int _presetLookbackDays = 45;
   static const int _presetAmountTolerancePercent = 5;
@@ -129,21 +130,25 @@ class SpendingPatternService {
     final todayDate = DateTime(today.year, today.month, today.day);
     final nudges = <SmartNudge>[];
 
-    nudges.addAll(
-      _detectHiddenBills(
-        allCycles: allCycles,
-        allTransactions: allTransactions,
-        existingBills: existingBills,
-        billPaymentTransactionIds: billPaymentTransactionIds,
-        today: todayDate,
-      ),
+    final billNudges = _detectHiddenBills(
+      allCycles: allCycles,
+      allTransactions: allTransactions,
+      existingBills: existingBills,
+      billPaymentTransactionIds: billPaymentTransactionIds,
+      today: todayDate,
     );
+    nudges.addAll(billNudges);
+
+    final suggestedBillKeys = billNudges
+        .map((b) => normalizeLabel(b.title))
+        .toSet();
 
     nudges.addAll(
       _detectPresetSuggestions(
         allTransactions: allTransactions,
         billPaymentTransactionIds: billPaymentTransactionIds,
         existingPresets: existingPresets,
+        excludedNormalizedNotes: suggestedBillKeys,
         today: todayDate,
       ),
     );
@@ -224,8 +229,8 @@ class SpendingPatternService {
       }
       if (byCycleKey.length < 2) continue;
 
-      // A true monthly bill shouldn't happen 5 times in one cycle.
-      if (byCycleKey.values.any((list) => list.length > 2)) continue;
+      // A true monthly bill occurs once per cycle, not multiple times per cycle.
+      if (byCycleKey.values.any((list) => list.length > 1)) continue;
 
       // Check amount consistency: every occurrence within +/-20% of median.
       final amounts = txs.map((t) => t.amount.inMinorUnits).toList()..sort();
@@ -277,6 +282,7 @@ class SpendingPatternService {
     required List<TransactionModel> allTransactions,
     required Set<String> billPaymentTransactionIds,
     required List<TransactionPreset> existingPresets,
+    required Set<String> excludedNormalizedNotes,
     required DateTime today,
   }) {
     final existingPresetTitles = existingPresets
@@ -304,7 +310,8 @@ class SpendingPatternService {
       if (rawNote.length < 2) continue;
       final normNote = normalizeLabel(rawNote);
       if (existingPresetTitles.contains(normNote) ||
-          existingPresetNotes.contains(normNote)) {
+          existingPresetNotes.contains(normNote) ||
+          excludedNormalizedNotes.contains(normNote)) {
         continue;
       }
 
@@ -370,9 +377,12 @@ class SpendingPatternService {
         BudgetCycleCalculator.calendarDaysBetween(start, today) + 1;
     if (elapsedDays < _anomalyMinElapsedDays) return const [];
 
-    final priorCycles = allCycles
-        .where((c) => c.endDate.isBefore(currentCycle.startDate))
-        .toList()
+    final priorCycles = allCycles.where((c) {
+      if (!c.endDate.isBefore(currentCycle.startDate)) return false;
+      final days =
+          BudgetCycleCalculator.calendarDaysBetween(c.startDate, c.endDate) + 1;
+      return days >= _minBaselineCycleDays;
+    }).toList()
       ..sort((a, b) => b.startDate.compareTo(a.startDate));
     final baselineCycles = priorCycles.take(3).toList();
     if (baselineCycles.length < 2) return const [];
