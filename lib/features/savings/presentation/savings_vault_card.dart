@@ -63,7 +63,7 @@ class SavingsVaultCard extends ConsumerWidget {
                         Text(
                           context.l10n.lifetimeSavingsVault.toUpperCase(),
                           style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.6,
                             color: context.savingsColor,
@@ -97,12 +97,18 @@ class SavingsVaultCard extends ConsumerWidget {
                                   (topGoal.goal.fraction * 100).floor(),
                                 )
                               : vault.lastSweepAmount != null
-                              ? (context.l10n.isArabic
-                                  ? 'تم حفظ +${isAmountsHidden ? '••••' : vault.lastSweepAmount!.toFormattedString(currencySymbol: context.l10n.currencySymbol)} مؤخراً'
-                                  : 'Last swept +${isAmountsHidden ? '••••' : vault.lastSweepAmount!.toFormattedString(currencySymbol: context.l10n.currencySymbol)}')
+                              ? context.l10n.vaultLastSweptLabel(
+                                  isAmountsHidden
+                                      ? '••••'
+                                      : vault.lastSweepAmount!
+                                          .toFormattedString(
+                                            currencySymbol:
+                                                context.l10n.currencySymbol,
+                                          ),
+                                )
                               : context.l10n.vaultCardSubtitleEmpty,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: context.textSecondary,
                           ),
                         ),

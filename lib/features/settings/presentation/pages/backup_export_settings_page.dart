@@ -198,11 +198,7 @@ class _BackupExportSettingsPageState
       final backupService = ref.read(backupServiceProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            context.l10n.isArabic
-                ? 'جارٍ تجهيز النسخة الاحتياطية لباي دايل...'
-                : 'Preparing Paydial backup...',
-          ),
+          content: Text(context.l10n.preparingBackupNotice),
           duration: const Duration(seconds: 1),
         ),
       );
@@ -213,9 +209,7 @@ class _BackupExportSettingsPageState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              context.l10n.isArabic
-                  ? 'النسخة الاحتياطية جاهزة: ${file.path.split("/").last}'
-                  : 'Backup ready: ${file.path.split("/").last}',
+              context.l10n.backupReadyNotice(file.path.split('/').last),
             ),
             backgroundColor: context.primaryColor,
             duration: const Duration(seconds: 3),
@@ -289,9 +283,7 @@ class _BackupExportSettingsPageState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.l10n.isArabic
-                          ? 'تاريخ إنشاء النسخة الاحتياطية:'
-                          : 'Backup snapshot created on:',
+                      context.l10n.backupSnapshotCreatedOn,
                       style: TextStyle(
                         color: context.textSecondary,
                         fontSize: 13,
@@ -408,9 +400,7 @@ class _BackupExportSettingsPageState
                     foregroundColor: context.onOverspentColor,
                   ),
                   onPressed: () => Navigator.pop(dialogCtx, true),
-                  child: Text(
-                    context.l10n.isArabic ? 'استعادة البيانات' : 'Restore Data',
-                  ),
+                  child: Text(context.l10n.restoreDataButton),
                 ),
               ],
             );
@@ -492,9 +482,7 @@ class _BackupExportSettingsPageState
                   ),
                 ),
                 subtitle: Text(
-                  context.l10n.isArabic
-                      ? 'حفظ نسخة كاملة من بياناتك (.json) محلياً أو على السحابة'
-                      : 'Save complete snapshot (.json) to storage or cloud',
+                  context.l10n.createBackupSubtitle,
                   style: TextStyle(color: context.textSecondary, fontSize: 13),
                 ),
                 trailing: const Icon(Icons.share_outlined),
@@ -517,9 +505,7 @@ class _BackupExportSettingsPageState
                   ),
                 ),
                 subtitle: Text(
-                  context.l10n.isArabic
-                      ? 'استعادة المعاملات والميزانيات والفئات والقوالب السريعة'
-                      : 'Restore transactions, budgets, categories & presets',
+                  context.l10n.restoreBackupSubtitle,
                   style: TextStyle(color: context.textSecondary, fontSize: 13),
                 ),
                 trailing: const Icon(Icons.file_open_outlined),
@@ -569,9 +555,7 @@ class _BackupExportSettingsPageState
                   ),
                 ),
                 subtitle: Text(
-                  context.l10n.isArabic
-                      ? 'تنزيل سجل كل المعاملات بصيغة CSV'
-                      : 'Download complete transaction ledger in CSV format',
+                  context.l10n.exportTransactionsCsvSubtitle,
                   style: TextStyle(color: context.textSecondary, fontSize: 13),
                 ),
                 trailing: const Icon(Icons.share_outlined),
@@ -594,9 +578,7 @@ class _BackupExportSettingsPageState
                   ),
                 ),
                 subtitle: Text(
-                  context.l10n.isArabic
-                      ? 'تفاصيل ميزانيات الفئات وصافي الرصيد للدورة الحالية'
-                      : 'Category budget breakdown and net balance summary',
+                  context.l10n.exportCycleSummaryCsvSubtitle,
                   style: TextStyle(color: context.textSecondary, fontSize: 13),
                 ),
                 trailing: const Icon(Icons.share_outlined),

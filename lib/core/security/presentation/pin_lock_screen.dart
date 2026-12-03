@@ -79,9 +79,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
   Future<void> _authenticateWithBiometrics() async {
     if (!_canUseBiometrics || _lockoutSeconds > 0) return;
     final bioService = ref.read(biometricServiceProvider);
-    final reason = context.l10n.isArabic
-        ? 'المصادقة لإلغاء قفل باي دايل'
-        : 'Authenticate to unlock Paydial';
+    final reason = context.l10n.biometricUnlockReason;
     final authenticated = await bioService.authenticate(reason: reason);
     if (authenticated && mounted) {
       await ref.read(securityServiceProvider).clearFailedAttempts();
@@ -189,14 +187,9 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryColor = isDark ? AppColorsDark.primary : AppColors.primary;
-    final textColor = isDark
-        ? AppColorsDark.textPrimary
-        : AppColors.textPrimary;
-    final dotEmptyColor = isDark
-        ? AppColorsDark.inputBorder
-        : AppColors.inputBorder;
+    final primaryColor = context.primaryColor;
+    final textColor = context.textPrimary;
+    final dotEmptyColor = context.inputBorderColor;
 
     final title = widget.mode == PinMode.unlock
         ? context.l10n.enterAppPin
@@ -273,9 +266,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                         subtitle,
                         style: TextStyle(
                           fontSize: 14,
-                          color: isDark
-                              ? AppColorsDark.textSecondary
-                              : AppColors.textSecondary,
+                          color: context.textSecondary,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -312,9 +303,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: _errorMessage != null
-                                    ? (isDark
-                                          ? AppColorsDark.overspent
-                                          : AppColors.overspent)
+                                    ? context.overspentColor
                                     : isFilled
                                     ? primaryColor
                                     : dotEmptyColor,
@@ -330,9 +319,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
                           _errorMessage!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: isDark
-                                ? AppColorsDark.overspent
-                                : AppColors.overspent,
+                            color: context.overspentColor,
                             fontWeight: FontWeight.w600,
                             fontSize: 13,
                           ),
@@ -420,13 +407,8 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
   }
 
   Widget _buildKeypadButton(String digit) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final btnBg = isDark
-        ? AppColorsDark.surfaceVariant
-        : AppColors.surfaceVariant;
-    final textColor = isDark
-        ? AppColorsDark.textPrimary
-        : AppColors.textPrimary;
+    final btnBg = context.surfaceVariantColor;
+    final textColor = context.textPrimary;
 
     return Container(
       width: 72,

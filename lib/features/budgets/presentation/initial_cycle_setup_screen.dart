@@ -241,11 +241,11 @@ class _InitialCycleSetupScreenState
                               spacing: 8,
                               children: [
                                 _buildBadge(
-                                  label: context.l10n.isArabic ? 'البداية: 1' : 'Starts: 1st',
+                                  label: context.l10n.calendarMonthStartBadge,
                                   icon: Icons.play_arrow_rounded,
                                 ),
                                 _buildBadge(
-                                  label: context.l10n.isArabic ? 'النهاية: آخر يوم' : 'Ends: Last Day',
+                                  label: context.l10n.calendarMonthEndBadge,
                                   icon: Icons.stop_rounded,
                                 ),
                               ],
@@ -322,11 +322,9 @@ class _InitialCycleSetupScreenState
                         const Divider(height: 1),
                         const SizedBox(height: 14),
                         Text(
-                          context.l10n.isArabic
-                              ? 'حدد يوم بدء الدورة (1 - 31)'
-                              : 'SELECT CYCLE START DAY (1 - 31)',
+                          context.l10n.selectCycleStartDayHeader,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.8,
                             color: context.textSecondary,
@@ -379,19 +377,16 @@ class _InitialCycleSetupScreenState
                             runSpacing: 6,
                             children: [
                               _buildBadge(
-                                label: context.l10n.isArabic
-                                    ? 'البداية: يوم $_selectedCustomDay'
-                                    : 'Starts: ${_formatOrdinal(_selectedCustomDay!)}',
+                                label: context.l10n.cycleStartDayBadge(
+                                  _selectedCustomDay!,
+                                  _formatOrdinal(_selectedCustomDay!),
+                                ),
                                 icon: Icons.play_arrow_rounded,
                               ),
                               _buildBadge(
-                                label: context.l10n.isArabic
-                                    ? (_selectedCustomDay == 1
-                                        ? 'النهاية: آخر الشهر'
-                                        : 'النهاية: اليوم السابق للدورة التالية')
-                                    : (_selectedCustomDay == 1
-                                        ? 'Ends: End of month'
-                                        : 'Ends: Day before next cycle'),
+                                label: context.l10n.cycleEndDayBadge(
+                                  _selectedCustomDay!,
+                                ),
                                 icon: Icons.stop_rounded,
                               ),
                             ],
@@ -429,11 +424,9 @@ class _InitialCycleSetupScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              context.l10n.isArabic
-                                  ? 'نطاق الدورة الفعالة:'
-                                  : 'Active Cycle Range:',
+                              context.l10n.activeCycleRangeLabel,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 color: context.textSecondary,
                               ),
@@ -471,9 +464,7 @@ class _InitialCycleSetupScreenState
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          context.l10n.isArabic
-                              ? 'اختر أحد الخيارات أعلاه لتحديد دورة ميزانيتك الشهرية.'
-                              : 'Select one of the options above to configure your monthly cycle.',
+                          context.l10n.selectCycleOptionHint,
                           style: TextStyle(
                             fontSize: 13,
                             color: context.textSecondary,
@@ -608,9 +599,7 @@ class _InitialCycleSetupScreenState
               ),
               const SizedBox(height: 12),
               Text(
-                context.l10n.isArabic
-                    ? 'يمكنك دائماً تعديل أيام بدء ونهاية الدورة لاحقاً من الإعدادات.'
-                    : 'You can always modify your cycle start and end days later in Settings.',
+                context.l10n.cycleSetupSettingsNote,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,

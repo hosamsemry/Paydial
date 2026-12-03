@@ -1079,6 +1079,78 @@ class AppLocalizations {
         ? 'عرض ${matchingTransactionsCount(count)}'
         : 'Show ${matchingTransactionsCount(count)}';
   }
+
+  // Migrated inline presentation strings
+  String get biometricUnlockReason => isArabic
+      ? 'المصادقة لإلغاء قفل باي دايل'
+      : 'Authenticate to unlock Paydial';
+  String get savingsAutoAbsorbHint => isArabic
+      ? 'تستوعب المدخرات تلقائياً الدخل غير المخصص للدورة (إجمالي الدخل ناقص ميزانيات الفئات الأخرى).'
+      : 'Savings automatically absorbs unallocated cycle income (Total Income minus other category budgets).';
+  String get pinProtectedSubtitle => isArabic
+      ? 'التطبيق محمي برمز PIN مكون من 4 أرقام'
+      : 'App is protected with a 4-digit PIN';
+  String get biometricsUnsupportedNotice => isArabic
+      ? 'المصادقة البيومترية غير مدعومة أو غير مفعلة على هذا الجهاز.'
+      : 'Biometric authentication is not supported or enrolled on this device.';
+  String get biometricEnableReason => isArabic
+      ? 'تأكيد البصمة لتمكين الفتح السريع'
+      : 'Confirm biometrics to enable quick unlock';
+  String vaultLastSweptLabel(String formattedAmount) => isArabic
+      ? 'تم حفظ +$formattedAmount مؤخراً'
+      : 'Last swept +$formattedAmount';
+  String get cycleClosedSurplusHeader => isArabic
+      ? 'اختتام الدورة — الفائض غير المنفق'
+      : 'CYCLE CLOSED — UNSPENT SURPLUS';
+  String cycleClosedSurplusHeadline(String formattedAmount) => isArabic
+      ? 'وفرت $formattedAmount من دورتك السابقة!'
+      : 'You saved $formattedAmount from your last budget cycle!';
+  String get cycleClosedSurplusBody => isArabic
+      ? 'حوّل هذا الفائض إلى خزينة المدخرات الدائمة لحفظ تقدمك المالي.'
+      : 'Sweep this surplus into your Lifetime Savings Vault to preserve your hard-earned progress.';
+  String get calendarMonthStartBadge => isArabic ? 'البداية: 1' : 'Starts: 1st';
+  String get calendarMonthEndBadge =>
+      isArabic ? 'النهاية: آخر يوم' : 'Ends: Last Day';
+  String get selectCycleStartDayHeader => isArabic
+      ? 'حدد يوم بدء الدورة (1 - 31)'
+      : 'SELECT CYCLE START DAY (1 - 31)';
+  String cycleStartDayBadge(int day, String ordinal) =>
+      isArabic ? 'البداية: يوم $day' : 'Starts: $ordinal';
+  String cycleEndDayBadge(int day) => isArabic
+      ? (day == 1
+            ? 'النهاية: آخر الشهر'
+            : 'النهاية: اليوم السابق للدورة التالية')
+      : (day == 1 ? 'Ends: End of month' : 'Ends: Day before next cycle');
+  String get activeCycleRangeLabel =>
+      isArabic ? 'نطاق الدورة الفعالة:' : 'Active Cycle Range:';
+  String get selectCycleOptionHint => isArabic
+      ? 'اختر أحد الخيارات أعلاه لتحديد دورة ميزانيتك الشهرية.'
+      : 'Select one of the options above to configure your monthly cycle.';
+  String get cycleSetupSettingsNote => isArabic
+      ? 'يمكنك دائماً تعديل أيام بدء ونهاية الدورة لاحقاً من الإعدادات.'
+      : 'You can always modify your cycle start and end days later in Settings.';
+  String get preparingBackupNotice => isArabic
+      ? 'جارٍ تجهيز النسخة الاحتياطية لباي دايل...'
+      : 'Preparing Paydial backup...';
+  String backupReadyNotice(String fileName) =>
+      isArabic ? 'النسخة الاحتياطية جاهزة: $fileName' : 'Backup ready: $fileName';
+  String get backupSnapshotCreatedOn => isArabic
+      ? 'تاريخ إنشاء النسخة الاحتياطية:'
+      : 'Backup snapshot created on:';
+  String get restoreDataButton =>
+      isArabic ? 'استعادة البيانات' : 'Restore Data';
+  String get createBackupSubtitle => isArabic
+      ? 'حفظ نسخة كاملة من بياناتك (.json) محلياً أو على السحابة'
+      : 'Save complete snapshot (.json) to storage or cloud';
+  String get restoreBackupSubtitle => isArabic
+      ? 'استعادة المعاملات والميزانيات والفئات والقوالب السريعة'
+      : 'Restore transactions, budgets, categories & presets';
+  String get exportTransactionsCsvSubtitle => isArabic
+      ? 'تنزيل سجل كل المعاملات بصيغة CSV'
+      : 'Download complete transaction ledger in CSV format';
+  String get exportCycleSummaryCsvSubtitle => isArabic
+      ? 'تفاصيل ميزانيات الفئات وصافي الرصيد للدورة الحالية'
+      : 'Category budget breakdown and net balance summary';
 }
 
 class _AppLocalizationsDelegate

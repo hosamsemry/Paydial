@@ -590,6 +590,8 @@ extension ThemeContextExt on BuildContext {
   Color get backgroundColor =>
       isDark ? AppColorsDark.background : AppColors.background;
   Color get borderColor => isDark ? AppColorsDark.border : AppColors.border;
+  Color get inputBorderColor =>
+      isDark ? AppColorsDark.inputBorder : AppColors.inputBorder;
   Color get dividerColor => isDark ? AppColorsDark.divider : AppColors.divider;
 
   Color get primaryColor => isDark ? AppColorsDark.primary : AppColors.primary;

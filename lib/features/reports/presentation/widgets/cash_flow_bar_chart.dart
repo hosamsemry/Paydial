@@ -20,13 +20,11 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final incomeColor = isDark ? AppColorsDark.income : AppColors.income;
+    final isDark = context.isDark;
+    final incomeColor = context.incomeColor;
     // Spending is neutral; red is reserved for going over budget.
-    final expenseColor = isDark ? AppColorsDark.expense : AppColors.expense;
-    final textSecondary = isDark
-        ? AppColorsDark.textSecondary
-        : AppColors.textSecondary;
+    final expenseColor = context.expenseColor;
+    final textSecondary = context.textSecondary;
 
     if (widget.cycleSummaries.isEmpty) {
       return Center(child: Text(context.l10n.noDataAvailable));
@@ -110,7 +108,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                           Text(
                             context.l10n.incomeLabel,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: textSecondary,
                             ),
                           ),
@@ -133,7 +131,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                           Text(
                             context.l10n.expensesLabel,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: textSecondary,
                             ),
                           ),
@@ -156,7 +154,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                           Text(
                             context.l10n.netCashFlow,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: textSecondary,
                             ),
                           ),
@@ -225,15 +223,15 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
                       color: isSelected
-                          ? (isDark
-                                ? AppColorsDark.primary.withValues(alpha: 0.12)
-                                : AppColors.primary.withValues(alpha: 0.08))
+                          ? context.primaryColor.withValues(
+                              alpha: isDark ? 0.12 : 0.08,
+                            )
                           : Colors.transparent,
                       border: isSelected
                           ? Border.all(
-                              color: isDark
-                                  ? AppColorsDark.primary.withValues(alpha: 0.35)
-                                  : AppColors.primary.withValues(alpha: 0.25),
+                              color: context.primaryColor.withValues(
+                                alpha: isDark ? 0.35 : 0.25,
+                              ),
                             )
                           : null,
                     ),
@@ -272,14 +270,12 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                         Text(
                           label,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: isSelected
                                 ? FontWeight.bold
                                 : FontWeight.normal,
                             color: isSelected
-                                ? (isDark
-                                      ? AppColorsDark.textPrimary
-                                      : AppColors.textPrimary)
+                                ? context.textPrimary
                                 : textSecondary,
                           ),
                         ),

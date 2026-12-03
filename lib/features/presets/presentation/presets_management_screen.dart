@@ -215,7 +215,6 @@ class _PresetsManagementScreenState
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
           label: context.l10n.undo,
-          textColor: context.primaryColor,
           onPressed: () async {
             HapticFeedback.lightImpact();
             await repo.createPreset(
@@ -235,7 +234,6 @@ class _PresetsManagementScreenState
   @override
   Widget build(BuildContext context) {
     final presetsAsync = ref.watch(allPresetsProvider);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.quickTransactionPresets)),
@@ -261,9 +259,7 @@ class _PresetsManagementScreenState
                     Icon(
                       Icons.flash_on_outlined,
                       size: 48,
-                      color: isDark
-                          ? AppColorsDark.textTertiary
-                          : AppColors.textTertiary,
+                      color: context.textTertiary,
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -277,9 +273,7 @@ class _PresetsManagementScreenState
                     Text(
                       context.l10n.presetsDescription,
                       style: TextStyle(
-                        color: isDark
-                            ? AppColorsDark.textSecondary
-                            : AppColors.textSecondary,
+                        color: context.textSecondary,
                         height: 1.4,
                       ),
                       textAlign: TextAlign.center,
@@ -361,11 +355,7 @@ class _PresetsManagementScreenState
                     ),
                     subtitle: Text(
                       '${(p.categoryName != null && p.categoryName!.isNotEmpty) ? context.l10n.localizedCategoryName(p.categoryName) : (isIncome ? context.l10n.income : context.l10n.expense)} • ${p.amount.toFormattedString(includeCurrency: false)}',
-                      style: TextStyle(
-                        color: isDark
-                            ? AppColorsDark.textSecondary
-                            : AppColors.textSecondary,
-                      ),
+                      style: TextStyle(color: context.textSecondary),
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -379,9 +369,7 @@ class _PresetsManagementScreenState
                           icon: Icon(
                             Icons.delete_outline,
                             size: 20,
-                            color: isDark
-                                ? AppColorsDark.overspent
-                                : AppColors.overspent,
+                            color: context.overspentColor,
                           ),
                           tooltip: context.l10n.delete,
                           onPressed: () => _deletePresetWithUndo(p),

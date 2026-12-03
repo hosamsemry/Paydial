@@ -202,9 +202,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                       ),
                     ),
                     child: Text(
-                      context.l10n.isArabic
-                          ? 'تستوعب المدخرات تلقائياً الدخل غير المخصص للدورة (إجمالي الدخل ناقص ميزانيات الفئات الأخرى).'
-                          : 'Savings automatically absorbs unallocated cycle income (Total Income minus other category budgets).',
+                      context.l10n.savingsAutoAbsorbHint,
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w500,
@@ -851,7 +849,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                                     child: Text(
                                       'Cycle',
                                       style: TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.bold,
                                         color: context.primaryColor,
                                       ),
@@ -928,7 +926,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                               category.defaultBudget.toFormattedString(includeCurrency: false),
                             ),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: context.textSecondary,
                             ),
                           ),
