@@ -32,10 +32,10 @@ void main() {
       expect(l10n.appName, 'باي دايل');
       expect(l10n.currencySymbol, 'ج.م');
       expect(l10n.navDashboard, 'الرئيسية');
-      expect(l10n.navTransactions, 'المعاملات');
+      expect(l10n.navTransactions, 'العمليات');
       expect(l10n.navBudgets, 'الميزانيات');
       expect(l10n.navSettings, 'الإعدادات');
-      expect(l10n.lifetimeSavingsVault, 'خزينة المدخرات الدائمة');
+      expect(l10n.lifetimeSavingsVault, 'صندوق المدخرات');
       expect(l10n.autoBalancedBadge, 'موازنة تلقائية');
       expect(l10n.savingsCategoryName, 'مدخرات');
       expect(l10n.confirmAndContinue, 'تأكيد ومتابعة');

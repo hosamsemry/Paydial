@@ -116,7 +116,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('تحتاج دورات أكثر'), findsOneWidget);
+      expect(find.text('تحتاج شهور أكثر'), findsOneWidget);
     });
   });
 }

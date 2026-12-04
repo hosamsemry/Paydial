@@ -53,10 +53,10 @@ class AppLocalizations {
   String get expenses => isArabic ? 'المصروفات' : 'Expenses';
   String get income => isArabic ? 'الدخل' : 'Income';
   String get expense => isArabic ? 'مصروف' : 'Expense';
-  String get cycleLabel => isArabic ? 'الدورة:' : 'Cycle:';
+  String get cycleLabel => isArabic ? 'الشهر:' : 'Cycle:';
   String get allCategories => isArabic ? 'كل الفئات' : 'All Categories';
   String get noCategoriesYet => isArabic ? 'لم يتم إنشاء فئات بعد.' : 'No categories created yet.';
-  String get noTransactionsYet => isArabic ? 'لا توجد معاملات مسجلة حتى الآن.' : 'No transactions yet.';
+  String get noTransactionsYet => isArabic ? 'لا توجد عمليات مسجلة حتى الآن.' : 'No transactions yet.';
   String get filterOptions => isArabic ? 'خيارات التصفية' : 'Filter Options';
   String get closeSearch => isArabic ? 'إغلاق البحث' : 'Close Search';
   String get searchNotes => isArabic ? 'بحث في الملاحظات' : 'Search Notes';
@@ -67,7 +67,7 @@ class AppLocalizations {
 
   // --- Navigation Tabs ---
   String get navDashboard => isArabic ? 'الرئيسية' : 'Dashboard';
-  String get navTransactions => isArabic ? 'المعاملات' : 'Transactions';
+  String get navTransactions => isArabic ? 'العمليات' : 'Transactions';
   String get navBudgets => isArabic ? 'الميزانيات' : 'Budgets';
   String get navInsights => isArabic ? 'التحليلات' : 'Insights';
   String get navSettings => isArabic ? 'الإعدادات' : 'Settings';
@@ -84,29 +84,29 @@ class AppLocalizations {
       : 'You can change the language anytime in Settings';
 
   // --- Initial Cycle Setup ---
-  String get setupCycleTitle => isArabic ? 'تحديد دورة الميزانية' : 'Determine Budget Cycle';
+  String get setupCycleTitle => isArabic ? 'تحديد شهر الميزانية' : 'Determine Budget Cycle';
   String get setupCycleDescription => isArabic
-      ? 'حدد أيام بداية ونهاية دورة ميزانيتك الشهرية لبدء متابعة أموالك.'
+      ? 'حدد يوم بداية ونهاية شهر ميزانيتك لبدء متابعة مصروفاتك.'
       : 'Determine your monthly budget cycle start and end days to begin tracking your finances.';
   String get calendarMonth => isArabic ? 'شهر تقويمي' : 'Calendar Month';
   String get calendarMonthSubtitle => isArabic
       ? 'تبدأ الميزانية من يوم 1 إلى آخر يوم في الشهر'
       : 'Runs from the 1st to the last day of each month';
-  String get customPaydayCycle => isArabic ? 'دورة الراتب المخصصة' : 'Custom Payday Cycle';
+  String get customPaydayCycle => isArabic ? 'حسب يوم الراتب' : 'Custom Payday Cycle';
   String get customPaydayCycleSubtitle => isArabic
-      ? 'تبدأ في يوم استلام راتبك وتستمر حتى اليوم السابق للراتب التالي'
+      ? 'يبدأ في يوم استلام راتبك ويستمر حتى اليوم السابق للراتب القادم'
       : 'Starts on your payday and ends the day before next payday';
-  String get cycleStartDayLabel => isArabic ? 'يوم بدء الدورة الشهرية' : 'Monthly Cycle Start Day';
+  String get cycleStartDayLabel => isArabic ? 'يوم بداية الشهر' : 'Monthly Cycle Start Day';
   String cycleSummaryPreview(int day, int endDay) => isArabic
-      ? 'الدورة: من يوم $day حتى يوم $endDay من الشهر التالي'
+      ? 'الشهر: من يوم $day حتى يوم $endDay من الشهر القادم'
       : 'Cycle: Day $day to Day $endDay of following month';
 
   // --- Dashboard Screen ---
-  String get currentBudgetCycle => isArabic ? 'دورة الميزانية الحالية' : 'CURRENT BUDGET CYCLE';
-  String get pastBudgetCycle => isArabic ? 'دورة ميزانية سابقة' : 'PAST BUDGET CYCLE';
-  String get previousCycleTooltip => isArabic ? 'الدورة السابقة' : 'Previous cycle';
-  String get nextCycleTooltip => isArabic ? 'الدورة التالية' : 'Next cycle';
-  String get cycleCompleted => isArabic ? 'مكتملة' : 'Completed';
+  String get currentBudgetCycle => isArabic ? 'الشهر الحالي' : 'CURRENT BUDGET CYCLE';
+  String get pastBudgetCycle => isArabic ? 'شهر سابق' : 'PAST BUDGET CYCLE';
+  String get previousCycleTooltip => isArabic ? 'الشهر السابق' : 'Previous cycle';
+  String get nextCycleTooltip => isArabic ? 'الشهر القادم' : 'Next cycle';
+  String get cycleCompleted => isArabic ? 'مكتمل' : 'Completed';
   String get avgDailySpend => isArabic ? 'المتوسط اليومي' : 'AVG / DAY';
   String cycleDaysCount(int days) => isArabic ? '$days يوم' : '$days days';
   String get totalBudget => isArabic ? 'إجمالي الميزانية' : 'Total Budget';
@@ -114,18 +114,18 @@ class AppLocalizations {
   String get remaining => isArabic ? 'المتبقي' : 'Remaining';
   String get remainingBudget => isArabic ? 'الميزانية المتبقية' : 'REMAINING BUDGET';
   String ofTotal(String total) => isArabic ? 'من $total' : 'of $total';
-  String get safeDailySpend => isArabic ? 'الإنفاق اليومي الآمن' : 'Safe Daily Spend';
+  String get safeDailySpend => isArabic ? 'المصروف اليومي الآمن' : 'Safe Daily Spend';
   String get safeDailySpendSubtitle => isArabic
-      ? 'المعدل الموصى به يومياً للحفاظ على الميزانية'
+      ? 'المعدل اليومي المناسب للالتزام بالميزانية'
       : 'Recommended daily pace to stay on budget';
-  String overDailyPaceBadge(String amt) => isArabic ? '⚠️ تجاوز الوتيرة (+$amt)' : '⚠️ Over pace (+$amt)';
+  String overDailyPaceBadge(String amt) => isArabic ? '⚠️ أعلى من المعدل (+$amt)' : '⚠️ Over pace (+$amt)';
   String safeDailyPaceBadge(String amt) => isArabic ? 'آمن: ~$amt/يوم' : 'Safe: ~$amt/d';
   String get onTrack => isArabic ? 'على المسار الصحيح' : 'On Track';
-  String get pacingFast => isArabic ? 'وتيرة إنفاق سريعة' : 'Pacing Fast';
-  String get overBudget => isArabic ? 'تجاوزت الميزانية' : 'Over Budget';
-  String get todaysSpending => isArabic ? 'إنفاق اليوم' : "TODAY'S SPENDING";
-  String get cycleSpent => isArabic ? 'مصروف الدورة' : 'CYCLE SPENT';
-  String get overDailyPace => isArabic ? 'تجاوز الوتيرة اليومية' : 'Over daily pace';
+  String get pacingFast => isArabic ? 'معدل صرف سريع' : 'Pacing Fast';
+  String get overBudget => isArabic ? 'فوق الميزانية' : 'Over Budget';
+  String get todaysSpending => isArabic ? 'مصروفات اليوم' : "TODAY'S SPENDING";
+  String get cycleSpent => isArabic ? 'مصروف الشهر' : 'CYCLE SPENT';
+  String get overDailyPace => isArabic ? 'أعلى من المعدل اليومي' : 'Over daily pace';
   String safeLeft(String amt) => isArabic ? 'المتبقي الآمن $amt' : '$amt safe left';
   String expensesCount(int count) => isArabic
       ? (count == 0 ? 'لا توجد مصروفات' : (count == 1 ? 'مصروف واحد' : '$count مصروفات'))
@@ -133,19 +133,19 @@ class AppLocalizations {
   String categoriesCount(int count) => isArabic
       ? (count == 1 ? 'فئة واحدة' : '$count فئات')
       : (count == 1 ? '1 category' : '$count categories');
-  String get noSpendingToday => isArabic ? 'لا يوجد إنفاق اليوم حتى الآن' : 'No expenses logged today';
+  String get noSpendingToday => isArabic ? 'لا توجد مصروفات اليوم حتى الآن' : 'No expenses logged today';
   String get categoryBudgets => isArabic ? 'ميزانيات الفئات' : 'CATEGORY BUDGETS';
-  String get recentTransactions => isArabic ? 'أحدث المعاملات' : 'Recent Transactions';
-  String get quickPresets => isArabic ? 'المعاملات السريعة' : 'QUICK PRESETS';
+  String get recentTransactions => isArabic ? 'أحدث العمليات' : 'Recent Transactions';
+  String get quickPresets => isArabic ? 'الاختصارات السريعة' : 'QUICK PRESETS';
   String overspentAlert(int count) => isArabic
       ? (count == 1
-          ? 'فئة واحدة استنفدت أو تجاوزت الميزانية! راجع ميزانياتك.'
-          : '$count فئات استنفدت أو تجاوزت الميزانية! راجع ميزانياتك.')
+          ? 'فئة واحدة وصلت أو عدّت الميزانية! راجع ميزانياتك.'
+          : '$count فئات وصلت أو عدّت الميزانية! راجع ميزانياتك.')
       : '$count ${count == 1 ? "category has" : "categories have"} reached or exceeded the budget! Review your category allocations.';
   String nearLimitAlert(int count) => isArabic
       ? (count == 1
-          ? 'فئة واحدة تقترب من حد الميزانية (≥ 80%).'
-          : '$count فئات تقترب من حد الميزانية (≥ 80%).')
+          ? 'فئة واحدة قريبة من حد الميزانية (≥ 80%).'
+          : '$count فئات قريبة من حد الميزانية (≥ 80%).')
       : '$count ${count == 1 ? "category is" : "categories are"} approaching budget limit (≥ 80%).';
   String addedPresetNotice(String title, String amount) => isArabic
       ? 'تم تسجيل "$title" ($amount)'
@@ -164,41 +164,41 @@ class AppLocalizations {
       : 'No budget set';
 
   // --- Savings & Lifetime Vault ---
-  String get lifetimeSavingsVault => isArabic ? 'خزينة المدخرات الدائمة' : 'Lifetime Savings Vault';
+  String get lifetimeSavingsVault => isArabic ? 'صندوق المدخرات' : 'Lifetime Savings Vault';
   String get vaultAccumulatedBalance => isArabic
-      ? 'إجمالي الفائض المالي المحفوظ عبر الدورات'
+      ? 'إجمالي المتبقي المحفوظ عبر الشهور'
       : 'Accumulated surplus saved across all cycles';
   String lastSweptNotice(String amount, String date) => isArabic
       ? 'تم حفظ +$amount في $date'
       : '+$amount swept on $date';
-  String get cycleCloseoutTitle => isArabic ? 'اختتام الدورة السابقة بنجاح!' : 'Cycle Closeout: Great Job!';
+  String get cycleCloseoutTitle => isArabic ? 'أنهيت الشهر السابق بنجاح!' : 'Cycle Closeout: Great Job!';
   String cycleCloseoutMessage(String range, String surplus) => isArabic
-      ? 'أنهيت دورة ($range) بفائض قدره $surplus! انقر للتحويل إلى الخزينة.'
+      ? 'أنهيت شهر ($range) بفائض $surplus! اضغط لنقله إلى صندوق المدخرات.'
       : 'You completed ($range) with a surplus of $surplus! Tap to sweep into your vault.';
-  String get sweepToVault => isArabic ? 'تحويل للخزينة' : 'Sweep to Vault';
+  String get sweepToVault => isArabic ? 'نقل لصندوق المدخرات' : 'Sweep to Vault';
   String sweptSuccess(String amount) => isArabic
-      ? 'تم تحويل $amount إلى خزينة المدخرات!'
+      ? 'تم نقل $amount إلى صندوق المدخرات!'
       : 'Swept $amount into Savings Vault!';
   String get deposit => isArabic ? 'إيداع' : 'Deposit';
   String get withdraw => isArabic ? 'سحب' : 'Withdraw';
-  String get manageSavingsVault => isArabic ? 'إدارة خزينة المدخرات' : 'Manage Savings Vault';
+  String get manageSavingsVault => isArabic ? 'إدارة صندوق المدخرات' : 'Manage Savings Vault';
   String get depositDescription => isArabic
-      ? 'إضافة مدخرات أو أموال خارجية إلى الخزينة'
+      ? 'إضافة مدخرات أو أموال خارجية إلى الصندوق'
       : 'Add external or cash savings directly to the vault';
   String get withdrawDescription => isArabic
       ? 'سحب أموال للطوارئ أو لمصروفات مخطط لها'
       : 'Withdraw funds for emergency expenses or planned goals';
   String get cannotWithdrawOverdraft => isArabic
-      ? 'لا يمكنك سحب مبلغ أكبر من رصيد الخزينة الحالي'
+      ? 'لا يمكنك سحب مبلغ أكبر من رصيد الصندوق الحالي'
       : 'Cannot withdraw more than available vault balance';
   String get autoBalancedBadge => isArabic ? 'موازنة تلقائية' : 'Auto-balanced';
   String get savingsCategoryName => isArabic ? 'مدخرات' : 'Savings';
 
   // --- Transactions Screen ---
   String get searchNotesHint => isArabic ? 'بحث في الملاحظات...' : 'Search notes...';
-  String get noTransactionsFound => isArabic ? 'لا توجد معاملات مسجلة لهذه الدورة.' : 'No transactions found for this cycle.';
-  String get addTransaction => isArabic ? 'إضافة معاملة' : 'Add Transaction';
-  String get editTransaction => isArabic ? 'تعديل المعاملة' : 'Edit Transaction';
+  String get noTransactionsFound => isArabic ? 'لا توجد عمليات مسجلة لهذا الشهر.' : 'No transactions found for this cycle.';
+  String get addTransaction => isArabic ? 'إضافة عملية' : 'Add Transaction';
+  String get editTransaction => isArabic ? 'تعديل العملية' : 'Edit Transaction';
   String get amountLabel => isArabic ? 'المبلغ' : 'Amount';
   String get amountLabelWithCurrency => currencySymbol.isEmpty
       ? amountLabel
@@ -207,11 +207,11 @@ class AppLocalizations {
   String get mathPreview => isArabic ? 'الناتج:' : 'Evaluates to:';
   String get categoryLabelRequired => isArabic ? 'الفئة (مطلوبة)' : 'Category (Required)';
   String get categoryLabelOptional => isArabic ? 'الفئة (اختيارية)' : 'Category (Optional)';
-  String get transactionDate => isArabic ? 'تاريخ المعاملة' : 'Date';
+  String get transactionDate => isArabic ? 'تاريخ العملية' : 'Date';
   String get noteOptional => isArabic ? 'ملاحظة (اختيارية)' : 'Note (Optional)';
   String get noteHint => isArabic ? 'مثال: مشتريات البقالة الأسبوعية' : 'e.g. Weekly family groceries';
-  String get updateTransactionButton => isArabic ? 'تحديث المعاملة' : 'Update Transaction';
-  String get saveTransactionButton => isArabic ? 'حفظ المعاملة' : 'Save Transaction';
+  String get updateTransactionButton => isArabic ? 'تحديث العملية' : 'Update Transaction';
+  String get saveTransactionButton => isArabic ? 'حفظ العملية' : 'Save Transaction';
   String get newExpenseCategory => isArabic ? 'فئة مصروفات جديدة' : 'New Expense Category';
   String get newIncomeCategory => isArabic ? 'فئة دخل جديدة' : 'New Income Category';
   String get nameRequired => isArabic ? 'الاسم مطلوب' : 'Name is required';
@@ -221,50 +221,50 @@ class AppLocalizations {
       ? (isArabic ? 'لا يمكن أن يتجاوز المبلغ 999,999,999' : 'Amount cannot exceed 999,999,999')
       : (isArabic ? 'لا يمكن أن يتجاوز المبلغ 999,999,999 $currencySymbol' : 'Amount cannot exceed 999,999,999 $currencySymbol');
   String get enterValidAmountOrExpr => isArabic ? 'أدخل مبلغاً أو معادلة صحيحة (مثال: 45 + 30)' : 'Enter a valid amount or expression (e.g. 45 + 30)';
-  String get selectCategoryForExpense => isArabic ? 'يرجى اختيار فئة لهذا المصروف' : 'Please select a category for this expense';
+  String get selectCategoryForExpense => isArabic ? 'اختر فئة لهذا المصروف' : 'Please select a category for this expense';
   String deletedTransactionNotice(String name, String amount) => isArabic
       ? 'تم حذف $name ($amount)'
       : 'Deleted $name ($amount)';
 
   // --- Budgets Screen & Tabs ---
   String get budgetsAndInsights => isArabic ? 'الميزانيات والتقارير' : 'Budgets & Insights';
-  String get tabCycleBudgets => isArabic ? 'ميزانية الدورة' : 'Cycle Budgets';
+  String get tabCycleBudgets => isArabic ? 'ميزانية الشهر' : 'Cycle Budgets';
   String get tabCategories => isArabic ? 'إدارة الفئات' : 'Categories';
   String get tabInsights => isArabic ? 'التحليلات' : 'Insights';
-  String get expenseEnvelopes => isArabic ? 'أظرف المصروفات' : 'Expense Envelopes';
+  String get expenseEnvelopes => isArabic ? 'بنود المصروفات' : 'Expense Envelopes';
   String get incomeSources => isArabic ? 'مصادر الدخل' : 'Income Sources';
   String defaultAllocationText(String amt) => isArabic ? 'الافتراضي: $amt' : 'Default: $amt';
   String expectedIncomeText(String amt) => isArabic ? 'المتوقع: $amt' : 'Expected: $amt';
-  String get editEnvelope => isArabic ? 'تعديل الظرف' : 'Edit Envelope';
+  String get editEnvelope => isArabic ? 'تعديل البند' : 'Edit Envelope';
   String get allSections => isArabic ? 'الكل' : 'All';
-  String get cashFlowTrendSection => isArabic ? 'حركة التدفق النقدي' : 'Cash Flow';
+  String get cashFlowTrendSection => isArabic ? 'الدخل والمصروفات' : 'Cash Flow';
   String get categoryDistributionSection => isArabic ? 'توزيع المصروفات' : 'Categories';
-  String get cycleOverCycleSection => isArabic ? 'مقارنة الدورات' : 'MoM Comparison';
-  String get budgetVsActualSection => isArabic ? 'الميزانية مقابل الفعلي' : 'Budget vs Actual';
-  String get budgetCycleLabel => isArabic ? 'دورة الميزانية:' : 'Budget Cycle:';
+  String get cycleOverCycleSection => isArabic ? 'مقارنة الشهور' : 'MoM Comparison';
+  String get budgetVsActualSection => isArabic ? 'الميزانية مقابل المصروف' : 'Budget vs Actual';
+  String get budgetCycleLabel => isArabic ? 'شهر الميزانية:' : 'Budget Cycle:';
   String get editBudget => isArabic ? 'تعديل الميزانية' : 'Edit Budget';
   String editBudgetForCategory(String name) => isArabic ? 'تعديل الميزانية: $name' : 'Edit Budget: $name';
   String get budgetedAmount => isArabic ? 'المبلغ المخصص للميزانية' : 'Budgeted Amount';
   String get budgetAmountForCycle => currencySymbol.isEmpty
-      ? (isArabic ? 'مبلغ الميزانية لهذه الدورة' : 'Budget Amount for this Cycle')
-      : (isArabic ? 'مبلغ الميزانية لهذه الدورة ($currencySymbol)' : 'Budget Amount for this Cycle ($currencySymbol)');
+      ? (isArabic ? 'مبلغ الميزانية لهذا الشهر' : 'Budget Amount for this Cycle')
+      : (isArabic ? 'مبلغ الميزانية لهذا الشهر ($currencySymbol)' : 'Budget Amount for this Cycle ($currencySymbol)');
   String get updateDefaultAllocationForFuture => isArabic
-      ? 'تحديث التخصيص الافتراضي للدورات المستقبلية أيضاً'
+      ? 'تحديث الميزانية الافتراضية للشهور القادمة أيضاً'
       : 'Also update default allocation for future cycles';
   String get cycleAppliesUpcomingNote => isArabic
-      ? 'هذا المبلغ الجديد سينطبق على هذه الدورة وجميع الدورات المستقبلية.'
+      ? 'هذا المبلغ الجديد سينطبق على هذا الشهر وجميع الشهور القادمة.'
       : 'This new amount will apply to this cycle AND all future cycles.';
   String cycleAppliesCurrentOnlyNote(String label) => isArabic
-      ? 'هذا التغيير يؤثر فقط على هذه الدورة ($label). الدورات المستقبلية ستستخدم التخصيص الافتراضي.'
+      ? 'هذا التغيير يؤثر فقط على هذا الشهر ($label). الشهور القادمة ستستخدم الميزانية الافتراضية.'
       : 'This change affects only this cycle ($label). Future cycles will use your category default.';
-  String get noExpenseCategoriesFound => isArabic ? 'لم يتم العثور على فئات مصروفات' : 'No expense categories found';
+  String get noExpenseCategoriesFound => isArabic ? 'لا توجد فئات مصروفات' : 'No expense categories found';
   String get createCategoriesToTrackDesc => isArabic
-      ? 'أنشئ فئات لتتبع إنفاقك مقابل الميزانيات الشهرية.'
+      ? 'أنشئ فئات لتتبع مصروفاتك مقابل الميزانيات الشهرية.'
       : 'Create categories to track your spending against monthly budgets.';
   String get addAnotherCategory => isArabic ? 'إضافة فئة أخرى' : 'Add Another Category';
-  String percentUsed(String pct) => isArabic ? 'تم استهلاك $pct%' : '$pct% used';
-  String get noBudgetSet => isArabic ? 'لم تحدد ميزانية (الإنفاق يتجاوز الميزانية)' : 'No budget set (Spending exceeds budget)';
-  String get overspent => isArabic ? 'تجاوزت' : 'Overspent';
+  String percentUsed(String pct) => isArabic ? 'تم صرف $pct%' : '$pct% used';
+  String get noBudgetSet => isArabic ? 'لم تحدد ميزانية (المصروفات فوق الميزانية)' : 'No budget set (Spending exceeds budget)';
+  String get overspent => isArabic ? 'فوق الميزانية' : 'Overspent';
   String get nearLimit => isArabic ? 'قريب من الحد' : 'Near limit';
   String get addCategory => isArabic ? 'إضافة فئة' : 'Add Category';
   String get addExpenseCategory => isArabic ? 'إضافة فئة مصروفات' : 'Add Expense Category';
@@ -273,21 +273,21 @@ class AppLocalizations {
   String get expenseCategoryNameLabel => isArabic ? 'اسم فئة المصروفات' : 'Expense Category Name';
   String get incomeCategoryNameLabel => isArabic ? 'اسم فئة الدخل' : 'Income Category Name';
   String get defaultAllocationLabel => currencySymbol.isEmpty
-      ? (isArabic ? 'التخصيص الافتراضي' : 'Default Allocation')
-      : (isArabic ? 'التخصيص الافتراضي ($currencySymbol)' : 'Default Allocation ($currencySymbol)');
+      ? (isArabic ? 'الميزانية الافتراضية' : 'Default Allocation')
+      : (isArabic ? 'الميزانية الافتراضية ($currencySymbol)' : 'Default Allocation ($currencySymbol)');
   String get expectedIncomeLabel => currencySymbol.isEmpty
       ? (isArabic ? 'الدخل المتوقع / الافتراضي' : 'Expected / Default Income')
       : (isArabic ? 'الدخل المتوقع / الافتراضي ($currencySymbol)' : 'Expected / Default Income ($currencySymbol)');
-  String get defaultBudgetDesc => isArabic ? 'الميزانية الشهرية الافتراضية للدورات المستقبلية' : 'Default monthly budget for future cycles';
+  String get defaultBudgetDesc => isArabic ? 'الميزانية الشهرية الافتراضية للشهور القادمة' : 'Default monthly budget for future cycles';
   String get defaultIncomeDesc => isArabic ? 'المبلغ المتوقع افتراضياً (مثل الراتب، اختياري)' : 'Default expected amount (e.g. Salary, optional)';
   String get editingDefaultBudgetNote => isArabic
-      ? 'تعديل التخصيص الافتراضي ينطبق على الدورات القادمة. لتعديل ميزانية هذا الشهر، استخدم تبويب ميزانية الدورة.'
+      ? 'تعديل الميزانية الافتراضية ينطبق على الشهور القادمة. لتعديل ميزانية هذا الشهر، استخدم تبويب ميزانية الشهر.'
       : 'Editing the default allocation applies to upcoming cycles. To modify this month\'s budget, use the Budgets tab.';
   String editCategoryName(String name) => isArabic ? 'تعديل "$name"' : 'Edit "$name"';
   String deleteCategoryName(String name) => isArabic ? 'حذف "$name"؟' : 'Delete "$name"?';
   String get deleteCategoryConfirmTitle => isArabic ? 'حذف هذه الفئة؟' : 'Delete this category?';
   String get deleteCategoryConfirmBody => isArabic
-      ? 'هل أنت متأكد من رغبتك في حذف هذه الفئة؟\n\nالمعاملات السابقة ستبقى مسجلة في سجلك المالي مع الاحتفاظ باسم الفئة.'
+      ? 'هل أنت متأكد من حذف هذه الفئة؟\n\nالعمليات السابقة ستبقى مسجلة في سجلك مع الاحتفاظ باسم الفئة.'
       : 'Are you sure you want to delete this category?\n\nExisting transactions will remain in your history with the category name preserved.';
   String get tabExpenseCategories => isArabic ? 'فئات المصروفات' : 'Expense Categories';
   String get tabIncomeCategories => isArabic ? 'فئات الدخل' : 'Income Categories';
@@ -306,17 +306,19 @@ class AppLocalizations {
   String get incomeCategorySubtitle => isArabic ? 'فئة دخل' : 'Income Category';
 
   // --- Cycle Summary Screen ---
-  String get cycleSummaryTitle => isArabic ? 'ملخص الدورة' : 'Cycle Summary';
-  String get budgetCyclePeriod => isArabic ? 'فترة دورة الميزانية' : 'Budget Cycle Period';
+  String get cycleSummaryTitle => isArabic ? 'ملخص الشهر' : 'Cycle Summary';
+  String get budgetCyclePeriod => isArabic ? 'فترة الميزانية' : 'Budget Cycle Period';
   String get totalIncomeLabel => isArabic ? 'إجمالي الدخل' : 'Total Income';
   String get totalExpensesLabel => isArabic ? 'إجمالي المصروفات' : 'Total Expenses';
   String get totalBudgetedLabel => isArabic ? 'إجمالي الميزانية' : 'Total Budgeted';
-  String get overspentCategoriesLabel => isArabic ? 'الفئات المتجاوزة' : 'Overspent Categories';
+  String get plannedSavingsLabel => isArabic ? 'المدخرات المخططة' : 'Planned Savings';
+  String get overspentCategoriesLabel => isArabic ? 'فئات فوق الميزانية' : 'Overspent Categories';
+  String get overspentShortLabel => isArabic ? 'فوق الميزانية' : 'Overspent';
   String get budgetBalanceAnalysis => isArabic ? 'تحليل رصيد الميزانية' : 'Budget Balance Analysis';
-  String get positiveUnusedTotal => isArabic ? 'إجمالي الفائض غير المستغل' : 'Positive Unused Total';
-  String get positiveUnusedDesc => isArabic ? 'مجموع الميزانيات المتبقية غير المتجاوزة' : 'Sum of non-overspent remaining budgets';
-  String get netRemainingTotalLabel => isArabic ? 'صافي المتبقي الإجمالي' : 'Net Remaining Total';
-  String get netRemainingDesc => isArabic ? 'بعد خصم مبالغ التجاوز في الفئات' : 'After deducting category overspending';
+  String get positiveUnusedTotal => isArabic ? 'المتبقي في الفئات' : 'Positive Unused Total';
+  String get positiveUnusedDesc => isArabic ? 'مجموع المتبقي في الفئات ضمن الميزانية' : 'Sum of non-overspent remaining budgets';
+  String get netRemainingTotalLabel => isArabic ? 'صافي المتبقي' : 'Net Remaining Total';
+  String get netRemainingDesc => isArabic ? 'بعد خصم الزيادة في الفئات فوق الميزانية' : 'After deducting category overspending';
   String get perCategoryBreakdown => isArabic ? 'تفصيل الفئات' : 'Per-Category Breakdown';
   String get colCategory => isArabic ? 'الفئة' : 'Category';
   String get colBudget => isArabic ? 'الميزانية' : 'Budget';
@@ -324,28 +326,28 @@ class AppLocalizations {
   String get colRemaining => isArabic ? 'المتبقي' : 'Remaining';
 
   // --- Presets Management Screen ---
-  String get quickTransactionPresets => isArabic ? 'قوالب المعاملات السريعة' : 'Quick Transaction Presets';
-  String get noPresetsCreatedYet => isArabic ? 'لم يتم إنشاء قوالب سريعة بعد' : 'No Presets Created Yet';
+  String get quickTransactionPresets => isArabic ? 'الاختصارات السريعة' : 'Quick Transaction Presets';
+  String get noPresetsCreatedYet => isArabic ? 'لا توجد اختصارات سريعة بعد' : 'No Presets Created Yet';
   String get presetsDescription => isArabic
-      ? 'أنشئ اختصارات سريعة بنقرة واحدة للمصروفات المتكررة كالمواصلات والقهوة أو للدخل كالراتب.'
+      ? 'أنشئ اختصارات سريعة بضغطة واحدة للمصروفات المتكررة كالمواصلات والقهوة أو للدخل كالراتب.'
       : 'Create custom 1-tap shortcuts for repetitive expenses or recurring income like Coffee, Metro, or Salary.';
-  String get createFirstPreset => isArabic ? 'إنشاء أول قالب سريع' : 'Create First Preset';
-  String get addPresetTooltip => isArabic ? 'إضافة قالب سريع' : 'Add Preset';
-  String get newQuickPreset => isArabic ? 'قالب سريع جديد' : 'New Quick Preset';
-  String get editQuickPreset => isArabic ? 'تعديل القالب السريع' : 'Edit Preset';
-  String get presetTitleLabel => isArabic ? 'عنوان القالب' : 'Preset Title';
+  String get createFirstPreset => isArabic ? 'إضافة أول اختصار سريع' : 'Create First Preset';
+  String get addPresetTooltip => isArabic ? 'إضافة اختصار سريع' : 'Add Preset';
+  String get newQuickPreset => isArabic ? 'اختصار سريع جديد' : 'New Quick Preset';
+  String get editQuickPreset => isArabic ? 'تعديل الاختصار السريع' : 'Edit Preset';
+  String get presetTitleLabel => isArabic ? 'اسم الاختصار' : 'Preset Title';
   String get presetTitleHint => isArabic ? 'مثال: قهوة الصباح، تذكرة المترو' : 'e.g. Morning Espresso, Metro Ticket';
   String get noCategory => isArabic ? 'بدون فئة' : 'No Category';
   String get defaultNoteOptional => isArabic ? 'ملاحظة افتراضية (اختيارية)' : 'Default Note (Optional)';
   String get titleRequired => isArabic ? 'العنوان مطلوب' : 'Title is required';
   String get enterAmountGreaterThanZero => isArabic ? 'أدخل مبلغاً صالحاً أكبر من صفر' : 'Enter a valid amount greater than 0';
-  String deletedPresetNotice(String title) => isArabic ? 'تم حذف القالب "$title"' : 'Deleted preset "$title"';
+  String deletedPresetNotice(String title) => isArabic ? 'تم حذف الاختصار "$title"' : 'Deleted preset "$title"';
 
   // --- Savings Goals ---
   String get savingsGoalsTitle => isArabic ? 'أهداف الادخار' : 'Savings goals';
   String get newGoal => isArabic ? 'هدف جديد' : 'New goal';
   String get editGoal => isArabic ? 'تعديل الهدف' : 'Edit goal';
-  String get vaultTotal => isArabic ? 'إجمالي الخزينة' : 'Vault total';
+  String get vaultTotal => isArabic ? 'إجمالي الصندوق' : 'Vault total';
   String get unassignedSavings => isArabic ? 'غير مخصص' : 'Unassigned';
   String get unassignedHint => isArabic
       ? 'مدخرات لم تُخصص لهدف بعد.'
@@ -354,12 +356,12 @@ class AppLocalizations {
   String get takeOutMoney => isArabic ? 'سحب' : 'Take out';
   String get moveMoney => isArabic ? 'نقل' : 'Move';
   String get goalsSectionHint => isArabic
-      ? 'اسحب لترتيب الأهداف: يُملأ الأول أولاً عند إغلاق الدورة.'
+      ? 'اسحب لترتيب الأهداف: يُملأ الأول أولاً عند إقفال الشهر.'
       : 'Drag to reorder. At cycle close, the top goal is filled first.';
   String get achievedGoals => isArabic ? 'أهداف تحققت' : 'Achieved';
-  String get noGoalsYet => isArabic ? 'امنح مدخراتك هدفاً' : 'Give your savings a purpose';
+  String get noGoalsYet => isArabic ? 'حدّد هدف لمدخراتك' : 'Give your savings a purpose';
   String get noGoalsDescription => isArabic
-      ? 'أنشئ أهدافاً مثل العيد أو سيارة أو صندوق طوارئ. عند إغلاق كل دورة، يذهب الفائض إلى خططها الشهرية أولاً.'
+      ? 'أنشئ أهدافاً مثل العيد أو سيارة أو صندوق طوارئ. عند إقفال كل شهر، يذهب المتبقي إلى خططها الشهرية أولاً.'
       : 'Create goals like Eid, a car or an emergency fund. When each cycle closes, the surplus fills their monthly plans first.';
   String get createFirstGoal => isArabic ? 'أنشئ أول هدف' : 'Create your first goal';
   String goalProgress(String saved, String target) => isArabic ? '$saved من $target' : '$saved of $target';
@@ -367,20 +369,20 @@ class AppLocalizations {
   String get goalBehind => isArabic ? 'متأخر' : 'Behind';
   String get goalAchieved => isArabic ? 'تحقق' : 'Achieved';
   String goalNeedsPerCycle(String amount, String date) => isArabic
-      ? 'يحتاج $amount كل دورة للوصول بحلول $date'
+      ? 'يحتاج $amount كل شهر للوصول بحلول $date'
       : 'Needs $amount a cycle to reach it by $date';
   String goalProjection(String date) => isArabic ? 'بهذا المعدل: $date' : 'At this pace: $date';
   String get goalNoPaceYet => isArabic ? 'لم يُدخر شيء مؤخراً' : 'Nothing saved recently';
-  String goalPlanLine(String amount) => isArabic ? 'الخطة: $amount كل دورة' : 'Plan: $amount a cycle';
+  String goalPlanLine(String amount) => isArabic ? 'الخطة: $amount كل شهر' : 'Plan: $amount a cycle';
   String get goalNameLabel => isArabic ? 'اسم الهدف' : 'Goal name';
   String get goalNameHint => isArabic ? 'مثل: العيد، سيارة، صندوق طوارئ' : 'e.g. Eid, Car, Emergency fund';
   String get goalTargetLabel => isArabic ? 'المبلغ المستهدف' : 'Target amount';
   String get goalTargetDateLabel => isArabic ? 'التاريخ المستهدف (اختياري)' : 'Target date (optional)';
   String get noTargetDate => isArabic ? 'بدون تاريخ' : 'No date';
   String get clearDate => isArabic ? 'إزالة التاريخ' : 'Clear date';
-  String get goalMonthlyPlanLabel => isArabic ? 'الخطة لكل دورة (اختياري)' : 'Plan per cycle (optional)';
+  String get goalMonthlyPlanLabel => isArabic ? 'الخطة الشهرية (اختياري)' : 'Plan per cycle (optional)';
   String get goalMonthlyPlanHelper => isArabic
-      ? 'المبلغ الذي يأخذه هذا الهدف من فائض كل دورة.'
+      ? 'المبلغ الذي يأخذه هذا الهدف من متبقي كل شهر.'
       : 'What this goal takes from each cycle\'s surplus.';
   String goalSuggestPlan(String amount) => isArabic ? 'استخدم $amount' : 'Use $amount';
   String get goalStartingAmountLabel => isArabic ? 'ابدأ بمبلغ من غير المخصص' : 'Start with money from Unassigned';
@@ -393,13 +395,13 @@ class AppLocalizations {
   String moveFrom(String name) => isArabic ? 'نقل من "$name"' : 'Move from "$name"';
   String get moveToLabel => isArabic ? 'إلى' : 'To';
   String get takeOutHint => isArabic
-      ? 'سحب المدخرات لا يُحتسب مصروفاً في ميزانية الدورة.'
+      ? 'سحب المدخرات لا يُحتسب مصروفاً في ميزانية الشهر.'
       : 'Taking savings out does not count as spending in your cycle budget.';
   String savedToNotice(String amount, String name) => isArabic ? 'تمت إضافة $amount إلى "$name"' : 'Added $amount to "$name"';
   String tookOutNotice(String amount, String name) => isArabic ? 'تم سحب $amount من "$name"' : 'Took $amount out of "$name"';
   String movedNotice(String amount, String name) => isArabic ? 'تم نقل $amount إلى "$name"' : 'Moved $amount to "$name"';
   String get undoNotPossible => isArabic
-      ? 'لا يمكن التراجع: تم نقل هذا المال أو إنفاقه.'
+      ? 'لا يمكن التراجع: تم نقل هذا المبلغ أو صرفه.'
       : "Can't undo: that money has already been moved or spent.";
   String deleteGoalTitle(String name) => isArabic ? 'حذف "$name"؟' : 'Delete "$name"?';
   String deleteGoalBody(String amount) => isArabic
@@ -418,7 +420,7 @@ class AppLocalizations {
       case 'opening':
         return isArabic ? 'الرصيد الافتتاحي' : 'Opening balance';
       case 'sweep':
-        return isArabic ? 'فائض الدورة' : 'Cycle surplus';
+        return isArabic ? 'فائض الشهر' : 'Cycle surplus';
       case 'deposit':
         return isArabic ? 'إضافة' : 'Added';
       case 'withdraw':
@@ -427,13 +429,13 @@ class AppLocalizations {
         return isIn ? (isArabic ? 'نقل إليه' : 'Moved in') : (isArabic ? 'نقل منه' : 'Moved out');
     }
   }
-  String get sweepSplitTitle => isArabic ? 'توزيع الفائض' : 'Split the surplus';
+  String get sweepSplitTitle => isArabic ? 'توزيع المتبقي' : 'Split the surplus';
   String get editSplit => isArabic ? 'تعديل التوزيع' : 'Edit split';
   String get applySplit => isArabic ? 'تطبيق' : 'Apply';
   String splitExceedsSurplus(String amount) => isArabic
-      ? 'المجموع أكبر من الفائض ($amount)'
+      ? 'المجموع أكبر من المتبقي ($amount)'
       : 'That adds up to more than the surplus ($amount)';
-  String get vaultCardSubtitleEmpty => isArabic ? 'انقر لإضافة أهداف ادخار' : 'Tap to add savings goals';
+  String get vaultCardSubtitleEmpty => isArabic ? 'اضغط لإضافة أهداف ادخار' : 'Tap to add savings goals';
   String vaultCardGoalLine(String name, int percent) => isArabic ? '$name · $percent٪' : '$name · $percent%';
 
   // --- Bills & Subscriptions ---
@@ -443,13 +445,13 @@ class AppLocalizations {
   String get editBill => isArabic ? 'تعديل الفاتورة' : 'Edit bill';
   String get noBillsYet => isArabic ? 'لا توجد فواتير بعد' : 'No bills yet';
   String get billsEmptyDescription => isArabic
-      ? 'أضف الإيجار والاشتراكات وفواتير الهاتف والإنترنت أو راتبك. سيذكّرك باي دايل قبل موعد كل منها ويحجز مبلغها من المبلغ الآمن للإنفاق اليومي.'
+      ? 'أضف الإيجار والاشتراكات وفواتير الهاتف والإنترنت أو راتبك. سيذكّرك باي دايل قبل موعد كل منها ويحجز مبلغها من المصروف اليومي الآمن.'
       : 'Add rent, subscriptions, phone and internet, or your salary. Paydial reminds you before each one is due and sets the money aside in your daily safe-to-spend.';
   String get addFirstBill => isArabic ? 'أضف أول فاتورة' : 'Add your first bill';
   String get monthlyBills => isArabic ? 'الفواتير شهرياً' : 'Bills per month';
-  String get dueThisCycle => isArabic ? 'متبقٍ في هذه الدورة' : 'Still due this cycle';
+  String get dueThisCycle => isArabic ? 'متبقٍ هذا الشهر' : 'Still due this cycle';
   String billsSetAsideNote(String amount) => isArabic
-      ? 'المبلغ الآمن للإنفاق اليومي يحجز بالفعل $amount للفواتير المستحقة قبل نهاية الدورة.'
+      ? 'المصروف اليومي الآمن يحجز بالفعل $amount للفواتير المستحقة قبل نهاية الشهر.'
       : 'Daily safe-to-spend already sets aside $amount for bills due before the cycle ends.';
   String get needsAttention => isArabic ? 'تحتاج إلى إجراء' : 'Needs attention';
   String get allBills => isArabic ? 'كل الفواتير' : 'All bills';
@@ -468,7 +470,7 @@ class AppLocalizations {
   String billDeletedNotice(String title) => isArabic ? 'تم حذف "$title"' : 'Deleted "$title"';
   String deleteBillTitle(String title) => isArabic ? 'حذف "$title"؟' : 'Delete "$title"?';
   String get deleteBillBody => isArabic
-      ? 'ستبقى المدفوعات المسجلة بالفعل في معاملاتك.'
+      ? 'ستبقى المدفوعات المسجلة بالفعل في عملياتك.'
       : 'Payments already logged stay in your transactions.';
   String get billCategoryMissing => isArabic
       ? 'تم حذف فئة هذه الفاتورة. اختر فئة جديدة لتتمكن من دفعها.'
@@ -487,10 +489,10 @@ class AppLocalizations {
   String get frequencyWeekly => isArabic ? 'أسبوعياً' : 'Weekly';
   String get frequencyMonthly => isArabic ? 'شهرياً' : 'Monthly';
   String get frequencyYearly => isArabic ? 'سنوياً' : 'Yearly';
-  String get frequencyEveryCycle => isArabic ? 'كل دورة (يوم القبض)' : 'Every cycle (payday)';
+  String get frequencyEveryCycle => isArabic ? 'كل شهر (يوم الراتب)' : 'Every cycle (payday)';
   String get nextDueDateLabel => isArabic ? 'تاريخ الاستحقاق القادم' : 'Next due date';
   String everyCycleHint(int day) => isArabic
-      ? 'في يوم بداية دورتك (اليوم $day من كل شهر)'
+      ? 'في يوم بداية شهر ميزانيتك (اليوم $day من كل شهر)'
       : 'On your cycle start day (day $day of each month)';
   String get reminderLabel => isArabic ? 'التذكير' : 'Reminder';
   String reminderOption(int? daysBefore) {
@@ -532,47 +534,47 @@ class AppLocalizations {
 
   // --- Reports & Analytics ---
   String get reportsAndAnalysis => isArabic ? 'التقارير والتحليلات' : 'Reports & Analysis';
-  String get reportCycleLabel => isArabic ? 'دورة التقرير:' : 'Report Cycle:';
+  String get reportCycleLabel => isArabic ? 'شهر التقرير:' : 'Report Cycle:';
   String get tabCategoryReport => isArabic ? 'الفئات' : 'Category';
-  String get tabBudgetVsActualReport => isArabic ? 'الميزانية والفعلي' : 'Budget vs Actual';
-  String get tabCycleVsPrevReport => isArabic ? 'مقارنة بالسابقة' : 'Cycle vs Prev';
-  String get tabCashFlowTrend => isArabic ? 'التدفق المالي (شهرياً)' : 'Cash Flow (MoM)';
-  String get noExpensesRecordedInCycle => isArabic ? 'لا توجد مصروفات مسجلة في هذه الدورة.' : 'No expenses recorded in this cycle.';
-  String get totalCycleExpenses => isArabic ? 'إجمالي مصروفات الدورة' : 'Total Cycle Expenses';
+  String get tabBudgetVsActualReport => isArabic ? 'الميزانية والمصروف' : 'Budget vs Actual';
+  String get tabCycleVsPrevReport => isArabic ? 'مقارنة بالشهر السابق' : 'Cycle vs Prev';
+  String get tabCashFlowTrend => isArabic ? 'الدخل والمصروفات' : 'Cash Flow (MoM)';
+  String get noExpensesRecordedInCycle => isArabic ? 'لا توجد مصروفات مسجلة في هذا الشهر.' : 'No expenses recorded in this cycle.';
+  String get totalCycleExpenses => isArabic ? 'إجمالي مصروفات الشهر' : 'Total Cycle Expenses';
   String get expenseBreakdown => isArabic ? 'تفصيل المصروفات' : 'Expense Breakdown';
-  String get tapSliceToInspect => isArabic ? 'انقر على قسم للتفاصيل' : 'Tap slice to inspect';
+  String get tapSliceToInspect => isArabic ? 'اضغط على قسم للتفاصيل' : 'Tap slice to inspect';
   String get clearFilter => isArabic ? 'عرض الكل' : 'Clear';
-  String get allCycleExpensesTitle => isArabic ? 'مصروفات الدورة' : 'Cycle Expenses';
+  String get allCycleExpensesTitle => isArabic ? 'مصروفات الشهر' : 'Cycle Expenses';
   String categoryTransactionsTitle(String categoryName) =>
-      isArabic ? 'معاملات $categoryName' : '$categoryName Transactions';
+      isArabic ? 'عمليات $categoryName' : '$categoryName Transactions';
   String filteredByCategory(String categoryName) =>
       isArabic ? 'تصفية: $categoryName' : 'Filtered: $categoryName';
   String pctOfTotalExpenses(String pct) => isArabic ? '$pct% من إجمالي المصروفات' : '$pct% of total expenses';
-  String get totalActualSpent => isArabic ? 'إجمالي المنصرف الفعلي' : 'Total Actual Spent';
-  String overAmount(String amt) => isArabic ? '$amt تجاوز' : '$amt Over';
-  String get limitReachedBadge => isArabic ? 'تم الاستنفاد 100%' : '100% Used';
+  String get totalActualSpent => isArabic ? 'إجمالي المصروف الفعلي' : 'Total Actual Spent';
+  String overAmount(String amt) => isArabic ? 'زيادة $amt' : '$amt Over';
+  String get limitReachedBadge => isArabic ? 'وصلت للحد 100%' : '100% Used';
   String underAmount(String amt) => isArabic ? '$amt متبقٍ' : '$amt Under';
   String budgetPrefix(String amt) => isArabic ? 'الميزانية: $amt' : 'Budget: $amt';
-  String actualPrefix(String amt) => isArabic ? 'الفعلي: $amt' : 'Actual: $amt';
-  String get totalSpendingVariance => isArabic ? 'فارق إجمالي الإنفاق' : 'TOTAL SPENDING VARIANCE';
+  String actualPrefix(String amt) => isArabic ? 'المصروف: $amt' : 'Actual: $amt';
+  String get totalSpendingVariance => isArabic ? 'الفرق في المصروفات' : 'TOTAL SPENDING VARIANCE';
   String get identical => isArabic ? 'متطابق' : 'Identical';
-  String get spendIncreased => isArabic ? 'زاد الإنفاق' : 'Spend increased';
-  String get spendDecreased => isArabic ? 'انخفض الإنفاق' : 'Spend decreased';
-  String differenceVsLastCycle(String diff) => isArabic ? '$diff مقارنة بالدورة السابقة' : '$diff vs last cycle';
+  String get spendIncreased => isArabic ? 'زادت المصروفات' : 'Spend increased';
+  String get spendDecreased => isArabic ? 'قلّت المصروفات' : 'Spend decreased';
+  String differenceVsLastCycle(String diff) => isArabic ? '$diff مقارنة بالشهر السابق' : '$diff vs last cycle';
   String comparingCyclesText(String c1, String c2) => isArabic ? 'المقارنة: $c1 مقابل $c2' : 'Comparing: $c1 vs $c2';
-  String get spendingIncreasedDesc => isArabic ? 'لقد أنفقت أكثر في هذه الدورة مقارنة بالدورة السابقة.' : 'You have spent more in this cycle compared to the previous cycle.';
-  String get spendingDecreasedDesc => isArabic ? 'رائع جداً! لقد خفضت مصروفاتك ووفرت المزيد في هذه الدورة.' : 'Excellent! You reduced expenses and saved more this cycle.';
-  String get spendingMatchesDesc => isArabic ? 'الإنفاق مطابق تماماً للدورة السابقة.' : 'Spending matches previous cycle exactly.';
-  String get cycleComparisonTitle => isArabic ? 'مقارنة بالدورة السابقة' : 'Cycle-over-Cycle Comparison';
+  String get spendingIncreasedDesc => isArabic ? 'صرفت أكثر هذا الشهر مقارنة بالشهر السابق.' : 'You have spent more in this cycle compared to the previous cycle.';
+  String get spendingDecreasedDesc => isArabic ? 'ممتاز! قلّلت مصروفاتك ووفّرت أكثر هذا الشهر.' : 'Excellent! You reduced expenses and saved more this cycle.';
+  String get spendingMatchesDesc => isArabic ? 'المصروفات مطابقة تماماً للشهر السابق.' : 'Spending matches previous cycle exactly.';
+  String get cycleComparisonTitle => isArabic ? 'مقارنة بالشهر السابق' : 'Cycle-over-Cycle Comparison';
   String spendingPaceComparison(String pct, bool isSlower) => isArabic
       ? (isSlower
-          ? 'أنت تنفق بمعدل أبطأ بنسبة $pct مقارنة بنفس اليوم من الدورة السابقة ↘'
-          : 'أنت تنفق بمعدل أسرع بنسبة $pct مقارنة بنفس اليوم من الدورة السابقة ↗')
+          ? 'معدل مصروفاتك أبطأ بنسبة $pct مقارنة بنفس اليوم من الشهر السابق ↘'
+          : 'معدل مصروفاتك أسرع بنسبة $pct مقارنة بنفس اليوم من الشهر السابق ↗')
       : (isSlower
           ? 'Spending $pct slower than the previous cycle at this day ↘'
           : 'Spending $pct faster than the previous cycle at this day ↗');
   String get freshInstallNotice => isArabic
-      ? 'أكمل دورتك الحالية لتفعيل المقارنات الدقيقة وتحليلات الأداء المالي.'
+      ? 'أكمل شهرك الحالي لتفعيل المقارنات الدقيقة وتحليلات الأداء المالي.'
       : 'Complete your first cycle to unlock comparative velocity and historical trends.';
 
   // --- Settings Screen ---
@@ -597,7 +599,7 @@ class AppLocalizations {
   String get disablePin => isArabic ? 'تعطيل رمز PIN' : 'Disable PIN';
   String get pinEnabledSuccess => isArabic ? 'تم تفعيل قفل PIN بنجاح!' : 'PIN Lock enabled successfully!';
   String get pinDisabledSuccess => isArabic ? 'تم تعطيل قفل PIN.' : 'PIN Lock disabled.';
-  String get settingsBudgetMoneyTitle => isArabic ? 'الدورة والعملة' : 'Cycle & Currency';
+  String get settingsBudgetMoneyTitle => isArabic ? 'الشهر والعملة' : 'Cycle & Currency';
   String get settingsLanguageAppearanceTitle => isArabic ? 'اللغة والمظهر' : 'Language & Appearance';
   String get settingsPrivacySecurityTitle => isArabic ? 'الخصوصية والأمان' : 'Privacy & Security';
   String get settingsRemindersTitle => isArabic ? 'التذكيرات' : 'Reminders';
@@ -639,14 +641,14 @@ class AppLocalizations {
   String get statusOn => isArabic ? 'مفعّل' : 'On';
   String get statusOff => isArabic ? 'متوقف' : 'Off';
   String settingsCycleSummary(int day) =>
-      isArabic ? 'تبدأ الدورة يوم $day' : 'Cycle starts on day $day';
+      isArabic ? 'يبدأ الشهر يوم $day' : 'Cycle starts on day $day';
   String get pinOnSummary => isArabic ? 'قفل PIN مفعّل' : 'PIN lock on';
   String get pinOffSummary => isArabic ? 'بدون قفل PIN' : 'No PIN lock';
   String get biometricOnSummary => isArabic ? 'البصمة / الوجه' : 'Fingerprint / face';
   String reminderSummary(String time) =>
       isArabic ? 'يومياً الساعة $time' : 'Daily at $time';
-  String get sectionBudgetCycle => isArabic ? 'دورة الميزانية' : 'BUDGET CYCLE';
-  String get cycleStartDay => isArabic ? 'يوم بدء الدورة' : 'Cycle Start Day';
+  String get sectionBudgetCycle => isArabic ? 'شهر الميزانية' : 'BUDGET CYCLE';
+  String get cycleStartDay => isArabic ? 'يوم بداية الشهر' : 'Cycle Start Day';
   String get sectionNotifications => isArabic ? 'الإشعارات والتذكيرات' : 'NOTIFICATIONS & REMINDERS';
   String get dailyEveningReminder => isArabic ? 'التذكير المسائي اليومي' : 'Daily Evening Reminder';
   String scheduledForTime(String time) => isArabic ? 'مجدول يومياً في $time' : 'Scheduled for $time daily';
@@ -654,8 +656,8 @@ class AppLocalizations {
   String get reminderTime => isArabic ? 'وقت التذكير' : 'Reminder Time';
   String get notificationPermissionDenied => isArabic ? 'لم يتم منح إذن الإشعارات.' : 'Notification permission was not granted.';
   String get sectionDataManagement => isArabic ? 'إدارة البيانات' : 'DATA MANAGEMENT';
-  String get exportTransactionsCsv => isArabic ? 'تصدير كل المعاملات (CSV)' : 'Export All Transactions (CSV)';
-  String get exportCycleSummaryCsv => isArabic ? 'تصدير ملخص الدورة (CSV)' : 'Export Budget Cycle Summary (CSV)';
+  String get exportTransactionsCsv => isArabic ? 'تصدير كل العمليات (CSV)' : 'Export All Transactions (CSV)';
+  String get exportCycleSummaryCsv => isArabic ? 'تصدير ملخص الشهر (CSV)' : 'Export Budget Cycle Summary (CSV)';
   String get backupAndRestore => isArabic ? 'النسخ الاحتياطي والاستعادة' : 'Backup & Restore';
   String get createBackup => isArabic ? 'إنشاء نسخة احتياطية' : 'Create Backup';
   String get restoreBackup => isArabic ? 'استعادة من نسخة احتياطية' : 'Restore from Backup';
@@ -698,10 +700,10 @@ class AppLocalizations {
       ? 'حفظ بياناتك الحالية أولاً حتى يمكنك التراجع عن الاستعادة'
       : 'Save your current data first so you can undo the restore';
   String restoreCompleted(int txCount, int catCount) => isArabic
-      ? 'تمت الاستعادة بنجاح! تم استرجاع $txCount معاملة و $catCount فئة.'
+      ? 'تمت الاستعادة بنجاح! تم استرجاع $txCount عملية و $catCount فئة.'
       : 'Restore completed! Restored $txCount transactions and $catCount categories.';
   String previousCycleShorter(int days) => isArabic
-      ? 'كانت الدورة السابقة $days ${days <= 10 ? 'أيام' : 'يوماً'} فقط، لذا الأرقام غير قابلة للمقارنة مباشرة.'
+      ? 'كان الشهر السابق $days ${days <= 10 ? 'أيام' : 'يوماً'} فقط، لذا الأرقام غير قابلة للمقارنة مباشرة.'
       : 'The previous cycle was only $days days, so the totals aren\'t directly comparable.';
   String get undoRestoreTitle => isArabic ? 'التراجع عن آخر استعادة' : 'Undo last restore';
   String undoRestoreSubtitle(String date) => isArabic
@@ -780,7 +782,7 @@ class AppLocalizations {
 
   // --- Reports & Comparison additions ---
   String get noTransactionsPreviousCycle => isArabic
-      ? 'الدورة السابقة ليس بها معاملات مسجلة حتى الآن. ستظهر المقارنات مع استمرارك في التسجيل عبر الدورات.'
+      ? 'الشهر السابق ليس به عمليات مسجلة حتى الآن. ستظهر المقارنات مع استمرارك في التسجيل عبر الشهور.'
       : 'Previous cycle has no recorded transactions yet. Comparative trends will enrich as you log across cycles.';
   String get expensesLabel => isArabic ? 'المصروفات' : 'Expenses';
   String get incomeLabel => isArabic ? 'الدخل' : 'Income';
@@ -789,58 +791,58 @@ class AppLocalizations {
   String currentPrefix(String val) => isArabic ? 'الحالي: $val' : 'Current: $val';
   String previousPrefix(String val) => isArabic ? 'السابق: $val' : 'Previous: $val';
   String get categoryVarianceTitle => isArabic ? 'الفروقات حسب الفئات' : 'Category-by-Category Variance';
-  String get noCategorySpendingEither => isArabic ? 'لم يتم تسجيل أي إنفاق للفئات في أي من الدورتين.' : 'No category spending recorded in either cycle.';
-  String get noCyclesRecordedYet => isArabic ? 'لا توجد دورات ميزانية مسجلة حتى الآن.' : 'No budget cycles recorded yet.';
+  String get noCategorySpendingEither => isArabic ? 'لم يتم تسجيل أي مصروفات للفئات في أي من الشهرين.' : 'No category spending recorded in either cycle.';
+  String get noCyclesRecordedYet => isArabic ? 'لا توجد شهور ميزانية مسجلة حتى الآن.' : 'No budget cycles recorded yet.';
   String get newBadge => isArabic ? 'جديد' : 'New';
   String get sameBadge => isArabic ? 'مطابق' : 'Same';
   String get zeroDiffNotice => currencySymbol.isEmpty
-      ? (isArabic ? 'لا يوجد فارق في الإنفاق (0.00)' : '0.00 difference')
-      : (isArabic ? 'لا يوجد فارق في الإنفاق (0.00 $currencySymbol)' : '0.00 $currencySymbol difference');
+      ? (isArabic ? 'لا يوجد فرق في المصروفات (0.00)' : '0.00 difference')
+      : (isArabic ? 'لا يوجد فرق في المصروفات (0.00 $currencySymbol)' : '0.00 $currencySymbol difference');
   String varianceVsLastCycle(String diff, bool increase) => isArabic
-      ? (increase ? '+$diff مقارنة بالدورة السابقة' : '-$diff مقارنة بالدورة السابقة')
+      ? (increase ? '+$diff مقارنة بالشهر السابق' : '-$diff مقارنة بالشهر السابق')
       : (increase ? '+$diff vs last cycle' : '-$diff vs last cycle');
 
   // --- Cash Flow Bar Chart additions ---
-  String get noDataAvailable => isArabic ? 'لا توجد بيانات متاحة للدورات.' : 'No budget cycle data available.';
-  String get netCashFlow => isArabic ? 'صافي التدفق النقدي' : 'Net Cash Flow';
+  String get noDataAvailable => isArabic ? 'لا توجد بيانات متاحة للشهور.' : 'No budget cycle data available.';
+  String get netCashFlow => isArabic ? 'صافي الشهر' : 'Net Cash Flow';
   String savingsPercent(String pct, bool isPositive) => isArabic
       ? '$pct% مدخرات'
       : '${isPositive ? "+" : ""}$pct% savings';
 
   // --- Cycle Settings Dialog & Hints additions ---
-  String get cycleStartDayDialogTitle => isArabic ? 'يوم بدء الدورة' : 'Cycle Start Day';
+  String get cycleStartDayDialogTitle => isArabic ? 'يوم بداية الشهر' : 'Cycle Start Day';
   String get cycleStartDayDialogDesc => isArabic
-      ? 'اختر اليوم من الشهر الذي يتم فيه إيداع راتبك أو تبدأ فيه دورتك المالية.'
+      ? 'اختر اليوم من الشهر الذي ينزل فيه راتبك أو يبدأ فيه شهر ميزانيتك.'
       : 'Select the day of the month when your salary is credited or your budget cycle begins.';
   String get firstCalendarMonth => isArabic ? 'الأول (شهر تقويمي)' : '1st (Calendar Month)';
   String get twentyFifthPayday => isArabic ? '25 (موعد الراتب الافتراضي)' : '25th (Payday Default)';
-  String get customStartDayHeader => isArabic ? 'يوم بدء مخصص (1 - 31)' : 'CUSTOM START DAY (1 - 31)';
-  String get cyclePreviewHeader => isArabic ? 'معاينة الدورة:' : 'Cycle Preview:';
+  String get customStartDayHeader => isArabic ? 'يوم بداية مخصص (1 - 31)' : 'CUSTOM START DAY (1 - 31)';
+  String get cyclePreviewHeader => isArabic ? 'معاينة الشهر:' : 'Cycle Preview:';
   String get dayOnePreviewDesc => isArabic
-      ? 'تمتد من اليوم الأول حتى آخر يوم في كل شهر.'
+      ? 'يمتد من اليوم الأول حتى آخر يوم في كل شهر.'
       : 'Runs from 1st to the last day of each month.';
   String dayLatePreviewDesc(int day) => isArabic
-      ? 'تمتد من يوم $day حتى اليوم السابق للدورة التالية. الشهور ذات الأيام الأقل تنتقل لآخر يوم تلقائياً.'
+      ? 'يمتد من يوم $day حتى اليوم السابق للشهر القادم. الشهور الأقصر تنتقل لآخر يوم تلقائياً.'
       : 'Runs from Day $day (or month-end) to the day before next cycle. Months with fewer days automatically snap to their last day.';
   String dayNormalPreviewDesc(int day, int endDay) => isArabic
-      ? 'تمتد من يوم $day حتى يوم $endDay من الشهر التالي.'
+      ? 'يمتد من يوم $day حتى يوم $endDay من الشهر القادم.'
       : 'Runs from Day $day to Day $endDay of the following month.';
   String cycleStartDayUpdatedToast(int day) => isArabic
-      ? 'تم تحديث يوم بدء الدورة إلى يوم $day.'
+      ? 'تم تحديث يوم بداية الشهر إلى يوم $day.'
       : 'Budget cycle start day updated to Day $day.';
   String dayLabel(int day) => isArabic ? 'يوم $day' : 'Day $day';
   String get calendarMonthSubtitleSettings => isArabic
       ? 'يوم 1 • شهر تقويمي (من 1 إلى نهاية الشهر)'
       : 'Day 1 • Calendar Month (1st to end of month)';
   String get paydaySubtitleSettings => isArabic
-      ? 'يوم 25 • دورة الراتب الشهرية (من 25 إلى 24)'
+      ? 'يوم 25 • حسب يوم الراتب (من 25 إلى 24)'
       : 'Day 25 • Monthly Payday (25th to 24th)';
   String customDaySubtitleSettings(int day, int endDay) => isArabic
-      ? 'يوم $day (من $day إلى $endDay من الشهر التالي)'
+      ? 'يوم $day (من $day إلى $endDay من الشهر القادم)'
       : 'Day $day (Day $day to Day $endDay of next month)';
   String get groceriesGymHint => isArabic ? 'مثال: بقالة، نادي، قهوة' : 'e.g. Groceries, Gym, Coffee';
   String get salaryFreelanceHint => isArabic ? 'مثال: راتب، عمل حر' : 'e.g. Salary, Freelance';
-  String get tapToRecordInstantly => isArabic ? 'انقر للتسجيل الفوري' : 'Tap to record instantly';
+  String get tapToRecordInstantly => isArabic ? 'اضغط للتسجيل الفوري' : 'Tap to record instantly';
   String get groceriesHint => isArabic ? 'مثال: بقالة' : 'e.g. Groceries';
   String get dailyCommuteHint => isArabic ? 'مثال: المواصلات اليومية' : 'e.g. Daily commute';
   String get healthPharmacyHint => isArabic ? 'مثال: صحة وصيدلية' : 'e.g. Health & Pharmacy';
@@ -852,23 +854,23 @@ class AppLocalizations {
   String exportFailed(String e) => isArabic ? 'فشل التصدير: $e' : 'Export failed: $e';
   String backupFailed(String e) => isArabic ? 'فشلت النسخة الاحتياطية: $e' : 'Backup failed: $e';
   String restoreFailed(String e) => isArabic ? 'فشلت الاستعادة: $e' : 'Restore failed: $e';
-  String failedToAddPreset(String e) => isArabic ? 'فشل تسجيل المعاملة السريعة: $e' : 'Failed to add preset transaction: $e';
-  String errorSavingTransaction(String e) => isArabic ? 'فشل حفظ المعاملة: $e' : 'Error saving transaction: $e';
-  String get newBudgetCycleNotificationTitle => isArabic ? 'بدأت دورة ميزانية جديدة' : 'New Budget Cycle Started';
+  String failedToAddPreset(String e) => isArabic ? 'فشل تسجيل الاختصار السريع: $e' : 'Failed to add preset transaction: $e';
+  String errorSavingTransaction(String e) => isArabic ? 'فشل حفظ العملية: $e' : 'Error saving transaction: $e';
+  String get newBudgetCycleNotificationTitle => isArabic ? 'بدأ شهر ميزانية جديد' : 'New Budget Cycle Started';
   String get newBudgetCycleNotificationBody => isArabic
-      ? 'بدأت دورة ميزانيتك الجديدة اليوم! راجع مخصصات فئاتك.'
+      ? 'بدأ شهر ميزانيتك الجديد اليوم! راجع ميزانية فئاتك.'
       : 'Your new budget cycle starts today! Review your category allocations.';
   String get eveningCheckinNotificationTitle => isArabic ? 'تسجيل مصاريف المساء مع باي دايل 🌙' : 'Paydial Evening Check-in 🌙';
   String get eveningCheckinNotificationBody => isArabic
-      ? 'هل أنفقت أي شيء اليوم؟ انقر لتسجيل مصروفاتك.'
+      ? 'هل صرفت أي شيء اليوم؟ اضغط لتسجيل مصروفاتك.'
       : 'Did you spend anything today? Tap to record your expenses.';
-  String get budgetExceededNotificationTitle => isArabic ? 'تجاوز الميزانية!' : 'Budget Exceeded!';
+  String get budgetExceededNotificationTitle => isArabic ? 'فوق الميزانية!' : 'Budget Exceeded!';
   String budgetExceededNotificationBody(String cat, String amt) => isArabic
-      ? 'لقد تجاوزت ميزانية $cat بمقدار $amt.'
+      ? 'ميزانية $cat فوق الحد بمقدار $amt.'
       : 'You have exceeded your budget for $cat by $amt.';
-  String get budgetLimitReachedNotificationTitle => isArabic ? 'تم استنفاد الميزانية!' : 'Budget Limit Reached!';
+  String get budgetLimitReachedNotificationTitle => isArabic ? 'وصلت لحد الميزانية!' : 'Budget Limit Reached!';
   String budgetLimitReachedNotificationBody(String cat) => isArabic
-      ? 'لقد استهلكت ميزانية $cat بالكامل (100%).'
+      ? 'وصلت لـ 100% من ميزانية $cat.'
       : 'You have used 100% of your budget for $cat.';
   String get budgetWarningNotificationTitle => isArabic ? 'تحذير الميزانية (80%)' : 'Budget Warning (80%)';
   String budgetWarningNotificationBody(String cat, String pct) => isArabic
@@ -883,7 +885,7 @@ class AppLocalizations {
   String get addCustomCategory => isArabic ? 'إضافة فئة مخصصة' : 'Add Custom Category';
   String get startBudgeting => isArabic ? 'ابدأ تتبع الميزانية' : 'Start Budgeting';
   String get selectAtLeastOneCategory => isArabic
-      ? 'يرجى تحديد فئة واحدة على الأقل للمتابعة.'
+      ? 'اختر فئة واحدة على الأقل للمتابعة.'
       : 'Please select at least one category to get started.';
   String defaultBudgetForCategory(String name) => isArabic
       ? 'الميزانية الافتراضية لـ $name'
@@ -902,16 +904,16 @@ class AppLocalizations {
       ? 'فئات قريبة من حد الميزانية (≥ 80%)'
       : 'Near Budget Limit (≥ 80%)';
   String get tapToViewDetails => isArabic
-      ? 'انقر للتفاصيل • اسحب للإخفاء'
+      ? 'اضغط للتفاصيل • اسحب للإخفاء'
       : 'Tap for details • Swipe to dismiss';
   String get viewTransactions =>
-      isArabic ? 'عرض المعاملات' : 'View Transactions';
+      isArabic ? 'عرض العمليات' : 'View Transactions';
   String get dismissAlert => isArabic ? 'إخفاء التنبيه' : 'Dismiss Alert';
   String andMoreCount(int count) => isArabic ? '+$count أخرى' : '+$count more';
 
   // Payday Forecast & Burn-Rate Coach
   String get paydayForecastTitle =>
-      isArabic ? 'توقعات نهاية الدورة' : 'Payday Forecast';
+      isArabic ? 'توقعات آخر الشهر' : 'Payday Forecast';
   String _arDayUnit(int n) {
     if (n == 1) return 'يوم';
     if (n == 2) return 'يومين';
@@ -919,13 +921,13 @@ class AppLocalizations {
     return 'يوماً';
   }
   String forecastOnTrackHeadline(String amount) => isArabic
-      ? 'بالمعدل الحالي، سيتبقى معك $amount قبل نهاية الدورة.'
+      ? 'بالمعدل الحالي، سيتبقى معك $amount قبل نهاية الشهر.'
       : 'At this pace, you\'ll finish with $amount left before payday.';
   String forecastShortfallHeadline(String amount, int days) => isArabic
-      ? 'بالمعدل الحالي، ستتجاوز الميزانية بـ $amount — وقد ينفد الرصيد قبل النهاية بـ ${days == 2 ? 'يومين' : '$days ${_arDayUnit(days)}'}.'
+      ? 'بالمعدل الحالي، ستكون فوق الميزانية بـ $amount — وقد ينفد الرصيد قبل النهاية بـ ${days == 2 ? 'يومين' : '$days ${_arDayUnit(days)}'}.'
       : 'At this pace, you\'ll run $amount short — running out $days ${days == 1 ? 'day' : 'days'} before payday.';
   String forecastShortfallNoDaysHeadline(String amount) => isArabic
-      ? 'بالمعدل الحالي، ستتجاوز الميزانية بـ $amount مع نهاية الدورة.'
+      ? 'بالمعدل الحالي، ستكون فوق الميزانية بـ $amount مع نهاية الشهر.'
       : 'At this pace, you\'ll finish $amount over budget.';
   String forecastDailyCapTip(String amount) => isArabic
       ? 'حاول الالتزام بـ $amount/يوم للبقاء ضمن الميزانية'
@@ -933,7 +935,7 @@ class AppLocalizations {
   String forecastCurrentPaceLabel(String amount) =>
       isArabic ? 'معدلك اليومي: $amount/يوم' : 'Daily pace: $amount/day';
   String get forecastBurningFastHeader =>
-      isArabic ? 'فئات تُستهلك بسرعة' : 'Burning faster than planned';
+      isArabic ? 'فئات تُصرف بسرعة' : 'Burning faster than planned';
   String forecastCategoryEarlyWarning(String category, int days) => isArabic
       ? '$category قد تنفد قبل النهاية بـ ${days == 2 ? 'يومين' : '$days ${_arDayUnit(days)}'}'
       : '$category may run out $days ${days == 1 ? 'day' : 'days'} early';
@@ -950,13 +952,13 @@ class AppLocalizations {
     int cycleCount,
   ) =>
       isArabic
-          ? 'دفعت "$title" (~$amount) قرب يوم $dayOfMonth في $cycleCount دورات — هل تريد تحويلها لفاتورة متكررة؟'
+          ? 'دفعت "$title" (~$amount) قرب يوم $dayOfMonth في $cycleCount شهور — هل تريد تحويلها لفاتورة متكررة؟'
           : 'You paid "$title" (~$amount) around day $dayOfMonth across $cycleCount cycles — track it as a recurring bill?';
   String get nudgeAddAsBill =>
       isArabic ? 'إضافة كفاتورة' : 'Add as bill';
   String nudgePresetBody(String title, String amount, int occurrences) =>
       isArabic
-          ? 'سجلت "$title" ($amount) $occurrences مرات مؤخراً — احفظها كاختصار بنقرة واحدة؟'
+          ? 'سجلت "$title" ($amount) $occurrences مرات مؤخراً — احفظها كاختصار بضغطة واحدة؟'
           : 'You logged "$title" ($amount) $occurrences times recently — save as a 1-tap preset?';
   String get nudgeSavePreset =>
       isArabic ? 'حفظ كاختصار' : 'Save preset';
@@ -969,7 +971,7 @@ class AppLocalizations {
     int elapsedDays,
   ) =>
       isArabic
-          ? 'إنفاقك في "$category" أعلى بـ $percentAbove% من معتادك بحلول اليوم $elapsedDays من الدورة.'
+          ? 'مصروفاتك في "$category" أعلى بـ $percentAbove% من معتادك بحلول اليوم $elapsedDays من الشهر.'
           : '$category is $percentAbove% higher than your usual pace by day $elapsedDays.';
   String nudgeWeekendHabitBody(String category, int weekendPercent) => isArabic
       ? '$weekendPercent% من مصروفات "$category" تكون في عطلة نهاية الأسبوع (الخميس–السبت).'
@@ -980,17 +982,17 @@ class AppLocalizations {
   String get autoTuneBudgetsTitle =>
       isArabic ? 'ضبط الميزانية تلقائياً' : 'Auto-Tune Budgets';
   String autoTuneSubtitle(int cycles) => isArabic
-      ? 'بناءً على إنفاقك الفعلي في آخر $cycles دورات مكتملة'
+      ? 'بناءً على مصروفاتك الفعلية في آخر $cycles شهور مكتملة'
       : 'Based on your actual spending across the last $cycles closed cycles';
   String get autoTuneNotEnoughHistoryTitle =>
-      isArabic ? 'تحتاج دورات أكثر' : 'More history needed';
+      isArabic ? 'تحتاج شهور أكثر' : 'More history needed';
   String get autoTuneNotEnoughHistoryBody => isArabic
-      ? 'أكمل دورتين ميزانية على الأقل ليتمكن باي دايل من تحليل عاداتك واقتراح تعديلات دقيقة للميزانية.'
+      ? 'أكمل شهرين ميزانية على الأقل ليتمكن باي دايل من تحليل عاداتك واقتراح تعديلات دقيقة للميزانية.'
       : 'Complete at least 2 budget cycles so Paydial can learn your real spending pattern and suggest accurate adjustments.';
   String get autoTuneAlreadyBalancedTitle =>
       isArabic ? 'ميزانيتك متوازنة بالفعل!' : 'Your budgets look well-balanced!';
   String autoTuneAlreadyBalancedBody(int cycles) => isArabic
-      ? 'تخصيصاتك الحالية متوافقة مع إنفاقك المعتاد خلال آخر $cycles دورات.'
+      ? 'ميزانيتك الحالية متوافقة مع مصروفاتك المعتادة خلال آخر $cycles شهور.'
       : 'Your current envelopes already match your typical spending across the last $cycles cycles.';
   String get autoTuneSwapsHeader =>
       isArabic ? 'تحويلات مقترحة بدون زيادة الإجمالي' : 'Suggested zero-sum swaps';
@@ -1000,15 +1002,15 @@ class AppLocalizations {
   String get autoTuneReviewHeader =>
       isArabic ? 'مراجعة التعديلات' : 'Review envelope changes';
   String autoTuneReasonOver(String median, int over, int total) => isArabic
-      ? 'المعتاد: $median · تجاوزت الحد في $over من $total دورات'
+      ? 'المعتاد: $median · فوق الميزانية في $over من $total شهور'
       : 'Typical: $median · over budget in $over/$total cycles';
   String autoTuneReasonUnder(String median, int under, int total) => isArabic
-      ? 'المعتاد: $median · فائض في $under من $total دورات'
+      ? 'المعتاد: $median · متبقي في $under من $total شهور'
       : 'Typical: $median · unused in $under/$total cycles';
   String autoTuneReasonTypical(String median) =>
-      isArabic ? 'الإنفاق المعتاد: $median' : 'Typical spend: $median';
+      isArabic ? 'المصروف المعتاد: $median' : 'Typical spend: $median';
   String get autoTuneUpdateDefaults => isArabic
-      ? 'تطبيق التعديل على الدورات القادمة أيضاً'
+      ? 'تطبيق التعديل على الشهور القادمة أيضاً'
       : 'Also update default budgets for future cycles';
   String get autoTuneNetBalanced =>
       isArabic ? 'صافي التغيير: ٠ (متوازن تماماً)' : 'Net change: 0 (fully balanced)';
@@ -1038,7 +1040,7 @@ class AppLocalizations {
           : count == 2
               ? 'تعديلان مقترحان'
               : '$count تعديلات مقترحة';
-      return '$changes لميزانيتك بناءً على آخر $cycles دورات';
+      return '$changes لميزانيتك بناءً على آخر $cycles شهور';
     }
     return '$count budget ${count == 1 ? 'improvement' : 'improvements'} found from your last $cycles cycles';
   }
@@ -1046,12 +1048,12 @@ class AppLocalizations {
 
   // Transactions Filter Redesign
   String get filtersSheetTitle =>
-      isArabic ? 'تصفية المعاملات' : 'Filter Transactions';
+      isArabic ? 'تصفية العمليات' : 'Filter Transactions';
   String get filterTypeSection => isArabic ? 'النوع' : 'Type';
   String get filterCategorySection => isArabic ? 'الفئة' : 'Category';
   String get filterDateSection => isArabic ? 'الفترة' : 'Date';
   String get filterSortSection => isArabic ? 'الترتيب' : 'Sort by';
-  String get datePresetFullCycle => isArabic ? 'الدورة كاملة' : 'Full cycle';
+  String get datePresetFullCycle => isArabic ? 'الشهر كامل' : 'Full cycle';
   String get datePresetLast7Days => isArabic ? 'آخر ٧ أيام' : 'Last 7 days';
   String get datePresetCustom => isArabic ? 'تاريخ مخصص…' : 'Custom range…';
   String get sortNewest => isArabic ? 'الأحدث' : 'Newest';
@@ -1064,16 +1066,16 @@ class AppLocalizations {
       : 'Try adjusting your search or clearing some filters';
   String matchingTransactionsCount(int count) {
     if (isArabic) {
-      if (count == 1) return 'معاملة واحدة';
-      if (count == 2) return 'معاملتين';
-      if (count <= 10) return '$count معاملات';
-      return '$count معاملة';
+      if (count == 1) return 'عملية واحدة';
+      if (count == 2) return 'عمليتين';
+      if (count <= 10) return '$count عمليات';
+      return '$count عملية';
     }
     return '$count ${count == 1 ? 'transaction' : 'transactions'}';
   }
   String showMatchingTransactions(int count) {
     if (count == 0) {
-      return isArabic ? 'لا توجد معاملات مطابقة' : 'No matching transactions';
+      return isArabic ? 'لا توجد عمليات مطابقة' : 'No matching transactions';
     }
     return isArabic
         ? 'عرض ${matchingTransactionsCount(count)}'
@@ -1085,7 +1087,7 @@ class AppLocalizations {
       ? 'المصادقة لإلغاء قفل باي دايل'
       : 'Authenticate to unlock Paydial';
   String get savingsAutoAbsorbHint => isArabic
-      ? 'تستوعب المدخرات تلقائياً الدخل غير المخصص للدورة (إجمالي الدخل ناقص ميزانيات الفئات الأخرى).'
+      ? 'تستوعب المدخرات تلقائياً الدخل غير المخصص للشهر (إجمالي الدخل ناقص ميزانيات الفئات الأخرى).'
       : 'Savings automatically absorbs unallocated cycle income (Total Income minus other category budgets).';
   String get pinProtectedSubtitle => isArabic
       ? 'التطبيق محمي برمز PIN مكون من 4 أرقام'
@@ -1100,34 +1102,34 @@ class AppLocalizations {
       ? 'تم حفظ +$formattedAmount مؤخراً'
       : 'Last swept +$formattedAmount';
   String get cycleClosedSurplusHeader => isArabic
-      ? 'اختتام الدورة — الفائض غير المنفق'
+      ? 'إقفال الشهر — المتبقي غير المصروف'
       : 'CYCLE CLOSED — UNSPENT SURPLUS';
   String cycleClosedSurplusHeadline(String formattedAmount) => isArabic
-      ? 'وفرت $formattedAmount من دورتك السابقة!'
+      ? 'وفّرت $formattedAmount من الشهر السابق!'
       : 'You saved $formattedAmount from your last budget cycle!';
   String get cycleClosedSurplusBody => isArabic
-      ? 'حوّل هذا الفائض إلى خزينة المدخرات الدائمة لحفظ تقدمك المالي.'
+      ? 'انقل هذا المتبقي إلى صندوق المدخرات لحفظ تقدمك المالي.'
       : 'Sweep this surplus into your Lifetime Savings Vault to preserve your hard-earned progress.';
   String get calendarMonthStartBadge => isArabic ? 'البداية: 1' : 'Starts: 1st';
   String get calendarMonthEndBadge =>
       isArabic ? 'النهاية: آخر يوم' : 'Ends: Last Day';
   String get selectCycleStartDayHeader => isArabic
-      ? 'حدد يوم بدء الدورة (1 - 31)'
+      ? 'حدد يوم بداية الشهر (1 - 31)'
       : 'SELECT CYCLE START DAY (1 - 31)';
   String cycleStartDayBadge(int day, String ordinal) =>
       isArabic ? 'البداية: يوم $day' : 'Starts: $ordinal';
   String cycleEndDayBadge(int day) => isArabic
       ? (day == 1
             ? 'النهاية: آخر الشهر'
-            : 'النهاية: اليوم السابق للدورة التالية')
+            : 'النهاية: اليوم السابق للشهر القادم')
       : (day == 1 ? 'Ends: End of month' : 'Ends: Day before next cycle');
   String get activeCycleRangeLabel =>
-      isArabic ? 'نطاق الدورة الفعالة:' : 'Active Cycle Range:';
+      isArabic ? 'فترة الشهر الحالي:' : 'Active Cycle Range:';
   String get selectCycleOptionHint => isArabic
-      ? 'اختر أحد الخيارات أعلاه لتحديد دورة ميزانيتك الشهرية.'
+      ? 'اختر أحد الخيارات أعلاه لتحديد شهر ميزانيتك.'
       : 'Select one of the options above to configure your monthly cycle.';
   String get cycleSetupSettingsNote => isArabic
-      ? 'يمكنك دائماً تعديل أيام بدء ونهاية الدورة لاحقاً من الإعدادات.'
+      ? 'يمكنك دائماً تعديل يوم بداية ونهاية الشهر لاحقاً من الإعدادات.'
       : 'You can always modify your cycle start and end days later in Settings.';
   String get preparingBackupNotice => isArabic
       ? 'جارٍ تجهيز النسخة الاحتياطية لباي دايل...'
@@ -1143,13 +1145,13 @@ class AppLocalizations {
       ? 'حفظ نسخة كاملة من بياناتك (.json) محلياً أو على السحابة'
       : 'Save complete snapshot (.json) to storage or cloud';
   String get restoreBackupSubtitle => isArabic
-      ? 'استعادة المعاملات والميزانيات والفئات والقوالب السريعة'
+      ? 'استعادة العمليات والميزانيات والفئات والاختصارات السريعة'
       : 'Restore transactions, budgets, categories & presets';
   String get exportTransactionsCsvSubtitle => isArabic
-      ? 'تنزيل سجل كل المعاملات بصيغة CSV'
+      ? 'تنزيل سجل كل العمليات بصيغة CSV'
       : 'Download complete transaction ledger in CSV format';
   String get exportCycleSummaryCsvSubtitle => isArabic
-      ? 'تفاصيل ميزانيات الفئات وصافي الرصيد للدورة الحالية'
+      ? 'تفاصيل ميزانيات الفئات وصافي الرصيد للشهر الحالي'
       : 'Category budget breakdown and net balance summary';
 
   // Transaction sheet quick helpers
@@ -1157,12 +1159,12 @@ class AppLocalizations {
   String envelopeRemainingShort(String amount) =>
       isArabic ? 'المتبقي $amount' : '$amount left';
   String envelopeOverByShort(String amount) =>
-      isArabic ? 'تجاوز $amount' : 'Over by $amount';
+      isArabic ? 'زيادة $amount' : 'Over by $amount';
 
   // Cycle selector, PIN accessibility, and onboarding step indicator
   String get selectCycleTitle =>
-      isArabic ? 'اختر دورة الميزانية' : 'Select Budget Cycle';
-  String get currentCycleBadge => isArabic ? 'الحالية' : 'Current';
+      isArabic ? 'اختر شهر الميزانية' : 'Select Budget Cycle';
+  String get currentCycleBadge => isArabic ? 'الحالي' : 'Current';
   String get pinBackspaceTooltip => isArabic ? 'مسح رقم' : 'Delete digit';
   String get pinBiometricTooltip =>
       isArabic ? 'الفتح بالبصمة' : 'Unlock with biometrics';

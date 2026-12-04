@@ -122,7 +122,7 @@ void main() {
 
       expect(find.textContaining('••••'), findsWidgets);
       expect(find.textContaining('3,000'), findsNothing);
-      expect(find.text('توقعات نهاية الدورة'), findsOneWidget);
+      expect(find.text('توقعات آخر الشهر'), findsOneWidget);
     });
   });
 }

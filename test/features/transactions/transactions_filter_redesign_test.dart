@@ -218,7 +218,7 @@ void main() {
 
       expect(find.byKey(const ValueKey('active_filter_pills_bar')), findsOneWidget);
       expect(find.byKey(const ValueKey('filtered_summary_bar')), findsOneWidget);
-      expect(find.text('معاملتين'), findsOneWidget);
+      expect(find.text('عمليتين'), findsOneWidget);
       expect(find.textContaining('450'), findsOneWidget);
 
       // Tapping Clear All resets everything cleanly.
