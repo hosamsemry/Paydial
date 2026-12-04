@@ -420,4 +420,42 @@ void main() {
     expect(gym.pausedAt, '2026-03-05', reason: 'paused bills use their last change');
     expect(gym.amountSetAt, '2026-03-05T18:30:00.000');
   });
+
+  test('parseBackupString rejects unsupported format versions and corrupt rows', () {
+    const unsupportedVersion = '''
+    {
+      "metadata": {
+        "version": 99,
+        "schemaVersion": 7,
+        "appName": "Paydial",
+        "createdAt": "2026-10-17T12:00:00Z"
+      },
+      "data": {}
+    }
+    ''';
+    expect(
+      () => service.parseBackupString(unsupportedVersion),
+      throwsA(isA<IncompatibleBackupException>()),
+    );
+
+    const corruptTxRow = '''
+    {
+      "metadata": {
+        "version": 1,
+        "schemaVersion": 7,
+        "appName": "Paydial",
+        "createdAt": "2026-10-17T12:00:00Z"
+      },
+      "data": {
+        "transactions": [
+          {"id": "tx1", "amountMinor": "not-an-int", "transactionDate": "2026-10-17", "type": "expense"}
+        ]
+      }
+    }
+    ''';
+    expect(
+      () => service.parseBackupString(corruptTxRow),
+      throwsA(isA<InvalidBackupFormatException>()),
+    );
+  });
 }

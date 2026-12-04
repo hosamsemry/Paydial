@@ -52,6 +52,12 @@ class BackupMetadata {
     if (version == null || schemaVersion == null || appName == null || createdAtStr == null) {
       throw const InvalidBackupFormatException('Backup metadata missing required fields.');
     }
+    if (version != 1) {
+      throw IncompatibleBackupException('Unsupported backup format version: $version.');
+    }
+    if (schemaVersion <= 0) {
+      throw InvalidBackupFormatException('Invalid schema version: $schemaVersion.');
+    }
 
     // Paydial was called SpendWise (and money_tracker before that). Their
     // backups are how users move data over to the new app ID, so keep them.
@@ -142,28 +148,130 @@ class BackupData {
       throw const InvalidBackupFormatException('Missing backup data payload.');
     }
 
-    List<Map<String, dynamic>> parseList(String key) {
+    List<Map<String, dynamic>> parseList(
+      String key, {
+      Map<String, Type> requiredFields = const {},
+    }) {
       final list = dataJson[key];
       if (list == null) return [];
       if (list is! List) {
         throw InvalidBackupFormatException('Invalid data type for key: $key');
       }
-      return list.map((item) => Map<String, dynamic>.from(item as Map)).toList();
+      final rows = <Map<String, dynamic>>[];
+      for (var i = 0; i < list.length; i++) {
+        final item = list[i];
+        if (item is! Map) {
+          throw InvalidBackupFormatException(
+            'Row $i in "$key" must be a JSON object.',
+          );
+        }
+        final map = Map<String, dynamic>.from(item);
+        for (final entry in requiredFields.entries) {
+          final val = map[entry.key];
+          final valid = switch (entry.value) {
+            const (String) => val is String,
+            const (int) => val is int,
+            const (bool) => val is bool,
+            _ => val != null,
+          };
+          if (!valid) {
+            throw InvalidBackupFormatException(
+              'Row $i in "$key" has missing or invalid field "${entry.key}".',
+            );
+          }
+        }
+        rows.add(map);
+      }
+      return rows;
     }
 
     return BackupData(
       metadata: metadata,
-      categories: parseList('categories'),
-      budgetCycles: parseList('budgetCycles'),
-      categoryBudgets: parseList('categoryBudgets'),
-      transactions: parseList('transactions'),
-      transactionPresets: parseList('transactionPresets'),
-      appSettings: parseList('appSettings'),
-      notificationEvents: parseList('notificationEvents'),
-      recurringBills: parseList('recurringBills'),
-      billOccurrences: parseList('billOccurrences'),
-      savingsGoals: parseList('savingsGoals'),
-      savingsMovements: parseList('savingsMovements'),
+      categories: parseList(
+        'categories',
+        requiredFields: const {'id': String, 'name': String},
+      ),
+      budgetCycles: parseList(
+        'budgetCycles',
+        requiredFields: const {
+          'id': String,
+          'startDate': String,
+          'endDate': String,
+        },
+      ),
+      categoryBudgets: parseList(
+        'categoryBudgets',
+        requiredFields: const {
+          'id': String,
+          'cycleId': String,
+          'categoryId': String,
+          'budgetAmountMinor': int,
+        },
+      ),
+      transactions: parseList(
+        'transactions',
+        requiredFields: const {
+          'id': String,
+          'amountMinor': int,
+          'transactionDate': String,
+          'type': String,
+        },
+      ),
+      transactionPresets: parseList(
+        'transactionPresets',
+        requiredFields: const {
+          'id': String,
+          'title': String,
+          'amountMinor': int,
+        },
+      ),
+      appSettings: parseList(
+        'appSettings',
+        requiredFields: const {'key': String, 'value': String},
+      ),
+      notificationEvents: parseList(
+        'notificationEvents',
+        requiredFields: const {
+          'id': String,
+          'cycleId': String,
+          'eventType': String,
+        },
+      ),
+      recurringBills: parseList(
+        'recurringBills',
+        requiredFields: const {
+          'id': String,
+          'title': String,
+          'amountMinor': int,
+          'frequency': String,
+          'anchorDate': String,
+        },
+      ),
+      billOccurrences: parseList(
+        'billOccurrences',
+        requiredFields: const {
+          'id': String,
+          'billId': String,
+          'dueDate': String,
+          'status': String,
+        },
+      ),
+      savingsGoals: parseList(
+        'savingsGoals',
+        requiredFields: const {
+          'id': String,
+          'name': String,
+          'targetMinor': int,
+        },
+      ),
+      savingsMovements: parseList(
+        'savingsMovements',
+        requiredFields: const {
+          'id': String,
+          'amountMinor': int,
+          'kind': String,
+        },
+      ),
     );
   }
 
