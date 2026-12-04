@@ -1216,7 +1216,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sectionAppearance => 'المظهر';
 
   @override
-  String get themeModeLabel => 'وضع السمة';
+  String get themeModeLabel => 'المظهر';
 
   @override
   String get themeLight => 'فاتح';
