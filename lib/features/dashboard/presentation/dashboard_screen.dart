@@ -12,6 +12,7 @@ import 'package:paydial/core/providers/daily_spending_provider.dart';
 import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/core/providers/transaction_providers.dart';
+import 'package:paydial/features/accounts/presentation/accounts_summary_card.dart';
 import 'package:paydial/features/bills/presentation/due_bills_card.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
@@ -21,10 +22,8 @@ import 'package:paydial/features/savings/presentation/cycle_closeout_card.dart';
 import 'package:paydial/features/savings/presentation/savings_vault_card.dart';
 import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
 import 'widgets/balance_hero_card.dart';
-import 'widgets/dashboard_category_budgets_section.dart';
 import 'widgets/dashboard_cycle_switcher_bar.dart';
 import 'widgets/dashboard_quick_presets_section.dart';
-import 'widgets/dashboard_recent_transactions_section.dart';
 import 'widgets/near_limit_alert_card.dart';
 import 'widgets/overspent_alert_card.dart';
 
@@ -59,9 +58,13 @@ class DashboardScreen extends ConsumerWidget {
                       allCycles.any((c) => c.id == overrideCycle.id))
                   ? overrideCycle
                   : currentCycle;
-              return IconButton(
-                icon: const Icon(Icons.analytics_outlined),
-                tooltip: context.l10n.cycleSummaryTitle,
+              return TextButton.icon(
+                key: const ValueKey('dashboard_summary_btn'),
+                icon: const Icon(Icons.analytics_outlined, size: 18),
+                label: Text(context.l10n.summary),
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                ),
                 onPressed: () {
                   Navigator.pushNamed(
                     context,
@@ -70,14 +73,6 @@ class DashboardScreen extends ConsumerWidget {
                   );
                 },
               );
-            },
-          ),
-          IconButton(
-            key: const ValueKey('dashboard_accounts_btn'),
-            icon: const Icon(Icons.account_balance_wallet_outlined),
-            tooltip: context.l10n.accountsTitle,
-            onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.accounts);
             },
           ),
           IconButton(
@@ -252,6 +247,9 @@ class DashboardScreen extends ConsumerWidget {
                           },
                         ),
                         const SizedBox(height: 16),
+                        DashboardQuickPresetsSection(
+                          isAmountsHidden: isAmountsHidden,
+                        ),
                         if (!isHistoricalCycle) ...[
                           PaydayForecastCard(isAmountsHidden: isAmountsHidden),
                           SmartNudgesCard(
@@ -259,11 +257,6 @@ class DashboardScreen extends ConsumerWidget {
                             isAmountsHidden: isAmountsHidden,
                           ),
                         ],
-                        const SavingsVaultCard(),
-                        const SizedBox(height: 16),
-                        DashboardQuickPresetsSection(
-                          isAmountsHidden: isAmountsHidden,
-                        ),
                         if (overspentBudgets.isNotEmpty)
                           OverspentAlertCard(
                             cycle: cycle,
@@ -341,21 +334,12 @@ class DashboardScreen extends ConsumerWidget {
                               );
                             },
                           ),
-                        DashboardCategoryBudgetsSection(
-                          cycle: cycle,
-                          summary: summary,
-                          isAmountsHidden: isAmountsHidden,
-                          onNavigateToBudgets: onNavigateToBudgets,
-                          onNavigateToTransactions: onNavigateToTransactions,
-                        ),
+                        const SavingsVaultCard(),
+                        const SizedBox(height: 10),
+                        const AccountsSummaryCard(),
                       ],
                     );
                   },
-                ),
-                const SizedBox(height: 20),
-                DashboardRecentTransactionsSection(
-                  isAmountsHidden: isAmountsHidden,
-                  onNavigateToTransactions: onNavigateToTransactions,
                 ),
               ],
             ),

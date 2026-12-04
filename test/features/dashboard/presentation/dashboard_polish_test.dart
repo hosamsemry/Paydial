@@ -18,7 +18,6 @@ import 'package:paydial/features/dashboard/presentation/widgets/near_limit_alert
 import 'package:paydial/features/dashboard/presentation/widgets/overspent_alert_card.dart';
 import 'package:paydial/features/transactions/data/transaction_repository.dart';
 import 'package:paydial/features/transactions/domain/transaction_model.dart';
-import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
 import '../../../test_helper.dart';
 
 void main() {
@@ -105,34 +104,11 @@ void main() {
       expect(navigatedToTransactions, isTrue);
       expect(container.read(categoryFilterProvider), food.id);
 
-      // 2. Scroll to Category Budget Progress row and tap -> filters transactions by category
-      navigatedToTransactions = false;
-      container.read(categoryFilterProvider.notifier).set(null);
-      final budgetRow = find.byKey(ValueKey('dashboard_budget_row_${food.id}'));
-      await tester.scrollUntilVisible(
-        budgetRow,
-        150,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(budgetRow);
-      await tester.pumpAndSettle();
-      expect(navigatedToTransactions, isTrue);
-      expect(container.read(categoryFilterProvider), food.id);
-
-      // 3. Scroll to Recent Transactions: note is shown in subtitle, tap opens edit sheet
-      await tester.scrollUntilVisible(
-        find.text('-1,250.00'),
-        150,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Big Grocery Haul'), findsOneWidget);
-      await tester.tap(find.text('-1,250.00'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(AddEditTransactionDialog), findsOneWidget);
-      expect(find.text('Edit Transaction'), findsOneWidget);
+      // 2. Dashboard stays lean (no duplicated category budgets / recent tx sections)
+      //    and surfaces AccountsSummaryCard cleanly.
+      expect(find.byKey(ValueKey('dashboard_budget_row_${food.id}')), findsNothing);
+      expect(find.byKey(const ValueKey('dashboard_accounts_card')), findsOneWidget);
+      expect(find.byKey(const ValueKey('dashboard_summary_btn')), findsOneWidget);
     },
   );
 

@@ -172,7 +172,7 @@ void main() {
         findsOneWidget,
       );
 
-      // Savings Vault balance and Dashboard category/recent transaction amounts are also masked
+      // Savings Vault balance is also masked
       final vaultFinder = find.byType(SavingsVaultCard);
       expect(
         find.descendant(of: vaultFinder, matching: find.text('••••••')),
@@ -182,7 +182,6 @@ void main() {
         find.descendant(of: vaultFinder, matching: find.textContaining('EGP')),
         findsNothing,
       );
-      expect(find.text('•••• / ••••', skipOffstage: false), findsWidgets);
 
       // Tap again to reveal all numbers
       await tester.tap(heroFinder);
