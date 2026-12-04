@@ -76,12 +76,12 @@ class CycleSummaryScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              context.l10n.budgetCyclePeriod.toUpperCase(),
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.6,
+                              context.overlineText(
+                                context.l10n.budgetCyclePeriod,
+                              ),
+                              style: context.overlineStyle(
                                 color: context.primaryColor,
+                                letterSpacing: 0.6,
                               ),
                             ),
                             const SizedBox(height: 4),

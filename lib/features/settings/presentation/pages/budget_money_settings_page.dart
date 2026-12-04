@@ -80,12 +80,7 @@ class _BudgetMoneySettingsPageState
                   const SizedBox(height: 16),
                   Text(
                     dialogContentCtx.l10n.quickPresets,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.8,
-                      color: dialogContentCtx.textSecondary,
-                    ),
+                    style: dialogContentCtx.overlineStyle(letterSpacing: 0.8),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -115,12 +110,7 @@ class _BudgetMoneySettingsPageState
                   const SizedBox(height: 16),
                   Text(
                     dialogContentCtx.l10n.customStartDayHeader,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.8,
-                      color: dialogContentCtx.textSecondary,
-                    ),
+                    style: dialogContentCtx.overlineStyle(letterSpacing: 0.8),
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<int>(
@@ -293,12 +283,7 @@ class _BudgetMoneySettingsPageState
         // Section 2: Budget Cycle
         Text(
           context.l10n.sectionBudgetCycle,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.8,
-            color: context.textSecondary,
-          ),
+          style: context.overlineStyle(letterSpacing: 0.8),
         ),
         const SizedBox(height: 8),
         Card(
@@ -367,12 +352,7 @@ class _BudgetMoneySettingsPageState
         // Section: Primary Currency
         Text(
           context.l10n.sectionCurrency,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.8,
-            color: context.textSecondary,
-          ),
+          style: context.overlineStyle(letterSpacing: 0.8),
         ),
         const SizedBox(height: 8),
         Card(

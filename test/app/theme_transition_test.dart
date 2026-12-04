@@ -19,4 +19,62 @@ void main() {
       if (sa != null) expect(TextStyle.lerp(sa, sb, 0.5), isNotNull, reason: name);
     }
   });
+
+  test('Arabic theme uses IBM Plex Sans Arabic and neutralizes letterSpacing', () {
+    final l = AppTheme.lightFor(isArabic: true);
+    final d = AppTheme.darkFor(isArabic: true);
+    expect(l.textTheme.bodyMedium?.fontFamily, AppTheme.arabicFontFamily);
+    expect(d.textTheme.bodyMedium?.fontFamily, AppTheme.arabicFontFamily);
+    expect(l.textTheme.bodyMedium?.fontFamilyFallback, [AppTheme.fontFamily]);
+    expect(l.textTheme.labelSmall?.letterSpacing, 0.0);
+    expect(l.textTheme.displaySmall?.letterSpacing, 0.0);
+    expect(
+      TextStyle.lerp(l.textTheme.titleLarge, d.textTheme.titleLarge, 0.5),
+      isNotNull,
+    );
+  });
+
+  testWidgets('overline helpers neutralize tracking and uppercase in RTL', (
+    tester,
+  ) async {
+    late double ltrTrack;
+    late double rtlTrack;
+    late String ltrText;
+    late String rtlText;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightFor(),
+        home: Column(
+          children: [
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Builder(
+                builder: (context) {
+                  ltrTrack = context.tracking(0.8);
+                  ltrText = context.overlineText('Budget');
+                  return const SizedBox();
+                },
+              ),
+            ),
+            Directionality(
+              textDirection: TextDirection.rtl,
+              child: Builder(
+                builder: (context) {
+                  rtlTrack = context.tracking(0.8);
+                  rtlText = context.overlineText('الميزانية');
+                  return const SizedBox();
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    expect(ltrTrack, 0.8);
+    expect(rtlTrack, 0.0);
+    expect(ltrText, 'BUDGET');
+    expect(rtlText, 'الميزانية');
+  });
 }

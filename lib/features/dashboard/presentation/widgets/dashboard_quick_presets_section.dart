@@ -35,12 +35,7 @@ class DashboardQuickPresetsSection extends ConsumerWidget {
               children: [
                 Text(
                   context.l10n.quickPresets,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                    color: context.textSecondary,
-                  ),
+                  style: context.overlineStyle(letterSpacing: 0.5),
                 ),
                 InkWell(
                   borderRadius: BorderRadius.circular(8),

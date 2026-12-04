@@ -279,12 +279,7 @@ class _SpendVarianceHeroCard extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.totalSpendingVariance,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                    color: context.textSecondary,
-                  ),
+                  style: context.overlineStyle(letterSpacing: 0.5),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(

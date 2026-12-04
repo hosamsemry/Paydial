@@ -62,18 +62,14 @@ class DashboardCycleSwitcherBar extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      (isHistoricalCycle
-                              ? context.l10n.pastBudgetCycle
-                              : context.l10n.currentBudgetCycle)
-                          .toUpperCase(),
+                      context.overlineText(
+                        isHistoricalCycle
+                            ? context.l10n.pastBudgetCycle
+                            : context.l10n.currentBudgetCycle,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.6,
-                        color: context.textSecondary,
-                      ),
+                      style: context.overlineStyle(letterSpacing: 0.6),
                     ),
                     const SizedBox(height: 2),
                     Row(

@@ -81,13 +81,8 @@ class GoalsScreen extends ConsumerWidget {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8, left: 4, right: 4),
                         child: Text(
-                          l10n.achievedGoals.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.6,
-                            color: context.textSecondary,
-                          ),
+                          context.overlineText(l10n.achievedGoals),
+                          style: context.overlineStyle(letterSpacing: 0.6),
                         ),
                       ),
                       for (final item in achieved)

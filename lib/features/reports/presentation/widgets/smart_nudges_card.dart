@@ -76,12 +76,10 @@ class _SmartNudgesCardState extends ConsumerState<SmartNudgesCard> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  l10n.smartInsightsTitle.toUpperCase(),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
+                  context.overlineText(l10n.smartInsightsTitle),
+                  style: context.overlineStyle(
                     color: context.primaryColor,
+                    letterSpacing: 0.5,
                   ),
                 ),
               ],

@@ -401,12 +401,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.2,
-            color: context.textSecondary,
-          ),
+          style: context.overlineStyle(letterSpacing: 0.2),
         ),
         const SizedBox(height: 4),
         FittedBox(

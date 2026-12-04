@@ -89,14 +89,12 @@ class AccountsSummaryCard extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          l10n.accountsTitle.toUpperCase(),
+                          context.overlineText(l10n.accountsTitle),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.6,
+                          style: context.overlineStyle(
                             color: context.primaryColor,
+                            letterSpacing: 0.6,
                           ),
                         ),
                         const SizedBox(height: 2),

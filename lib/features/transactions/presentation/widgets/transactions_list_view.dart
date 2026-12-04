@@ -150,11 +150,8 @@ class TransactionsListView extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         _formatDayHeader(context, group.date),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                        style: context.overlineStyle(
                           letterSpacing: 0.3,
-                          color: context.textSecondary,
                         ),
                       ),
                       const SizedBox(width: 6),

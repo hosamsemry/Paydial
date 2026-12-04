@@ -109,14 +109,12 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.paydayForecastTitle.toUpperCase(),
+                        context.overlineText(l10n.paydayForecastTitle),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
+                        style: context.overlineStyle(
                           color: statusColor,
+                          letterSpacing: 0.5,
                         ),
                       ),
                       const SizedBox(height: 2),

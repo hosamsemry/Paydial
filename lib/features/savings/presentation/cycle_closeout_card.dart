@@ -141,11 +141,10 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
                     children: [
                       Text(
                         context.l10n.cycleClosedSurplusHeader,
-                        style: TextStyle(
-                          fontSize: 12,
+                        style: context.overlineStyle(
+                          color: context.savingsColor,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.6,
-                          color: context.savingsColor,
                         ),
                       ),
                       Text(

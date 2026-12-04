@@ -79,13 +79,8 @@ class _SectionLabel extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8, left: 4, right: 4),
       child: Text(
-        text.toUpperCase(),
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.6,
-          color: context.textSecondary,
-        ),
+        context.overlineText(text),
+        style: context.overlineStyle(letterSpacing: 0.6),
       ),
     );
   }

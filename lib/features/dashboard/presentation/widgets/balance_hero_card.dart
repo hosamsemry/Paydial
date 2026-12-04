@@ -132,14 +132,15 @@ class BalanceHeroCard extends StatelessWidget {
                               children: [
                                 Flexible(
                                   child: Text(
-                                    context.l10n.remainingBudget.toUpperCase(),
+                                    context.overlineText(
+                                      context.l10n.remainingBudget,
+                                    ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 12,
+                                    style: context.overlineStyle(
+                                      color: textSecondary,
                                       fontWeight: FontWeight.w600,
                                       letterSpacing: 0.8,
-                                      color: textSecondary,
                                     ),
                                   ),
                                 ),
@@ -223,7 +224,7 @@ class BalanceHeroCard extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      letterSpacing: -0.2,
+                                      letterSpacing: context.tracking(-0.2),
                                       color: !isNetPositive
                                           ? overspentColor
                                           : textPrimary,

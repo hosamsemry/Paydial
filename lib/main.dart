@@ -170,13 +170,16 @@ class _MoneyTrackerAppState extends ConsumerState<MoneyTrackerApp>
     final startDayAsync = ref.watch(budgetCycleStartDayProvider);
     ref.watch(primaryCurrencyProvider);
 
+    final locale = languageAsync.asData?.value;
+    final isArabic = locale?.languageCode == 'ar';
+
     return MaterialApp(
       title: 'Paydial',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: AppTheme.lightFor(isArabic: isArabic),
+      darkTheme: AppTheme.darkFor(isArabic: isArabic),
       themeMode: themeMode,
-      locale: languageAsync.asData?.value,
+      locale: locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

@@ -62,12 +62,12 @@ class SavingsVaultCard extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context.l10n.lifetimeSavingsVault.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.6,
+                          context.overlineText(
+                            context.l10n.lifetimeSavingsVault,
+                          ),
+                          style: context.overlineStyle(
                             color: context.savingsColor,
+                            letterSpacing: 0.6,
                           ),
                         ),
                         const SizedBox(height: 2),

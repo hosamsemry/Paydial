@@ -26,12 +26,7 @@ class _LanguageAppearanceSettingsPageState
         // Section: Language
         Text(
           context.l10n.sectionLanguage,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.8,
-            color: context.textSecondary,
-          ),
+          style: context.overlineStyle(letterSpacing: 0.8),
         ),
         const SizedBox(height: 8),
         Card(
@@ -99,12 +94,7 @@ class _LanguageAppearanceSettingsPageState
         // Section 3: Appearance
         Text(
           context.l10n.sectionAppearance,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.8,
-            color: context.textSecondary,
-          ),
+          style: context.overlineStyle(letterSpacing: 0.8),
         ),
         const SizedBox(height: 8),
         Card(

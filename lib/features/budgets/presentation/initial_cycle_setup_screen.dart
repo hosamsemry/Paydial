@@ -367,12 +367,7 @@ class _InitialCycleSetupScreenState
                         const SizedBox(height: 14),
                         Text(
                           context.l10n.selectCycleStartDayHeader,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.8,
-                            color: context.textSecondary,
-                          ),
+                          style: context.overlineStyle(letterSpacing: 0.8),
                         ),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<int>(

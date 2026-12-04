@@ -184,25 +184,38 @@ const _dark = _Palette(
 
 class AppTheme {
   static const String fontFamily = 'Outfit';
+  static const String arabicFontFamily = 'IBMPlexSansArabic';
 
   /// Corner radii used across the app.
   static const double radiusSmall = 10;
   static const double radius = 14;
   static const double radiusLarge = 20;
 
-  static ThemeData get lightTheme => _build(_light);
-  static ThemeData get darkTheme => _build(_dark);
+  static ThemeData get lightTheme => lightFor();
+  static ThemeData get darkTheme => darkFor();
 
-  static ThemeData _build(_Palette p) {
+  static ThemeData lightFor({bool isArabic = false}) =>
+      _build(_light, isArabic: isArabic);
+  static ThemeData darkFor({bool isArabic = false}) =>
+      _build(_dark, isArabic: isArabic);
+
+  static ThemeData _build(_Palette p, {required bool isArabic}) {
     final isDark = p.brightness == Brightness.dark;
+    final activeFont = isArabic ? arabicFontFamily : fontFamily;
+    final fallbackFonts =
+        isArabic ? const [fontFamily] : const [arabicFontFamily];
+
     TextStyle t(double size, FontWeight weight, Color color,
             {double? spacing, double? height}) =>
         TextStyle(
-          fontFamily: fontFamily,
+          fontFamily: activeFont,
+          fontFamilyFallback: fallbackFonts,
           fontSize: size,
           fontWeight: weight,
           color: color,
-          letterSpacing: spacing,
+          // Arabic cursive ligatures break with positive tracking and cramp
+          // with negative tracking; keep tracking neutral in Arabic mode.
+          letterSpacing: isArabic ? 0.0 : spacing,
           height: height,
           fontFeatures: const [FontFeature.tabularFigures()],
         );
@@ -220,7 +233,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: p.brightness,
-      fontFamily: fontFamily,
+      fontFamily: activeFont,
+      fontFamilyFallback: fallbackFonts,
       scaffoldBackgroundColor: p.background,
       canvasColor: p.background,
       splashFactory: InkSparkle.splashFactory,
@@ -566,7 +580,28 @@ class AppTheme {
 
 extension ThemeContextExt on BuildContext {
   bool get isDark => Theme.of(this).brightness == Brightness.dark;
+  bool get isRtl => Directionality.of(this) == TextDirection.rtl;
   TextTheme get textTheme => Theme.of(this).textTheme;
+
+  /// Returns [value] in LTR, or `0` in RTL so Arabic ligatures stay connected.
+  double tracking(double value) => isRtl ? 0.0 : value;
+
+  /// Uppercases overline labels in LTR and leaves RTL text untouched.
+  String overlineText(String text) => isRtl ? text : text.toUpperCase();
+
+  /// Editorial overline / section-label text style with RTL-safe tracking.
+  TextStyle overlineStyle({
+    Color? color,
+    FontWeight fontWeight = FontWeight.w700,
+    double fontSize = 12,
+    double letterSpacing = 0.7,
+  }) =>
+      (textTheme.labelSmall ?? const TextStyle()).copyWith(
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        letterSpacing: tracking(letterSpacing),
+        color: color ?? textSecondary,
+      );
 
   /// Whether the platform requests reduced motion (Android "Remove animations").
   bool get reduceMotion => MediaQuery.disableAnimationsOf(this);
