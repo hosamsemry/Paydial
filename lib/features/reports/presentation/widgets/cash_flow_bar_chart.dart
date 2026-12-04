@@ -72,10 +72,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                   children: [
                     Text(
                       selected.cycle.formattedRange,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
+                      style: context.bodyStyle(fontWeight: FontWeight.bold),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
@@ -90,11 +87,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                       ),
                       child: Text(
                         context.l10n.savingsPercent(savingsPct.toStringAsFixed(1), isPositive),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: isPositive ? incomeColor : expenseColor,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.bold, color: isPositive ? incomeColor : expenseColor),
                       ),
                     ),
                   ],
@@ -108,19 +101,12 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                         children: [
                           Text(
                             context.l10n.incomeLabel,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: textSecondary,
-                            ),
+                            style: context.captionStyle(color: textSecondary),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             selected.totalIncome.toFormattedString(currencySymbol: context.l10n.currencySymbol),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                              color: incomeColor,
-                            ),
+                            style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: incomeColor),
                           ),
                         ],
                       ),
@@ -131,19 +117,12 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                         children: [
                           Text(
                             context.l10n.expensesLabel,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: textSecondary,
-                            ),
+                            style: context.captionStyle(color: textSecondary),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             selected.totalSpent.toFormattedString(currencySymbol: context.l10n.currencySymbol),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                              color: expenseColor,
-                            ),
+                            style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: expenseColor),
                           ),
                         ],
                       ),
@@ -154,19 +133,12 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                         children: [
                           Text(
                             context.l10n.netCashFlow,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: textSecondary,
-                            ),
+                            style: context.captionStyle(color: textSecondary),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             Money.fromMinorUnits(netMinor).toFormattedString(currencySymbol: context.l10n.currencySymbol),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                              color: isPositive ? incomeColor : expenseColor,
-                            ),
+                            style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: isPositive ? incomeColor : expenseColor),
                           ),
                         ],
                       ),
@@ -285,15 +257,11 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
                         const SizedBox(height: 8),
                         Text(
                           label,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: isSelected
+                          style: context.captionStyle(fontWeight: isSelected
                                 ? FontWeight.bold
-                                : FontWeight.normal,
-                            color: isSelected
+                                : FontWeight.normal, color: isSelected
                                 ? context.textPrimary
-                                : textSecondary,
-                          ),
+                                : textSecondary),
                         ),
                       ],
                     ),
@@ -321,7 +289,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
         const SizedBox(width: 6),
         Text(
           label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          style: context.captionStyle(fontWeight: FontWeight.w600),
         ),
       ],
     );

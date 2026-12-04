@@ -73,21 +73,13 @@ class BudgetAutoTuneBanner extends ConsumerWidget {
                         plan.adjustments.length,
                         plan.analyzedCycleCount,
                       ),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: context.textPrimary,
-                      ),
+                      style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     l10n.autoTuneReviewAction,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: context.primaryColor,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.primaryColor),
                   ),
                 ],
               ),
@@ -220,19 +212,12 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
               children: [
                 Text(
                   l10n.autoTuneBudgetsTitle,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: context.textPrimary,
-                  ),
+                  style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   l10n.autoTuneSubtitle(plan.analyzedCycleCount),
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: context.textSecondary,
-                  ),
+                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                 ),
                 const SizedBox(height: 16),
 
@@ -266,11 +251,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                     const SizedBox(width: 6),
                                     Text(
                                       l10n.autoTuneSwapsHeader,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        color: context.primaryColor,
-                                      ),
+                                      style: context.captionStyle(fontWeight: FontWeight.w700, color: context.primaryColor),
                                     ),
                                   ],
                                 ),
@@ -290,11 +271,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                           swap.toCategoryName,
                                         ),
                                       ),
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        color: context.textPrimary,
-                                      ),
+                                      style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                                     ),
                                   ),
                                 ),
@@ -306,11 +283,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
 
                         Text(
                           l10n.autoTuneReviewHeader,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: context.textSecondary,
-                          ),
+                          style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
                         ),
                         const SizedBox(height: 8),
 
@@ -366,11 +339,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                     l10n.localizedCategoryName(
                                       adj.categoryName,
                                     ),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700,
-                                      color: context.textPrimary,
-                                    ),
+                                    style: context.bodyStyle(fontWeight: FontWeight.w700, color: context.textPrimary),
                                   ),
                                 ),
                                 Container(
@@ -384,11 +353,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                   ),
                                   child: Text(
                                     signedDelta,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                      color: deltaColor,
-                                    ),
+                                    style: context.captionStyle(fontWeight: FontWeight.w700, color: deltaColor),
                                   ),
                                 ),
                               ],
@@ -399,18 +364,11 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                 const SizedBox(height: 2),
                                 Text(
                                   '${adj.currentBudget.toFormattedString(currencySymbol: l10n.currencySymbol)} → ${adj.suggestedBudget.toFormattedString(currencySymbol: l10n.currencySymbol)}',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                                 ),
                                 Text(
                                   reason,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: context.textSecondary,
-                                  ),
+                                  style: context.captionStyle(color: context.textSecondary),
                                 ),
                               ],
                             ),
@@ -433,11 +391,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                       setState(() => _updateDefaults = v ?? true),
                   title: Text(
                     l10n.autoTuneUpdateDefaults,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: context.textPrimary,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                   ),
                 ),
                 Padding(
@@ -450,13 +404,9 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                 ? '+${Money.fromMinorUnits(selectedNetMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}'
                                 : '-${Money.fromMinorUnits(-selectedNetMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
                           ),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: selectedNetMinor == 0
+                    style: context.captionStyle(fontWeight: FontWeight.w600, color: selectedNetMinor == 0
                           ? context.incomeColor
-                          : context.textSecondary,
-                    ),
+                          : context.textSecondary),
                   ),
                 ),
                 ElevatedButton(
@@ -498,21 +448,13 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
-            color: context.textPrimary,
-          ),
+          style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 17, fontWeight: FontWeight.w700, color: context.textPrimary),
         ),
         const SizedBox(height: 8),
         Text(
           body,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 13,
-            height: 1.45,
-            color: context.textSecondary,
-          ),
+          style: context.bodyStyle(fontSize: 13, color: context.textSecondary, height: 1.45),
         ),
         const SizedBox(height: 16),
       ],

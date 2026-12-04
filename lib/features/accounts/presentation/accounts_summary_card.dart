@@ -134,10 +134,7 @@ class AccountsSummaryCard extends ConsumerWidget {
                               subtitleText,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(color: context.textSecondary),
                             ),
                           ],
                         ),
@@ -178,10 +175,7 @@ class AccountsSummaryCard extends ConsumerWidget {
                                 subtitleText,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                ),
+                                style: context.captionStyle(color: context.textSecondary),
                               ),
                             ],
                           ),

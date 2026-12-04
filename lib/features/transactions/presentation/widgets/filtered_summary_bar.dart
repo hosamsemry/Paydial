@@ -36,32 +36,20 @@ class FilteredSummaryBar extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.matchingTransactionsCount(transactions.length),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: context.textSecondary,
-              ),
+              style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
             ),
           ),
           if (incomeMinor > 0) ...[
             Text(
               '+${Money.fromMinorUnits(incomeMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: context.incomeColor,
-              ),
+              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.incomeColor),
             ),
             if (expenseMinor > 0) const SizedBox(width: 10),
           ],
           if (expenseMinor > 0)
             Text(
               '-${Money.fromMinorUnits(expenseMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: context.textPrimary,
-              ),
+              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textPrimary),
             ),
         ],
       ),

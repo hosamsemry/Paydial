@@ -44,10 +44,7 @@ class AppErrorState extends StatelessWidget {
             Expanded(
               child: Text(
                 text,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: context.textSecondary,
-                ),
+                style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
               ),
             ),
             if (onRetry != null)
@@ -78,11 +75,7 @@ class AppErrorState extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: context.textSecondary,
-              ),
+              style: context.bodyStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
             ),
             if (onRetry != null) ...[
               const SizedBox(height: 14),

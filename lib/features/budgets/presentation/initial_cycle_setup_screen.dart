@@ -126,11 +126,7 @@ class _InitialCycleSetupScreenState
           const SizedBox(width: 4),
           Text(
             label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: context.textPrimary,
-            ),
+            style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
           ),
         ],
       ),
@@ -180,11 +176,7 @@ class _InitialCycleSetupScreenState
               Text(
                 context.l10n.onboardingStepLabel(2, 2),
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: context.textSecondary,
-                ),
+                style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
               ),
               const SizedBox(height: 16),
               Center(
@@ -206,21 +198,13 @@ class _InitialCycleSetupScreenState
               Text(
                 context.l10n.welcomeTitle,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: context.textPrimary,
-                ),
+                style: (context.textTheme.headlineMedium ?? const TextStyle()).copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: context.textPrimary),
               ),
               const SizedBox(height: 8),
               Text(
                 context.l10n.setupCycleDescription,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: context.textSecondary,
-                  height: 1.4,
-                ),
+                style: context.bodyStyle(color: context.textSecondary, height: 1.4),
               ),
               const SizedBox(height: 28),
 
@@ -262,19 +246,12 @@ class _InitialCycleSetupScreenState
                           children: [
                             Text(
                               context.l10n.calendarMonth,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: context.textPrimary,
-                              ),
+                              style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               context.l10n.calendarMonthSubtitle,
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: context.textSecondary,
-                              ),
+                              style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                             ),
                             const SizedBox(height: 10),
                             Wrap(
@@ -342,19 +319,12 @@ class _InitialCycleSetupScreenState
                               children: [
                                 Text(
                                   context.l10n.customPaydayCycle,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   context.l10n.customPaydayCycleSubtitle,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: context.textSecondary,
-                                  ),
+                                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                                 ),
                               ],
                             ),
@@ -400,7 +370,7 @@ class _InitialCycleSetupScreenState
                                         : 'Day $day (${_formatOrdinal(day)} ➡️ Ends: ${_formatOrdinal(endDay)})');
                             return DropdownMenuItem(
                               value: day,
-                              child: Text(label, style: const TextStyle(fontSize: 13)),
+                              child: Text(label, style: context.bodyStyle(fontSize: 13)),
                             );
                           }),
                           onChanged: (val) {
@@ -464,20 +434,12 @@ class _InitialCycleSetupScreenState
                           children: [
                             Text(
                               context.l10n.activeCycleRangeLabel,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(fontWeight: FontWeight.bold, color: context.textSecondary),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               sampleCycle.formattedRange,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: context.primaryColor,
-                              ),
+                              style: context.bodyStyle(fontWeight: FontWeight.bold, color: context.primaryColor),
                             ),
                           ],
                         ),
@@ -504,10 +466,7 @@ class _InitialCycleSetupScreenState
                       Expanded(
                         child: Text(
                           context.l10n.selectCycleOptionHint,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: context.textSecondary,
-                          ),
+                          style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                         ),
                       ),
                     ],
@@ -541,19 +500,12 @@ class _InitialCycleSetupScreenState
                             children: [
                               Text(
                                 context.l10n.primaryCurrencyLabel,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.bold,
-                                  color: context.textPrimary,
-                                ),
+                                style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 context.l10n.primaryCurrencySubtitle,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                ),
+                                style: context.captionStyle(color: context.textSecondary),
                               ),
                             ],
                           ),
@@ -572,15 +524,11 @@ class _InitialCycleSetupScreenState
                             currency.displayLabel(
                               isArabic: context.l10n.isArabic,
                             ),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: isSelected
+                            style: context.captionStyle(fontWeight: isSelected
                                   ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: isSelected
+                                  : FontWeight.w500, color: isSelected
                                   ? context.primaryColor
-                                  : context.textPrimary,
-                            ),
+                                  : context.textPrimary),
                           ),
                           selected: isSelected,
                           selectedColor:
@@ -631,20 +579,14 @@ class _InitialCycleSetupScreenState
                       )
                     : Text(
                         context.l10n.confirmAndContinue,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: context.titleStyle(fontWeight: FontWeight.bold),
                       ),
               ),
               const SizedBox(height: 12),
               Text(
                 context.l10n.cycleSetupSettingsNote,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: context.textSecondary,
-                ),
+                style: context.captionStyle(color: context.textSecondary),
               ),
             ],
           ),

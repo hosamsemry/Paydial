@@ -707,6 +707,51 @@ extension ThemeContextExt on BuildContext {
         boxShadow: elevated ? cardShadow : null,
       );
 
+  /// Semantic typography helpers backed by [textTheme] so locale fonts,
+  /// tabular figures, and accessibility scaling always cascade cleanly.
+  TextStyle titleStyle({
+    Color? color,
+    FontWeight? fontWeight,
+    double? fontSize,
+    double? height,
+  }) =>
+      (textTheme.titleMedium ?? const TextStyle()).copyWith(
+        color: color ?? textPrimary,
+        fontWeight: fontWeight,
+        fontSize: fontSize,
+        height: height,
+      );
+
+  TextStyle bodyStyle({
+    Color? color,
+    FontWeight? fontWeight,
+    double? fontSize,
+    double? height,
+    TextDecoration? decoration,
+  }) =>
+      (textTheme.bodyMedium ?? const TextStyle()).copyWith(
+        color: color ?? textPrimary,
+        fontWeight: fontWeight,
+        fontSize: fontSize,
+        height: height,
+        decoration: decoration,
+      );
+
+  TextStyle captionStyle({
+    Color? color,
+    FontWeight? fontWeight,
+    double? fontSize,
+    double? height,
+    TextDecoration? decoration,
+  }) =>
+      (textTheme.bodySmall ?? const TextStyle()).copyWith(
+        color: color ?? textSecondary,
+        fontWeight: fontWeight,
+        fontSize: fontSize,
+        height: height,
+        decoration: decoration,
+      );
+
   /// Tabular-figures numeric style backed by the active locale typography.
   TextStyle amountStyle({
     double fontSize = 15,

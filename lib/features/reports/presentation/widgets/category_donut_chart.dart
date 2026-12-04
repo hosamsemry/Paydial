@@ -358,24 +358,16 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
                           const SizedBox(width: 6),
                           Text(
                             slice.label,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: isSelected
+                            style: context.captionStyle(fontWeight: isSelected
                                   ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: context.textPrimary,
-                            ),
+                                  : FontWeight.w500, color: context.textPrimary),
                           ),
                           const SizedBox(width: 5),
                           Text(
                             '${slice.percentage.toStringAsFixed(0)}%',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: isSelected
+                            style: context.captionStyle(fontWeight: FontWeight.w700, color: isSelected
                                   ? slice.color
-                                  : context.textSecondary,
-                            ),
+                                  : context.textSecondary),
                           ),
                         ],
                       ),
@@ -409,11 +401,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           child: Text(
             widget.totalSpent.toFormattedString(),
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: context.textPrimary,
-            ),
+            style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: context.textPrimary),
           ),
         ),
         const SizedBox(height: 5),
@@ -422,11 +410,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           textAlign: TextAlign.center,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 12,
-            color: context.textTertiary,
-            fontWeight: FontWeight.w500,
-          ),
+          style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textTertiary),
         ),
       ],
     );
@@ -448,11 +432,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           ),
           child: Text(
             '${slice.percentage.toStringAsFixed(1)}%',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              color: slice.color,
-            ),
+            style: context.captionStyle(fontWeight: FontWeight.w800, color: slice.color),
           ),
         ),
         const SizedBox(height: 5),
@@ -461,11 +441,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: context.textPrimary,
-          ),
+          style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textPrimary),
         ),
         const SizedBox(height: 3),
         FittedBox(
@@ -473,11 +449,7 @@ class _CategoryDonutChartState extends State<CategoryDonutChart>
           child: Text(
             slice.amount.toFormattedString(),
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: context.textPrimary,
-            ),
+            style: context.titleStyle(fontWeight: FontWeight.w800, color: context.textPrimary),
           ),
         ),
       ],

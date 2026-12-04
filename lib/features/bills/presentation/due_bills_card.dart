@@ -47,11 +47,7 @@ class DueBillsCard extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       context.l10n.billsDueSoon,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: context.textPrimary,
-                      ),
+                      style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w800, color: context.textPrimary),
                     ),
                   ),
                   TextButton(

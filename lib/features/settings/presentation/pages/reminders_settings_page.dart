@@ -51,11 +51,7 @@ class _RemindersSettingsPageState extends ConsumerState<RemindersSettingsPage> {
                               children: [
                                 Text(
                                   context.l10n.dailyEveningReminder,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w600,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.w600, color: context.textPrimary),
                                 ),
                                 Text(
                                   reminderSettings.isEnabled
@@ -63,10 +59,7 @@ class _RemindersSettingsPageState extends ConsumerState<RemindersSettingsPage> {
                                           reminderSettings.formattedTime,
                                         )
                                       : context.l10n.remindMeToLogDaily,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: context.textSecondary,
-                                  ),
+                                  style: context.captionStyle(color: context.textSecondary),
                                 ),
                               ],
                             ),
@@ -101,10 +94,7 @@ class _RemindersSettingsPageState extends ConsumerState<RemindersSettingsPage> {
                         children: [
                           Text(
                             context.l10n.reminderTime,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: context.textPrimary,
-                            ),
+                            style: context.bodyStyle(color: context.textPrimary),
                           ),
                           OutlinedButton.icon(
                             icon: const Icon(Icons.access_time, size: 16),

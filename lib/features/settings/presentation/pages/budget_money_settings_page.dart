@@ -60,7 +60,7 @@ class _BudgetMoneySettingsPageState
                 Expanded(
                   child: Text(
                     context.l10n.cycleStartDayDialogTitle,
-                    style: const TextStyle(fontSize: 18),
+                    style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18),
                   ),
                 ),
               ],
@@ -72,10 +72,7 @@ class _BudgetMoneySettingsPageState
                 children: [
                   Text(
                     dialogContentCtx.l10n.cycleStartDayDialogDesc,
-                    style: TextStyle(
-                      color: dialogContentCtx.textSecondary,
-                      fontSize: 13,
-                    ),
+                    style: dialogContentCtx.bodyStyle(fontSize: 13, color: dialogContentCtx.textSecondary),
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -168,20 +165,12 @@ class _BudgetMoneySettingsPageState
                       children: [
                         Text(
                           dialogContentCtx.l10n.cyclePreviewHeader,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: dialogContentCtx.textSecondary,
-                          ),
+                          style: dialogContentCtx.captionStyle(fontWeight: FontWeight.bold, color: dialogContentCtx.textSecondary),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           sampleCycle.formattedRange,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: primaryColor,
-                            fontSize: 13,
-                          ),
+                          style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: primaryColor),
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -195,10 +184,7 @@ class _BudgetMoneySettingsPageState
                                   selectedDay,
                                   selectedDay - 1,
                                 ),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: dialogContentCtx.textSecondary,
-                          ),
+                          style: dialogContentCtx.captionStyle(color: dialogContentCtx.textSecondary),
                         ),
                       ],
                     ),
@@ -311,7 +297,7 @@ class _BudgetMoneySettingsPageState
                       startDay,
                       startDay - 1,
                     ),
-              style: TextStyle(color: context.textSecondary, fontSize: 13),
+              style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
             ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
@@ -327,11 +313,7 @@ class _BudgetMoneySettingsPageState
                   ),
                   child: Text(
                     context.l10n.dayLabel(startDay),
-                    style: TextStyle(
-                      color: context.primaryColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.primaryColor),
                   ),
                 ),
                 const SizedBox(width: 4),
@@ -375,19 +357,12 @@ class _BudgetMoneySettingsPageState
                         children: [
                           Text(
                             context.l10n.primaryCurrencyLabel,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: context.textPrimary,
-                            ),
+                            style: context.titleStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             context.l10n.primaryCurrencySubtitle,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: context.textSecondary,
-                            ),
+                            style: context.captionStyle(color: context.textSecondary),
                           ),
                         ],
                       ),
@@ -409,15 +384,11 @@ class _BudgetMoneySettingsPageState
                           key: ValueKey('currency_chip_${currency.code}'),
                           label: Text(
                             currency.displayLabel(isArabic: isArabic),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: isSelected
+                            style: context.captionStyle(fontWeight: isSelected
                                   ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: isSelected
+                                  : FontWeight.w500, color: isSelected
                                   ? context.primaryColor
-                                  : context.textPrimary,
-                            ),
+                                  : context.textPrimary),
                           ),
                           selected: isSelected,
                           selectedColor: context.primaryColor.withValues(

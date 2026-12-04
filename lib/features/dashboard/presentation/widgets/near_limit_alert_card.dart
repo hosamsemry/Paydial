@@ -106,19 +106,12 @@ class NearLimitAlertCard extends StatelessWidget {
                       children: [
                         Text(
                           context.l10n.nearLimitSheetTitle,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: context.textPrimary,
-                          ),
+                          style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           cycle.formattedRange,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: context.textSecondary,
-                          ),
+                          style: context.captionStyle(color: context.textSecondary),
                         ),
                       ],
                     ),
@@ -158,11 +151,7 @@ class NearLimitAlertCard extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   name,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                                 ),
                               ),
                               Container(
@@ -178,11 +167,7 @@ class NearLimitAlertCard extends StatelessWidget {
                                 ),
                                 child: Text(
                                   '${pct.toStringAsFixed(0)}%',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: context.warningColor,
-                                  ),
+                                  style: context.captionStyle(fontWeight: FontWeight.bold, color: context.warningColor),
                                 ),
                               ),
                             ],
@@ -207,19 +192,11 @@ class NearLimitAlertCard extends StatelessWidget {
                             children: [
                               Text(
                                 '${context.l10n.spent}: ${b.spentAmount.toFormattedString(includeCurrency: false)}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                               Text(
                                 '${context.l10n.budget}: ${b.budgetedAmount.toFormattedString(includeCurrency: false)}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                             ],
                           ),
@@ -234,7 +211,7 @@ class NearLimitAlertCard extends StatelessWidget {
                                   ),
                                   label: Text(
                                     context.l10n.viewTransactions,
-                                    style: const TextStyle(fontSize: 12),
+                                    style: context.captionStyle(),
                                   ),
                                   style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(
@@ -257,7 +234,7 @@ class NearLimitAlertCard extends StatelessWidget {
                                   ),
                                   label: Text(
                                     context.l10n.editBudget,
-                                    style: const TextStyle(fontSize: 12),
+                                    style: context.captionStyle(),
                                   ),
                                   style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(
@@ -326,11 +303,7 @@ class NearLimitAlertCard extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             context.l10n.dismiss,
-            style: TextStyle(
-              color: context.warningColor,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
+            style: context.captionStyle(fontWeight: FontWeight.w600, color: context.warningColor),
           ),
         ],
       ),
@@ -392,22 +365,14 @@ class NearLimitAlertCard extends StatelessWidget {
                       children: [
                         Text(
                           context.l10n.nearLimitAlert(nearLimitBudgets.length),
-                          style: TextStyle(
-                            color: context.warningColor,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.warningColor),
                         ),
                         const SizedBox(height: 3),
                         Text(
                           _buildCategorySummaryLine(context),
-                          style: TextStyle(
-                            color: context.isDark
+                          style: context.captionStyle(fontWeight: FontWeight.w500, color: context.isDark
                                 ? context.textPrimary.withValues(alpha: 0.85)
-                                : context.warningColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
+                                : context.warningColor),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),

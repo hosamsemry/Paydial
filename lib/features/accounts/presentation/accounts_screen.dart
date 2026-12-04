@@ -85,21 +85,13 @@ class AccountsScreen extends ConsumerWidget {
                     const SizedBox(height: 12),
                     Text(
                       l10n.noAccountsYet,
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                        color: context.textPrimary,
-                      ),
+                      style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 17, fontWeight: FontWeight.bold, color: context.textPrimary),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       l10n.noAccountsDesc,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 13,
-                        height: 1.4,
-                        color: context.textSecondary,
-                      ),
+                      style: context.bodyStyle(fontSize: 13, color: context.textSecondary, height: 1.4),
                     ),
                     const SizedBox(height: 18),
                     FilledButton.icon(
@@ -142,11 +134,7 @@ class AccountsScreen extends ConsumerWidget {
                     children: [
                       Text(
                         l10n.totalAccountsBalance,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
                       ),
                       const SizedBox(height: 6),
                       ...totalsByCurrency.entries.map((entry) {
@@ -159,13 +147,9 @@ class AccountsScreen extends ConsumerWidget {
                               currencySymbol: symbol,
                               includeCurrency: symbol.isNotEmpty,
                             ),
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: entry.value < 0
+                            style: (context.textTheme.headlineSmall ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold, color: entry.value < 0
                                   ? context.overspentColor
-                                  : context.textPrimary,
-                            ),
+                                  : context.textPrimary),
                           ),
                         );
                       }),
@@ -202,10 +186,7 @@ class AccountsScreen extends ConsumerWidget {
                     ),
                     subtitle: Text(
                       '${labelForType(context, acc.type)} · ${acc.currencyCode}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: context.textSecondary,
-                      ),
+                      style: context.captionStyle(color: context.textSecondary),
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -215,13 +196,9 @@ class AccountsScreen extends ConsumerWidget {
                             currencySymbol: symbol,
                             includeCurrency: symbol.isNotEmpty,
                           ),
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                            color: item.currentBalance.inMinorUnits < 0
+                          style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: item.currentBalance.inMinorUnits < 0
                                 ? context.overspentColor
-                                : context.textPrimary,
-                          ),
+                                : context.textPrimary),
                         ),
                         PopupMenuButton<String>(
                           onSelected: (action) async {
@@ -275,11 +252,7 @@ class AccountsScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       Text(
                         l10n.recentTransfers,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: context.textPrimary,
-                        ),
+                        style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                       ),
                       const SizedBox(height: 8),
                       Card(
@@ -309,11 +282,7 @@ class AccountsScreen extends ConsumerWidget {
                                 '${tr.fromAccountName} → ${tr.toAccountName}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 13,
-                                  color: context.textPrimary,
-                                ),
+                                style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                               ),
                               subtitle: Text(
                                 tr.note != null && tr.note!.isNotEmpty
@@ -321,10 +290,7 @@ class AccountsScreen extends ConsumerWidget {
                                     : DateFormat('d MMM').format(tr.date),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                ),
+                                style: context.captionStyle(color: context.textSecondary),
                               ),
                               trailing: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -334,11 +300,7 @@ class AccountsScreen extends ConsumerWidget {
                                       currencySymbol: sym,
                                       includeCurrency: sym.isNotEmpty,
                                     ),
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 13,
-                                      color: context.textPrimary,
-                                    ),
+                                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.textPrimary),
                                   ),
                                   IconButton(
                                     icon: Icon(
@@ -422,11 +384,7 @@ class AccountsScreen extends ConsumerWidget {
                 children: [
                   Text(
                     existing == null ? l10n.addAccount : l10n.editAccount,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: ctx.textPrimary,
-                    ),
+                    style: (ctx.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: ctx.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   TextField(
@@ -441,11 +399,7 @@ class AccountsScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Text(
                     l10n.accountTypeLabel,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: ctx.textSecondary,
-                    ),
+                    style: ctx.captionStyle(fontWeight: FontWeight.w600, color: ctx.textSecondary),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -573,11 +527,7 @@ class AccountsScreen extends ConsumerWidget {
                 children: [
                   Text(
                     l10n.transferBetweenAccounts,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: ctx.textPrimary,
-                    ),
+                    style: (ctx.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: ctx.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(

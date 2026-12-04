@@ -189,7 +189,7 @@ class _MoneySheetState extends State<_MoneySheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: context.textPrimary)),
+            Text(title, style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: context.textPrimary)),
             const SizedBox(height: 16),
             TextField(
               key: const ValueKey('savings_amount_field'),
@@ -220,7 +220,7 @@ class _MoneySheetState extends State<_MoneySheet> {
             ],
             if (widget.action == SavingsMoneyAction.takeOut) ...[
               const SizedBox(height: 12),
-              Text(l10n.takeOutHint, style: TextStyle(fontSize: 12, color: context.textSecondary)),
+              Text(l10n.takeOutHint, style: context.captionStyle(color: context.textSecondary)),
             ],
             const SizedBox(height: 20),
             FilledButton(

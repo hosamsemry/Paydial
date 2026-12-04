@@ -99,19 +99,12 @@ class OverspentAlertCard extends StatelessWidget {
                       children: [
                         Text(
                           context.l10n.overspentCategoriesLabel,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: context.textPrimary,
-                          ),
+                          style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           cycle.formattedRange,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: context.textSecondary,
-                          ),
+                          style: context.captionStyle(color: context.textSecondary),
                         ),
                       ],
                     ),
@@ -153,11 +146,7 @@ class OverspentAlertCard extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   name,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                                 ),
                               ),
                               Container(
@@ -175,11 +164,7 @@ class OverspentAlertCard extends StatelessWidget {
                                   b.isOverspent
                                       ? context.l10n.overAmount(overBy)
                                       : context.l10n.limitReachedBadge,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: context.overspentColor,
-                                  ),
+                                  style: context.captionStyle(fontWeight: FontWeight.bold, color: context.overspentColor),
                                 ),
                               ),
                             ],
@@ -190,19 +175,11 @@ class OverspentAlertCard extends StatelessWidget {
                             children: [
                               Text(
                                 '${context.l10n.spent}: ${b.spentAmount.toFormattedString(includeCurrency: false)}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                               Text(
                                 '${context.l10n.budget}: ${b.budgetedAmount.toFormattedString(includeCurrency: false)}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                             ],
                           ),
@@ -221,7 +198,7 @@ class OverspentAlertCard extends StatelessWidget {
                                   ),
                                   label: Text(
                                     context.l10n.viewTransactions,
-                                    style: const TextStyle(fontSize: 12),
+                                    style: context.captionStyle(),
                                   ),
                                   style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(
@@ -248,7 +225,7 @@ class OverspentAlertCard extends StatelessWidget {
                                   ),
                                   label: Text(
                                     context.l10n.editBudget,
-                                    style: const TextStyle(fontSize: 12),
+                                    style: context.captionStyle(),
                                   ),
                                   style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(
@@ -317,22 +294,14 @@ class OverspentAlertCard extends StatelessWidget {
                     children: [
                       Text(
                         context.l10n.overspentAlert(overspentBudgets.length),
-                        style: TextStyle(
-                          color: context.overspentColor,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.overspentColor),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         categoryLine,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: context.overspentColor.withValues(alpha: 0.85),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.w500, color: context.overspentColor.withValues(alpha: 0.85)),
                       ),
                     ],
                   ),

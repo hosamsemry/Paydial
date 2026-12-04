@@ -63,20 +63,13 @@ class ExpenseEnvelopesList extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Text(
                     context.l10n.noExpenseCategoriesFound,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: context.textPrimary,
-                    ),
+                    style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     context.l10n.createCategoriesToTrackDesc,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: context.textSecondary,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -191,11 +184,7 @@ class ExpenseEnvelopesList extends ConsumerWidget {
                                   context.l10n.localizedCategoryName(
                                     b.categoryName,
                                   ),
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                                 ),
                                 if (isCustomForCycle) ...[
                                   const SizedBox(width: 6),
@@ -210,11 +199,7 @@ class ExpenseEnvelopesList extends ConsumerWidget {
                                     ),
                                     child: Text(
                                       'Cycle',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold,
-                                        color: context.primaryColor,
-                                      ),
+                                      style: context.captionStyle(fontWeight: FontWeight.bold, color: context.primaryColor),
                                     ),
                                   ),
                                 ],
@@ -243,11 +228,7 @@ class ExpenseEnvelopesList extends ConsumerWidget {
                                 includeCurrency: false,
                               ),
                             ),
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: context.textPrimary,
-                            ),
+                            style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                           ),
                           Text(
                             hasBudget
@@ -255,13 +236,9 @@ class ExpenseEnvelopesList extends ConsumerWidget {
                                     includeCurrency: false,
                                   )
                                 : context.l10n.noBudgetSetShort,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              color: hasBudget
+                            style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: hasBudget
                                   ? context.textSecondary
-                                  : context.overspentColor,
-                            ),
+                                  : context.overspentColor),
                           ),
                         ],
                       ),
@@ -289,10 +266,7 @@ class ExpenseEnvelopesList extends ConsumerWidget {
                                 includeCurrency: false,
                               ),
                             ),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: context.textSecondary,
-                            ),
+                            style: context.captionStyle(color: context.textSecondary),
                           ),
                           Text(
                             isOverspent
@@ -309,11 +283,7 @@ class ExpenseEnvelopesList extends ConsumerWidget {
                                       : (b.spentAmount.inMinorUnits > 0
                                             ? context.l10n.noBudgetSet
                                             : '')),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 12,
-                              color: statusColor,
-                            ),
+                            style: context.captionStyle(fontWeight: FontWeight.bold, color: statusColor),
                           ),
                         ],
                       ),

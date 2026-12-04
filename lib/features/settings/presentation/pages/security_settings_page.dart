@@ -138,20 +138,13 @@ class _SecuritySettingsPageState extends ConsumerState<SecuritySettingsPage> {
                                   children: [
                                     Text(
                                       context.l10n.pinLock,
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
-                                        color: context.textPrimary,
-                                      ),
+                                      style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.w600, color: context.textPrimary),
                                     ),
                                     Text(
                                       isPinEnabled
                                           ? context.l10n.pinProtectedSubtitle
                                           : context.l10n.pinLockSubtitle,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: context.textSecondary,
-                                      ),
+                                      style: context.captionStyle(color: context.textSecondary),
                                     ),
                                   ],
                                 ),
@@ -192,11 +185,7 @@ class _SecuritySettingsPageState extends ConsumerState<SecuritySettingsPage> {
                                     Expanded(
                                       child: Text(
                                         context.l10n.biometricLock,
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                          color: context.textPrimary,
-                                        ),
+                                        style: context.bodyStyle(fontWeight: FontWeight.w500, color: context.textPrimary),
                                       ),
                                     ),
                                   ],

@@ -77,7 +77,7 @@ class _ExportBackupDialogState extends State<_ExportBackupDialog> {
               title: Text(l10n.protectBackupTitle),
               subtitle: Text(
                 l10n.protectBackupSubtitle,
-                style: TextStyle(fontSize: 12, color: context.textSecondary),
+                style: context.captionStyle(color: context.textSecondary),
               ),
               onChanged: (v) => setState(() {
                 _protect = v;
@@ -119,14 +119,14 @@ class _ExportBackupDialogState extends State<_ExportBackupDialog> {
               const SizedBox(height: 10),
               Text(
                 l10n.backupPasswordForgetWarning,
-                style: TextStyle(fontSize: 12, color: context.warningColor),
+                style: context.captionStyle(color: context.warningColor),
               ),
             ] else
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
                   l10n.backupUnprotectedWarning,
-                  style: TextStyle(fontSize: 12, color: context.warningColor),
+                  style: context.captionStyle(color: context.warningColor),
                 ),
               ),
           ],
@@ -211,7 +211,7 @@ class _UnlockBackupDialogState extends State<_UnlockBackupDialog> {
         children: [
           Text(
             l10n.encryptedBackupBody,
-            style: TextStyle(fontSize: 13, color: context.textSecondary),
+            style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
           ),
           const SizedBox(height: 12),
           TextField(

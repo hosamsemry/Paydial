@@ -120,11 +120,7 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                       const SizedBox(height: 2),
                       Text(
                         l10n.forecastCurrentPaceLabel(paceStr),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
                       ),
                     ],
                   ),
@@ -136,12 +132,7 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
             // Plain-language headline
             Text(
               headline,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                height: 1.4,
-                color: context.textPrimary,
-              ),
+              style: context.bodyStyle(fontWeight: FontWeight.w600, color: context.textPrimary, height: 1.4),
             ),
 
             // Coaching pill when off-track (hide if cap is 0 — already depleted)
@@ -176,11 +167,7 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                                   currencySymbol: l10n.currencySymbol,
                                 ),
                         ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: context.textPrimary,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                       ),
                     ),
                   ],
@@ -195,11 +182,7 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
               const SizedBox(height: 10),
               Text(
                 l10n.forecastBurningFastHeader,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: context.textSecondary,
-                ),
+                style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
               ),
               const SizedBox(height: 6),
               ...visibleRisk.map(
@@ -284,19 +267,12 @@ class _CategoryBurnRow extends StatelessWidget {
                       localizedCat,
                       forecast.daysBeforePayday,
                     ),
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: context.textPrimary,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                   ),
                   if (forecast.suggestedDailyCap.inMinorUnits > 0)
                     Text(
                       l10n.forecastCategoryCapSuggestion(capStr),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: context.textSecondary,
-                      ),
+                      style: context.captionStyle(color: context.textSecondary),
                     ),
                 ],
               ),

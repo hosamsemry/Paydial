@@ -45,11 +45,7 @@ class _LanguageAppearanceSettingsPageState
                     const SizedBox(width: 12),
                     Text(
                       context.l10n.currentLanguageLabel,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: context.textPrimary,
-                      ),
+                      style: context.titleStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                     ),
                   ],
                 ),
@@ -113,11 +109,7 @@ class _LanguageAppearanceSettingsPageState
                     const SizedBox(width: 12),
                     Text(
                       context.l10n.themeModeLabel,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: context.textPrimary,
-                      ),
+                      style: context.titleStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                     ),
                   ],
                 ),

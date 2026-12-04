@@ -24,19 +24,12 @@ class ReportBudgetVsActualSection extends StatelessWidget {
                     children: [
                       Text(
                         context.l10n.totalBudgetedLabel,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(color: context.textSecondary),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         summary.totalBudgeted.toFormattedString(),
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: context.primaryColor,
-                        ),
+                        style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.primaryColor),
                       ),
                     ],
                   ),
@@ -53,19 +46,12 @@ class ReportBudgetVsActualSection extends StatelessWidget {
                     children: [
                       Text(
                         context.l10n.totalActualSpent,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(color: context.textSecondary),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         summary.totalSpent.toFormattedString(),
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: context.expenseColor,
-                        ),
+                        style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.expenseColor),
                       ),
                     ],
                   ),
@@ -92,11 +78,7 @@ class ReportBudgetVsActualSection extends StatelessWidget {
                     children: [
                       Text(
                         context.l10n.localizedCategoryName(b.categoryName),
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                          color: context.textPrimary,
-                        ),
+                        style: context.bodyStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -117,13 +99,9 @@ class ReportBudgetVsActualSection extends StatelessWidget {
                               : context.l10n.underAmount(
                                   b.remainingAmount.toFormattedString(),
                                 ),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: isOver
+                          style: context.captionStyle(fontWeight: FontWeight.bold, color: isOver
                                 ? context.overspentColor
-                                : context.incomeColor,
-                          ),
+                                : context.incomeColor),
                         ),
                       ),
                     ],
@@ -136,20 +114,13 @@ class ReportBudgetVsActualSection extends StatelessWidget {
                         context.l10n.budgetPrefix(
                           b.budgetedAmount.toFormattedString(),
                         ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(color: context.textSecondary),
                       ),
                       Text(
                         context.l10n.actualPrefix(
                           b.spentAmount.toFormattedString(),
                         ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: context.textPrimary,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                       ),
                     ],
                   ),

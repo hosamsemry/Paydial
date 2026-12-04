@@ -49,7 +49,7 @@ class ReportSpendingByCategorySection extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(
                 context.l10n.noExpensesRecordedInCycle,
-                style: TextStyle(color: context.textSecondary, fontSize: 14),
+                style: context.bodyStyle(color: context.textSecondary),
               ),
             ],
           ),
@@ -158,11 +158,7 @@ class ReportSpendingByCategorySection extends ConsumerWidget {
                                       b.categoryName,
                                     ),
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14,
-                                      color: context.textPrimary,
-                                    ),
+                                    style: context.bodyStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                                   ),
                                 ),
                               ],
@@ -173,11 +169,7 @@ class ReportSpendingByCategorySection extends ConsumerWidget {
                             b.spentAmount.toFormattedString(
                               includeCurrency: false,
                             ),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: context.textPrimary,
-                            ),
+                            style: context.bodyStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                           ),
                         ],
                       ),
@@ -196,15 +188,11 @@ class ReportSpendingByCategorySection extends ConsumerWidget {
                         context.l10n.pctOfTotalExpenses(
                           sharePct.toStringAsFixed(1),
                         ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: isSelected
-                              ? sliceColor
-                              : context.textSecondary,
-                          fontWeight: isSelected
+                        style: context.captionStyle(fontWeight: isSelected
                               ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
+                              : FontWeight.normal, color: isSelected
+                              ? sliceColor
+                              : context.textSecondary),
                       ),
                     ],
                   ),
@@ -284,11 +272,7 @@ class _FilteredCategoryTransactions extends ConsumerWidget {
                                 )
                               : context.l10n.allCycleExpensesTitle,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: context.textPrimary,
-                          ),
+                          style: context.bodyStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -304,11 +288,7 @@ class _FilteredCategoryTransactions extends ConsumerWidget {
                         ),
                         child: Text(
                           '${filtered.length}',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: selectedSlice?.color ?? context.primaryColor,
-                          ),
+                          style: context.captionStyle(fontWeight: FontWeight.bold, color: selectedSlice?.color ?? context.primaryColor),
                         ),
                       ),
                     ],
@@ -338,10 +318,7 @@ class _FilteredCategoryTransactions extends ConsumerWidget {
                   child: Text(
                     context.l10n.noTransactionsFound,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: context.textSecondary,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                   ),
                 ),
               )
@@ -385,28 +362,17 @@ class _FilteredCategoryTransactions extends ConsumerWidget {
                         hasNote ? tx.note!.trim() : catLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                          color: context.textPrimary,
-                        ),
+                        style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                       ),
                       subtitle: Text(
                         hasNote
                             ? '$catLabel • ${DateFormat('d MMM').format(tx.date)}'
                             : DateFormat('d MMM').format(tx.date),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(color: context.textSecondary),
                       ),
                       trailing: Text(
                         '-${tx.amount.toFormattedString(includeCurrency: false)}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: context.textPrimary,
-                        ),
+                        style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.textPrimary),
                       ),
                     );
                   },

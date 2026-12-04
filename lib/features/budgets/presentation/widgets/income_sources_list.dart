@@ -42,11 +42,7 @@ class IncomeSourcesList extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Text(
                     context.l10n.incomeSources,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: context.textPrimary,
-                    ),
+                    style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -114,11 +110,7 @@ class IncomeSourcesList extends ConsumerWidget {
                           children: [
                             Text(
                               context.l10n.localizedCategoryName(cat.name),
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: context.textPrimary,
-                              ),
+                              style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                             ),
                             const SizedBox(height: 4),
                             Text(
@@ -127,10 +119,7 @@ class IncomeSourcesList extends ConsumerWidget {
                                   includeCurrency: false,
                                 ),
                               ),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(color: context.textSecondary),
                             ),
                           ],
                         ),

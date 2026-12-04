@@ -71,11 +71,7 @@ class BackupNudgeCard extends StatelessWidget {
                         children: [
                           Text(
                             l10n.backupNudgeTitle,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: context.textPrimary,
-                            ),
+                            style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.textPrimary),
                           ),
                           if (ageLabel.isNotEmpty) ...[
                             const SizedBox(height: 3),
@@ -96,11 +92,7 @@ class BackupNudgeCard extends StatelessWidget {
                                     ageLabel,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: warning,
-                                    ),
+                                    style: context.captionStyle(fontWeight: FontWeight.w600, color: warning),
                                   ),
                                 ),
                               ],
@@ -114,11 +106,7 @@ class BackupNudgeCard extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   l10n.backupNudgeBody,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.4,
-                    color: context.textSecondary,
-                  ),
+                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary, height: 1.4),
                 ),
                 const SizedBox(height: 14),
                 SizedBox(

@@ -24,11 +24,7 @@ class AboutSettingsPage extends ConsumerWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(
-                fontSize: 14,
-                color: context.textPrimary,
-                height: 1.35,
-              ),
+              style: context.bodyStyle(color: context.textPrimary, height: 1.35),
             ),
           ),
         ],
@@ -44,11 +40,7 @@ class AboutSettingsPage extends ConsumerWidget {
         Center(
           child: Text(
             l10n.appName,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: context.textPrimary,
-            ),
+            style: (context.textTheme.headlineSmall ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
           ),
         ),
         const SizedBox(height: 4),
@@ -65,7 +57,7 @@ class AboutSettingsPage extends ConsumerWidget {
               l10n.versionLabel(version),
               key: const ValueKey('about_version'),
               textDirection: TextDirection.ltr,
-              style: TextStyle(fontSize: 12, color: context.textTertiary),
+              style: context.captionStyle(color: context.textTertiary),
             ),
           ),
         ],
@@ -99,7 +91,7 @@ class AboutSettingsPage extends ConsumerWidget {
           child: Text(
             '© 2026 Hosam · ${l10n.aboutLicense}',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: context.textTertiary),
+            style: context.captionStyle(color: context.textTertiary),
           ),
         ),
       ],

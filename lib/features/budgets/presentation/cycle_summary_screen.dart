@@ -87,11 +87,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                             const SizedBox(height: 4),
                             Text(
                               cycle.formattedRange,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: context.textPrimary,
-                              ),
+                              style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: context.textPrimary),
                             ),
                           ],
                         ),
@@ -170,11 +166,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                     children: [
                       Text(
                         context.l10n.budgetBalanceAnalysis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: context.textPrimary,
-                        ),
+                        style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                       ),
                       const SizedBox(height: 16),
 
@@ -189,19 +181,12 @@ class CycleSummaryScreen extends ConsumerWidget {
                               children: [
                                 Text(
                                   context.l10n.positiveUnusedTotal,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.bodyStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   context.l10n.positiveUnusedDesc,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: context.textSecondary,
-                                  ),
+                                  style: context.captionStyle(color: context.textSecondary),
                                 ),
                               ],
                             ),
@@ -209,11 +194,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                           const SizedBox(width: 12),
                           Text(
                             summary.positiveUnusedTotal.toFormattedString(),
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: context.primaryColor,
-                            ),
+                            style: context.titleStyle(fontWeight: FontWeight.w800, color: context.primaryColor),
                           ),
                         ],
                       ),
@@ -230,19 +211,12 @@ class CycleSummaryScreen extends ConsumerWidget {
                               children: [
                                 Text(
                                   context.l10n.netRemainingTotalLabel,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: context.textPrimary,
-                                  ),
+                                  style: context.bodyStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   context.l10n.netRemainingDesc,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: context.textSecondary,
-                                  ),
+                                  style: context.captionStyle(color: context.textSecondary),
                                 ),
                               ],
                             ),
@@ -252,13 +226,9 @@ class CycleSummaryScreen extends ConsumerWidget {
                             summary.netRemainingTotal.toFormattedString(
                               showSign: true,
                             ),
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: isNetPositive
+                            style: context.titleStyle(fontWeight: FontWeight.w800, color: isNetPositive
                                   ? context.incomeColor
-                                  : context.overspentColor,
-                            ),
+                                  : context.overspentColor),
                           ),
                         ],
                       ),
@@ -271,11 +241,7 @@ class CycleSummaryScreen extends ConsumerWidget {
               // 4. Per-Category Breakdown Table
               Text(
                 context.l10n.perCategoryBreakdown,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: context.textPrimary,
-                ),
+                style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
               ),
               const SizedBox(height: 12),
 
@@ -298,11 +264,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                             flex: 3,
                             child: Text(
                               context.l10n.colCategory,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
                             ),
                           ),
                           Expanded(
@@ -310,11 +272,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                             child: Text(
                               context.l10n.colBudget,
                               textAlign: TextAlign.right,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
                             ),
                           ),
                           Expanded(
@@ -322,11 +280,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                             child: Text(
                               context.l10n.colSpent,
                               textAlign: TextAlign.right,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
                             ),
                           ),
                           Expanded(
@@ -334,11 +288,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                             child: Text(
                               context.l10n.colRemaining,
                               textAlign: TextAlign.right,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
                             ),
                           ),
                         ],
@@ -367,11 +317,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                       b.categoryName,
                                     ),
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 13,
-                                      color: context.textPrimary,
-                                    ),
+                                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                                   ),
                                 ),
                                 Expanded(
@@ -382,11 +328,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                       decimalDigits: 0,
                                     ),
                                     textAlign: TextAlign.right,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w500,
-                                      color: context.textSecondary,
-                                    ),
+                                    style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                                   ),
                                 ),
                                 Expanded(
@@ -397,11 +339,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                       decimalDigits: 0,
                                     ),
                                     textAlign: TextAlign.right,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: context.textPrimary,
-                                    ),
+                                    style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                                   ),
                                 ),
                                 Expanded(
@@ -413,13 +351,9 @@ class CycleSummaryScreen extends ConsumerWidget {
                                       showSign: true,
                                     ),
                                     textAlign: TextAlign.right,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                      color: isOver
+                                    style: context.captionStyle(fontWeight: FontWeight.w700, color: isOver
                                           ? context.overspentColor
-                                          : context.incomeColor,
-                                    ),
+                                          : context.incomeColor),
                                   ),
                                 ),
                               ],
@@ -461,11 +395,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                     title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: context.textSecondary,
-                    ),
+                    style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -485,11 +415,7 @@ class CycleSummaryScreen extends ConsumerWidget {
               alignment: AlignmentDirectional.centerStart,
               child: Text(
                 amount,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: color,
-                ),
+                style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 17, fontWeight: FontWeight.w800, color: color),
               ),
             ),
           ],

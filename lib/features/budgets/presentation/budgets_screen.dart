@@ -503,11 +503,7 @@ class _ManageToolPill extends StatelessWidget {
                     ),
                     child: Text(
                       '$badgeCount',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: context.primaryColor,
-                      ),
+                      style: context.captionStyle(fontWeight: FontWeight.w700, color: context.primaryColor),
                     ),
                   ),
                 ],

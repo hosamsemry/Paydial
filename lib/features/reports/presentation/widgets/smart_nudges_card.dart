@@ -250,11 +250,7 @@ class _NudgeItem extends StatelessWidget {
             children: [
               Text(
                 body,
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.4,
-                  color: context.textPrimary,
-                ),
+                style: context.bodyStyle(fontSize: 13, color: context.textPrimary, height: 1.4),
               ),
               const SizedBox(height: 6),
               Align(
@@ -272,10 +268,7 @@ class _NudgeItem extends StatelessWidget {
                   ),
                   child: Text(
                     actionLabel,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: context.captionStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
               ),

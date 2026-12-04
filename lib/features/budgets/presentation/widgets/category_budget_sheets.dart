@@ -193,11 +193,7 @@ class _AddCategorySheetState extends ConsumerState<_AddCategorySheet> {
                       : (widget.lockType
                             ? context.l10n.newIncomeCategory
                             : context.l10n.addIncomeCategory),
-                  style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
-                    color: context.textPrimary,
-                  ),
+                  style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 19, fontWeight: FontWeight.w700, color: context.textPrimary),
                 ),
               ),
               IconButton(
@@ -429,19 +425,12 @@ class _EditCategoryEnvelopeSheetState
                           widget.category.name,
                         ),
                       ),
-                      style: TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w700,
-                        color: context.textPrimary,
-                      ),
+                      style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 19, fontWeight: FontWeight.w700, color: context.textPrimary),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${context.l10n.cycleLabel} ${widget.cycle.formattedRange}',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: context.textSecondary,
-                      ),
+                      style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                     ),
                   ],
                 ),
@@ -477,12 +466,7 @@ class _EditCategoryEnvelopeSheetState
               ),
               child: Text(
                 context.l10n.savingsAutoAbsorbHint,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: context.incomeColor,
-                  height: 1.35,
-                ),
+                style: context.captionStyle(fontWeight: FontWeight.w500, color: context.incomeColor, height: 1.35),
               ),
             ),
 
@@ -495,11 +479,7 @@ class _EditCategoryEnvelopeSheetState
             onSubmitted: _isSavings ? (_) => _save() : null,
             onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: context.textPrimary,
-            ),
+            style: (context.textTheme.headlineSmall ?? const TextStyle()).copyWith(fontWeight: FontWeight.w700, color: context.textPrimary),
             decoration: InputDecoration(
               labelText: context.l10n.budgetAmountForCycle,
               hintText: '0.00',
@@ -515,11 +495,7 @@ class _EditCategoryEnvelopeSheetState
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _save(),
             onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: context.textPrimary,
-            ),
+            style: context.titleStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
             decoration: InputDecoration(
               labelText: context.l10n.categoryNameLabel,
               errorText: _nameError,
@@ -538,11 +514,7 @@ class _EditCategoryEnvelopeSheetState
                       includeCurrency: false,
                     ),
                   ),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: context.textSecondary,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                 ),
               ),
             ],
@@ -554,11 +526,7 @@ class _EditCategoryEnvelopeSheetState
             value: _updateDefaultAllocation,
             title: Text(
               context.l10n.updateDefaultAllocationForFuture,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                color: context.textPrimary,
-              ),
+              style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w500, color: context.textPrimary),
             ),
             controlAffinity: ListTileControlAffinity.leading,
             activeColor: context.primaryColor,
@@ -586,12 +554,7 @@ class _EditCategoryEnvelopeSheetState
                   : context.l10n.cycleAppliesCurrentOnlyNote(
                       widget.cycle.shortLabel,
                     ),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: context.warningColor,
-                height: 1.35,
-              ),
+              style: context.captionStyle(fontWeight: FontWeight.w500, color: context.warningColor, height: 1.35),
             ),
           ),
           const SizedBox(height: 20),
@@ -727,11 +690,7 @@ class _EditIncomeCategorySheetState
                   context.l10n.editCategoryName(
                     context.l10n.localizedCategoryName(widget.category.name),
                   ),
-                  style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
-                    color: context.textPrimary,
-                  ),
+                  style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 19, fontWeight: FontWeight.w700, color: context.textPrimary),
                 ),
               ),
               IconButton(

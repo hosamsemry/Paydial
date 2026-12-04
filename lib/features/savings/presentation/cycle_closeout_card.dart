@@ -149,10 +149,7 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
                       ),
                       Text(
                         cycle.formattedRange,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(color: context.textSecondary),
                       ),
                     ],
                   ),
@@ -162,20 +159,12 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
             const SizedBox(height: 12),
             Text(
               context.l10n.cycleClosedSurplusHeadline(surplusLabel),
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: context.textPrimary,
-              ),
+              style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
             ),
             const SizedBox(height: 4),
             Text(
               context.l10n.cycleClosedSurplusBody,
-              style: TextStyle(
-                fontSize: 12,
-                color: context.textSecondary,
-                height: 1.3,
-              ),
+              style: context.captionStyle(color: context.textSecondary, height: 1.3),
             ),
             if (hasGoals) ...[
               const SizedBox(height: 12),
@@ -194,14 +183,14 @@ class _CycleCloseoutCardState extends ConsumerState<CycleCloseoutCard> {
                       Expanded(
                         child: Text(
                           entry.key == null ? context.l10n.unassignedSavings : (goalNames[entry.key] ?? ''),
-                          style: TextStyle(fontSize: 13, color: context.textPrimary),
+                          style: context.bodyStyle(fontSize: 13, color: context.textPrimary),
                         ),
                       ),
                       Text(
                         isAmountsHidden
                             ? '••••'
                             : entry.value.toFormattedString(),
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.textPrimary),
+                        style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.textPrimary),
                       ),
                     ],
                   ),
@@ -322,8 +311,8 @@ class _SplitSheetState extends State<_SplitSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.sweepSplitTitle, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: context.textPrimary)),
-            Text(widget.surplus.toFormattedString(), style: TextStyle(fontSize: 13, color: context.textSecondary)),
+            Text(l10n.sweepSplitTitle, style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: context.textPrimary)),
+            Text(widget.surplus.toFormattedString(), style: context.bodyStyle(fontSize: 13, color: context.textSecondary)),
             const SizedBox(height: 12),
             for (final g in widget.goals)
               Padding(
@@ -351,7 +340,7 @@ class _SplitSheetState extends State<_SplitSheet> {
                 shares == null
                     ? l10n.enterValidAmount
                     : l10n.splitExceedsSurplus(widget.surplus.toFormattedString()),
-                style: TextStyle(fontSize: 12, color: context.overspentColor),
+                style: context.captionStyle(color: context.overspentColor),
               ),
             ],
             const SizedBox(height: 16),

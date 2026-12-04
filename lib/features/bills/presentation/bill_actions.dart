@@ -181,11 +181,7 @@ class BillDueTile extends StatelessWidget {
                 bill.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: context.textPrimary,
-                ),
+                style: context.bodyStyle(fontWeight: FontWeight.w700, color: context.textPrimary),
               ),
               const SizedBox(height: 2),
               Text.rich(
@@ -201,7 +197,7 @@ class BillDueTile extends StatelessWidget {
                 ]),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 12, color: context.textSecondary),
+                style: context.captionStyle(color: context.textSecondary),
               ),
             ],
           ),

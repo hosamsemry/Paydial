@@ -99,16 +99,12 @@ class _SummaryCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: TextStyle(fontSize: 12, color: context.textSecondary)),
+              Text(label, style: context.captionStyle(color: context.textSecondary)),
               const SizedBox(height: 4),
               Text(
                 value,
                 key: key,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: context.textPrimary,
-                ),
+                style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: context.textPrimary),
               ),
             ],
           ),
@@ -139,7 +135,7 @@ class _SummaryCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       l10n.billsSetAsideNote(committed.toFormattedString()),
-                      style: TextStyle(fontSize: 12, color: context.textSecondary, height: 1.4),
+                      style: context.captionStyle(color: context.textSecondary, height: 1.4),
                     ),
                   ),
                 ],
@@ -192,7 +188,7 @@ class _BillTile extends StatelessWidget {
             if (muted) l10n.billPaused else if (nextDue != null) l10n.nextDueOn(billDateText(nextDue)),
           ].join(' · '),
           maxLines: 2,
-          style: TextStyle(fontSize: 12, color: context.textSecondary),
+          style: context.captionStyle(color: context.textSecondary),
         ),
         // Shrink large amounts instead of cutting digits off.
         trailing: ConstrainedBox(
@@ -282,7 +278,7 @@ class _BillDetailsSheet extends ConsumerWidget {
         children: [
           Text(
             bill.title,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: context.textPrimary),
+            style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
           ),
           const SizedBox(height: 4),
           Text(
@@ -291,18 +287,18 @@ class _BillDetailsSheet extends ConsumerWidget {
               billFrequencyText(context, bill.frequency),
               if (bill.categoryName != null) l10n.localizedCategoryName(bill.categoryName),
             ].join(' · '),
-            style: TextStyle(fontSize: 13, color: context.textSecondary),
+            style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
           ),
           if (bill.isActive && item.nextDue != null) ...[
             const SizedBox(height: 2),
             Text(
               '${l10n.nextDueOn(billDateText(item.nextDue!))} · ${l10n.reminderOption(bill.remindDaysBefore)}',
-              style: TextStyle(fontSize: 13, color: context.textSecondary),
+              style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
             ),
           ],
           if (bill.note != null) ...[
             const SizedBox(height: 8),
-            Text(bill.note!, style: TextStyle(fontSize: 13, color: context.textPrimary)),
+            Text(bill.note!, style: context.bodyStyle(fontSize: 13, color: context.textPrimary)),
           ],
           const SizedBox(height: 16),
           Wrap(
@@ -340,7 +336,7 @@ class _BillDetailsSheet extends ConsumerWidget {
           const SizedBox(height: 20),
           Text(
             l10n.billHistory,
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: context.textPrimary),
+            style: context.bodyStyle(fontWeight: FontWeight.w700, color: context.textPrimary),
           ),
           const SizedBox(height: 4),
           historyAsync.when(
@@ -353,7 +349,7 @@ class _BillDetailsSheet extends ConsumerWidget {
               if (history.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(l10n.billNoHistory, style: TextStyle(fontSize: 13, color: context.textSecondary)),
+                  child: Text(l10n.billNoHistory, style: context.bodyStyle(fontSize: 13, color: context.textSecondary)),
                 );
               }
               return Column(
@@ -405,7 +401,7 @@ class _EmptyBills extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               l10n.noBillsYet,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.textPrimary),
+              style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.textPrimary),
             ),
             const SizedBox(height: 8),
             Text(

@@ -239,11 +239,7 @@ class BalanceHeroCard extends StatelessWidget {
                               : summary.totalBudgeted.toFormattedString(),
                         ),
                         keySuffix: 'of_total',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: textSecondary,
-                        ),
+                        style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w500, color: textSecondary),
                       ),
                       if (showStatusPill) ...[
                         const SizedBox(height: 10),
@@ -371,11 +367,7 @@ class BalanceHeroCard extends StatelessWidget {
                               : context.l10n.todaysSpending,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: textSecondary,
-                          ),
+                          style: context.captionStyle(fontWeight: FontWeight.w600, color: textSecondary),
                         ),
                         const SizedBox(height: 3),
                         FittedBox(
@@ -420,13 +412,9 @@ class BalanceHeroCard extends StatelessWidget {
                                             ))),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color:
-                                (!isHistoricalCycle && daily.isOverDailyPace)
+                          style: context.captionStyle(color: (!isHistoricalCycle && daily.isOverDailyPace)
                                     ? warningOnHero
-                                    : textMuted,
-                          ),
+                                    : textMuted),
                         ),
                       ],
                     ),
@@ -449,11 +437,7 @@ class BalanceHeroCard extends StatelessWidget {
                           context.l10n.cycleSpent,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: textSecondary,
-                          ),
+                          style: context.captionStyle(fontWeight: FontWeight.w600, color: textSecondary),
                         ),
                         const SizedBox(height: 3),
                         FittedBox(
@@ -484,10 +468,7 @@ class BalanceHeroCard extends StatelessWidget {
                               : context.l10n.noBudgetSetShort,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: textMuted,
-                          ),
+                          style: context.captionStyle(color: textMuted),
                         ),
                       ],
                     ),
@@ -540,23 +521,14 @@ class _PaceRingGauge extends StatelessWidget {
             children: [
               Text(
                 '$daysRemaining',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  height: 1.0,
-                  color: textColor,
-                ),
+                style: context.titleStyle(fontWeight: FontWeight.w800, color: textColor, height: 1.0),
               ),
               const SizedBox(height: 1),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
                   context.l10n.daysLeftLabel(daysRemaining),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: subtextColor,
-                  ),
+                  style: context.captionStyle(fontWeight: FontWeight.w600, color: subtextColor),
                 ),
               ),
             ],

@@ -196,11 +196,7 @@ class _CyclePickerSheet extends StatelessWidget {
                 Expanded(
                   child: Text(
                     context.l10n.selectCycleTitle,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: context.textPrimary,
-                    ),
+                    style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.w700, color: context.textPrimary),
                   ),
                 ),
                 IconButton(
@@ -231,13 +227,9 @@ class _CyclePickerSheet extends StatelessWidget {
                   ),
                   title: Text(
                     c.formattedRange,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                      color: isSelected
+                    style: context.bodyStyle(fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500, color: isSelected
                           ? context.primaryColor
-                          : context.textPrimary,
-                    ),
+                          : context.textPrimary),
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -254,11 +246,7 @@ class _CyclePickerSheet extends StatelessWidget {
                           ),
                           child: Text(
                             context.l10n.currentCycleBadge,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: context.primaryColor,
-                            ),
+                            style: context.captionStyle(fontWeight: FontWeight.w700, color: context.primaryColor),
                           ),
                         ),
                       if (isSelected) ...[

@@ -41,7 +41,7 @@ class SettingsNavTile extends StatelessWidget {
               summary!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: context.textSecondary, fontSize: 13),
+              style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
             ),
       trailing: Icon(
         Directionality.of(context) == TextDirection.rtl

@@ -196,11 +196,7 @@ class _TransactionsFilterSheetState
                 Expanded(
                   child: Text(
                     l10n.filtersSheetTitle,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: context.textPrimary,
-                    ),
+                    style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
                   ),
                 ),
                 TextButton(
@@ -443,11 +439,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w700,
-        color: context.textSecondary,
-      ),
+      style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
     );
   }
 }

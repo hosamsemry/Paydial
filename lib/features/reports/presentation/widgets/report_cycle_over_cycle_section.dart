@@ -144,11 +144,7 @@ class ReportCycleOverCycleSection extends ConsumerWidget {
                         activeCycle.shortLabel,
                         prevCycle.shortLabel,
                       ),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: context.textPrimary,
-                      ),
+                      style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
                     ),
                   ),
                 ],
@@ -238,7 +234,7 @@ class _InfoBanner extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 12, color: context.textPrimary),
+              style: context.captionStyle(color: context.textPrimary),
             ),
           ),
         ],
@@ -300,11 +296,7 @@ class _SpendVarianceHeroCard extends StatelessWidget {
                         : spendPctChange != null
                         ? '-${spendPctChange!.abs().toStringAsFixed(1)}% ↘'
                         : context.l10n.spendDecreased,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: accent,
-                    ),
+                    style: context.captionStyle(fontWeight: FontWeight.bold, color: accent),
                   ),
                 ),
               ],
@@ -324,11 +316,7 @@ class _SpendVarianceHeroCard extends StatelessWidget {
                       ).toFormattedString(),
                       false,
                     ),
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: accent,
-              ),
+              style: (context.textTheme.headlineSmall ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold, color: accent),
             ),
             const SizedBox(height: 4),
             Text(
@@ -337,7 +325,7 @@ class _SpendVarianceHeroCard extends StatelessWidget {
                   : (spentDeltaMinor < 0
                         ? context.l10n.spendingDecreasedDesc
                         : context.l10n.spendingMatchesDesc),
-              style: TextStyle(fontSize: 12, color: context.textSecondary),
+              style: context.captionStyle(color: context.textSecondary),
             ),
           ],
         ),
@@ -369,21 +357,17 @@ class _ComparisonMetricTile extends StatelessWidget {
           children: [
             Text(
               label,
-              style: TextStyle(fontSize: 12, color: context.textSecondary),
+              style: context.captionStyle(color: context.textSecondary),
             ),
             const SizedBox(height: 4),
             Text(
               currentValue,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: valueColor,
-              ),
+              style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: valueColor),
             ),
             const SizedBox(height: 2),
             Text(
               context.l10n.prevPrefix(prevValue),
-              style: TextStyle(fontSize: 12, color: context.textSecondary),
+              style: context.captionStyle(color: context.textSecondary),
             ),
           ],
         ),
@@ -423,11 +407,7 @@ class _ComparedCategoryCard extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.localizedCategoryName(name),
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: context.textPrimary,
-                  ),
+                  style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.textPrimary),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -454,17 +434,13 @@ class _ComparedCategoryCard extends StatelessWidget {
                               : (diffMinor < 0
                                     ? '-${(-diffMinor / 100).toStringAsFixed(0)} ${context.l10n.currencySymbol} (${catPctChange != null ? "-${catPctChange.abs().toStringAsFixed(0)}%" : ""} ↘)'
                                     : context.l10n.sameBadge)),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: prevMinor == 0
+                    style: context.captionStyle(fontWeight: FontWeight.bold, color: prevMinor == 0
                           ? context.savingsColor
                           : (diffMinor > 0
                                 ? context.overspentColor
                                 : (diffMinor < 0
                                       ? context.incomeColor
-                                      : context.textSecondary)),
-                    ),
+                                      : context.textSecondary))),
                   ),
                 ),
               ],
@@ -475,15 +451,11 @@ class _ComparedCategoryCard extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.currentPrefix(currentSpent.toFormattedString()),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: context.textPrimary,
-                  ),
+                  style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                 ),
                 Text(
                   context.l10n.previousPrefix(prevSpent.toFormattedString()),
-                  style: TextStyle(fontSize: 12, color: context.textSecondary),
+                  style: context.captionStyle(color: context.textSecondary),
                 ),
               ],
             ),

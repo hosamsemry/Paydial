@@ -93,10 +93,7 @@ class _PresetsManagementScreenState
                     const SizedBox(height: 16),
                     Text(
                       context.l10n.noPresetsCreatedYet,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -331,11 +328,7 @@ class _PresetFormSheetState extends ConsumerState<_PresetFormSheet> {
                   widget.preset != null
                       ? context.l10n.editQuickPreset
                       : context.l10n.newQuickPreset,
-                  style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
-                    color: context.textPrimary,
-                  ),
+                  style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 19, fontWeight: FontWeight.w700, color: context.textPrimary),
                 ),
               ),
               IconButton(
@@ -418,11 +411,7 @@ class _PresetFormSheetState extends ConsumerState<_PresetFormSheet> {
                 children: [
                   Text(
                     context.l10n.categoryLabelOptional,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: context.textSecondary,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textSecondary),
                   ),
                   const SizedBox(height: 8),
                   Wrap(

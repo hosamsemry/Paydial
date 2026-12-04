@@ -36,18 +36,14 @@ class TransactionsEmptyState extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               l10n.noTransactionsFound,
-              style: TextStyle(
-                color: context.textPrimary,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style: context.titleStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
             ),
             if (hasAnyFiltering) ...[
               const SizedBox(height: 6),
               Text(
                 l10n.noMatchingTransactionsHint,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: context.textSecondary, fontSize: 13),
+                style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
               ),
               const SizedBox(height: 14),
               OutlinedButton.icon(
@@ -157,10 +153,7 @@ class TransactionsListView extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         DateFormat('d MMM yyyy').format(group.date),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.textSecondary.withValues(alpha: 0.7),
-                        ),
+                        style: context.captionStyle(color: context.textSecondary.withValues(alpha: 0.7)),
                       ),
                     ],
                   ),
@@ -180,11 +173,7 @@ class TransactionsListView extends StatelessWidget {
                             includeCurrency: false,
                           ),
                         ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: context.textPrimary,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                       ),
                     )
                   else if (hasIncome)
@@ -203,11 +192,7 @@ class TransactionsListView extends StatelessWidget {
                             includeCurrency: false,
                           ),
                         ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: context.incomeColor,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.bold, color: context.incomeColor),
                       ),
                     ),
                 ],
@@ -319,21 +304,13 @@ class _TransactionRow extends StatelessWidget {
                               : context.l10n.expense),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                      color: context.textPrimary,
-                    ),
+                    style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Text(
                   '${isIncome ? '+' : '-'}${tx.amount.toFormattedString(includeCurrency: false)}',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                    color: isIncome ? context.incomeColor : context.textPrimary,
-                  ),
+                  style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: isIncome ? context.incomeColor : context.textPrimary),
                 ),
               ],
             ),
@@ -344,10 +321,7 @@ class _TransactionRow extends StatelessWidget {
                       subtitleText,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: context.textSecondary,
-                      ),
+                      style: context.captionStyle(color: context.textSecondary),
                     ),
                   )
                 : null,

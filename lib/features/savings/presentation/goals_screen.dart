@@ -68,7 +68,7 @@ class GoalsScreen extends ConsumerWidget {
                 else if (active.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8, left: 4, right: 4),
-                    child: Text(l10n.goalsSectionHint, style: TextStyle(fontSize: 12, color: context.textSecondary)),
+                    child: Text(l10n.goalsSectionHint, style: context.captionStyle(color: context.textSecondary)),
                   ),
               ],
             ),
@@ -136,12 +136,12 @@ class _VaultHeader extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.vaultTotal, style: TextStyle(fontSize: 12, color: context.textSecondary)),
+            Text(l10n.vaultTotal, style: context.captionStyle(color: context.textSecondary)),
             const SizedBox(height: 4),
             Text(
               overview.total.toFormattedString(),
               key: const ValueKey('vault_total_text'),
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: context.textPrimary),
+              style: (context.textTheme.headlineMedium ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
             ),
             const Divider(height: 24),
             Row(
@@ -152,16 +152,16 @@ class _VaultHeader extends StatelessWidget {
                     children: [
                       Text(
                         l10n.unassignedSavings,
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.textPrimary),
+                        style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.textPrimary),
                       ),
-                      Text(l10n.unassignedHint, style: TextStyle(fontSize: 12, color: context.textSecondary)),
+                      Text(l10n.unassignedHint, style: context.captionStyle(color: context.textSecondary)),
                     ],
                   ),
                 ),
                 Text(
                   overview.unassigned.toFormattedString(),
                   key: const ValueKey('vault_unassigned_text'),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.textPrimary),
+                  style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.textPrimary),
                 ),
               ],
             ),
@@ -275,7 +275,7 @@ class _GoalCard extends StatelessWidget {
                             g.goal.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.textPrimary),
+                            style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.textPrimary),
                           ),
                         ),
                         if (status != null)
@@ -287,7 +287,7 @@ class _GoalCard extends StatelessWidget {
                             ),
                             child: Text(
                               status.text,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: status.color),
+                              style: context.captionStyle(fontWeight: FontWeight.w700, color: status.color),
                             ),
                           ),
                       ],
@@ -305,11 +305,11 @@ class _GoalCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       '${l10n.goalProgress(g.balance.toFormattedString(), g.goal.target.toFormattedString())} · $percent%',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.textPrimary),
+                      style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                     ),
                     if (forecast != null) ...[
                       const SizedBox(height: 2),
-                      Text(forecast, style: TextStyle(fontSize: 12, color: context.textSecondary)),
+                      Text(forecast, style: context.captionStyle(color: context.textSecondary)),
                     ],
                   ],
                 ),
@@ -409,7 +409,7 @@ class _GoalDetailsSheet extends ConsumerWidget {
               Expanded(
                 child: Text(
                   g.goal.name,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: context.textPrimary),
+                  style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
                 ),
               ),
             ],
@@ -425,14 +425,14 @@ class _GoalDetailsSheet extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(
             l10n.goalProgress(g.balance.toFormattedString(), g.goal.target.toFormattedString()),
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.textPrimary),
+            style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.textPrimary),
           ),
           if (forecast != null)
-            Text(forecast, style: TextStyle(fontSize: 13, color: context.textSecondary)),
+            Text(forecast, style: context.bodyStyle(fontSize: 13, color: context.textSecondary)),
           if (g.goal.monthlyPlan != null)
             Text(
               l10n.goalPlanLine(g.goal.monthlyPlan!.toFormattedString()),
-              style: TextStyle(fontSize: 13, color: context.textSecondary),
+              style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
             ),
           const SizedBox(height: 16),
           Wrap(
@@ -484,7 +484,7 @@ class _GoalDetailsSheet extends ConsumerWidget {
           const SizedBox(height: 20),
           Text(
             l10n.savingsHistory,
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: context.textPrimary),
+            style: context.bodyStyle(fontWeight: FontWeight.w700, color: context.textPrimary),
           ),
           history.when(
             loading: () => const LinearProgressIndicator(),
@@ -495,7 +495,7 @@ class _GoalDetailsSheet extends ConsumerWidget {
             data: (rows) => rows.isEmpty
                 ? Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(l10n.noSavingsHistory, style: TextStyle(fontSize: 13, color: context.textSecondary)),
+                    child: Text(l10n.noSavingsHistory, style: context.bodyStyle(fontSize: 13, color: context.textSecondary)),
                   )
                 : Column(
                     children: [
@@ -554,13 +554,13 @@ class _EmptyGoals extends StatelessWidget {
             Text(
               l10n.noGoalsYet,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: context.textPrimary),
+              style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 17, fontWeight: FontWeight.w800, color: context.textPrimary),
             ),
             const SizedBox(height: 6),
             Text(
               l10n.noGoalsDescription,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: context.textSecondary, height: 1.4),
+              style: context.bodyStyle(fontSize: 13, color: context.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 16),
             FilledButton.icon(

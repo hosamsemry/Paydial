@@ -228,11 +228,7 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
           children: [
             Text(
               _isEditing ? l10n.editBill : l10n.newBill,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: context.textPrimary,
-              ),
+              style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
             ),
             const SizedBox(height: 16),
             SegmentedButton<TransactionType>(
@@ -284,9 +280,9 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
               key: const ValueKey('bill_variable_switch'),
               contentPadding: EdgeInsets.zero,
               value: _isVariable,
-              title: Text(l10n.variableAmountLabel, style: const TextStyle(fontSize: 14)),
+              title: Text(l10n.variableAmountLabel, style: context.bodyStyle()),
               subtitle: _isVariable
-                  ? Text(l10n.variableAmountHint, style: const TextStyle(fontSize: 12))
+                  ? Text(l10n.variableAmountHint, style: context.captionStyle())
                   : null,
               onChanged: (v) => setState(() => _isVariable = v),
             ),
@@ -346,7 +342,7 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
                   l10n.everyCycleHint(startDay),
-                  style: TextStyle(fontSize: 13, color: context.textSecondary),
+                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                 ),
               )
             else
@@ -354,7 +350,7 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
                 key: const ValueKey('bill_due_date_tile'),
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.event_rounded),
-                title: Text(l10n.nextDueDateLabel, style: const TextStyle(fontSize: 14)),
+                title: Text(l10n.nextDueDateLabel, style: context.bodyStyle()),
                 subtitle: Text(DateFormat('EEE, d MMM yyyy').format(_dueDate)),
                 onTap: _pickDate,
               ),

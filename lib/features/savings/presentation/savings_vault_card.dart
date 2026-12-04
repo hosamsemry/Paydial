@@ -127,10 +127,7 @@ class SavingsVaultCard extends ConsumerWidget {
                               subtitleText,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: context.textSecondary,
-                              ),
+                              style: context.captionStyle(color: context.textSecondary),
                             ),
                           ],
                         ),
@@ -169,10 +166,7 @@ class SavingsVaultCard extends ConsumerWidget {
                               const SizedBox(height: 1),
                               Text(
                                 subtitleText,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.textSecondary,
-                                ),
+                                style: context.captionStyle(color: context.textSecondary),
                               ),
                             ],
                           ),

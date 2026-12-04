@@ -284,19 +284,12 @@ class _BackupExportSettingsPageState
                   children: [
                     Text(
                       context.l10n.backupSnapshotCreatedOn,
-                      style: TextStyle(
-                        color: context.textSecondary,
-                        fontSize: 13,
-                      ),
+                      style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       formattedDate,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: context.textPrimary,
-                        fontSize: 15,
-                      ),
+                      style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
                     ),
                     const SizedBox(height: 16),
                     Container(
@@ -343,11 +336,11 @@ class _BackupExportSettingsPageState
                       value: keepCurrentPin,
                       title: Text(
                         context.l10n.preservePin,
-                        style: const TextStyle(fontSize: 14),
+                        style: context.bodyStyle(),
                       ),
                       subtitle: Text(
                         context.l10n.preservePinSubtitle,
-                        style: const TextStyle(fontSize: 12),
+                        style: context.captionStyle(),
                       ),
                       activeColor: context.primaryColor,
                       controlAffinity: ListTileControlAffinity.leading,
@@ -363,11 +356,11 @@ class _BackupExportSettingsPageState
                       value: keepSafetyCopy,
                       title: Text(
                         context.l10n.keepSafetyCopy,
-                        style: const TextStyle(fontSize: 14),
+                        style: context.bodyStyle(),
                       ),
                       subtitle: Text(
                         context.l10n.keepSafetyCopySubtitle,
-                        style: const TextStyle(fontSize: 12),
+                        style: context.captionStyle(),
                       ),
                       activeColor: context.primaryColor,
                       controlAffinity: ListTileControlAffinity.leading,
@@ -380,11 +373,7 @@ class _BackupExportSettingsPageState
                     const SizedBox(height: 12),
                     Text(
                       context.l10n.restoreWarning(undoable: keepSafetyCopy),
-                      style: TextStyle(
-                        color: context.overspentColor,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: context.captionStyle(fontWeight: FontWeight.w500, color: context.overspentColor),
                     ),
                   ],
                 ),
@@ -449,10 +438,10 @@ class _BackupExportSettingsPageState
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(fontSize: 13)),
+        Text(label, style: context.bodyStyle(fontSize: 13)),
         Text(
           value,
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+          style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold),
         ),
       ],
     );
@@ -483,7 +472,7 @@ class _BackupExportSettingsPageState
                 ),
                 subtitle: Text(
                   context.l10n.createBackupSubtitle,
-                  style: TextStyle(color: context.textSecondary, fontSize: 13),
+                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                 ),
                 trailing: const Icon(Icons.share_outlined),
                 onTap: _createBackup,
@@ -506,7 +495,7 @@ class _BackupExportSettingsPageState
                 ),
                 subtitle: Text(
                   context.l10n.restoreBackupSubtitle,
-                  style: TextStyle(color: context.textSecondary, fontSize: 13),
+                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                 ),
                 trailing: const Icon(Icons.file_open_outlined),
                 onTap: _restoreBackup,
@@ -533,7 +522,7 @@ class _BackupExportSettingsPageState
                     context.l10n.undoRestoreSubtitle(
                       _formatSnapshotDate(_undoSnapshot!.createdAt),
                     ),
-                    style: TextStyle(color: context.textSecondary, fontSize: 13),
+                    style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                   ),
                   onTap: _undoLastRestore,
                 ),
@@ -556,7 +545,7 @@ class _BackupExportSettingsPageState
                 ),
                 subtitle: Text(
                   context.l10n.exportTransactionsCsvSubtitle,
-                  style: TextStyle(color: context.textSecondary, fontSize: 13),
+                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                 ),
                 trailing: const Icon(Icons.share_outlined),
                 onTap: _exportAllTransactions,
@@ -579,7 +568,7 @@ class _BackupExportSettingsPageState
                 ),
                 subtitle: Text(
                   context.l10n.exportCycleSummaryCsvSubtitle,
-                  style: TextStyle(color: context.textSecondary, fontSize: 13),
+                  style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
                 ),
                 trailing: const Icon(Icons.share_outlined),
                 onTap: _exportCurrentCycle,

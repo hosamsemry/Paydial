@@ -190,7 +190,7 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
           children: [
             Text(
               _goal == null ? l10n.newGoal : l10n.editGoal,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: context.textPrimary),
+              style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontWeight: FontWeight.w800, color: context.textPrimary),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -201,7 +201,7 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
               decoration: InputDecoration(labelText: l10n.goalNameLabel, hintText: l10n.goalNameHint, errorText: _nameError),
             ),
             const SizedBox(height: 12),
-            Text(l10n.goalIconLabel, style: TextStyle(fontSize: 12, color: context.textSecondary)),
+            Text(l10n.goalIconLabel, style: context.captionStyle(color: context.textSecondary)),
             const SizedBox(height: 6),
             Wrap(
               spacing: 6,
@@ -229,7 +229,7 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
               key: const ValueKey('goal_date_tile'),
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.flag_rounded),
-              title: Text(l10n.goalTargetDateLabel, style: const TextStyle(fontSize: 14)),
+              title: Text(l10n.goalTargetDateLabel, style: context.bodyStyle()),
               subtitle: Text(_targetDate == null ? l10n.noTargetDate : DateFormat('d MMM yyyy').format(_targetDate!)),
               trailing: _targetDate == null
                   ? null

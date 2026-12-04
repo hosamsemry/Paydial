@@ -509,11 +509,7 @@ class _AddEditTransactionDialogState
                       alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         _amountError!,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: context.overspentColor,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.w600, color: context.overspentColor),
                       ),
                     ),
                   ],
@@ -551,11 +547,7 @@ class _AddEditTransactionDialogState
                                 child: Center(
                                   child: Text(
                                     op.$1,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                      color: context.textPrimary,
-                                    ),
+                                    style: context.titleStyle(fontWeight: FontWeight.w700, color: context.textPrimary),
                                   ),
                                 ),
                               ),
@@ -615,11 +607,7 @@ class _AddEditTransactionDialogState
                               child: Text(
                                 _categoryError!,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.overspentColor,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: context.captionStyle(fontWeight: FontWeight.bold, color: context.overspentColor),
                               ),
                             )
                           else if (selectedEnvelope != null)
@@ -663,15 +651,11 @@ class _AddEditTransactionDialogState
                                     ? typeColor
                                     : context.borderColor,
                               ),
-                              labelStyle: TextStyle(
-                                fontSize: 13,
-                                fontWeight: isSelected
+                              labelStyle: context.bodyStyle(fontSize: 13, fontWeight: isSelected
                                     ? FontWeight.w700
-                                    : FontWeight.w500,
-                                color: isSelected
+                                    : FontWeight.w500, color: isSelected
                                     ? typeColor
-                                    : context.textPrimary,
-                              ),
+                                    : context.textPrimary),
                               onSelected: (selected) {
                                 HapticFeedback.selectionClick();
                                 setState(() {
@@ -729,11 +713,7 @@ class _AddEditTransactionDialogState
                         DateFormat('EEEE, d MMMM yyyy').format(_selectedDate),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: context.textSecondary,
-                        ),
+                        style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
                       ),
                     ),
                   ),
@@ -874,10 +854,7 @@ class _AddEditTransactionDialogState
                       widget.initialTransaction != null
                           ? context.l10n.updateTransactionButton
                           : context.l10n.saveTransactionButton,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: context.titleStyle(fontWeight: FontWeight.w700),
                     ),
             ),
           ],
@@ -930,11 +907,7 @@ class _AddEditTransactionDialogState
                   const SizedBox(width: 6),
                   Text(
                     label,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                      color: selected ? activeColor : context.textSecondary,
-                    ),
+                    style: context.bodyStyle(fontSize: 13, fontWeight: selected ? FontWeight.w700 : FontWeight.w600, color: selected ? activeColor : context.textSecondary),
                   ),
                 ],
               ),
@@ -978,11 +951,7 @@ class _AddEditTransactionDialogState
         label,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: color,
-        ),
+        style: context.captionStyle(fontWeight: FontWeight.w600, color: color),
       ),
     );
   }
@@ -1021,11 +990,7 @@ class _AddEditTransactionDialogState
               ],
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? context.primaryColor : context.textPrimary,
-                ),
+                style: context.captionStyle(fontWeight: selected ? FontWeight.w700 : FontWeight.w500, color: selected ? context.primaryColor : context.textPrimary),
               ),
             ],
           ),

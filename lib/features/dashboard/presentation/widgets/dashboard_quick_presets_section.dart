@@ -55,11 +55,7 @@ class DashboardQuickPresetsSection extends ConsumerWidget {
                     ),
                     child: Text(
                       context.l10n.manage,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: context.primaryColor,
-                      ),
+                      style: context.captionStyle(fontWeight: FontWeight.w600, color: context.primaryColor),
                     ),
                   ),
                 ),
@@ -101,7 +97,7 @@ class DashboardQuickPresetsSection extends ConsumerWidget {
                     tooltip: context.l10n.tapToRecordInstantly,
                     label: Text(
                       '${p.title} • ${isAmountsHidden ? '••••' : p.amount.toFormattedString(includeCurrency: false)}',
-                      style: const TextStyle(fontSize: 12),
+                      style: context.captionStyle(),
                     ),
                     onPressed: () => _executeQuickPreset(context, ref, p),
                   );
