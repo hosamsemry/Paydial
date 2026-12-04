@@ -200,7 +200,7 @@ class NotificationService implements INotificationService {
 
   AppLocalizations get _l10n {
     final code = Intl.defaultLocale ?? 'en';
-    return AppLocalizations(Locale(code.startsWith('ar') ? 'ar' : 'en'));
+    return lookupAppLocalizations(Locale(code.startsWith('ar') ? 'ar' : 'en'));
   }
 
   @override

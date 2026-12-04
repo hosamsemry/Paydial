@@ -66,7 +66,7 @@ class ThresholdMonitor {
     }
 
     final code = Intl.defaultLocale ?? 'en';
-    final l10n = AppLocalizations(Locale(code.startsWith('ar') ? 'ar' : 'en'));
+    final l10n = lookupAppLocalizations(Locale(code.startsWith('ar') ? 'ar' : 'en'));
     final localizedCat = l10n.localizedCategoryName(budget.categoryName);
 
     // 1. Check limit reached or over budget (remaining <= 0)

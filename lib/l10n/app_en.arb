@@ -1,0 +1,1647 @@
+{
+  "@@locale": "en",
+  "appName": "Paydial",
+  "cancel": "Cancel",
+  "close": "Close",
+  "clearSearch": "Clear search",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "save": "Save",
+  "delete": "Delete",
+  "edit": "Edit",
+  "update": "Update",
+  "create": "Create",
+  "confirm": "Confirm",
+  "confirmAndContinue": "Confirm & Continue",
+  "undo": "Undo",
+  "dismiss": "Dismiss",
+  "manage": "Manage",
+  "summary": "Summary",
+  "viewAll": "View All",
+  "newLabel": "New",
+  "reset": "Reset",
+  "recorded": "Recorded",
+  "error": "Error",
+  "somethingWentWrong": "Couldn't load data. Please try again.",
+  "retry": "Retry",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "uncategorized": "Uncategorized",
+  "all": "All",
+  "expenses": "Expenses",
+  "income": "Income",
+  "expense": "Expense",
+  "cycleLabel": "Cycle:",
+  "allCategories": "All Categories",
+  "noCategoriesYet": "No categories created yet.",
+  "noTransactionsYet": "No transactions yet.",
+  "filterOptions": "Filter Options",
+  "closeSearch": "Close Search",
+  "searchNotes": "Search Notes",
+  "dateRange": "Date Range",
+  "filtersCleared": "Filters cleared",
+  "spentPrefix": "Spent: {amt}",
+  "@spentPrefix": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "incomePrefix": "Income: {amt}",
+  "@incomePrefix": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "navDashboard": "Dashboard",
+  "navTransactions": "Transactions",
+  "navBudgets": "Budgets",
+  "navInsights": "Insights",
+  "navSettings": "Settings",
+  "welcomeTitle": "Welcome to Paydial",
+  "welcomeSubtitle": "Choose your preferred language to continue",
+  "languageSelectInstruction": "You can change the language anytime in Settings",
+  "setupCycleTitle": "Determine Budget Cycle",
+  "setupCycleDescription": "Determine your monthly budget cycle start and end days to begin tracking your finances.",
+  "calendarMonth": "Calendar Month",
+  "calendarMonthSubtitle": "Runs from the 1st to the last day of each month",
+  "customPaydayCycle": "Custom Payday Cycle",
+  "customPaydayCycleSubtitle": "Starts on your payday and ends the day before next payday",
+  "cycleStartDayLabel": "Monthly Cycle Start Day",
+  "cycleSummaryPreview": "Cycle: Day {day} to Day {endDay} of following month",
+  "@cycleSummaryPreview": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "endDay": {
+        "type": "int"
+      }
+    }
+  },
+  "currentBudgetCycle": "CURRENT BUDGET CYCLE",
+  "pastBudgetCycle": "PAST BUDGET CYCLE",
+  "previousCycleTooltip": "Previous cycle",
+  "nextCycleTooltip": "Next cycle",
+  "cycleCompleted": "Completed",
+  "avgDailySpend": "AVG / DAY",
+  "cycleDaysCount": "{days} days",
+  "@cycleDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "totalBudget": "Total Budget",
+  "spent": "Spent",
+  "remaining": "Remaining",
+  "remainingBudget": "REMAINING BUDGET",
+  "ofTotal": "of {total}",
+  "@ofTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "safeDailySpend": "Safe Daily Spend",
+  "safeDailySpendSubtitle": "Recommended daily pace to stay on budget",
+  "overDailyPaceBadge": "⚠️ Over pace (+{amt})",
+  "@overDailyPaceBadge": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "safeDailyPaceBadge": "Safe: ~{amt}/d",
+  "@safeDailyPaceBadge": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "onTrack": "On Track",
+  "pacingFast": "Pacing Fast",
+  "overBudget": "Over Budget",
+  "todaysSpending": "TODAY'S SPENDING",
+  "cycleSpent": "CYCLE SPENT",
+  "overDailyPace": "Over daily pace",
+  "safeLeft": "{amt} safe left",
+  "@safeLeft": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "noSpendingToday": "No expenses logged today",
+  "categoryBudgets": "CATEGORY BUDGETS",
+  "recentTransactions": "Recent Transactions",
+  "quickPresets": "QUICK PRESETS",
+  "addedPresetNotice": "Added \"{title}\" ({amount})",
+  "@addedPresetNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfBudget": "{pct}% of budget",
+  "@percentOfBudget": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "noBudgetSetShort": "No budget set",
+  "lifetimeSavingsVault": "Lifetime Savings Vault",
+  "vaultAccumulatedBalance": "Accumulated surplus saved across all cycles",
+  "lastSweptNotice": "+{amount} swept on {date}",
+  "@lastSweptNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cycleCloseoutTitle": "Cycle Closeout: Great Job!",
+  "cycleCloseoutMessage": "You completed ({range}) with a surplus of {surplus}! Tap to sweep into your vault.",
+  "@cycleCloseoutMessage": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "surplus": {
+        "type": "String"
+      }
+    }
+  },
+  "sweepToVault": "Sweep to Vault",
+  "sweptSuccess": "Swept {amount} into Savings Vault!",
+  "@sweptSuccess": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deposit": "Deposit",
+  "withdraw": "Withdraw",
+  "manageSavingsVault": "Manage Savings Vault",
+  "depositDescription": "Add external or cash savings directly to the vault",
+  "withdrawDescription": "Withdraw funds for emergency expenses or planned goals",
+  "cannotWithdrawOverdraft": "Cannot withdraw more than available vault balance",
+  "autoBalancedBadge": "Auto-balanced",
+  "savingsCategoryName": "Savings",
+  "searchNotesHint": "Search notes...",
+  "noTransactionsFound": "No transactions found for this cycle.",
+  "addTransaction": "Add Transaction",
+  "editTransaction": "Edit Transaction",
+  "amountLabel": "Amount",
+  "amountHint": "0.00 or math like 50+20*2",
+  "mathPreview": "Evaluates to:",
+  "categoryLabelRequired": "Category (Required)",
+  "categoryLabelOptional": "Category (Optional)",
+  "transactionDate": "Date",
+  "noteOptional": "Note (Optional)",
+  "noteHint": "e.g. Weekly family groceries",
+  "updateTransactionButton": "Update Transaction",
+  "saveTransactionButton": "Save Transaction",
+  "newExpenseCategory": "New Expense Category",
+  "newIncomeCategory": "New Income Category",
+  "nameRequired": "Name is required",
+  "enterValidAmount": "Enter a valid amount",
+  "amountCannotBeNegative": "Amount cannot be negative",
+  "enterValidAmountOrExpr": "Enter a valid amount or expression (e.g. 45 + 30)",
+  "selectCategoryForExpense": "Please select a category for this expense",
+  "deletedTransactionNotice": "Deleted {name} ({amount})",
+  "@deletedTransactionNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsAndInsights": "Budgets & Insights",
+  "tabCycleBudgets": "Cycle Budgets",
+  "tabCategories": "Categories",
+  "tabInsights": "Insights",
+  "expenseEnvelopes": "Expense Envelopes",
+  "incomeSources": "Income Sources",
+  "defaultAllocationText": "Default: {amt}",
+  "@defaultAllocationText": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "expectedIncomeText": "Expected: {amt}",
+  "@expectedIncomeText": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "editEnvelope": "Edit Envelope",
+  "allSections": "All",
+  "cashFlowTrendSection": "Cash Flow",
+  "categoryDistributionSection": "Categories",
+  "cycleOverCycleSection": "MoM Comparison",
+  "budgetVsActualSection": "Budget vs Actual",
+  "budgetCycleLabel": "Budget Cycle:",
+  "editBudget": "Edit Budget",
+  "editBudgetForCategory": "Edit Budget: {name}",
+  "@editBudgetForCategory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetedAmount": "Budgeted Amount",
+  "updateDefaultAllocationForFuture": "Also update default allocation for future cycles",
+  "cycleAppliesUpcomingNote": "This new amount will apply to this cycle AND all future cycles.",
+  "cycleAppliesCurrentOnlyNote": "This change affects only this cycle ({label}). Future cycles will use your category default.",
+  "@cycleAppliesCurrentOnlyNote": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "noExpenseCategoriesFound": "No expense categories found",
+  "createCategoriesToTrackDesc": "Create categories to track your spending against monthly budgets.",
+  "addAnotherCategory": "Add Another Category",
+  "percentUsed": "{pct}% used",
+  "@percentUsed": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "noBudgetSet": "No budget set (Spending exceeds budget)",
+  "overspent": "Overspent",
+  "nearLimit": "Near limit",
+  "addCategory": "Add Category",
+  "addExpenseCategory": "Add Expense Category",
+  "addIncomeCategory": "Add Income Category",
+  "categoryNameLabel": "Category Name",
+  "expenseCategoryNameLabel": "Expense Category Name",
+  "incomeCategoryNameLabel": "Income Category Name",
+  "defaultBudgetDesc": "Default monthly budget for future cycles",
+  "defaultIncomeDesc": "Default expected amount (e.g. Salary, optional)",
+  "editingDefaultBudgetNote": "Editing the default allocation applies to upcoming cycles. To modify this month's budget, use the Budgets tab.",
+  "editCategoryName": "Edit \"{name}\"",
+  "@editCategoryName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCategoryName": "Delete \"{name}\"?",
+  "@deleteCategoryName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCategoryConfirmTitle": "Delete this category?",
+  "deleteCategoryConfirmBody": "Are you sure you want to delete this category?\n\nExisting transactions will remain in your history with the category name preserved.",
+  "tabExpenseCategories": "Expense Categories",
+  "tabIncomeCategories": "Income Categories",
+  "noExpenseCategories": "No Expense Categories",
+  "noIncomeCategories": "No Income Categories",
+  "noExpenseCategoriesDesc": "Add categories to allocate budgets and track your expenses.",
+  "noIncomeCategoriesDesc": "Add income categories to track your salary, bonuses, or freelance income.",
+  "addFirstExpenseCategory": "Add First Expense Category",
+  "addFirstIncomeCategory": "Add First Income Category",
+  "defaultBudgetPrefix": "Default Budget: {amt}",
+  "@defaultBudgetPrefix": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "expectedIncomePrefix": "Expected Income: {amt}",
+  "@expectedIncomePrefix": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeCategorySubtitle": "Income Category",
+  "cycleSummaryTitle": "Cycle Summary",
+  "budgetCyclePeriod": "Budget Cycle Period",
+  "totalIncomeLabel": "Total Income",
+  "totalExpensesLabel": "Total Expenses",
+  "totalBudgetedLabel": "Total Budgeted",
+  "plannedSavingsLabel": "Planned Savings",
+  "overspentCategoriesLabel": "Overspent Categories",
+  "overspentShortLabel": "Overspent",
+  "budgetBalanceAnalysis": "Budget Balance Analysis",
+  "positiveUnusedTotal": "Positive Unused Total",
+  "positiveUnusedDesc": "Sum of non-overspent remaining budgets",
+  "netRemainingTotalLabel": "Net Remaining Total",
+  "netRemainingDesc": "After deducting category overspending",
+  "perCategoryBreakdown": "Per-Category Breakdown",
+  "colCategory": "Category",
+  "colBudget": "Budget",
+  "colSpent": "Spent",
+  "colRemaining": "Remaining",
+  "quickTransactionPresets": "Quick Transaction Presets",
+  "noPresetsCreatedYet": "No Presets Created Yet",
+  "presetsDescription": "Create custom 1-tap shortcuts for repetitive expenses or recurring income like Coffee, Metro, or Salary.",
+  "createFirstPreset": "Create First Preset",
+  "addPresetTooltip": "Add Preset",
+  "newQuickPreset": "New Quick Preset",
+  "editQuickPreset": "Edit Preset",
+  "presetTitleLabel": "Preset Title",
+  "presetTitleHint": "e.g. Morning Espresso, Metro Ticket",
+  "noCategory": "No Category",
+  "defaultNoteOptional": "Default Note (Optional)",
+  "titleRequired": "Title is required",
+  "enterAmountGreaterThanZero": "Enter a valid amount greater than 0",
+  "deletedPresetNotice": "Deleted preset \"{title}\"",
+  "@deletedPresetNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsGoalsTitle": "Savings goals",
+  "newGoal": "New goal",
+  "editGoal": "Edit goal",
+  "vaultTotal": "Vault total",
+  "unassignedSavings": "Unassigned",
+  "unassignedHint": "Savings not given to a goal yet.",
+  "addMoney": "Add",
+  "takeOutMoney": "Take out",
+  "moveMoney": "Move",
+  "goalsSectionHint": "Drag to reorder. At cycle close, the top goal is filled first.",
+  "achievedGoals": "Achieved",
+  "noGoalsYet": "Give your savings a purpose",
+  "noGoalsDescription": "Create goals like Eid, a car or an emergency fund. When each cycle closes, the surplus fills their monthly plans first.",
+  "createFirstGoal": "Create your first goal",
+  "goalProgress": "{saved} of {target}",
+  "@goalProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalOnTrack": "On track",
+  "goalBehind": "Behind",
+  "goalAchieved": "Achieved",
+  "goalNeedsPerCycle": "Needs {amount} a cycle to reach it by {date}",
+  "@goalNeedsPerCycle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalProjection": "At this pace: {date}",
+  "@goalProjection": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNoPaceYet": "Nothing saved recently",
+  "goalPlanLine": "Plan: {amount} a cycle",
+  "@goalPlanLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNameLabel": "Goal name",
+  "goalNameHint": "e.g. Eid, Car, Emergency fund",
+  "goalTargetLabel": "Target amount",
+  "goalTargetDateLabel": "Target date (optional)",
+  "noTargetDate": "No date",
+  "clearDate": "Clear date",
+  "goalMonthlyPlanLabel": "Plan per cycle (optional)",
+  "goalMonthlyPlanHelper": "What this goal takes from each cycle's surplus.",
+  "goalSuggestPlan": "Use {amount}",
+  "@goalSuggestPlan": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalStartingAmountLabel": "Start with money from Unassigned",
+  "availableAmount": "Available: {amount}",
+  "@availableAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalIconLabel": "Icon",
+  "targetMustBePositive": "Enter a target greater than 0",
+  "amountExceedsAvailable": "That is more than is available",
+  "addMoneyTo": "Add to \"{name}\"",
+  "@addMoneyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOutFrom": "Take out of \"{name}\"",
+  "@takeOutFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveFrom": "Move from \"{name}\"",
+  "@moveFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveToLabel": "To",
+  "takeOutHint": "Taking savings out does not count as spending in your cycle budget.",
+  "savedToNotice": "Added {amount} to \"{name}\"",
+  "@savedToNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tookOutNotice": "Took {amount} out of \"{name}\"",
+  "@tookOutNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movedNotice": "Moved {amount} to \"{name}\"",
+  "@movedNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undoNotPossible": "Can't undo: that money has already been moved or spent.",
+  "deleteGoalTitle": "Delete \"{name}\"?",
+  "@deleteGoalTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteGoalBody": "{amount} goes back to Unassigned. Its history is kept.",
+  "@deleteGoalBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDeletedNotice": "Deleted \"{name}\"",
+  "@goalDeletedNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedTitle": "You reached \"{name}\"!",
+  "@goalReachedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedBody": "You saved {amount}. Well done!",
+  "@goalReachedBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "great": "Great",
+  "savingsHistory": "History",
+  "noSavingsHistory": "No activity yet.",
+  "sweepSplitTitle": "Split the surplus",
+  "editSplit": "Edit split",
+  "applySplit": "Apply",
+  "splitExceedsSurplus": "That adds up to more than the surplus ({amount})",
+  "@splitExceedsSurplus": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultCardSubtitleEmpty": "Tap to add savings goals",
+  "vaultCardGoalLine": "{name} · {percent}%",
+  "@vaultCardGoalLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "billsTitle": "Bills & Subscriptions",
+  "addBill": "Add bill",
+  "newBill": "New bill",
+  "editBill": "Edit bill",
+  "noBillsYet": "No bills yet",
+  "billsEmptyDescription": "Add rent, subscriptions, phone and internet, or your salary. Paydial reminds you before each one is due and sets the money aside in your daily safe-to-spend.",
+  "addFirstBill": "Add your first bill",
+  "monthlyBills": "Bills per month",
+  "dueThisCycle": "Still due this cycle",
+  "billsSetAsideNote": "Daily safe-to-spend already sets aside {amount} for bills due before the cycle ends.",
+  "@billsSetAsideNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "needsAttention": "Needs attention",
+  "allBills": "All bills",
+  "billPaused": "Paused",
+  "pauseBill": "Pause",
+  "resumeBill": "Resume",
+  "nextDueOn": "Next: {date}",
+  "@nextDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "approxAmount": "about {amount}",
+  "@approxAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billsDueSoon": "Bills due soon",
+  "seeAllBills": "All bills",
+  "markBillPaid": "Paid",
+  "markBillReceived": "Received",
+  "skipBill": "Skip",
+  "billPaidNotice": "Logged \"{title}\"",
+  "@billPaidNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "billSkippedNotice": "Skipped \"{title}\" this time",
+  "@billSkippedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "billDeletedNotice": "Deleted \"{title}\"",
+  "@billDeletedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBillTitle": "Delete \"{title}\"?",
+  "@deleteBillTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBillBody": "Payments already logged stay in your transactions.",
+  "billCategoryMissing": "This bill's category was deleted. Choose a new category to pay it.",
+  "payBillTitle": "Pay \"{title}\"",
+  "@payBillTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "receiveBillTitle": "Receive \"{title}\"",
+  "@receiveBillTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "billDueDateLabel": "Due date",
+  "billPaidOnLabel": "Date paid",
+  "billTitleLabel": "Name",
+  "billTitleHint": "e.g. Rent, Netflix, Salary",
+  "variableAmountLabel": "Amount changes each time",
+  "variableAmountHint": "You'll enter the amount when you pay. Until then this one is used as an estimate.",
+  "repeatsLabel": "Repeats",
+  "frequencyWeekly": "Weekly",
+  "frequencyMonthly": "Monthly",
+  "frequencyYearly": "Yearly",
+  "frequencyEveryCycle": "Every cycle (payday)",
+  "nextDueDateLabel": "Next due date",
+  "everyCycleHint": "On your cycle start day (day {day} of each month)",
+  "@everyCycleHint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderLabel": "Reminder",
+  "billHistory": "History",
+  "billNoHistory": "Nothing paid or skipped yet.",
+  "billSkipped": "Skipped",
+  "billReminderTitle": "Coming up: {title}",
+  "@billReminderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAndAnalysis": "Reports & Analysis",
+  "reportCycleLabel": "Report Cycle:",
+  "tabCategoryReport": "Category",
+  "tabBudgetVsActualReport": "Budget vs Actual",
+  "tabCycleVsPrevReport": "Cycle vs Prev",
+  "tabCashFlowTrend": "Cash Flow (MoM)",
+  "noExpensesRecordedInCycle": "No expenses recorded in this cycle.",
+  "totalCycleExpenses": "Total Cycle Expenses",
+  "expenseBreakdown": "Expense Breakdown",
+  "tapSliceToInspect": "Tap slice to inspect",
+  "clearFilter": "Clear",
+  "allCycleExpensesTitle": "Cycle Expenses",
+  "categoryTransactionsTitle": "{categoryName} Transactions",
+  "@categoryTransactionsTitle": {
+    "placeholders": {
+      "categoryName": {
+        "type": "String"
+      }
+    }
+  },
+  "filteredByCategory": "Filtered: {categoryName}",
+  "@filteredByCategory": {
+    "placeholders": {
+      "categoryName": {
+        "type": "String"
+      }
+    }
+  },
+  "pctOfTotalExpenses": "{pct}% of total expenses",
+  "@pctOfTotalExpenses": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "totalActualSpent": "Total Actual Spent",
+  "overAmount": "{amt} Over",
+  "@overAmount": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "limitReachedBadge": "100% Used",
+  "underAmount": "{amt} Under",
+  "@underAmount": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPrefix": "Budget: {amt}",
+  "@budgetPrefix": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "actualPrefix": "Actual: {amt}",
+  "@actualPrefix": {
+    "placeholders": {
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "totalSpendingVariance": "TOTAL SPENDING VARIANCE",
+  "identical": "Identical",
+  "spendIncreased": "Spend increased",
+  "spendDecreased": "Spend decreased",
+  "differenceVsLastCycle": "{diff} vs last cycle",
+  "@differenceVsLastCycle": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "comparingCyclesText": "Comparing: {c1} vs {c2}",
+  "@comparingCyclesText": {
+    "placeholders": {
+      "c1": {
+        "type": "String"
+      },
+      "c2": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingIncreasedDesc": "You have spent more in this cycle compared to the previous cycle.",
+  "spendingDecreasedDesc": "Excellent! You reduced expenses and saved more this cycle.",
+  "spendingMatchesDesc": "Spending matches previous cycle exactly.",
+  "cycleComparisonTitle": "Cycle-over-Cycle Comparison",
+  "freshInstallNotice": "Complete your first cycle to unlock comparative velocity and historical trends.",
+  "settingsTitle": "Settings",
+  "sectionLanguage": "LANGUAGE",
+  "currentLanguageLabel": "App Language",
+  "sectionAppearance": "APPEARANCE",
+  "themeModeLabel": "Theme Mode",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "sectionCurrency": "CURRENCY",
+  "primaryCurrencyLabel": "Primary Currency",
+  "primaryCurrencySubtitle": "Displayed on summary cards; lists use clean numbers",
+  "sectionSecurity": "SECURITY",
+  "pinLock": "PIN Lock",
+  "pinLockSubtitle": "Protect Paydial when paused",
+  "biometricLock": "Biometric Unlock",
+  "changePin": "Change PIN",
+  "disablePin": "Disable PIN",
+  "pinEnabledSuccess": "PIN Lock enabled successfully!",
+  "pinDisabledSuccess": "PIN Lock disabled.",
+  "settingsBudgetMoneyTitle": "Cycle & Currency",
+  "settingsLanguageAppearanceTitle": "Language & Appearance",
+  "settingsPrivacySecurityTitle": "Privacy & Security",
+  "settingsRemindersTitle": "Reminders",
+  "aboutTitle": "About Paydial",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTagline": "Private, offline budgeting",
+  "aboutPrivacyTitle": "Your privacy",
+  "aboutPrivacyOffline": "All your data stays on this phone. Paydial has no internet access.",
+  "aboutPrivacyNoTracking": "No accounts, ads, analytics or tracking.",
+  "aboutPrivacyBackups": "Your data only leaves the phone when you export a backup or file yourself.",
+  "aboutLicense": "Licensed under the Apache License 2.0",
+  "settingsBackupExportTitle": "Backup & Export",
+  "backupNudgeTitle": "Back up your data",
+  "backupNudgeBody": "Your data lives only on this phone. Keep a backup in case it is lost or reset.",
+  "backupNudgeAction": "Back up",
+  "statusOn": "On",
+  "statusOff": "Off",
+  "settingsCycleSummary": "Cycle starts on day {day}",
+  "@settingsCycleSummary": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "pinOnSummary": "PIN lock on",
+  "pinOffSummary": "No PIN lock",
+  "biometricOnSummary": "Fingerprint / face",
+  "reminderSummary": "Daily at {time}",
+  "@reminderSummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionBudgetCycle": "BUDGET CYCLE",
+  "cycleStartDay": "Cycle Start Day",
+  "sectionNotifications": "NOTIFICATIONS & REMINDERS",
+  "dailyEveningReminder": "Daily Evening Reminder",
+  "scheduledForTime": "Scheduled for {time} daily",
+  "@scheduledForTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindMeToLogDaily": "Remind me to log daily expenses",
+  "reminderTime": "Reminder Time",
+  "notificationPermissionDenied": "Notification permission was not granted.",
+  "sectionDataManagement": "DATA MANAGEMENT",
+  "exportTransactionsCsv": "Export All Transactions (CSV)",
+  "exportCycleSummaryCsv": "Export Budget Cycle Summary (CSV)",
+  "backupAndRestore": "Backup & Restore",
+  "createBackup": "Create Backup",
+  "restoreBackup": "Restore from Backup",
+  "protectBackupTitle": "Protect with a password",
+  "protectBackupSubtitle": "Recommended. Without a password, anyone who gets the file can read your finances.",
+  "backupPasswordLabel": "Password",
+  "backupPasswordConfirmLabel": "Confirm password",
+  "backupPasswordTooShort": "Use at least {min} characters",
+  "@backupPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordsDoNotMatch": "Passwords do not match",
+  "backupPasswordForgetWarning": "If you forget this password, this backup cannot be restored.",
+  "backupUnprotectedWarning": "This backup will be readable by anyone who gets the file.",
+  "exportBackupAction": "Export",
+  "encryptedBackupTitle": "Protected Backup",
+  "encryptedBackupBody": "Enter the password used when this backup was created.",
+  "wrongBackupPassword": "Wrong password, or the file is damaged.",
+  "unlockBackupAction": "Unlock",
+  "restoreBackupDialogTitle": "Restore Backup?",
+  "incomeUpper": "INCOME",
+  "noTransactionsPreviousCycle": "Previous cycle has no recorded transactions yet. Comparative trends will enrich as you log across cycles.",
+  "expensesLabel": "Expenses",
+  "incomeLabel": "Income",
+  "netSavingsLabel": "Net Savings",
+  "prevPrefix": "Prev: {val}",
+  "@prevPrefix": {
+    "placeholders": {
+      "val": {
+        "type": "String"
+      }
+    }
+  },
+  "currentPrefix": "Current: {val}",
+  "@currentPrefix": {
+    "placeholders": {
+      "val": {
+        "type": "String"
+      }
+    }
+  },
+  "previousPrefix": "Previous: {val}",
+  "@previousPrefix": {
+    "placeholders": {
+      "val": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryVarianceTitle": "Category-by-Category Variance",
+  "noCategorySpendingEither": "No category spending recorded in either cycle.",
+  "noCyclesRecordedYet": "No budget cycles recorded yet.",
+  "newBadge": "New",
+  "sameBadge": "Same",
+  "noDataAvailable": "No budget cycle data available.",
+  "netCashFlow": "Net Cash Flow",
+  "cycleStartDayDialogTitle": "Cycle Start Day",
+  "cycleStartDayDialogDesc": "Select the day of the month when your salary is credited or your budget cycle begins.",
+  "firstCalendarMonth": "1st (Calendar Month)",
+  "twentyFifthPayday": "25th (Payday Default)",
+  "customStartDayHeader": "CUSTOM START DAY (1 - 31)",
+  "cyclePreviewHeader": "Cycle Preview:",
+  "dayOnePreviewDesc": "Runs from 1st to the last day of each month.",
+  "dayLatePreviewDesc": "Runs from Day {day} (or month-end) to the day before next cycle. Months with fewer days automatically snap to their last day.",
+  "@dayLatePreviewDesc": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dayNormalPreviewDesc": "Runs from Day {day} to Day {endDay} of the following month.",
+  "@dayNormalPreviewDesc": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "endDay": {
+        "type": "int"
+      }
+    }
+  },
+  "cycleStartDayUpdatedToast": "Budget cycle start day updated to Day {day}.",
+  "@cycleStartDayUpdatedToast": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dayLabel": "Day {day}",
+  "@dayLabel": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarMonthSubtitleSettings": "Day 1 • Calendar Month (1st to end of month)",
+  "paydaySubtitleSettings": "Day 25 • Monthly Payday (25th to 24th)",
+  "customDaySubtitleSettings": "Day {day} (Day {day} to Day {endDay} of next month)",
+  "@customDaySubtitleSettings": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "endDay": {
+        "type": "int"
+      }
+    }
+  },
+  "groceriesGymHint": "e.g. Groceries, Gym, Coffee",
+  "salaryFreelanceHint": "e.g. Salary, Freelance",
+  "tapToRecordInstantly": "Tap to record instantly",
+  "groceriesHint": "e.g. Groceries",
+  "dailyCommuteHint": "e.g. Daily commute",
+  "healthPharmacyHint": "e.g. Health & Pharmacy",
+  "freelanceDesignHint": "e.g. Freelance Design",
+  "failedToCreate": "Failed to create: {e}",
+  "@failedToCreate": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToSave": "Failed to save: {e}",
+  "@failedToSave": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToUpdate": "Failed to update: {e}",
+  "@failedToUpdate": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDelete": "Failed to delete: {e}",
+  "@failedToDelete": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "Export failed: {e}",
+  "@exportFailed": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFailed": "Backup failed: {e}",
+  "@backupFailed": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreFailed": "Restore failed: {e}",
+  "@restoreFailed": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToAddPreset": "Failed to add preset transaction: {e}",
+  "@failedToAddPreset": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "errorSavingTransaction": "Error saving transaction: {e}",
+  "@errorSavingTransaction": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "newBudgetCycleNotificationTitle": "New Budget Cycle Started",
+  "newBudgetCycleNotificationBody": "Your new budget cycle starts today! Review your category allocations.",
+  "eveningCheckinNotificationTitle": "Paydial Evening Check-in 🌙",
+  "eveningCheckinNotificationBody": "Did you spend anything today? Tap to record your expenses.",
+  "budgetExceededNotificationTitle": "Budget Exceeded!",
+  "budgetExceededNotificationBody": "You have exceeded your budget for {cat} by {amt}.",
+  "@budgetExceededNotificationBody": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLimitReachedNotificationTitle": "Budget Limit Reached!",
+  "budgetLimitReachedNotificationBody": "You have used 100% of your budget for {cat}.",
+  "@budgetLimitReachedNotificationBody": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWarningNotificationTitle": "Budget Warning (80%)",
+  "budgetWarningNotificationBody": "{cat} has reached {pct}% of its budget.",
+  "@budgetWarningNotificationBody": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpYourCategories": "Set Up Your Categories",
+  "onboardingCategoryDescription": "Choose your expense categories and their fixed default budget amounts.",
+  "addCustomCategory": "Add Custom Category",
+  "startBudgeting": "Start Budgeting",
+  "selectAtLeastOneCategory": "Please select at least one category to get started.",
+  "defaultBudgetForCategory": "Default Budget for {name}",
+  "@defaultBudgetForCategory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameIsRequired": "Name is required",
+  "enterValidBudgetAmount": "Enter a valid budget amount",
+  "budgetCannotBeNegative": "Budget cannot be negative",
+  "failedToCompleteSetupMsg": "Failed to complete setup",
+  "utilitiesHint": "e.g. Utilities",
+  "add": "Add",
+  "budget": "Budget",
+  "nearLimitSheetTitle": "Near Budget Limit (≥ 80%)",
+  "tapToViewDetails": "Tap for details • Swipe to dismiss",
+  "viewTransactions": "View Transactions",
+  "dismissAlert": "Dismiss Alert",
+  "andMoreCount": "+{count} more",
+  "@andMoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paydayForecastTitle": "Payday Forecast",
+  "forecastOnTrackHeadline": "At this pace, you'll finish with {amount} left before payday.",
+  "@forecastOnTrackHeadline": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastShortfallNoDaysHeadline": "At this pace, you'll finish {amount} over budget.",
+  "@forecastShortfallNoDaysHeadline": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastDailyCapTip": "Aim for {amount}/day to stay on track",
+  "@forecastDailyCapTip": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastCurrentPaceLabel": "Daily pace: {amount}/day",
+  "@forecastCurrentPaceLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastBurningFastHeader": "Burning faster than planned",
+  "forecastCategoryCapSuggestion": "Try {amount}/day",
+  "@forecastCategoryCapSuggestion": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "smartInsightsTitle": "Smart Insights",
+  "nudgeRecurringBillBody": "You paid \"{title}\" (~{amount}) around day {dayOfMonth} across {cycleCount} cycles — track it as a recurring bill?",
+  "@nudgeRecurringBillBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "dayOfMonth": {
+        "type": "int"
+      },
+      "cycleCount": {
+        "type": "int"
+      }
+    }
+  },
+  "nudgeAddAsBill": "Add as bill",
+  "nudgePresetBody": "You logged \"{title}\" ({amount}) {occurrences} times recently — save as a 1-tap preset?",
+  "@nudgePresetBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "occurrences": {
+        "type": "int"
+      }
+    }
+  },
+  "nudgeSavePreset": "Save preset",
+  "nudgePresetSaved": "Saved \"{title}\" to Quick Presets",
+  "@nudgePresetSaved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "nudgePaceAnomalyBody": "{category} is {percentAbove}% higher than your usual pace by day {elapsedDays}.",
+  "@nudgePaceAnomalyBody": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "percentAbove": {
+        "type": "int"
+      },
+      "elapsedDays": {
+        "type": "int"
+      }
+    }
+  },
+  "nudgeWeekendHabitBody": "{weekendPercent}% of your {category} spending happens Thu–Sat.",
+  "@nudgeWeekendHabitBody": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "weekendPercent": {
+        "type": "int"
+      }
+    }
+  },
+  "nudgeInspect": "Inspect",
+  "autoTuneBudgetsTitle": "Auto-Tune Budgets",
+  "autoTuneSubtitle": "Based on your actual spending across the last {cycles} closed cycles",
+  "@autoTuneSubtitle": {
+    "placeholders": {
+      "cycles": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTuneNotEnoughHistoryTitle": "More history needed",
+  "autoTuneNotEnoughHistoryBody": "Complete at least 2 budget cycles so Paydial can learn your real spending pattern and suggest accurate adjustments.",
+  "autoTuneAlreadyBalancedTitle": "Your budgets look well-balanced!",
+  "autoTuneAlreadyBalancedBody": "Your current envelopes already match your typical spending across the last {cycles} cycles.",
+  "@autoTuneAlreadyBalancedBody": {
+    "placeholders": {
+      "cycles": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTuneSwapsHeader": "Suggested zero-sum swaps",
+  "autoTuneSwapLine": "Move {amount} from {fromCat} → {toCat}",
+  "@autoTuneSwapLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "fromCat": {
+        "type": "String"
+      },
+      "toCat": {
+        "type": "String"
+      }
+    }
+  },
+  "autoTuneReviewHeader": "Review envelope changes",
+  "autoTuneReasonOver": "Typical: {median} · over budget in {over}/{total} cycles",
+  "@autoTuneReasonOver": {
+    "placeholders": {
+      "median": {
+        "type": "String"
+      },
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTuneReasonUnder": "Typical: {median} · unused in {under}/{total} cycles",
+  "@autoTuneReasonUnder": {
+    "placeholders": {
+      "median": {
+        "type": "String"
+      },
+      "under": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTuneReasonTypical": "Typical spend: {median}",
+  "@autoTuneReasonTypical": {
+    "placeholders": {
+      "median": {
+        "type": "String"
+      }
+    }
+  },
+  "autoTuneUpdateDefaults": "Also update default budgets for future cycles",
+  "autoTuneNetBalanced": "Net change: 0 (fully balanced)",
+  "autoTuneNetDelta": "Net budget change: {signedAmount}",
+  "@autoTuneNetDelta": {
+    "placeholders": {
+      "signedAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "autoTuneReviewAction": "Review",
+  "filtersSheetTitle": "Filter Transactions",
+  "filterTypeSection": "Type",
+  "filterCategorySection": "Category",
+  "filterDateSection": "Date",
+  "filterSortSection": "Sort by",
+  "datePresetFullCycle": "Full cycle",
+  "datePresetLast7Days": "Last 7 days",
+  "datePresetCustom": "Custom range…",
+  "sortNewest": "Newest",
+  "sortOldest": "Oldest",
+  "sortHighestAmount": "Highest",
+  "sortLowestAmount": "Lowest",
+  "clearAllFilters": "Clear all",
+  "noMatchingTransactionsHint": "Try adjusting your search or clearing some filters",
+  "biometricUnlockReason": "Authenticate to unlock Paydial",
+  "savingsAutoAbsorbHint": "Savings automatically absorbs unallocated cycle income (Total Income minus other category budgets).",
+  "pinProtectedSubtitle": "App is protected with a 4-digit PIN",
+  "biometricsUnsupportedNotice": "Biometric authentication is not supported or enrolled on this device.",
+  "biometricEnableReason": "Confirm biometrics to enable quick unlock",
+  "vaultLastSweptLabel": "Last swept +{formattedAmount}",
+  "@vaultLastSweptLabel": {
+    "placeholders": {
+      "formattedAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "cycleClosedSurplusHeader": "CYCLE CLOSED — UNSPENT SURPLUS",
+  "cycleClosedSurplusHeadline": "You saved {formattedAmount} from your last budget cycle!",
+  "@cycleClosedSurplusHeadline": {
+    "placeholders": {
+      "formattedAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "cycleClosedSurplusBody": "Sweep this surplus into your Lifetime Savings Vault to preserve your hard-earned progress.",
+  "calendarMonthStartBadge": "Starts: 1st",
+  "calendarMonthEndBadge": "Ends: Last Day",
+  "selectCycleStartDayHeader": "SELECT CYCLE START DAY (1 - 31)",
+  "cycleStartDayBadge": "Starts: {ordinal}",
+  "@cycleStartDayBadge": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "activeCycleRangeLabel": "Active Cycle Range:",
+  "selectCycleOptionHint": "Select one of the options above to configure your monthly cycle.",
+  "cycleSetupSettingsNote": "You can always modify your cycle start and end days later in Settings.",
+  "preparingBackupNotice": "Preparing Paydial backup...",
+  "backupReadyNotice": "Backup ready: {fileName}",
+  "@backupReadyNotice": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSnapshotCreatedOn": "Backup snapshot created on:",
+  "restoreDataButton": "Restore Data",
+  "createBackupSubtitle": "Save complete snapshot (.json) to storage or cloud",
+  "restoreBackupSubtitle": "Restore transactions, budgets, categories & presets",
+  "exportTransactionsCsvSubtitle": "Download complete transaction ledger in CSV format",
+  "exportCycleSummaryCsvSubtitle": "Category budget breakdown and net balance summary",
+  "pickDateShort": "Pick date",
+  "envelopeRemainingShort": "{amount} left",
+  "@envelopeRemainingShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "envelopeOverByShort": "Over by {amount}",
+  "@envelopeOverByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "selectCycleTitle": "Select Budget Cycle",
+  "currentCycleBadge": "Current",
+  "pinBackspaceTooltip": "Delete digit",
+  "pinBiometricTooltip": "Unlock with biometrics",
+  "onboardingStepLabel": "Step {step} of {total}",
+  "@onboardingStepLabel": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "englishLanguage": "English",
+  "arabicLanguage": "عربي",
+  "expensesCount": "{count, plural, =0{0 expenses} =1{1 expense} other{{count} expenses}}",
+  "@expensesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesCount": "{count, plural, =1{1 category} other{{count} categories}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overspentAlert": "{count, plural, =1{1 category has reached or exceeded the budget! Review your category allocations.} other{{count} categories have reached or exceeded the budget! Review your category allocations.}}",
+  "@overspentAlert": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearLimitAlert": "{count, plural, =1{1 category is approaching budget limit (≥ 80%).} other{{count} categories are approaching budget limit (≥ 80%).}}",
+  "@nearLimitAlert": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysRemaining": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "@daysRemaining": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLeftLabel": "{days, plural, =1{day left} other{days left}}",
+  "@daysLeftLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "forecastShortfallHeadline": "{days, plural, =1{At this pace, you'll run {amount} short — running out 1 day before payday.} other{At this pace, you'll run {amount} short — running out {days} days before payday.}}",
+  "@forecastShortfallHeadline": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "forecastCategoryEarlyWarning": "{days, plural, =1{{category} may run out 1 day early} other{{category} may run out {days} days early}}",
+  "@forecastCategoryEarlyWarning": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTuneApplyButton": "{count, plural, =1{Apply 1 change} other{Apply {count} changes}}",
+  "@autoTuneApplyButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTuneAppliedSnackbar": "{count, plural, =1{Updated 1 budget envelope} other{Updated {count} budget envelopes}}",
+  "@autoTuneAppliedSnackbar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTuneBannerText": "{count, plural, =1{1 budget improvement found from your last {cycles} cycles} other{{count} budget improvements found from your last {cycles} cycles}}",
+  "@autoTuneBannerText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "cycles": {
+        "type": "int"
+      }
+    }
+  },
+  "matchingTransactionsCount": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@matchingTransactionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showMatchingTransactions": "{count, plural, =0{No matching transactions} =1{Show 1 transaction} other{Show {count} transactions}}",
+  "@showMatchingTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "keepSafetyCopy": "Keep a safety copy",
+  "keepSafetyCopySubtitle": "Save your current data first so you can undo the restore",
+  "undoRestoreTitle": "Undo last restore",
+  "undoRestoreDialogTitle": "Undo last restore?",
+  "undoRestoreAction": "Undo restore",
+  "undoRestoreDone": "Restore undone. Your previous data is back.",
+  "preservePin": "Preserve device PIN lock",
+  "preservePinSubtitle": "Keep your currently active PIN code",
+  "enterAppPin": "Enter App PIN",
+  "setAppPin": "Set a 4-Digit PIN",
+  "confirmAppPin": "Confirm Your PIN",
+  "unlockFinancesSubtitle": "Unlock your Paydial finances",
+  "choosePinSubtitle": "Choose a 4-digit code to protect your app",
+  "reenterPinSubtitle": "Re-enter your 4-digit PIN",
+  "pinsDoNotMatch": "PINs do not match. Try again.",
+  "restoreCompleted": "Restore completed! Restored {txCount} transactions and {catCount} categories.",
+  "@restoreCompleted": {
+    "placeholders": {
+      "txCount": {
+        "type": "int"
+      },
+      "catCount": {
+        "type": "int"
+      }
+    }
+  },
+  "previousCycleShorter": "The previous cycle was only {days} days, so the totals aren't directly comparable.",
+  "@previousCycleShorter": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "undoRestoreSubtitle": "Bring back your data from before the restore on {date}",
+  "@undoRestoreSubtitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRestoreDialogBody": "Your data goes back to how it was before the restore on {date}, including your PIN. Anything added since that restore will be removed.",
+  "@undoRestoreDialogBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRestoreFailed": "Could not undo the restore: {e}",
+  "@undoRestoreFailed": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "incorrectPinNotice": "{remaining, plural, =1{Incorrect PIN. 1 attempt remaining.} other{Incorrect PIN. {remaining} attempts remaining.}}",
+  "@incorrectPinNotice": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  }
+}

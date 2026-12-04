@@ -5,7 +5,7 @@ import 'package:paydial/core/localization/app_localizations.dart';
 void main() {
   group('AppLocalizations Unit Tests', () {
     test('English dictionary contains valid strings and currency', () {
-      final l10n = AppLocalizations(const Locale('en'));
+      final l10n = lookupAppLocalizations(const Locale('en'));
       expect(l10n.isArabic, isFalse);
       expect(l10n.appName, 'Paydial');
       expect(l10n.currencySymbol, 'EGP');
@@ -27,7 +27,7 @@ void main() {
     });
 
     test('Arabic dictionary contains correct Arabic translations and Egyptian pound symbol', () {
-      final l10n = AppLocalizations(const Locale('ar'));
+      final l10n = lookupAppLocalizations(const Locale('ar'));
       expect(l10n.isArabic, isTrue);
       expect(l10n.appName, 'باي دايل');
       expect(l10n.currencySymbol, 'ج.م');
@@ -58,8 +58,8 @@ void main() {
   });
 
   test('backupAgeLabel uses calendar days in both languages', () {
-    final en = AppLocalizations(const Locale('en'));
-    final ar = AppLocalizations(const Locale('ar'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    final ar = lookupAppLocalizations(const Locale('ar'));
     final now = DateTime(2026, 11, 21, 9);
     expect(en.backupAgeLabel(null, now), 'Never backed up');
     expect(en.backupAgeLabel(DateTime(2026, 11, 21, 1), now), 'Backed up today');
