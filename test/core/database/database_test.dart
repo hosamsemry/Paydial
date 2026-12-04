@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:paydial/core/database/app_database.dart';
 import 'package:paydial/core/database/pre_upgrade_snapshot.dart';
+import 'package:sqlite3/sqlite3.dart' as raw_sqlite;
 import 'package:uuid/uuid.dart';
 import '../../test_helper.dart';
 
@@ -535,5 +536,78 @@ void main() {
     final kept = snapshots.listSync().whereType<File>().map((f) => f.path.split('/').last).toList()..sort();
     expect(kept, hasLength(2));
     expect(kept.last, contains('${DateTime(2027, 1, 3).microsecondsSinceEpoch}'));
+  });
+
+  test('upgrading a version 7 database adds accounts, transfers, and backfills transaction currency', () async {
+    final dir = await Directory.systemTemp.createTemp('paydial_v7_upgrade_');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/money_tracker.sqlite');
+
+    final raw = raw_sqlite.sqlite3.open(file.path);
+    raw.execute('''
+      CREATE TABLE categories (
+        id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, color TEXT, icon TEXT,
+        default_budget_minor INTEGER NOT NULL DEFAULT 0, is_active INTEGER NOT NULL DEFAULT 1,
+        type TEXT NOT NULL DEFAULT 'expense', created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+      );
+      CREATE TABLE budget_cycles (
+        id TEXT PRIMARY KEY NOT NULL, start_date TEXT NOT NULL, end_date TEXT NOT NULL, created_at TEXT NOT NULL
+      );
+      CREATE TABLE category_budgets (
+        id TEXT PRIMARY KEY NOT NULL, cycle_id TEXT NOT NULL, category_id TEXT NOT NULL,
+        budget_amount_minor INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+      );
+      CREATE TABLE transactions (
+        id TEXT PRIMARY KEY NOT NULL, type TEXT NOT NULL, amount_minor INTEGER NOT NULL,
+        category_id TEXT, category_name TEXT, transaction_date TEXT NOT NULL, note TEXT,
+        created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+      );
+      CREATE TABLE notification_events (
+        id TEXT PRIMARY KEY NOT NULL, cycle_id TEXT NOT NULL, category_id TEXT NOT NULL,
+        event_type TEXT NOT NULL, created_at TEXT NOT NULL
+      );
+      CREATE TABLE app_settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+      CREATE TABLE transaction_presets (
+        id TEXT PRIMARY KEY NOT NULL, title TEXT NOT NULL, type TEXT NOT NULL,
+        category_id TEXT, category_name TEXT, amount_minor INTEGER NOT NULL,
+        note TEXT, display_order INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL
+      );
+      CREATE TABLE recurring_bills (
+        id TEXT PRIMARY KEY NOT NULL, title TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'expense',
+        category_id TEXT, category_name TEXT, amount_minor INTEGER NOT NULL,
+        is_variable INTEGER NOT NULL DEFAULT 0, frequency TEXT NOT NULL, anchor_date TEXT NOT NULL,
+        remind_days_before INTEGER, is_active INTEGER NOT NULL DEFAULT 1,
+        amount_set_at TEXT, paused_at TEXT, note TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+      );
+      CREATE TABLE bill_occurrences (
+        id TEXT PRIMARY KEY NOT NULL, bill_id TEXT NOT NULL, due_date TEXT NOT NULL,
+        status TEXT NOT NULL, transaction_id TEXT, created_at TEXT NOT NULL
+      );
+      CREATE TABLE savings_goals (
+        id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, icon TEXT, target_minor INTEGER NOT NULL,
+        target_date TEXT, monthly_plan_minor INTEGER NOT NULL DEFAULT 0,
+        priority INTEGER NOT NULL DEFAULT 0, achieved_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+      );
+      CREATE TABLE savings_movements (
+        id TEXT PRIMARY KEY NOT NULL, goal_id TEXT, amount_minor INTEGER NOT NULL,
+        kind TEXT NOT NULL, group_id TEXT, cycle_id TEXT, created_at TEXT NOT NULL
+      );
+      INSERT INTO app_settings (key, value) VALUES ('primary_currency', 'SAR');
+      INSERT INTO transactions (id, type, amount_minor, transaction_date, created_at, updated_at)
+      VALUES ('tx-legacy', 'income', 50000, '2026-09-01', '2026-09-01T10:00:00Z', '2026-09-01T10:00:00Z');
+      PRAGMA user_version = 7;
+    ''');
+    raw.dispose();
+
+    final upgraded = AppDatabase(NativeDatabase(file));
+    addTearDown(upgraded.close);
+
+    final tx = await (upgraded.select(upgraded.transactionsTable)
+          ..where((t) => t.id.equals('tx-legacy')))
+        .getSingle();
+    expect(tx.currencyCode, 'SAR');
+    expect(tx.accountId, isNull);
+    expect(await upgraded.select(upgraded.accountsTable).get(), isEmpty);
+    expect(await upgraded.select(upgraded.accountTransfersTable).get(), isEmpty);
   });
 }

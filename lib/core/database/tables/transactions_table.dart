@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'accounts_table.dart';
 import 'categories_table.dart';
 
 @DataClassName('TransactionEntry')
@@ -9,6 +10,12 @@ class TransactionsTable extends Table {
   TextColumn get id => text()();
   TextColumn get type => text()(); // 'income' or 'expense'
   IntColumn get amountMinor => integer()();
+  TextColumn get currencyCode => text().nullable()();
+  TextColumn get accountId => text().nullable().references(
+    AccountsTable,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   TextColumn get categoryId => text().nullable().references(
     CategoriesTable,
     #id,

@@ -1,5 +1,7 @@
 import 'package:drift/drift.dart';
 import 'connection/connection.dart';
+import 'tables/account_transfers_table.dart';
+import 'tables/accounts_table.dart';
 import 'tables/app_settings_table.dart';
 import 'tables/bill_occurrences_table.dart';
 import 'tables/budget_cycles_table.dart';
@@ -27,13 +29,15 @@ part 'app_database.g.dart';
     BillOccurrencesTable,
     SavingsGoalsTable,
     SavingsMovementsTable,
+    AccountsTable,
+    AccountTransfersTable,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? openConnection());
 
   /// Bump with every schema change (and add an `onUpgrade` step).
-  static const int currentSchemaVersion = 7;
+  static const int currentSchemaVersion = 8;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -95,7 +99,40 @@ class AppDatabase extends _$AppDatabase {
         }
         await backfillBillPauseAndEstimateDates(this);
       }
+      if (from < 8) {
+        await m.createTable(accountsTable);
+        await m.createTable(accountTransfersTable);
+        final txCols = {
+          for (final row in await customSelect('PRAGMA table_info(transactions)').get())
+            row.read<String>('name'),
+        };
+        if (!txCols.contains('currency_code')) {
+          await m.addColumn(transactionsTable, transactionsTable.currencyCode);
+        }
+        if (!txCols.contains('account_id')) {
+          await m.addColumn(transactionsTable, transactionsTable.accountId);
+        }
+        await backfillTransactionCurrencies(this);
+      }
     },
+  );
+}
+
+/// v8 backfills `currency_code` on historical transactions from the user's
+/// stored `primary_currency` setting (falling back to 'EGP'), so future display
+/// currency changes never silently alter historical records. Safe to re-run.
+Future<void> backfillTransactionCurrencies(AppDatabase db) async {
+  final rows = await db
+      .customSelect(
+        "SELECT value FROM app_settings WHERE key = 'primary_currency'",
+      )
+      .get();
+  final code = rows.isNotEmpty && rows.first.read<String>('value').isNotEmpty
+      ? rows.first.read<String>('value')
+      : 'EGP';
+  await db.customStatement(
+    'UPDATE transactions SET currency_code = ? WHERE currency_code IS NULL',
+    [code],
   );
 }
 
