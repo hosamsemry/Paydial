@@ -82,10 +82,11 @@ void main() {
       expect(find.textContaining('150'), findsOneWidget);
       expect(find.textContaining('Food & Dining may run out 8 days early'), findsOneWidget);
 
-      // Tapping an at-risk category navigates to Budgets tab (index 2).
+      // Tapping an at-risk category focuses it and navigates to Budgets tab (index 2).
       await tester.tap(find.textContaining('Food & Dining'));
       await tester.pump();
       expect(container.read(currentNavigationIndexProvider), 2);
+      expect(container.read(focusedBudgetCategoryIdProvider), 'food');
     });
 
     testWidgets('masks amounts when privacy mode is enabled and renders Arabic RTL', (

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_tracker/core/database/app_database.dart';
 import 'package:money_tracker/core/money/money.dart';
+import 'package:money_tracker/core/providers/cycle_providers.dart';
 import 'package:money_tracker/core/providers/database_providers.dart';
 import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
 import 'package:money_tracker/features/budgets/presentation/budgets_screen.dart';
@@ -146,6 +147,62 @@ void main() {
         find.descendant(of: listFinder, matching: find.byType(Scrollable)),
       );
       expect(scrollableAfter.position.pixels, closeTo(offsetBefore, 1.0));
+    },
+  );
+
+  testWidgets(
+    'Focusing a category scrolls BudgetsScreen directly to an off-screen category card',
+    (tester) async {
+      final db = await createSeededDatabase();
+      addTearDown(db.close);
+
+      final cats = await CategoryRepository(db).getAllCategories(
+        type: CategoryType.expense,
+      );
+      final target = cats.firstWhere((c) => c.name == 'Category 14');
+
+      final container = ProviderContainer(
+        overrides: [databaseProvider.overrideWithValue(db)],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(
+            locale: Locale('en'),
+            supportedLocales: [Locale('en'), Locale('ar')],
+            localizationsDelegates: [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: BudgetsScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Category 14 starts off-screen near the bottom of the 15-category list.
+      expect(find.text('Category 14'), findsNothing);
+
+      // Even if user switched to Income Sources, focusing switches back & scrolls.
+      await tester.tap(find.text('Income Sources'));
+      await tester.pumpAndSettle();
+
+      container
+          .read(focusedBudgetCategoryIdProvider.notifier)
+          .focus(target.id);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Category 14'), findsOneWidget);
+      expect(container.read(focusedBudgetCategoryIdProvider), isNull);
+
+      final listFinder = find.byType(ListView).first;
+      final scrollable = tester.state<ScrollableState>(
+        find.descendant(of: listFinder, matching: find.byType(Scrollable)),
+      );
+      expect(scrollable.position.pixels, greaterThan(400));
     },
   );
 }

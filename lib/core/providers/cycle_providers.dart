@@ -32,6 +32,21 @@ final currentNavigationIndexProvider =
       CurrentNavigationIndexNotifier.new,
     );
 
+class FocusedBudgetCategoryNotifier extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void focus(String categoryId) => state = categoryId;
+  void clear() => state = null;
+}
+
+/// Optional expense category ID to scroll to and highlight when navigating to
+/// [BudgetsScreen] (e.g., from a Payday Forecast category tap).
+final focusedBudgetCategoryIdProvider =
+    NotifierProvider<FocusedBudgetCategoryNotifier, String?>(
+      FocusedBudgetCategoryNotifier.new,
+    );
+
 /// Active categories provider (all), ordered by selection frequency descending.
 final categoriesProvider = FutureProvider<List<Category>>((ref) async {
   ref.watch(refreshTriggerProvider);

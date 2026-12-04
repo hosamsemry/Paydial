@@ -210,6 +210,9 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                   isAmountsHidden: hidden,
                   onTap: () {
                     HapticFeedback.selectionClick();
+                    ref
+                        .read(focusedBudgetCategoryIdProvider.notifier)
+                        .focus(cat.categoryId);
                     ref.read(currentNavigationIndexProvider.notifier).setIndex(2);
                   },
                 ),

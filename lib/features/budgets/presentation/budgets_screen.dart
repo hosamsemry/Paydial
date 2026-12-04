@@ -25,8 +25,134 @@ class BudgetsScreen extends ConsumerStatefulWidget {
   ConsumerState<BudgetsScreen> createState() => _BudgetsScreenState();
 }
 
-class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
+class _BudgetsScreenState extends ConsumerState<BudgetsScreen>
+    with SingleTickerProviderStateMixin {
   CategoryType _selectedType = CategoryType.expense;
+  final Map<String, GlobalKey> _categoryKeys = {};
+  late final AnimationController _highlightController;
+  String? _highlightedCategoryId;
+  String? _pendingScrollCategoryId;
+  bool _scrollScheduled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _highlightController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    )..addStatusListener((status) {
+        if (status == AnimationStatus.completed && mounted) {
+          setState(() => _highlightedCategoryId = null);
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _highlightController.dispose();
+    super.dispose();
+  }
+
+  void _triggerHighlight(String categoryId) {
+    if (!mounted) return;
+    if (context.reduceMotion) {
+      return;
+    }
+    setState(() => _highlightedCategoryId = categoryId);
+    _highlightController.forward(from: 0);
+  }
+
+  ScrollPosition? _findListScrollPosition(List<CategoryBudget> budgets) {
+    for (final b in budgets) {
+      final ctx = _categoryKeys[b.categoryId]?.currentContext;
+      if (ctx != null) {
+        final pos = Scrollable.maybeOf(ctx)?.position;
+        if (pos != null) return pos;
+      }
+    }
+    final primary = PrimaryScrollController.maybeOf(context);
+    if (primary != null && primary.positions.length == 1) {
+      return primary.position;
+    }
+    return null;
+  }
+
+  void _scrollToPendingCategory(
+    List<CategoryBudget> budgets, {
+    int attempt = 0,
+  }) {
+    if (!mounted) return;
+    final targetId = _pendingScrollCategoryId;
+    if (targetId == null) {
+      _scrollScheduled = false;
+      return;
+    }
+
+    if (ref.read(focusedBudgetCategoryIdProvider) == targetId) {
+      ref.read(focusedBudgetCategoryIdProvider.notifier).clear();
+    }
+
+    final targetIndex = budgets.indexWhere((b) => b.categoryId == targetId);
+    if (targetIndex == -1) {
+      _pendingScrollCategoryId = null;
+      _scrollScheduled = false;
+      return;
+    }
+
+    final targetCtx = _categoryKeys[targetId]?.currentContext;
+    if (targetCtx != null) {
+      _pendingScrollCategoryId = null;
+      _scrollScheduled = false;
+      _triggerHighlight(targetId);
+      Scrollable.ensureVisible(
+        targetCtx,
+        alignment: 0.25,
+        duration: context.reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 300),
+        curve: Curves.easeOutCubic,
+      );
+      return;
+    }
+
+    if (attempt >= 10) {
+      _pendingScrollCategoryId = null;
+      _scrollScheduled = false;
+      return;
+    }
+
+    final pos = _findListScrollPosition(budgets);
+    if (pos != null && pos.hasContentDimensions) {
+      double nextOffset;
+      if (attempt == 0) {
+        nextOffset = (targetIndex * 130.0).clamp(0.0, pos.maxScrollExtent);
+      } else {
+        int? minVisible;
+        int? maxVisible;
+        for (var i = 0; i < budgets.length; i++) {
+          if (_categoryKeys[budgets[i].categoryId]?.currentContext != null) {
+            minVisible ??= i;
+            maxVisible = i;
+          }
+        }
+        final step = pos.viewportDimension * 0.75;
+        if (maxVisible != null && targetIndex > maxVisible) {
+          nextOffset = (pos.pixels + step).clamp(0.0, pos.maxScrollExtent);
+        } else if (minVisible != null && targetIndex < minVisible) {
+          nextOffset = (pos.pixels - step).clamp(0.0, pos.maxScrollExtent);
+        } else {
+          nextOffset = pos.pixels;
+        }
+      }
+      if ((nextOffset - pos.pixels).abs() > 0.5) {
+        pos.jumpTo(nextOffset);
+      }
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _scrollToPendingCategory(budgets, attempt: attempt + 1),
+    );
+  }
 
   void _showAddCategoryDialog() {
     showAddCategorySheet(context, initialType: _selectedType);
@@ -117,6 +243,20 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
     final selectedCycle = ref.watch(selectedCycleProvider);
     final allCyclesAsync = ref.watch(allCyclesProvider);
     final allCategoriesAsync = ref.watch(allCategoriesProvider);
+    final focusedCategoryId = ref.watch(focusedBudgetCategoryIdProvider);
+
+    if (focusedCategoryId != null &&
+        _pendingScrollCategoryId != focusedCategoryId) {
+      _pendingScrollCategoryId = focusedCategoryId;
+      _scrollScheduled = false;
+      if (_selectedType != CategoryType.expense) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _selectedType != CategoryType.expense) {
+            setState(() => _selectedType = CategoryType.expense);
+          }
+        });
+      }
+    }
 
     final activeCycle = selectedCycle ?? currentCycleAsync.value;
     final isCurrentCycle = activeCycle != null &&
@@ -279,6 +419,13 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
           }
         }
 
+        if (_pendingScrollCategoryId != null && !_scrollScheduled) {
+          _scrollScheduled = true;
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => _scrollToPendingCategory(summary.categoryBudgets),
+          );
+        }
+
         return ListView.builder(
           key: PageStorageKey('cycle_budgets_list_${activeCycle.id}'),
           padding: EdgeInsets.fromLTRB(
@@ -338,8 +485,15 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                 category.defaultBudget.inMinorUnits > 0 &&
                 b.budgetedAmount != category.defaultBudget;
 
-            return Card(
+            final cardKey = _categoryKeys.putIfAbsent(
+              b.categoryId,
+              GlobalKey.new,
+            );
+            final isHighlighted = _highlightedCategoryId == b.categoryId;
+
+            Widget buildCard(ShapeBorder? shape) => Card(
               margin: const EdgeInsets.only(bottom: 12),
+              shape: shape,
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
                 onTap: () => _showEditCategoryEnvelopeDialog(
@@ -486,6 +640,39 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                     ],
                   ),
                 ),
+              ),
+            );
+
+            if (!isHighlighted) {
+              return KeyedSubtree(key: cardKey, child: buildCard(null));
+            }
+
+            return KeyedSubtree(
+              key: cardKey,
+              child: AnimatedBuilder(
+                animation: _highlightController,
+                builder: (context, _) {
+                  final t = _highlightController.value;
+                  final strength = t < 0.65
+                      ? 1.0
+                      : (1.0 - (t - 0.65) / 0.35).clamp(0.0, 1.0);
+                  final borderColor = Color.lerp(
+                    context.borderColor,
+                    context.primaryColor,
+                    strength,
+                  )!;
+                  return buildCard(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        AppTheme.radiusLarge - 4,
+                      ),
+                      side: BorderSide(
+                        color: borderColor,
+                        width: 1.0 + strength,
+                      ),
+                    ),
+                  );
+                },
               ),
             );
           },
