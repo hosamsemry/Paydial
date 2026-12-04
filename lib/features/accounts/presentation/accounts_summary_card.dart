@@ -10,7 +10,9 @@ import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/features/accounts/presentation/accounts_screen.dart';
 
 class AccountsSummaryCard extends ConsumerWidget {
-  const AccountsSummaryCard({super.key});
+  final bool compact;
+
+  const AccountsSummaryCard({super.key, this.compact = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,6 +53,22 @@ class AccountsSummaryCard extends ConsumerWidget {
             ? l10n.noAccountsDesc
             : accounts.map((a) => a.account.name).take(3).join(' · ');
 
+        final primaryWidget = AnimatedSwitcher(
+          duration: context.motionDuration(const Duration(milliseconds: 180)),
+          child: Text(
+            primaryText,
+            key: ValueKey('accounts_balance_$isAmountsHidden'),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.amountStyle(
+              fontSize: accounts.isEmpty ? 15 : (compact ? 17 : 18),
+              fontWeight: FontWeight.w700,
+              letterSpacing: accounts.isNotEmpty && isAmountsHidden ? 1.8 : 0,
+              color: context.textPrimary,
+            ),
+          ),
+        );
+
         return Card(
           key: const ValueKey('dashboard_accounts_card'),
           child: InkWell(
@@ -62,77 +80,120 @@ class AccountsSummaryCard extends ConsumerWidget {
               );
             },
             child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: context.primaryLightColor,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.account_balance_wallet_outlined,
-                      color: context.primaryColor,
-                      size: 24,
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
+              padding: EdgeInsets.all(compact ? 14 : 16),
+              child: compact
+                  ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          context.overlineText(l10n.accountsTitle),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.overlineStyle(
-                            color: context.primaryColor,
-                            letterSpacing: 0.6,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        AnimatedSwitcher(
-                          duration: context.motionDuration(
-                            const Duration(milliseconds: 180),
-                          ),
-                          child: Text(
-                            primaryText,
-                            key: ValueKey('accounts_balance_$isAmountsHidden'),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: accounts.isEmpty ? 15 : 18,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing:
-                                  accounts.isNotEmpty && isAmountsHidden
-                                  ? 1.8
-                                  : 0,
-                              color: context.textPrimary,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: context.primaryLightColor,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.account_balance_wallet_outlined,
+                                color: context.primaryColor,
+                                size: 20,
+                              ),
                             ),
+                            Icon(
+                              Icons.arrow_forward_ios_rounded,
+                              size: 13,
+                              color: context.textSecondary.withValues(
+                                alpha: 0.65,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.overlineText(l10n.accountsTitle),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.overlineStyle(
+                                color: context.primaryColor,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: primaryWidget,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              subtitleText,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: context.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: context.primaryLightColor,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.account_balance_wallet_outlined,
+                            color: context.primaryColor,
+                            size: 24,
                           ),
                         ),
-                        const SizedBox(height: 1),
-                        Text(
-                          subtitleText,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: context.textSecondary,
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.overlineText(l10n.accountsTitle),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.overlineStyle(
+                                  color: context.primaryColor,
+                                  letterSpacing: 0.6,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              primaryWidget,
+                              const SizedBox(height: 1),
+                              Text(
+                                subtitleText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: context.textSecondary,
+                                ),
+                              ),
+                            ],
                           ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                          color: context.textSecondary,
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 16,
-                    color: context.textSecondary,
-                  ),
-                ],
-              ),
             ),
           ),
         );

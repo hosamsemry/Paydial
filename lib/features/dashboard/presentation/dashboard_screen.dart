@@ -23,6 +23,7 @@ import 'package:paydial/features/savings/presentation/cycle_closeout_card.dart';
 import 'package:paydial/features/savings/presentation/savings_vault_card.dart';
 import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
 import 'widgets/balance_hero_card.dart';
+import 'widgets/dashboard_alert_deck.dart';
 import 'widgets/dashboard_quick_presets_section.dart';
 import 'widgets/near_limit_alert_card.dart';
 import 'widgets/overspent_alert_card.dart';
@@ -244,106 +245,113 @@ class DashboardScreen extends ConsumerWidget {
                                 isAmountsHidden: isAmountsHidden,
                               ),
 
-                              // Tier 3: Actionable alerts & due items
+                              // Tier 3: Consolidated Priority Alert Deck
                               Consumer(
                                 builder: (context, ref, _) {
-                                  final closeoutAsync = ref.watch(
-                                    pendingCycleCloseoutProvider,
+                                  final closeout = ref
+                                      .watch(pendingCycleCloseoutProvider)
+                                      .asData
+                                      ?.value;
+                                  final dueBills =
+                                      ref
+                                          .watch(billsDueSoonProvider)
+                                          .asData
+                                          ?.value ??
+                                      const [];
+                                  final dismissedAsync = ref.watch(
+                                    dismissedNearLimitCategoriesProvider(
+                                      cycle.id,
+                                    ),
                                   );
-                                  return closeoutAsync.when(
-                                    loading: () => const SizedBox.shrink(),
-                                    error: (e, s) => const SizedBox.shrink(),
-                                    data: (closeout) => closeout != null
-                                        ? CycleCloseoutCard(closeout: closeout)
-                                        : const SizedBox.shrink(),
+                                  final optimisticMap = ref.watch(
+                                    optimisticDismissedNearLimitProvider,
                                   );
+                                  final dismissedIds = <String>{
+                                    ...(dismissedAsync.value ??
+                                        const <String>{}),
+                                    ...(optimisticMap[cycle.id] ??
+                                        const <String>{}),
+                                  };
+                                  final visibleNearLimit = nearLimitBudgets
+                                      .where(
+                                        (b) => !dismissedIds.contains(
+                                          b.categoryId,
+                                        ),
+                                      )
+                                      .toList();
+
+                                  final alerts = <Widget>[
+                                    if (overspentBudgets.isNotEmpty)
+                                      OverspentAlertCard(
+                                        cycle: cycle,
+                                        overspentBudgets: overspentBudgets,
+                                        onViewTransactions: (budget) {
+                                          ref
+                                              .read(
+                                                selectedCycleProvider.notifier,
+                                              )
+                                              .select(cycle);
+                                          ref
+                                              .read(
+                                                categoryFilterProvider.notifier,
+                                              )
+                                              .set(budget.categoryId);
+                                          onNavigateToTransactions();
+                                        },
+                                        onEditBudgets: onNavigateToBudgets,
+                                      ),
+                                    if (dueBills.isNotEmpty)
+                                      const DueBillsCard(),
+                                    if (closeout != null)
+                                      CycleCloseoutCard(closeout: closeout),
+                                    if (visibleNearLimit.isNotEmpty)
+                                      NearLimitAlertCard(
+                                        cycle: cycle,
+                                        nearLimitBudgets: visibleNearLimit,
+                                        onDismiss: (categoryIds) {
+                                          ref
+                                              .read(
+                                                optimisticDismissedNearLimitProvider
+                                                    .notifier,
+                                              )
+                                              .dismiss(cycle.id, categoryIds);
+                                          ref
+                                              .read(
+                                                alertDismissalRepositoryProvider,
+                                              )
+                                              .dismissNearLimitCategories(
+                                                cycle.id,
+                                                categoryIds,
+                                              )
+                                              .then((_) {
+                                                ref
+                                                    .read(
+                                                      alertDismissalTriggerProvider
+                                                          .notifier,
+                                                    )
+                                                    .trigger();
+                                              });
+                                        },
+                                        onViewTransactions: (budget) {
+                                          ref
+                                              .read(
+                                                selectedCycleProvider.notifier,
+                                              )
+                                              .select(cycle);
+                                          ref
+                                              .read(
+                                                categoryFilterProvider.notifier,
+                                              )
+                                              .set(budget.categoryId);
+                                          onNavigateToTransactions();
+                                        },
+                                        onEditBudgets: onNavigateToBudgets,
+                                      ),
+                                  ];
+
+                                  return DashboardAlertDeck(alerts: alerts);
                                 },
                               ),
-                              const DueBillsCard(),
-                              if (overspentBudgets.isNotEmpty)
-                                OverspentAlertCard(
-                                  cycle: cycle,
-                                  overspentBudgets: overspentBudgets,
-                                  onViewTransactions: (budget) {
-                                    ref
-                                        .read(selectedCycleProvider.notifier)
-                                        .select(cycle);
-                                    ref
-                                        .read(categoryFilterProvider.notifier)
-                                        .set(budget.categoryId);
-                                    onNavigateToTransactions();
-                                  },
-                                  onEditBudgets: onNavigateToBudgets,
-                                ),
-                              if (nearLimitBudgets.isNotEmpty)
-                                Consumer(
-                                  builder: (context, ref, _) {
-                                    final dismissedAsync = ref.watch(
-                                      dismissedNearLimitCategoriesProvider(
-                                        cycle.id,
-                                      ),
-                                    );
-                                    final optimisticMap = ref.watch(
-                                      optimisticDismissedNearLimitProvider,
-                                    );
-                                    final dismissedIds = <String>{
-                                      ...(dismissedAsync.value ??
-                                          const <String>{}),
-                                      ...(optimisticMap[cycle.id] ??
-                                          const <String>{}),
-                                    };
-                                    final visibleNearLimit = nearLimitBudgets
-                                        .where(
-                                          (b) => !dismissedIds.contains(
-                                            b.categoryId,
-                                          ),
-                                        )
-                                        .toList();
-
-                                    if (visibleNearLimit.isEmpty) {
-                                      return const SizedBox.shrink();
-                                    }
-
-                                    return NearLimitAlertCard(
-                                      cycle: cycle,
-                                      nearLimitBudgets: visibleNearLimit,
-                                      onDismiss: (categoryIds) {
-                                        ref
-                                            .read(
-                                              optimisticDismissedNearLimitProvider
-                                                  .notifier,
-                                            )
-                                            .dismiss(cycle.id, categoryIds);
-                                        ref
-                                            .read(
-                                              alertDismissalRepositoryProvider,
-                                            )
-                                            .dismissNearLimitCategories(
-                                              cycle.id,
-                                              categoryIds,
-                                            )
-                                            .then((_) {
-                                              ref
-                                                  .read(
-                                                    alertDismissalTriggerProvider
-                                                        .notifier,
-                                                  )
-                                                  .trigger();
-                                            });
-                                      },
-                                      onViewTransactions: (budget) {
-                                        ref
-                                            .read(selectedCycleProvider.notifier)
-                                            .select(cycle);
-                                        ref
-                                            .read(categoryFilterProvider.notifier)
-                                            .set(budget.categoryId);
-                                        onNavigateToTransactions();
-                                      },
-                                      onEditBudgets: onNavigateToBudgets,
-                                    );
-                                  },
-                                ),
 
                               // Tier 4: Forward-looking insights
                               if (!isHistoricalCycle) ...[
@@ -356,10 +364,46 @@ class DashboardScreen extends ConsumerWidget {
                                 ),
                               ],
 
-                              // Tier 5: Wealth & Accounts summary
-                              const SavingsVaultCard(),
-                              const SizedBox(height: 12),
-                              const AccountsSummaryCard(),
+                              // Tier 5: Wealth & Accounts summary (2-column on >= 340px)
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final useGrid =
+                                      constraints.maxWidth >= 340 &&
+                                      MediaQuery.textScalerOf(context)
+                                              .scale(14) <=
+                                          18;
+                                  if (!useGrid) {
+                                    return const Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        SavingsVaultCard(),
+                                        SizedBox(height: 12),
+                                        AccountsSummaryCard(),
+                                      ],
+                                    );
+                                  }
+                                  return const IntrinsicHeight(
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        Expanded(
+                                          child: SavingsVaultCard(
+                                            compact: true,
+                                          ),
+                                        ),
+                                        SizedBox(width: 12),
+                                        Expanded(
+                                          child: AccountsSummaryCard(
+                                            compact: true,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
                             ],
                           );
                         },
