@@ -23,6 +23,8 @@ class TransactionRepository {
       id: entry.id,
       type: TransactionType.fromString(entry.type),
       amount: Money.fromMinorUnits(entry.amountMinor),
+      currencyCode: entry.currencyCode,
+      accountId: entry.accountId,
       categoryId: entry.categoryId,
       categoryName: categoryName ?? entry.categoryName,
       date: BudgetCycleCalculator.parseDate(entry.transactionDate),
@@ -40,6 +42,8 @@ class TransactionRepository {
   Future<TransactionModel> addTransaction({
     required TransactionType type,
     required Money amount,
+    String? currencyCode,
+    String? accountId,
     String? categoryId,
     required DateTime date,
     String? note,
@@ -64,11 +68,19 @@ class TransactionRepository {
     final id = _uuid.v4();
     final now = DateTime.now().toIso8601String();
     final dateStr = BudgetCycleCalculator.formatDate(date);
+    final resolvedCurrency =
+        (currencyCode != null && currencyCode.isNotEmpty)
+        ? currencyCode
+        : Money.currentCurrency.code;
 
     final companion = TransactionsTableCompanion.insert(
       id: id,
       type: type.toDbString(),
       amountMinor: amount.inMinorUnits,
+      currencyCode: Value(resolvedCurrency),
+      accountId: Value(
+        accountId != null && accountId.isNotEmpty ? accountId : null,
+      ),
       categoryId: Value(categoryId),
       categoryName: Value(categoryName),
       transactionDate: dateStr,
@@ -93,6 +105,8 @@ class TransactionRepository {
     required String id,
     TransactionType? type,
     Money? amount,
+    Object? currencyCode = _unsetField,
+    Object? accountId = _unsetField,
     Object? categoryId = _unsetField,
     DateTime? date,
     Object? note = _unsetField,
@@ -104,6 +118,12 @@ class TransactionRepository {
 
     final targetType = type ?? existing.type;
     final targetAmount = amount ?? existing.amount;
+    final String? targetCurrencyCode = identical(currencyCode, _unsetField)
+        ? existing.currencyCode
+        : (currencyCode as String?);
+    final String? targetAccountId = identical(accountId, _unsetField)
+        ? existing.accountId
+        : (accountId as String?);
     final String? targetCategoryId = identical(categoryId, _unsetField)
         ? existing.categoryId
         : (categoryId as String?);
@@ -140,6 +160,12 @@ class TransactionRepository {
     final companion = TransactionsTableCompanion(
       type: Value(targetType.toDbString()),
       amountMinor: Value(targetAmount.inMinorUnits),
+      currencyCode: Value(targetCurrencyCode),
+      accountId: Value(
+        targetAccountId != null && targetAccountId.isNotEmpty
+            ? targetAccountId
+            : null,
+      ),
       categoryId: Value(targetCategoryId),
       categoryName: Value(targetCategoryName),
       transactionDate: Value(BudgetCycleCalculator.formatDate(targetDate)),

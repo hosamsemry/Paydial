@@ -62,7 +62,9 @@ void main() {
         // Verify UTF-8 BOM is present for Excel compatibility
         expect(csv.startsWith('\uFEFF'), isTrue);
         expect(
-          csv.contains('ID,Date,Type,Category,Amount (EGP),Note,Created At'),
+          csv.contains(
+            'ID,Date,Type,Category,Amount (EGP),Currency,Note,Created At',
+          ),
           isTrue,
         );
         // Verify escaped category with commas and quotes
@@ -138,7 +140,10 @@ void main() {
 
       Money.applyCurrency(AppCurrency.none, isArabic: false);
       final plainCsv = await csvService.buildTransactionsCsv();
-      expect(plainCsv.contains('ID,Date,Type,Category,Amount,Note,Created At'), isTrue);
+      expect(
+        plainCsv.contains('ID,Date,Type,Category,Amount,Currency,Note,Created At'),
+        isTrue,
+      );
     });
 
     test('neutralizes formula-like text cells (CSV injection)', () async {
@@ -205,6 +210,31 @@ void main() {
       );
       final csv = csvService.buildCycleSummaryCsv(summary);
       expect(csv, contains("'-Overspent,100.00,300.00,-200.00,300.0%"));
+    });
+
+    test('buildTransactionsCsv preserves each transaction\'s recorded currency code', () async {
+      await txRepo.addTransaction(
+        type: TransactionType.income,
+        amount: Money.fromMajorUnits(100),
+        currencyCode: 'USD',
+        date: DateTime(2026, 10, 1),
+        note: 'US client',
+      );
+      await txRepo.addTransaction(
+        type: TransactionType.income,
+        amount: Money.fromMajorUnits(5000),
+        currencyCode: 'EGP',
+        date: DateTime(2026, 10, 2),
+        note: 'Local bonus',
+      );
+
+      final sarCsv = CsvExportService(
+        txRepo,
+        defaultCurrency: AppCurrency.sar,
+      );
+      final csv = await sarCsv.buildTransactionsCsv();
+      expect(csv, contains('100.00,USD,US client'));
+      expect(csv, contains('5000.00,EGP,Local bonus'));
     });
   });
 }

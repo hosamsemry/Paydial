@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:paydial/core/date/budget_cycle_calculator.dart';
 import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/database_providers.dart';
 import 'package:paydial/features/budgets/domain/cycle_summary.dart';
 import 'package:paydial/features/transactions/data/transaction_repository.dart';
@@ -11,9 +12,16 @@ import 'package:share_plus/share_plus.dart';
 class CsvExportService {
   final TransactionRepository transactionRepo;
   final ExportFileStore exportFiles;
+  final AppCurrency? defaultCurrency;
 
-  CsvExportService(this.transactionRepo, {ExportFileStore? exportFiles})
-      : exportFiles = exportFiles ?? ExportFileStore();
+  CsvExportService(
+    this.transactionRepo, {
+    ExportFileStore? exportFiles,
+    this.defaultCurrency,
+  }) : exportFiles = exportFiles ?? ExportFileStore();
+
+  AppCurrency get _resolvedCurrency =>
+      defaultCurrency ?? Money.currentCurrency;
 
   static const _formulaTriggers = {'=', '+', '-', '@', '\t', '\r'};
 
@@ -50,11 +58,11 @@ class CsvExportService {
     buffer.write('\uFEFF');
 
     // CSV Header
-    final currencySuffix = Money.currentCurrency == AppCurrency.none
+    final currencySuffix = _resolvedCurrency == AppCurrency.none
         ? ''
-        : ' (${Money.currentCurrency.code})';
+        : ' (${_resolvedCurrency.code})';
     buffer.writeln(
-      'ID,Date,Type,Category,Amount$currencySuffix,Note,Created At',
+      'ID,Date,Type,Category,Amount$currencySuffix,Currency,Note,Created At',
     );
 
     for (final tx in transactions) {
@@ -64,11 +72,12 @@ class CsvExportService {
       final localizedCat = categoryLocalizer != null ? categoryLocalizer(rawCat) : rawCat;
       final catStr = _escapeText(localizedCat);
       final amountStr = (tx.amount.inMinorUnits / 100.0).toStringAsFixed(2);
+      final rowCurrency = _escapeCsv(tx.currencyCode ?? _resolvedCurrency.code);
       final noteStr = _escapeText(tx.note);
       final createdStr = tx.createdAt.toIso8601String();
 
       buffer.writeln(
-        '${tx.id},$dateStr,$typeStr,$catStr,$amountStr,$noteStr,$createdStr',
+        '${tx.id},$dateStr,$typeStr,$catStr,$amountStr,$rowCurrency,$noteStr,$createdStr',
       );
     }
 
@@ -94,9 +103,9 @@ class CsvExportService {
     );
     buffer.writeln('');
 
-    final currencySuffix = Money.currentCurrency == AppCurrency.none
+    final currencySuffix = _resolvedCurrency == AppCurrency.none
         ? ''
-        : ' (${Money.currentCurrency.code})';
+        : ' (${_resolvedCurrency.code})';
     buffer.writeln(
       'Category,Budgeted$currencySuffix,Spent$currencySuffix,Remaining$currencySuffix,Usage %',
     );
@@ -140,5 +149,6 @@ class CsvExportService {
 
 final csvExportServiceProvider = Provider<CsvExportService>((ref) {
   final txRepo = ref.watch(transactionRepositoryProvider);
-  return CsvExportService(txRepo);
+  final currency = ref.watch(primaryCurrencyProvider);
+  return CsvExportService(txRepo, defaultCurrency: currency);
 });

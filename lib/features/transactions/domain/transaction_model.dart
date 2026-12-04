@@ -17,6 +17,8 @@ class TransactionModel {
   final String id;
   final TransactionType type;
   final Money amount;
+  final String? currencyCode;
+  final String? accountId;
   final String? categoryId;
   final String? categoryName;
   final DateTime date;
@@ -28,6 +30,8 @@ class TransactionModel {
     required this.id,
     required this.type,
     required this.amount,
+    this.currencyCode,
+    this.accountId,
     this.categoryId,
     this.categoryName,
     required this.date,
@@ -39,10 +43,16 @@ class TransactionModel {
   bool get isIncome => type == TransactionType.income;
   bool get isExpense => type == TransactionType.expense;
 
+  /// Resolved currency for this transaction, or `null` if legacy/unassigned.
+  AppCurrency? get currency =>
+      currencyCode != null ? AppCurrency.fromCode(currencyCode!) : null;
+
   TransactionModel copyWith({
     String? id,
     TransactionType? type,
     Money? amount,
+    String? currencyCode,
+    String? accountId,
     String? categoryId,
     String? categoryName,
     DateTime? date,
@@ -54,6 +64,8 @@ class TransactionModel {
       id: id ?? this.id,
       type: type ?? this.type,
       amount: amount ?? this.amount,
+      currencyCode: currencyCode ?? this.currencyCode,
+      accountId: accountId ?? this.accountId,
       categoryId: categoryId ?? this.categoryId,
       categoryName: categoryName ?? this.categoryName,
       date: date ?? this.date,
