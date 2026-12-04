@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:paydial/app/app_routes.dart';
 import 'package:paydial/app/main_navigation_shell.dart';
 import 'package:paydial/app/theme/app_theme.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
@@ -207,6 +208,7 @@ class _MoneyTrackerAppState extends ConsumerState<MoneyTrackerApp>
           ],
         ),
       ),
+      onGenerateRoute: AppRoutes.onGenerateRoute,
       home: languageAsync.when(
               data: (locale) {
                 if (locale == null) {

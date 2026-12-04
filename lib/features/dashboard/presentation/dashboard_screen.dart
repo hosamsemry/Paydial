@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart' hide TextDirection;
-import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/app_routes.dart';
 import 'package:paydial/app/widgets/app_error_state.dart';
 import 'package:paydial/app/widgets/app_skeleton.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
@@ -11,26 +9,24 @@ import 'package:paydial/core/providers/bill_providers.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/daily_spending_provider.dart';
-import 'package:paydial/core/providers/preset_providers.dart';
 import 'package:paydial/core/providers/privacy_provider.dart';
+import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/core/providers/transaction_providers.dart';
+import 'package:paydial/features/bills/presentation/due_bills_card.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
-import 'package:paydial/features/budgets/presentation/cycle_summary_screen.dart';
-import 'package:paydial/features/presets/domain/transaction_preset.dart';
-import 'package:paydial/features/presets/presentation/presets_management_screen.dart';
 import 'package:paydial/features/reports/presentation/widgets/payday_forecast_card.dart';
 import 'package:paydial/features/reports/presentation/widgets/smart_nudges_card.dart';
-import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/features/savings/presentation/cycle_closeout_card.dart';
 import 'package:paydial/features/savings/presentation/savings_vault_card.dart';
-import 'package:paydial/features/settings/presentation/settings_screen.dart';
-import 'package:paydial/features/bills/presentation/due_bills_card.dart';
-import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
+import 'widgets/balance_hero_card.dart';
+import 'widgets/dashboard_category_budgets_section.dart';
+import 'widgets/dashboard_cycle_switcher_bar.dart';
+import 'widgets/dashboard_quick_presets_section.dart';
+import 'widgets/dashboard_recent_transactions_section.dart';
 import 'widgets/near_limit_alert_card.dart';
 import 'widgets/overspent_alert_card.dart';
-import 'widgets/balance_hero_card.dart';
 
 class DashboardScreen extends ConsumerWidget {
   final VoidCallback onNavigateToTransactions;
@@ -49,7 +45,6 @@ class DashboardScreen extends ConsumerWidget {
     final currentCycleAsync = ref.watch(currentCycleProvider);
     final allCycles = ref.watch(allCyclesProvider).asData?.value ?? const [];
     final overrideCycle = ref.watch(dashboardCycleProvider);
-    final recentTxsAsync = ref.watch(recentTransactionsProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -59,7 +54,8 @@ class DashboardScreen extends ConsumerWidget {
             loading: () => const SizedBox.shrink(),
             error: (e, s) => const SizedBox.shrink(),
             data: (currentCycle) {
-              final activeCycle = (overrideCycle != null &&
+              final activeCycle =
+                  (overrideCycle != null &&
                       allCycles.any((c) => c.id == overrideCycle.id))
                   ? overrideCycle
                   : currentCycle;
@@ -67,11 +63,10 @@ class DashboardScreen extends ConsumerWidget {
                 icon: const Icon(Icons.analytics_outlined),
                 tooltip: context.l10n.cycleSummaryTitle,
                 onPressed: () {
-                  Navigator.push(
+                  Navigator.pushNamed(
                     context,
-                    MaterialPageRoute(
-                      builder: (ctx) => CycleSummaryScreen(cycle: activeCycle),
-                    ),
+                    AppRoutes.cycleSummary,
+                    arguments: activeCycle,
                   );
                 },
               );
@@ -81,12 +76,7 @@ class DashboardScreen extends ConsumerWidget {
             icon: const Icon(Icons.settings_outlined),
             tooltip: context.l10n.settingsTitle,
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => const SettingsScreen(),
-                ),
-              );
+              Navigator.pushNamed(context, AppRoutes.settings);
             },
           ),
         ],
@@ -98,15 +88,16 @@ class DashboardScreen extends ConsumerWidget {
           onRetry: () => ref.read(refreshTriggerProvider.notifier).trigger(),
         ),
         data: (currentCycle) {
-          final cycle = (overrideCycle != null &&
+          final cycle =
+              (overrideCycle != null &&
                   allCycles.any((c) => c.id == overrideCycle.id))
               ? overrideCycle
               : currentCycle;
           final cycleIndex = allCycles.indexWhere((c) => c.id == cycle.id);
           final prevCycle =
               (cycleIndex >= 0 && cycleIndex < allCycles.length - 1)
-                  ? allCycles[cycleIndex + 1]
-                  : null;
+              ? allCycles[cycleIndex + 1]
+              : null;
           final nextCycle = cycleIndex > 0 ? allCycles[cycleIndex - 1] : null;
           final isHistoricalCycle = cycle.id != currentCycle.id;
 
@@ -125,7 +116,6 @@ class DashboardScreen extends ConsumerWidget {
                 96 + MediaQuery.of(context).padding.bottom,
               ),
               children: [
-                // 1. Financial Pulse Hero Card & Summary Metrics
                 summaryAsync.when(
                   skipLoadingOnReload: true,
                   loading: () => const Column(
@@ -140,8 +130,9 @@ class DashboardScreen extends ConsumerWidget {
                         ref.read(refreshTriggerProvider.notifier).trigger(),
                   ),
                   data: (summary) {
-                    final billCategoryIdsAsync =
-                        ref.watch(billLinkedCategoryIdsProvider);
+                    final billCategoryIdsAsync = ref.watch(
+                      billLinkedCategoryIdsProvider,
+                    );
                     final billIdsReady =
                         billCategoryIdsAsync.hasValue ||
                         billCategoryIdsAsync.hasError;
@@ -150,45 +141,48 @@ class DashboardScreen extends ConsumerWidget {
                     final overspentBudgets = !billIdsReady
                         ? const <CategoryBudget>[]
                         : (summary.categoryBudgets
-                            .where(
-                              (b) =>
-                                  b.isAtOrOverLimit &&
-                                  !ThresholdMonitor.isBillOrFixedCategory(
-                                    categoryId: b.categoryId,
-                                    categoryName: b.categoryName,
-                                    billCategoryIds: billCategoryIds,
-                                  ),
-                            )
-                            .toList()
-                          ..sort(
-                            (a, b) =>
-                                a.remainingAmount.compareTo(b.remainingAmount),
-                          ));
+                              .where(
+                                (b) =>
+                                    b.isAtOrOverLimit &&
+                                    !ThresholdMonitor.isBillOrFixedCategory(
+                                      categoryId: b.categoryId,
+                                      categoryName: b.categoryName,
+                                      billCategoryIds: billCategoryIds,
+                                    ),
+                              )
+                              .toList()
+                            ..sort(
+                              (a, b) => a.remainingAmount.compareTo(
+                                b.remainingAmount,
+                              ),
+                            ));
                     final nearLimitBudgets = !billIdsReady
                         ? const <CategoryBudget>[]
                         : (summary.categoryBudgets
-                            .where(
-                              (b) =>
-                                  b.isNearLimit &&
-                                  !ThresholdMonitor.isBillOrFixedCategory(
-                                    categoryId: b.categoryId,
-                                    categoryName: b.categoryName,
-                                    billCategoryIds: billCategoryIds,
-                                  ),
-                            )
-                            .toList()
-                          ..sort(
-                            (a, b) => (b.usagePercentage ?? 0)
-                                .compareTo(a.usagePercentage ?? 0),
-                          ));
+                              .where(
+                                (b) =>
+                                    b.isNearLimit &&
+                                    !ThresholdMonitor.isBillOrFixedCategory(
+                                      categoryId: b.categoryId,
+                                      categoryName: b.categoryName,
+                                      billCategoryIds: billCategoryIds,
+                                    ),
+                              )
+                              .toList()
+                            ..sort(
+                              (a, b) => (b.usagePercentage ?? 0).compareTo(
+                                a.usagePercentage ?? 0,
+                              ),
+                            ));
 
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Consumer(
                           builder: (context, ref, _) {
-                            final closeoutAsync =
-                                ref.watch(pendingCycleCloseoutProvider);
+                            final closeoutAsync = ref.watch(
+                              pendingCycleCloseoutProvider,
+                            );
                             return closeoutAsync.when(
                               loading: () => const SizedBox.shrink(),
                               error: (e, s) => const SizedBox.shrink(),
@@ -199,54 +193,53 @@ class DashboardScreen extends ConsumerWidget {
                           },
                         ),
                         const DueBillsCard(),
-                        _DashboardCycleSwitcherBar(
+                        DashboardCycleSwitcherBar(
                           formattedRange: cycle.formattedRange,
                           isHistoricalCycle: isHistoricalCycle,
                           onPreviousCycle: prevCycle != null
                               ? () => ref
-                                  .read(dashboardCycleProvider.notifier)
-                                  .select(prevCycle)
+                                    .read(dashboardCycleProvider.notifier)
+                                    .select(prevCycle)
                               : null,
                           onNextCycle: nextCycle != null
                               ? () => ref
-                                  .read(dashboardCycleProvider.notifier)
-                                  .select(
-                                    nextCycle.id == currentCycle.id
-                                        ? null
-                                        : nextCycle,
-                                  )
+                                    .read(dashboardCycleProvider.notifier)
+                                    .select(
+                                      nextCycle.id == currentCycle.id
+                                          ? null
+                                          : nextCycle,
+                                    )
                               : null,
                           onJumpToCurrent: isHistoricalCycle
                               ? () => ref
-                                  .read(dashboardCycleProvider.notifier)
-                                  .select(null)
+                                    .read(dashboardCycleProvider.notifier)
+                                    .select(null)
                               : null,
                         ),
                         const SizedBox(height: 10),
                         Consumer(
                           builder: (context, ref, _) {
-                            final dailyAsync = ref.watch(todaySpendingSummaryProvider);
+                            final dailyAsync = ref.watch(
+                              todaySpendingSummaryProvider,
+                            );
                             return dailyAsync.when(
                               skipLoadingOnReload: true,
                               loading: () => const SizedBox.shrink(),
                               error: (err, stack) => const SizedBox.shrink(),
-                              data: (daily) {
-                                return BalanceHeroCard(
-                                  cycle: cycle,
-                                  summary: summary,
-                                  daily: daily,
-                                  isAmountsHidden: isAmountsHidden,
-                                  isHistoricalCycle: isHistoricalCycle,
-                                  onToggleAmountsVisibility: () {
-                                    ref
-                                        .read(
-                                          dashboardAmountsHiddenProvider
-                                              .notifier,
-                                        )
-                                        .toggle();
-                                  },
-                                );
-                              },
+                              data: (daily) => BalanceHeroCard(
+                                cycle: cycle,
+                                summary: summary,
+                                daily: daily,
+                                isAmountsHidden: isAmountsHidden,
+                                isHistoricalCycle: isHistoricalCycle,
+                                onToggleAmountsVisibility: () {
+                                  ref
+                                      .read(
+                                        dashboardAmountsHiddenProvider.notifier,
+                                      )
+                                      .toggle();
+                                },
+                              ),
                             );
                           },
                         ),
@@ -260,117 +253,9 @@ class DashboardScreen extends ConsumerWidget {
                         ],
                         const SavingsVaultCard(),
                         const SizedBox(height: 16),
-
-                        // Quick Presets Carousel
-                        Consumer(
-                          builder: (context, ref, _) {
-                            final presetsAsync = ref.watch(allPresetsProvider);
-                            return presetsAsync.when(
-                              skipLoadingOnReload: true,
-                              loading: () => const SizedBox.shrink(),
-                              error: (err, stack) => const SizedBox.shrink(),
-                              data: (presets) {
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          context.l10n.quickPresets,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                            letterSpacing: 0.5,
-                                            color: context.textSecondary,
-                                          ),
-                                        ),
-                                        InkWell(
-                                          borderRadius: BorderRadius.circular(8),
-                                          onTap: () {
-                                            HapticFeedback.selectionClick();
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (_) =>
-                                                    const PresetsManagementScreen(),
-                                              ),
-                                            );
-                                          },
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 6,
-                                              vertical: 4,
-                                            ),
-                                            child: Text(
-                                              context.l10n.manage,
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w600,
-                                                color: context.primaryColor,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 8),
-                                    SizedBox(
-                                      height: 38,
-                                      child: ListView.separated(
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: presets.length + 1,
-                                        separatorBuilder: (context, index) =>
-                                            const SizedBox(width: 8),
-                                        itemBuilder: (context, index) {
-                                          if (index == presets.length) {
-                                            return ActionChip(
-                                              avatar: const Icon(Icons.add, size: 16),
-                                              label: Text(context.l10n.newLabel),
-                                              onPressed: () {
-                                                HapticFeedback.lightImpact();
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (_) =>
-                                                        const PresetsManagementScreen(),
-                                                  ),
-                                                );
-                                              },
-                                            );
-                                          }
-                                          final p = presets[index];
-                                          final isIncome = p.isIncome;
-                                          return ActionChip(
-                                            avatar: Icon(
-                                              isIncome
-                                                  ? Icons.arrow_downward
-                                                  : Icons.arrow_upward,
-                                              size: 14,
-                                              color: isIncome
-                                                  ? context.incomeColor
-                                                  : context.primaryColor,
-                                            ),
-                                            tooltip: context.l10n.tapToRecordInstantly,
-                                            label: Text(
-                                              '${p.title} • ${isAmountsHidden ? '••••' : p.amount.toFormattedString(includeCurrency: false)}',
-                                              style: const TextStyle(fontSize: 12),
-                                            ),
-                                            onPressed: () =>
-                                                _executeQuickPreset(context, ref, p),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    const SizedBox(height: 16),
-                                  ],
-                                );
-                              },
-                            );
-                          },
+                        DashboardQuickPresetsSection(
+                          isAmountsHidden: isAmountsHidden,
                         ),
-
-                        // Overspent Categories Alert (Interactive)
                         if (overspentBudgets.isNotEmpty)
                           OverspentAlertCard(
                             cycle: cycle,
@@ -386,7 +271,6 @@ class DashboardScreen extends ConsumerWidget {
                             },
                             onEditBudgets: onNavigateToBudgets,
                           ),
-
                         if (nearLimitBudgets.isNotEmpty)
                           Consumer(
                             builder: (context, ref, _) {
@@ -398,7 +282,8 @@ class DashboardScreen extends ConsumerWidget {
                               );
                               final dismissedIds = <String>{
                                 ...(dismissedAsync.value ?? const <String>{}),
-                                ...(optimisticMap[cycle.id] ?? const <String>{}),
+                                ...(optimisticMap[cycle.id] ??
+                                    const <String>{}),
                               };
                               final visibleNearLimit = nearLimitBudgets
                                   .where(
@@ -414,7 +299,6 @@ class DashboardScreen extends ConsumerWidget {
                                 cycle: cycle,
                                 nearLimitBudgets: visibleNearLimit,
                                 onDismiss: (categoryIds) {
-                                  // Remove synchronously for Dismissible, then persist to SQLite
                                   ref
                                       .read(
                                         optimisticDismissedNearLimitProvider
@@ -449,317 +333,21 @@ class DashboardScreen extends ConsumerWidget {
                               );
                             },
                           ),
-
-                        // 3. Category Budget Progress Section
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                context.l10n.categoryBudgets,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: context.textPrimary,
-                                ),
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: onNavigateToBudgets,
-                              child: Text(context.l10n.viewAll),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: summary.categoryBudgets.isEmpty
-                                ? Center(
-                                    child: Text(context.l10n.noCategoriesYet),
-                                  )
-                                : Column(
-                                    children: () {
-                                      final sortedBudgets =
-                                          [...summary.categoryBudgets]
-                                            ..sort((a, b) {
-                                              if (a.isAtOrOverLimit !=
-                                                  b.isAtOrOverLimit) {
-                                                return a.isAtOrOverLimit ? -1 : 1;
-                                              }
-                                              if (a.isNearLimit !=
-                                                  b.isNearLimit) {
-                                                return a.isNearLimit ? -1 : 1;
-                                              }
-                                              final pctA =
-                                                  a.usagePercentage ?? 0.0;
-                                              final pctB =
-                                                  b.usagePercentage ?? 0.0;
-                                              if (pctA != pctB) {
-                                                return pctB.compareTo(pctA);
-                                              }
-                                              return a.categoryName.compareTo(
-                                                b.categoryName,
-                                              );
-                                            });
-                                      return sortedBudgets.take(4).map((b) {
-                                        final isOver = b.isAtOrOverLimit;
-                                        final pct = b.usagePercentage;
-                                        final hasBudget =
-                                            b.budgetedAmount.inMinorUnits > 0;
-
-                                        return Padding(
-                                          padding: const EdgeInsets.only(
-                                            bottom: 8,
-                                          ),
-                                          child: InkWell(
-                                            key: ValueKey(
-                                              'dashboard_budget_row_${b.categoryId}',
-                                            ),
-                                            borderRadius: BorderRadius.circular(
-                                              AppTheme.radiusSmall,
-                                            ),
-                                            onTap: () {
-                                              HapticFeedback.selectionClick();
-                                              ref
-                                                  .read(
-                                                    selectedCycleProvider
-                                                        .notifier,
-                                                  )
-                                                  .select(cycle);
-                                              ref
-                                                  .read(
-                                                    categoryFilterProvider
-                                                        .notifier,
-                                                  )
-                                                  .set(b.categoryId);
-                                              onNavigateToTransactions();
-                                            },
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    vertical: 4,
-                                                    horizontal: 2,
-                                                  ),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      Expanded(
-                                                        child: Text(
-                                                          context.l10n.localizedCategoryName(b.categoryName),
-                                                          maxLines: 1,
-                                                          overflow: TextOverflow.ellipsis,
-                                                          style: TextStyle(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontSize: 14,
-                                                            color: context.textPrimary,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      const SizedBox(width: 12),
-                                                      Text(
-                                                        isAmountsHidden
-                                                            ? '•••• / ••••'
-                                                            : '${b.spentAmount.toFormattedString(includeCurrency: false)} / ${b.budgetedAmount.toFormattedString(includeCurrency: false)}',
-                                                        style: TextStyle(
-                                                          fontSize: 12,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: isOver
-                                                              ? context.overspentColor
-                                                              : context.textSecondary,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  const SizedBox(height: 6),
-                                                  ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(4),
-                                                    child: LinearProgressIndicator(
-                                                      value: hasBudget
-                                                          ? (pct! / 100.0).clamp(
-                                                              0.0,
-                                                              1.0,
-                                                            )
-                                                          : (b
-                                                                        .spentAmount
-                                                                        .inMinorUnits >
-                                                                    0
-                                                                ? 1.0
-                                                                : 0.0),
-                                                      backgroundColor:
-                                                          context.surfaceVariantColor,
-                                                      valueColor:
-                                                          AlwaysStoppedAnimation<
-                                                            Color
-                                                          >(
-                                                            isOver
-                                                                ? context.overspentColor
-                                                                : (b.isNearLimit
-                                                                    ? context.warningColor
-                                                                    : context.accentColor),
-                                                          ),
-                                                      minHeight: 6,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                      }).toList();
-                                    }(),
-                                  ),
-                          ),
+                        DashboardCategoryBudgetsSection(
+                          cycle: cycle,
+                          summary: summary,
+                          isAmountsHidden: isAmountsHidden,
+                          onNavigateToBudgets: onNavigateToBudgets,
+                          onNavigateToTransactions: onNavigateToTransactions,
                         ),
                       ],
                     );
                   },
                 ),
                 const SizedBox(height: 20),
-
-                // 4. Recent Transactions Section
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.l10n.recentTransactions,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: context.textPrimary,
-                        ),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: onNavigateToTransactions,
-                      child: Text(context.l10n.viewAll),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-
-                recentTxsAsync.when(
-                  skipLoadingOnReload: true,
-                  loading: () => const AppSkeletonBox(
-                    height: 150,
-                    borderRadius: 16,
-                  ),
-                  error: (e, s) => AppErrorState.inline(
-                    onRetry: () =>
-                        ref.read(refreshTriggerProvider.notifier).trigger(),
-                  ),
-                  data: (txs) {
-                    if (txs.isEmpty) {
-                      return Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Center(
-                            child: Column(
-                              children: [
-                                Icon(
-                                  Icons.receipt_long_outlined,
-                                  size: 40,
-                                  color: context.textTertiary,
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  context.l10n.noTransactionsYet,
-                                  style: TextStyle(
-                                    color: context.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    }
-
-                    return Card(
-                      child: ListView.separated(
-                        primary: false,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: txs.length,
-                        separatorBuilder: (c, i) => const Divider(height: 1),
-                        itemBuilder: (context, index) {
-                          final tx = txs[index];
-                          final isIncome = tx.isIncome;
-
-                          return ListTile(
-                            dense: true,
-                            onTap: () => AddEditTransactionDialog.show(
-                              context,
-                              transaction: tx,
-                            ),
-                            leading: CircleAvatar(
-                              radius: 16,
-                              backgroundColor: isIncome
-                                  ? context.incomeLightColor
-                                  : context.expenseLightColor,
-                              child: Icon(
-                                isIncome
-                                    ? Icons.arrow_downward_rounded
-                                    : Icons.arrow_upward_rounded,
-                                size: 16,
-                                color: isIncome
-                                    ? context.incomeColor
-                                    : context.expenseColor,
-                              ),
-                            ),
-                            title: Text(
-                              (tx.categoryName != null && tx.categoryName!.isNotEmpty)
-                                  ? context.l10n.localizedCategoryName(tx.categoryName)
-                                  : (isIncome ? context.l10n.income : context.l10n.expense),
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13,
-                                color: context.textPrimary,
-                              ),
-                            ),
-                            subtitle: Text(
-                              tx.note != null && tx.note!.trim().isNotEmpty
-                                  ? '${DateFormat('d MMM').format(tx.date)} · ${tx.note!.trim()}'
-                                  : DateFormat('d MMM').format(tx.date),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: context.textSecondary,
-                              ),
-                            ),
-                            trailing: Text(
-                              isAmountsHidden
-                                  ? '••••'
-                                  : '${isIncome ? '+' : '-'}${tx.amount.toFormattedString(includeCurrency: false)}',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
-                                color: isIncome
-                                    ? context.incomeColor
-                                    : context.textPrimary,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    );
-                  },
+                DashboardRecentTransactionsSection(
+                  isAmountsHidden: isAmountsHidden,
+                  onNavigateToTransactions: onNavigateToTransactions,
                 ),
               ],
             ),
@@ -771,211 +359,6 @@ class DashboardScreen extends ConsumerWidget {
         onPressed: () => AddEditTransactionDialog.show(context),
         child: const Icon(Icons.add),
       ),
-    );
-  }
-
-  Future<void> _executeQuickPreset(
-    BuildContext context,
-    WidgetRef ref,
-    TransactionPreset preset,
-  ) async {
-    HapticFeedback.lightImpact();
-    // If expense preset has no category, open dialog so user can assign one
-    if (preset.type == TransactionType.expense &&
-        (preset.categoryId == null || preset.categoryId!.isEmpty)) {
-      AddEditTransactionDialog.show(context, preset: preset);
-      return;
-    }
-
-    try {
-      final txService = ref.read(transactionServiceProvider);
-      final addedTx = await txService.add(
-        type: preset.type,
-        amount: preset.amount,
-        categoryId: preset.categoryId,
-        date: DateTime.now(),
-        note: preset.note ?? '',
-      );
-
-      ref.read(refreshTriggerProvider.notifier).trigger();
-
-      if (context.mounted) {
-        final messenger = ScaffoldMessenger.of(context);
-        messenger.clearSnackBars();
-        messenger.showSnackBar(
-          SnackBar(
-            behavior: SnackBarBehavior.floating,
-            persist: false,
-            duration: const Duration(seconds: 3),
-            content: Text(
-              context.l10n.addedPresetNotice(preset.title, preset.amount.toFormattedString()),
-            ),
-            action: SnackBarAction(
-              label: context.l10n.undo,
-              onPressed: () async {
-                HapticFeedback.lightImpact();
-                await txService.delete(addedTx);
-                ref.read(refreshTriggerProvider.notifier).trigger();
-              },
-            ),
-          ),
-        );
-      }
-      } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.failedToAddPreset(e.toString()))),
-        );
-      }
-    }
-  }
-}
-
-class _DashboardCycleSwitcherBar extends StatelessWidget {
-  final String formattedRange;
-  final bool isHistoricalCycle;
-  final VoidCallback? onPreviousCycle;
-  final VoidCallback? onNextCycle;
-  final VoidCallback? onJumpToCurrent;
-
-  const _DashboardCycleSwitcherBar({
-    required this.formattedRange,
-    required this.isHistoricalCycle,
-    required this.onPreviousCycle,
-    required this.onNextCycle,
-    required this.onJumpToCurrent,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final accentColor = context.accentColor;
-
-    return Container(
-      key: const ValueKey('dashboard_cycle_switcher_bar'),
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
-      decoration: BoxDecoration(
-        color: context.surfaceColor,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isHistoricalCycle
-              ? accentColor.withValues(alpha: 0.45)
-              : context.borderColor,
-          width: 1,
-        ),
-      ),
-      child: Row(
-        children: [
-          _buildArrowButton(
-            context,
-            key: const ValueKey('hero_prev_cycle_btn'),
-            icon: Directionality.of(context) == TextDirection.rtl
-                ? Icons.chevron_right_rounded
-                : Icons.chevron_left_rounded,
-            tooltip: context.l10n.previousCycleTooltip,
-            onTap: onPreviousCycle,
-          ),
-          Expanded(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(10),
-              onTap: onJumpToCurrent == null
-                  ? null
-                  : () {
-                      HapticFeedback.selectionClick();
-                      onJumpToCurrent!();
-                    },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      (isHistoricalCycle
-                              ? context.l10n.pastBudgetCycle
-                              : context.l10n.currentBudgetCycle)
-                          .toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.6,
-                        color: context.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.calendar_today_rounded,
-                          size: 12,
-                          color: isHistoricalCycle
-                              ? accentColor
-                              : context.textSecondary,
-                        ),
-                        const SizedBox(width: 5),
-                        Flexible(
-                          child: Text(
-                            formattedRange,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: isHistoricalCycle
-                                  ? accentColor
-                                  : context.textPrimary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          _buildArrowButton(
-            context,
-            key: const ValueKey('hero_next_cycle_btn'),
-            icon: Directionality.of(context) == TextDirection.rtl
-                ? Icons.chevron_left_rounded
-                : Icons.chevron_right_rounded,
-            tooltip: context.l10n.nextCycleTooltip,
-            onTap: onNextCycle,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildArrowButton(
-    BuildContext context, {
-    required Key key,
-    required IconData icon,
-    required String tooltip,
-    required VoidCallback? onTap,
-  }) {
-    final isEnabled = onTap != null;
-    return IconButton(
-      key: key,
-      onPressed: isEnabled
-          ? () {
-              HapticFeedback.selectionClick();
-              onTap();
-            }
-          : null,
-      tooltip: tooltip,
-      icon: Icon(
-        icon,
-        size: 20,
-        color: isEnabled
-            ? context.primaryColor
-            : context.textTertiary.withValues(alpha: 0.35),
-      ),
-      padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
     );
   }
 }
