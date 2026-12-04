@@ -8,7 +8,9 @@
 # flutter_local_notifications (scheduled notification models serialized via Gson)
 -keep class com.dexterous.** { *; }
 
-# Keep native JNI bindings used by sqlite3_flutter_libs / jni
+# Keep native JNI bindings used by sqlcipher_flutter_libs / jni
+-keep class eu.simonbinder.** { *; }
+-keep class net.zetetic.** { *; }
 -keepclasseswithmembernames class * {
     native <methods>;
 }
