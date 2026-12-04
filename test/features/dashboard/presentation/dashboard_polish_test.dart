@@ -8,10 +8,13 @@ import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/database_providers.dart';
 import 'package:money_tracker/core/providers/transaction_providers.dart';
+import 'package:money_tracker/features/bills/data/recurring_bill_repository.dart';
+import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
 import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
 import 'package:money_tracker/features/categories/data/category_repository.dart';
 import 'package:money_tracker/features/categories/domain/category.dart';
 import 'package:money_tracker/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:money_tracker/features/dashboard/presentation/widgets/near_limit_alert_card.dart';
 import 'package:money_tracker/features/dashboard/presentation/widgets/overspent_alert_card.dart';
 import 'package:money_tracker/features/transactions/data/transaction_repository.dart';
 import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
@@ -130,6 +133,91 @@ void main() {
 
       expect(find.byType(AddEditTransactionDialog), findsOneWidget);
       expect(find.text('Edit Transaction'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Dashboard hides Rent and bill-linked categories from over-budget and near-limit alert cards',
+    (tester) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+
+      await db.into(db.appSettingsTable).insert(
+            AppSettingsTableCompanion.insert(key: 'app_language', value: 'en'),
+          );
+      await db.into(db.appSettingsTable).insert(
+            AppSettingsTableCompanion.insert(
+              key: 'budget_cycle_start_day',
+              value: '1',
+            ),
+          );
+
+      final catRepo = CategoryRepository(db);
+      final rent = await catRepo.createCategory(
+        name: 'Rent',
+        type: CategoryType.expense,
+        defaultBudget: Money.fromMajorUnits(5000),
+      );
+      final club = await catRepo.createCategory(
+        name: 'Club',
+        type: CategoryType.expense,
+        defaultBudget: Money.fromMajorUnits(1000),
+      );
+
+      final billRepo = RecurringBillRepository(db);
+      await billRepo.createBill(
+        title: 'Club Membership',
+        type: TransactionType.expense,
+        categoryId: club.id,
+        amount: Money.fromMajorUnits(850),
+        isVariable: false,
+        frequency: BillFrequency.monthly,
+        anchorDate: DateTime.now(),
+      );
+
+      final cycleRepo = BudgetCycleRepository(db);
+      await cycleRepo.getOrCreateCycleForDate(DateTime.now());
+
+      final txRepo = TransactionRepository(db);
+      // Rent reaches 100% of its budget
+      await txRepo.addTransaction(
+        type: TransactionType.expense,
+        amount: Money.fromMajorUnits(5000),
+        categoryId: rent.id,
+        date: DateTime.now(),
+        note: 'Monthly rent',
+      );
+      // Bill-linked custom category reaches 85% (near limit)
+      await txRepo.addTransaction(
+        type: TransactionType.expense,
+        amount: Money.fromMajorUnits(850),
+        categoryId: club.id,
+        date: DateTime.now(),
+        note: 'Club bill',
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [databaseProvider.overrideWithValue(db)],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: DashboardScreen(
+              onNavigateToTransactions: () {},
+              onNavigateToBudgets: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(OverspentAlertCard), findsNothing);
+      expect(find.byType(NearLimitAlertCard), findsNothing);
     },
   );
 }

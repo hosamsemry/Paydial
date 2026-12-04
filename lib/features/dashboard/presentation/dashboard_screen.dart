@@ -7,12 +7,15 @@ import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/app/widgets/app_skeleton.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/providers/alert_dismissal_provider.dart';
+import 'package:money_tracker/core/providers/bill_providers.dart';
 import 'package:money_tracker/core/providers/currency_provider.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
 import 'package:money_tracker/core/providers/daily_spending_provider.dart';
 import 'package:money_tracker/core/providers/preset_providers.dart';
 import 'package:money_tracker/core/providers/privacy_provider.dart';
 import 'package:money_tracker/core/providers/transaction_providers.dart';
+import 'package:money_tracker/features/budgets/domain/category_budget.dart';
+import 'package:money_tracker/features/budgets/domain/threshold_monitor.dart';
 import 'package:money_tracker/features/budgets/presentation/cycle_summary_screen.dart';
 import 'package:money_tracker/features/presets/domain/transaction_preset.dart';
 import 'package:money_tracker/features/presets/presentation/presets_management_screen.dart';
@@ -137,19 +140,47 @@ class DashboardScreen extends ConsumerWidget {
                         ref.read(refreshTriggerProvider.notifier).trigger(),
                   ),
                   data: (summary) {
-                    final overspentBudgets = summary.categoryBudgets
-                        .where((b) => b.isAtOrOverLimit)
-                        .toList()
-                      ..sort(
-                        (a, b) => a.remainingAmount.compareTo(b.remainingAmount),
-                      );
-                    final nearLimitBudgets = summary.categoryBudgets
-                        .where((b) => b.isNearLimit)
-                        .toList()
-                      ..sort(
-                        (a, b) => (b.usagePercentage ?? 0)
-                            .compareTo(a.usagePercentage ?? 0),
-                      );
+                    final billCategoryIdsAsync =
+                        ref.watch(billLinkedCategoryIdsProvider);
+                    final billIdsReady =
+                        billCategoryIdsAsync.hasValue ||
+                        billCategoryIdsAsync.hasError;
+                    final billCategoryIds =
+                        billCategoryIdsAsync.asData?.value ?? const <String>{};
+                    final overspentBudgets = !billIdsReady
+                        ? const <CategoryBudget>[]
+                        : (summary.categoryBudgets
+                            .where(
+                              (b) =>
+                                  b.isAtOrOverLimit &&
+                                  !ThresholdMonitor.isBillOrFixedCategory(
+                                    categoryId: b.categoryId,
+                                    categoryName: b.categoryName,
+                                    billCategoryIds: billCategoryIds,
+                                  ),
+                            )
+                            .toList()
+                          ..sort(
+                            (a, b) =>
+                                a.remainingAmount.compareTo(b.remainingAmount),
+                          ));
+                    final nearLimitBudgets = !billIdsReady
+                        ? const <CategoryBudget>[]
+                        : (summary.categoryBudgets
+                            .where(
+                              (b) =>
+                                  b.isNearLimit &&
+                                  !ThresholdMonitor.isBillOrFixedCategory(
+                                    categoryId: b.categoryId,
+                                    categoryName: b.categoryName,
+                                    billCategoryIds: billCategoryIds,
+                                  ),
+                            )
+                            .toList()
+                          ..sort(
+                            (a, b) => (b.usagePercentage ?? 0)
+                                .compareTo(a.usagePercentage ?? 0),
+                          ));
 
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

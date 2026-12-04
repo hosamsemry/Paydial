@@ -41,6 +41,16 @@ final billsDueSoonProvider = FutureProvider<List<BillDue>>((ref) async {
   return ref.watch(billServiceProvider).dueItems(daysAhead: 7);
 });
 
+/// Category IDs linked to at least one active recurring bill.
+final billLinkedCategoryIdsProvider = FutureProvider<Set<String>>((ref) async {
+  ref.watch(refreshTriggerProvider);
+  final bills = await ref.watch(recurringBillRepositoryProvider).getAllBills();
+  return bills
+      .where((b) => b.isActive && b.categoryId != null)
+      .map((b) => b.categoryId!)
+      .toSet();
+});
+
 /// A bill with its next unpaid due date, for the bills list.
 class BillListItem {
   final RecurringBill bill;
