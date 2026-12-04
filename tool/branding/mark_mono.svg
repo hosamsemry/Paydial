@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
   <!-- One-colour version: white shapes, black = transparent after rendering. -->
-  <circle cx="54" cy="54" r="31" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
-  <path d="M54,23v6" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M41.5,49.5 V73.5" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="54.25" cy="49.5" r="12.75" fill="none" stroke="#FFFFFF" stroke-width="7"/>
-  <path d="M53.12,50.63 L58.85,44.90" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-  <circle cx="54.25" cy="49.5" r="3.8" fill="#FFFFFF"/>
+  <circle cx="54" cy="54" r="30" fill="none" stroke="#FFFFFF" stroke-width="3.6"/>
+  <path d="M54,24 V29.2" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M42.4,49.8 V73.2" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round"/>
+  <circle cx="54.8" cy="49.8" r="12.4" fill="none" stroke="#FFFFFF" stroke-width="5.6"/>
+  <path d="M54.8,49.8 L59.4,45.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="54.8" cy="49.8" r="2.9" fill="#FFFFFF"/>
 </svg>

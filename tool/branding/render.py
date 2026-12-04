@@ -12,10 +12,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RES = ROOT / "android/app/src/main/res"
 IMAGES = ROOT / "assets/images"
-FONT = ROOT / "assets/fonts/Outfit-ExtraBold.ttf"
+FONT = ROOT / "assets/fonts/Outfit-Bold.ttf"
 
-TILE = "#0D5A4E"  # deep pine icon tile
-WORDMARK = "#2E8C7A"  # mid pine: readable on the light (#F6F6F3) and dark (#1A1D20) splash
+TILE = "#0E4D42"  # canonical deep pine brand colour
+WORDMARK_LIGHT = "#0E4D42"  # unified deep pine on warm stone / white
+WORDMARK_DARK = "#F4F2EC"  # warm ivory matching mark ink on dark splash
 
 MARK = (HERE / "mark.svg").read_text()
 MARK_MONO = (HERE / "mark_mono.svg").read_text()
@@ -34,19 +35,26 @@ def square(inner: str, bg: str = "") -> str:
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">{bg}{inner}</svg>'
 
 
-def badge(scale: float = 1.4) -> str:
-    """Mark on an pine disc, so it reads on light and dark screens."""
+def badge(scale: float = 1.28) -> str:
+    """Mark on a deep pine disc, with generous optical padding."""
     return f'<circle cx="54" cy="54" r="54" fill="{TILE}"/>{scaled(MARK, scale)}'
 
 
 def html(svg: str, w: int, h: int, extra: str = "") -> str:
     return f"""<!doctype html><html><head><style>
-@font-face{{font-family:Outfit;font-weight:800;src:url('{FONT.as_uri()}')}}
+@font-face{{font-family:Outfit;font-weight:700;src:url('{FONT.as_uri()}')}}
 html,body{{margin:0;background:transparent;width:{w}px;height:{h}px;overflow:hidden}}
 </style></head><body>{svg}{extra}</body></html>"""
 
 
-def lockup(w: int, h: int, badge_px: int, font_px: int, gap: int) -> str:
+def lockup(
+    w: int,
+    h: int,
+    badge_px: int,
+    font_px: int,
+    gap: int,
+    wordmark_color: str = WORDMARK_LIGHT,
+) -> str:
     total = badge_px + gap + font_px
     top = (h - total) // 2
     return html(
@@ -54,7 +62,7 @@ def lockup(w: int, h: int, badge_px: int, font_px: int, gap: int) -> str:
         f'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">{badge()}</svg>',
         w, h,
         f'<div style="position:absolute;left:0;right:0;top:{top + badge_px + gap}px;text-align:center;'
-        f'font:800 {font_px}px/1 Outfit;letter-spacing:-0.01em;color:{WORDMARK}">Paydial</div>',
+        f'font:700 {font_px}px/1 Outfit;letter-spacing:-0.025em;color:{wordmark_color}">Paydial</div>',
     )
 
 
@@ -93,33 +101,44 @@ def main() -> None:
         subprocess.run(["convert", str(mono_raw), "-colorspace", "gray", "-alpha", "copy",
                         "-fill", "white", "-colorize", "100", str(mono)], check=True)
 
-        # Legacy (pre-Android 8) icon: rounded pine tile, mark enlarged since it isn't masked.
-        tile = f'<rect x="4" y="4" width="100" height="100" rx="23" fill="{TILE}"/>'
+        # Legacy (pre-Android 8) icon: rounded pine tile with clean optical padding.
+        tile = f'<rect x="4" y="4" width="100" height="100" rx="24" fill="{TILE}"/>'
         legacy = tmp / "legacy.png"
-        render(html(square(scaled(MARK, 1.3), tile).replace("<svg ", f'<svg width="{big}" height="{big}" ', 1), big, big), big, big, legacy, tmp)
+        render(html(square(scaled(MARK, 1.14), tile).replace("<svg ", f'<svg width="{big}" height="{big}" ', 1), big, big), big, big, legacy, tmp)
 
         emblem = tmp / "emblem.png"
         render(html(square(badge()).replace("<svg ", f'<svg width="{big}" height="{big}" ', 1), big, big), big, big, emblem, tmp)
 
-        splash = tmp / "splash.png"
-        render(lockup(1920, 1920, 820, 300, 110), 1920, 1920, splash, tmp)
+        splash_light = tmp / "splash_light.png"
+        render(lockup(1920, 1920, 820, 290, 110, WORDMARK_LIGHT), 1920, 1920, splash_light, tmp)
+
+        splash_dark = tmp / "splash_dark.png"
+        render(lockup(1920, 1920, 820, 290, 110, WORDMARK_DARK), 1920, 1920, splash_dark, tmp)
 
         logo = tmp / "logo.png"
-        render(lockup(2052, 1425, 780, 270, 90), 2052, 1425, logo, tmp)
+        render(lockup(2052, 1425, 780, 265, 95, WORDMARK_LIGHT), 2052, 1425, logo, tmp)
 
         for name, d in densities.items():
             resize(fg, RES / f"mipmap-{name}/ic_launcher_foreground.png", round(108 * d))
             resize(mono, RES / f"mipmap-{name}/ic_launcher_monochrome.png", round(108 * d))
             resize(legacy, RES / f"mipmap-{name}/ic_launcher.png", round(48 * d))
-        for folder, px in {"drawable": 240, "drawable-hdpi": 240, "drawable-xhdpi": 320,
-                           "drawable-xxhdpi": 480, "drawable-xxxhdpi": 640}.items():
-            resize(splash, RES / folder / "launch_image.png", px)
+        splash_densities = {
+            "drawable": 240,
+            "drawable-hdpi": 240,
+            "drawable-xhdpi": 320,
+            "drawable-xxhdpi": 480,
+            "drawable-xxxhdpi": 640,
+        }
+        for folder, px in splash_densities.items():
+            resize(splash_light, RES / folder / "launch_image.png", px)
+            night_folder = folder.replace("drawable", "drawable-night", 1)
+            resize(splash_dark, RES / night_folder / "launch_image.png", px)
 
         resize(fg, IMAGES / "app_icon_fg_432.png", 432)
         resize(legacy, IMAGES / "app_icon_192.png", 192)
         resize(legacy, IMAGES / "app_icon.png", 512)
         resize(emblem, IMAGES / "logo_emblem.png", 512)
-        resize(splash, IMAGES / "splash_logo.png", 480)
+        resize(splash_light, IMAGES / "splash_logo.png", 480)
         resize(logo, IMAGES / "logo.png", 684, 475)
     print("done")
 
