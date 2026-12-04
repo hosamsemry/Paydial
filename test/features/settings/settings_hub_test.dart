@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:paydial/core/database/app_database.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/security/secure_credential_store.dart';
 import 'package:paydial/features/settings/presentation/settings_screen.dart';
 import 'package:paydial/core/money/money.dart';
 import 'package:paydial/features/backup/data/backup_service.dart';
@@ -47,7 +48,12 @@ void main() {
     }
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(db)],
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          secureCredentialStoreProvider.overrideWithValue(
+            InMemorySecureCredentialStore(),
+          ),
+        ],
         child: MaterialApp(
           locale: locale,
           supportedLocales: const [Locale('en'), Locale('ar')],
@@ -72,7 +78,12 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         key: UniqueKey(),
-        overrides: [databaseProvider.overrideWithValue(db)],
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          secureCredentialStoreProvider.overrideWithValue(
+            InMemorySecureCredentialStore(),
+          ),
+        ],
         child: const MaterialApp(
           locale: Locale('en'),
           supportedLocales: [Locale('en'), Locale('ar')],

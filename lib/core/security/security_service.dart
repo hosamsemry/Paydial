@@ -2,15 +2,20 @@ import 'dart:convert';
 import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
-import 'package:crypto/crypto.dart';
+
+import 'package:cryptography/cryptography.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:paydial/core/database/app_database.dart';
 import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/security/monotonic_clock.dart';
+import 'package:paydial/core/security/secure_credential_store.dart';
 
 const String _pinEnabledKey = 'pin_enabled';
 const String _pinHashKey = 'pin_hash';
 const String pinFailedAttemptsKey = 'pin_failed_attempts';
 const String pinLockoutUntilKey = 'pin_lockout_until';
+const String _pinLockoutMonoStartMsKey = 'pin_lockout_mono_start_ms';
+const String _pinLockoutMonoUntilMsKey = 'pin_lockout_mono_until_ms';
 
 /// Settings that belong to this device's PIN state and must never be taken
 /// from a backup when the user keeps their current PIN.
@@ -19,6 +24,8 @@ const Set<String> pinCredentialSettingKeys = {
   _pinHashKey,
   pinFailedAttemptsKey,
   pinLockoutUntilKey,
+  _pinLockoutMonoStartMsKey,
+  _pinLockoutMonoUntilMsKey,
 };
 
 /// Outcome of [SecurityService.attemptPin].
@@ -31,7 +38,11 @@ class PinAttemptResult {
   /// Wrong attempts left before the next lockout starts (0 once locking).
   final int attemptsBeforeLockout;
 
-  const PinAttemptResult._(this.success, this.lockout, this.attemptsBeforeLockout);
+  const PinAttemptResult._(
+    this.success,
+    this.lockout,
+    this.attemptsBeforeLockout,
+  );
 
   const PinAttemptResult.success() : this._(true, Duration.zero, 0);
 
@@ -46,12 +57,16 @@ const String _legacyPinSalt = 'money_tracker_salt_v1';
 /// `pbkdf2-sha256$<iterations>$<base64 salt>$<base64 hash>`.
 const String _pbkdf2Scheme = 'pbkdf2-sha256';
 
-/// Stored PIN credentials use PBKDF2-HMAC-SHA256 with a random per-PIN salt.
+/// Stored PIN credentials use PBKDF2-HMAC-SHA256 with a random per-PIN salt,
+/// persisted in platform secure storage (Android Keystore / iOS Keychain).
 ///
-/// The hash string records its own salt and iteration count, so it stays
-/// verifiable after the defaults change and survives JSON backup/restore as-is.
+/// Legacy credentials found in SQLite `app_settings` are transparently migrated
+/// into [secureStore] and removed from `app_settings` on first access.
 class SecurityService {
   final AppDatabase db;
+  final SecureCredentialStore secureStore;
+  final MonotonicClock monotonicClock;
+  final DateTime Function() _now;
 
   /// PBKDF2 iteration count for newly stored PINs.
   final int iterations;
@@ -71,13 +86,19 @@ class SecurityService {
 
   SecurityService(
     this.db, {
+    SecureCredentialStore? secureStore,
+    MonotonicClock? monotonicClock,
+    DateTime Function()? now,
     this.iterations = defaultIterations,
     this.runInBackground = true,
-  }) : assert(iterations > 0);
+  }) : assert(iterations > 0),
+       secureStore = secureStore ?? InMemorySecureCredentialStore(),
+       monotonicClock = monotonicClock ?? const PlatformMonotonicClock(),
+       _now = now ?? DateTime.now;
 
   /// Checks if PIN lock is enabled.
   Future<bool> isPinEnabled() async {
-    final entry = await _getSetting(_pinEnabledKey);
+    final entry = await _getCredential(_pinEnabledKey);
     return entry == 'true';
   }
 
@@ -86,7 +107,7 @@ class SecurityService {
   /// Legacy (static-salt SHA-256) hashes and hashes with fewer iterations than
   /// [iterations] are transparently upgraded after a successful verification.
   Future<bool> verifyPin(String pin) async {
-    final stored = await _getSetting(_pinHashKey);
+    final stored = await _getCredential(_pinHashKey);
     if (stored == null || stored.isEmpty) return false;
 
     final parsed = _ParsedPinHash.tryParse(stored);
@@ -100,7 +121,9 @@ class SecurityService {
     }
 
     // Legacy v1 format: hex SHA-256 of "$pin:$_legacyPinSalt".
-    final legacy = sha256.convert(utf8.encode('$pin:$_legacyPinSalt')).bytes;
+    final legacy = (await Sha256().hash(
+      utf8.encode('$pin:$_legacyPinSalt'),
+    )).bytes;
     final ok = _constantTimeEquals(
       Uint8List.fromList(legacy),
       _tryDecodeHex(stored),
@@ -122,20 +145,51 @@ class SecurityService {
     return lockout > maxLockout ? maxLockout : lockout;
   }
 
-  /// Remaining lockout, persisted across restarts. Clamped to [maxLockout]
-  /// so moving the device clock backwards cannot extend it indefinitely.
+  /// Remaining lockout, persisted across restarts in secure storage.
+  ///
+  /// Uses the device's monotonic clock when available so advancing the system
+  /// date/time cannot bypass an active lockout. Falls back to wall-clock time
+  /// (clamped to [maxLockout]) across device reboots or when monotonic time is
+  /// unavailable.
   Future<Duration> remainingLockout() async {
-    final raw = await _getSetting(pinLockoutUntilKey);
+    final monoNow = await monotonicClock.elapsedRealtimeMs();
+    if (monoNow != null) {
+      final monoStart = int.tryParse(
+        await _getCredential(_pinLockoutMonoStartMsKey) ?? '',
+      );
+      final monoUntil = int.tryParse(
+        await _getCredential(_pinLockoutMonoUntilMsKey) ?? '',
+      );
+      if (monoStart != null && monoUntil != null && monoNow >= monoStart) {
+        final remainingMs = monoUntil - monoNow;
+        if (remainingMs <= 0) return Duration.zero;
+        final remaining = Duration(milliseconds: remainingMs);
+        return remaining > maxLockout ? maxLockout : remaining;
+      }
+    }
+
+    final raw = await _getCredential(pinLockoutUntilKey);
     final until = raw == null ? null : DateTime.tryParse(raw);
     if (until == null) return Duration.zero;
-    final remaining = until.difference(DateTime.now());
+    final remaining = until.difference(_now());
     if (remaining <= Duration.zero) return Duration.zero;
-    return remaining > maxLockout ? maxLockout : remaining;
+    final clamped = remaining > maxLockout ? maxLockout : remaining;
+
+    // Re-anchor monotonic lockout after a reboot or legacy migration so the
+    // remaining window can no longer be bypassed via wall-clock manipulation.
+    if (monoNow != null) {
+      await _setCredential(_pinLockoutMonoStartMsKey, '$monoNow');
+      await _setCredential(
+        _pinLockoutMonoUntilMsKey,
+        '${monoNow + clamped.inMilliseconds}',
+      );
+    }
+    return clamped;
   }
 
   /// Rate-limited PIN check for unlocking. While a lockout is active the PIN
-  /// is not even evaluated. Failures persist in `app_settings`, so restarting
-  /// the app does not reset them; a correct PIN clears them.
+  /// is not even evaluated. Failures persist in secure storage across restarts;
+  /// a correct PIN clears them.
   Future<PinAttemptResult> attemptPin(String pin) async {
     final pending = await remainingLockout();
     if (pending > Duration.zero) {
@@ -148,35 +202,43 @@ class SecurityService {
     }
 
     final failures =
-        (int.tryParse(await _getSetting(pinFailedAttemptsKey) ?? '') ?? 0) + 1;
+        (int.tryParse(await _getCredential(pinFailedAttemptsKey) ?? '') ?? 0) +
+        1;
     final lockout = lockoutForFailures(failures);
-    await db.transaction(() async {
-      await _setSetting(pinFailedAttemptsKey, '$failures');
-      if (lockout > Duration.zero) {
-        await _setSetting(
-          pinLockoutUntilKey,
-          DateTime.now().add(lockout).toIso8601String(),
+    await _setCredential(pinFailedAttemptsKey, '$failures');
+    if (lockout > Duration.zero) {
+      await _setCredential(
+        pinLockoutUntilKey,
+        _now().add(lockout).toIso8601String(),
+      );
+      final monoNow = await monotonicClock.elapsedRealtimeMs();
+      if (monoNow != null) {
+        await _setCredential(_pinLockoutMonoStartMsKey, '$monoNow');
+        await _setCredential(
+          _pinLockoutMonoUntilMsKey,
+          '${monoNow + lockout.inMilliseconds}',
         );
       }
-    });
+    }
     final left = failures >= freeAttempts ? 0 : freeAttempts - failures;
     return PinAttemptResult._(false, lockout, left);
   }
 
   /// Resets the failure counter, e.g. after a successful biometric unlock.
   Future<void> clearFailedAttempts() async {
-    await (db.delete(db.appSettingsTable)
-          ..where((tbl) => tbl.key.isIn([pinFailedAttemptsKey, pinLockoutUntilKey])))
-        .go();
+    await _deleteCredentials([
+      pinFailedAttemptsKey,
+      pinLockoutUntilKey,
+      _pinLockoutMonoStartMsKey,
+      _pinLockoutMonoUntilMsKey,
+    ]);
   }
 
   /// Sets a new PIN and enables PIN lock.
   Future<void> setPin(String pin) async {
     final hashed = await _hashNewPin(pin);
-    await db.transaction(() async {
-      await _setSetting(_pinHashKey, hashed);
-      await _setSetting(_pinEnabledKey, 'true');
-    });
+    await _setCredential(_pinHashKey, hashed);
+    await _setCredential(_pinEnabledKey, 'true');
     await clearFailedAttempts();
   }
 
@@ -185,17 +247,24 @@ class SecurityService {
     final isValid = await verifyPin(currentPin);
     if (!isValid) return false;
 
-    await _setSetting(_pinEnabledKey, 'false');
+    await _setCredential(_pinEnabledKey, 'false');
     return true;
   }
 
   /// Emergency/safe reset of PIN lock.
   Future<void> resetPin() async {
-    await _setSetting(_pinEnabledKey, 'false');
+    await _setCredential(_pinEnabledKey, 'false');
+  }
+
+  /// Clears cached credentials in [secureStore] so any credentials restored
+  /// into `app_settings` from a backup (when `keepCurrentPin == false`) are
+  /// cleanly migrated on next read.
+  Future<void> clearSecureCredentialsForRestore() async {
+    await _deleteCredentials(pinCredentialSettingKeys.toList(), fromDb: false);
   }
 
   Future<void> _storeHash(String pin) async {
-    await _setSetting(_pinHashKey, await _hashNewPin(pin));
+    await _setCredential(_pinHashKey, await _hashNewPin(pin));
   }
 
   Future<String> _hashNewPin(String pin) async {
@@ -209,24 +278,53 @@ class SecurityService {
 
   Future<Uint8List> _derive(String pin, Uint8List salt, int rounds) {
     if (!runInBackground) {
-      return Future.value(pbkdf2HmacSha256(pin, salt, rounds, _keyLength));
+      return pbkdf2HmacSha256(pin, salt, rounds, _keyLength);
     }
     return Isolate.run(() => pbkdf2HmacSha256(pin, salt, rounds, _keyLength));
   }
 
-  Future<String?> _getSetting(String key) async {
+  /// Reads from [secureStore] first; if missing, transparently migrates any
+  /// legacy value from SQLite `app_settings` and removes the plaintext row.
+  Future<String?> _getCredential(String key) async {
+    final secureValue = await secureStore.read(key);
+    if (secureValue != null) return secureValue;
+
+    final legacyValue = await _getLegacySetting(key);
+    if (legacyValue == null) return null;
+
+    await secureStore.write(key, legacyValue);
+    await _deleteLegacySettings([key]);
+    return legacyValue;
+  }
+
+  Future<void> _setCredential(String key, String value) async {
+    await secureStore.write(key, value);
+    await _deleteLegacySettings([key]);
+  }
+
+  Future<void> _deleteCredentials(
+    List<String> keys, {
+    bool fromDb = true,
+  }) async {
+    for (final key in keys) {
+      await secureStore.delete(key);
+    }
+    if (fromDb) {
+      await _deleteLegacySettings(keys);
+    }
+  }
+
+  Future<String?> _getLegacySetting(String key) async {
     final entry = await (db.select(
       db.appSettingsTable,
     )..where((tbl) => tbl.key.equals(key))).getSingleOrNull();
     return entry?.value;
   }
 
-  Future<void> _setSetting(String key, String value) async {
-    await db
-        .into(db.appSettingsTable)
-        .insertOnConflictUpdate(
-          AppSettingsTableCompanion.insert(key: key, value: value),
-        );
+  Future<void> _deleteLegacySettings(List<String> keys) async {
+    await (db.delete(
+      db.appSettingsTable,
+    )..where((tbl) => tbl.key.isIn(keys))).go();
   }
 }
 
@@ -254,34 +352,25 @@ class _ParsedPinHash {
   }
 }
 
-/// PBKDF2 (RFC 8018) with HMAC-SHA256. Top-level so it can run in an isolate;
-/// public so it can be checked against published test vectors.
-Uint8List pbkdf2HmacSha256(
+/// PBKDF2 (RFC 8018) with HMAC-SHA256 backed by `package:cryptography`.
+/// Top-level so it can run in an isolate; public so it can be checked against
+/// published test vectors.
+Future<Uint8List> pbkdf2HmacSha256(
   String password,
   Uint8List salt,
   int iterations,
   int keyLength,
-) {
-  final hmac = Hmac(sha256, utf8.encode(password));
-  const blockSize = 32;
-  final blockCount = (keyLength + blockSize - 1) ~/ blockSize;
-  final output = BytesBuilder(copy: false);
-
-  for (var block = 1; block <= blockCount; block++) {
-    final blockIndex = Uint8List(4)
-      ..buffer.asByteData().setUint32(0, block, Endian.big);
-    var u = hmac.convert([...salt, ...blockIndex]).bytes;
-    final t = Uint8List.fromList(u);
-    for (var i = 1; i < iterations; i++) {
-      u = hmac.convert(u).bytes;
-      for (var j = 0; j < t.length; j++) {
-        t[j] ^= u[j];
-      }
-    }
-    output.add(t);
-  }
-
-  return Uint8List.sublistView(output.takeBytes(), 0, keyLength);
+) async {
+  final algorithm = Pbkdf2(
+    macAlgorithm: Hmac.sha256(),
+    iterations: iterations,
+    bits: keyLength * 8,
+  );
+  final secretKey = await algorithm.deriveKeyFromPassword(
+    password: password,
+    nonce: salt,
+  );
+  return Uint8List.fromList(await secretKey.extractBytes());
 }
 
 bool _constantTimeEquals(Uint8List a, Uint8List? b) {
@@ -306,7 +395,13 @@ Uint8List? _tryDecodeHex(String hex) {
 
 final securityServiceProvider = Provider<SecurityService>((ref) {
   final db = ref.watch(appDatabaseProvider);
-  return SecurityService(db);
+  final secureStore = ref.watch(secureCredentialStoreProvider);
+  final monotonicClock = ref.watch(monotonicClockProvider);
+  return SecurityService(
+    db,
+    secureStore: secureStore,
+    monotonicClock: monotonicClock,
+  );
 });
 
 class AppLockedNotifier extends Notifier<bool> {

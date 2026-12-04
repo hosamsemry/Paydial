@@ -1,12 +1,22 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:crypto/crypto.dart';
+import 'package:cryptography/cryptography.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/security/monotonic_clock.dart';
+import 'package:paydial/core/security/secure_credential_store.dart';
 import 'package:paydial/core/security/security_service.dart';
 import '../../test_helper.dart';
+
+class _FakeMonotonicClock implements MonotonicClock {
+  int? currentMs;
+  _FakeMonotonicClock(this.currentMs);
+
+  @override
+  Future<int?> elapsedRealtimeMs() async => currentMs;
+}
 
 String _hex(List<int> bytes) =>
     bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
@@ -17,11 +27,14 @@ void main() {
   });
 
   late AppDatabase db;
+  late InMemorySecureCredentialStore secureStore;
   late SecurityService securityService;
 
-  Future<String?> storedHash() async {
+  Future<String?> storedHash() => secureStore.read('pin_hash');
+
+  Future<String?> dbSetting(String key) async {
     final entry = await (db.select(db.appSettingsTable)
-          ..where((tbl) => tbl.key.equals('pin_hash')))
+          ..where((tbl) => tbl.key.equals(key)))
         .getSingleOrNull();
     return entry?.value;
   }
@@ -34,8 +47,13 @@ void main() {
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
+    secureStore = InMemorySecureCredentialStore();
     // Low iteration count keeps the suite fast; production uses 100k.
-    securityService = SecurityService(db, iterations: 1000);
+    securityService = SecurityService(
+      db,
+      secureStore: secureStore,
+      iterations: 1000,
+    );
   });
 
   tearDown(() async {
@@ -43,8 +61,8 @@ void main() {
   });
 
   group('PBKDF2-HMAC-SHA256 test vectors', () {
-    test('RFC 7914 §11: passwd / salt / c=1 / dkLen=64', () {
-      final out = pbkdf2HmacSha256(
+    test('RFC 7914 §11: passwd / salt / c=1 / dkLen=64', () async {
+      final out = await pbkdf2HmacSha256(
         'passwd',
         Uint8List.fromList(utf8.encode('salt')),
         1,
@@ -57,8 +75,8 @@ void main() {
       );
     });
 
-    test('password / salt / c=4096 / dkLen=32', () {
-      final out = pbkdf2HmacSha256(
+    test('password / salt / c=4096 / dkLen=32', () async {
+      final out = await pbkdf2HmacSha256(
         'password',
         Uint8List.fromList(utf8.encode('salt')),
         4096,
@@ -114,9 +132,9 @@ void main() {
     });
 
     test('legacy static-salt SHA-256 hash verifies and is upgraded', () async {
-      final legacy = sha256
-          .convert(utf8.encode('2468:money_tracker_salt_v1'))
-          .toString();
+      final legacy = _hex(
+        (await Sha256().hash(utf8.encode('2468:money_tracker_salt_v1'))).bytes,
+      );
       await writeSetting('pin_hash', legacy);
       await writeSetting('pin_enabled', 'true');
 
@@ -133,7 +151,11 @@ void main() {
     });
 
     test('hash with fewer iterations is re-hashed at current strength', () async {
-      final weak = SecurityService(db, iterations: 10);
+      final weak = SecurityService(
+        db,
+        secureStore: secureStore,
+        iterations: 10,
+      );
       await weak.setPin('1357');
       expect(await storedHash(), startsWith(r'pbkdf2-sha256$10$'));
 
@@ -143,10 +165,18 @@ void main() {
 
     test('verification uses the iteration count stored in the hash', () async {
       await securityService.setPin('1111');
-      final stronger = SecurityService(db, iterations: 2000);
+      final stronger = SecurityService(
+        db,
+        secureStore: secureStore,
+        iterations: 2000,
+      );
       expect(await stronger.verifyPin('1111'), isTrue);
 
-      final weaker = SecurityService(db, iterations: 500);
+      final weaker = SecurityService(
+        db,
+        secureStore: secureStore,
+        iterations: 500,
+      );
       expect(await weaker.verifyPin('1111'), isTrue);
       // A weaker service must never downgrade an existing hash.
       expect(await storedHash(), startsWith(r'pbkdf2-sha256$2000$'));
@@ -160,13 +190,18 @@ void main() {
         r'pbkdf2-sha256$abc$AAAA$AAAA',
         r'pbkdf2-sha256$1000$!!!$###',
       ]) {
-        await writeSetting('pin_hash', junk);
+        await secureStore.write('pin_hash', junk);
         expect(await securityService.verifyPin('1234'), isFalse, reason: junk);
       }
     });
 
     test('background isolate path produces verifiable hashes', () async {
-      final bg = SecurityService(db, iterations: 1000, runInBackground: true);
+      final bg = SecurityService(
+        db,
+        secureStore: secureStore,
+        iterations: 1000,
+        runInBackground: true,
+      );
       await bg.setPin('8642');
       expect(await bg.verifyPin('8642'), isTrue);
       expect(await securityService.verifyPin('8642'), isTrue);
@@ -202,7 +237,7 @@ void main() {
       }
     }
 
-    Future<void> expireLockout() => writeSetting(
+    Future<void> expireLockout() => secureStore.write(
           pinLockoutUntilKey,
           DateTime.now().subtract(const Duration(seconds: 1)).toIso8601String(),
         );
@@ -241,7 +276,11 @@ void main() {
       await securityService.setPin('1234');
       await failTimes(securityService, 5);
 
-      final afterRestart = SecurityService(db, iterations: 1000);
+      final afterRestart = SecurityService(
+        db,
+        secureStore: secureStore,
+        iterations: 1000,
+      );
       expect(await afterRestart.remainingLockout(), greaterThan(Duration.zero));
       expect((await afterRestart.attemptPin('1234')).success, isFalse);
     });
@@ -281,6 +320,79 @@ void main() {
         DateTime.now().add(const Duration(days: 365)).toIso8601String(),
       );
       expect(await securityService.remainingLockout(), SecurityService.maxLockout);
+    });
+
+    test('PIN credentials stay in secure storage and out of SQLite', () async {
+      await securityService.setPin('1234');
+
+      expect(await secureStore.read('pin_hash'), startsWith(r'pbkdf2-sha256$'));
+      expect(await secureStore.read('pin_enabled'), 'true');
+      expect(await dbSetting('pin_hash'), isNull);
+      expect(await dbSetting('pin_enabled'), isNull);
+    });
+
+    test('legacy SQLite PIN credentials migrate to secure storage and scrub DB', () async {
+      final legacy = _hex(
+        (await Sha256().hash(utf8.encode('4321:money_tracker_salt_v1'))).bytes,
+      );
+      await writeSetting('pin_enabled', 'true');
+      await writeSetting('pin_hash', legacy);
+
+      expect(await securityService.isPinEnabled(), isTrue);
+      expect(await securityService.verifyPin('4321'), isTrue);
+
+      expect(await dbSetting('pin_enabled'), isNull);
+      expect(await dbSetting('pin_hash'), isNull);
+      expect(await secureStore.read('pin_hash'), startsWith(r'pbkdf2-sha256$'));
+    });
+
+    test('advancing wall clock cannot bypass an active monotonic lockout', () async {
+      var wallNow = DateTime(2026, 6, 1, 12, 0, 0);
+      final monoClock = _FakeMonotonicClock(100000);
+      final svc = SecurityService(
+        db,
+        secureStore: secureStore,
+        monotonicClock: monoClock,
+        now: () => wallNow,
+        iterations: 1000,
+      );
+
+      await svc.setPin('1234');
+      await failTimes(svc, 5);
+
+      // Jump system wall clock forward by 2 hours while only 5s elapsed monotonically.
+      wallNow = wallNow.add(const Duration(hours: 2));
+      monoClock.currentMs = 105000;
+
+      final remaining = await svc.remainingLockout();
+      expect(remaining, const Duration(seconds: 25));
+      expect((await svc.attemptPin('1234')).isLockedOut, isTrue);
+
+      // Once monotonic time actually passes the 30s window, unlock succeeds.
+      monoClock.currentMs = 130001;
+      expect(await svc.remainingLockout(), Duration.zero);
+      expect((await svc.attemptPin('1234')).success, isTrue);
+    });
+
+    test('lockout survives device reboot (monotonic clock reset)', () async {
+      var wallNow = DateTime(2026, 6, 1, 12, 0, 0);
+      final monoClock = _FakeMonotonicClock(500000);
+      final svc = SecurityService(
+        db,
+        secureStore: secureStore,
+        monotonicClock: monoClock,
+        now: () => wallNow,
+        iterations: 1000,
+      );
+
+      await svc.setPin('1234');
+      await failTimes(svc, 5);
+
+      // Simulate reboot 10s later: monotonic clock resets below monoStart.
+      wallNow = wallNow.add(const Duration(seconds: 10));
+      monoClock.currentMs = 2000;
+
+      expect(await svc.remainingLockout(), const Duration(seconds: 20));
     });
   });
 }

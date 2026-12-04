@@ -176,7 +176,7 @@ class BackupCrypto {
 
   Future<Uint8List> _deriveKey(String password, Uint8List salt, int rounds) {
     if (!runInBackground) {
-      return Future.value(pbkdf2HmacSha256(password, salt, rounds, _keyLength));
+      return pbkdf2HmacSha256(password, salt, rounds, _keyLength);
     }
     return Isolate.run(
       () => pbkdf2HmacSha256(password, salt, rounds, _keyLength),
