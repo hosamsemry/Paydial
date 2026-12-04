@@ -478,7 +478,7 @@ class _EditCategoryEnvelopeSheetState
               child: Text(
                 context.l10n.savingsAutoAbsorbHint,
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                   color: context.incomeColor,
                   height: 1.35,
@@ -555,7 +555,7 @@ class _EditCategoryEnvelopeSheetState
             title: Text(
               context.l10n.updateDefaultAllocationForFuture,
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: context.textPrimary,
               ),
@@ -587,7 +587,7 @@ class _EditCategoryEnvelopeSheetState
                       widget.cycle.shortLabel,
                     ),
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 12,
                 fontWeight: FontWeight.w500,
                 color: context.warningColor,
                 height: 1.35,

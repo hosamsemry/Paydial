@@ -1,92 +1,110 @@
 import 'package:flutter/material.dart';
 
-/// Paydial "Pine" theme.
+/// Paydial "Quiet Editorial Pine" theme.
 ///
-/// Quiet neutral surfaces, near-black / near-white ink, and a single accent
-/// (deep pine teal) that also marks money coming in. Every other colour has a
-/// job: brick red = overspent, amber = warning, steel blue = savings. No
-/// gradients, glows or tinted shadows; depth comes from hairline borders.
+/// Warm stone surfaces, crisp editorial ink, and a canonical Deep Pine brand
+/// accent reserved for key actions and hero moments. Every semantic colour has
+/// a distinct job: pine emerald = income, muted terracotta = expense, brick
+/// crimson = overspent, amber ochre = warning, steel blue = savings.
 ///
 /// Light and dark share one builder ([AppTheme._build]) so the two modes can
 /// never drift apart and AnimatedTheme can always interpolate between them.
 class AppColors {
-  // Accent: Pine (6.4:1 on white, white text on it passes AA)
-  static const Color primary = Color(0xFF0F6B5C);
-  static const Color primaryLight = Color(0xFFE6F1EE); // Selected / tinted surfaces
-  static const Color primaryContainer = Color(0xFFD2E7E1);
+  // Brand Accent: Canonical Deep Pine (9.7:1 on white, matches brand mark)
+  static const Color primary = Color(0xFF0E4D42);
+  static const Color primaryLight = Color(0xFFE4EFEA); // Selected / tinted surfaces
+  static const Color primaryContainer = Color(0xFFCDE2DA);
 
-  // Savings & vault: steel blue
-  static const Color savings = Color(0xFF2D5F8A);
-  static const Color savingsLight = Color(0xFFE7EEF5);
+  // Hero card surface: deep editorial pine with warm ivory ink
+  static const Color heroSurface = Color(0xFF0E4D42);
+  static const Color heroBorder = Color(0xFF1A6356);
+  static const Color heroTextPrimary = Color(0xFFFAF9F5);
+  static const Color heroTextSecondary = Color(0xFFC5DDD7);
+  static const Color heroAccent = Color(0xFF7BE0C8);
+  static const Color heroTrack = Color(0xFF1D6155);
+
+  // Savings & vault: editorial steel blue
+  static const Color savings = Color(0xFF2B5B84);
+  static const Color savingsLight = Color(0xFFE6EEF5);
 
   // Financial states
-  static const Color income = Color(0xFF0F6B5C);
-  static const Color incomeLight = Color(0xFFE6F1EE);
+  static const Color income = Color(0xFF0E6B58);
+  static const Color incomeLight = Color(0xFFE3F1EC);
 
-  static const Color expense = Color(0xFF565B61);
-  static const Color expenseLight = Color(0xFFF0F0EC);
+  // Distinct warm terracotta-sienna for outflows (calmer than overspent red,
+  // clearly separate from muted secondary typography).
+  static const Color expense = Color(0xFF8A4B38);
+  static const Color expenseLight = Color(0xFFF6ECE8);
 
   static const Color overspent = Color(0xFFBF3A2C);
-  static const Color overspentLight = Color(0xFFFBECEA);
+  static const Color overspentLight = Color(0xFFFBECE9);
 
   static const Color warning = Color(0xFF9E5700);
   static const Color warningLight = Color(0xFFFBF1E1);
 
-  // Surfaces
-  static const Color background = Color(0xFFF6F6F3);
+  // Warm stone surfaces
+  static const Color background = Color(0xFFF5F4F0);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color dialogSurface = Color(0xFFFFFFFF);
-  static const Color surfaceVariant = Color(0xFFEFEFEB);
-  static const Color inputFill = Color(0xFFF3F3EF);
+  static const Color surfaceVariant = Color(0xFFECEAE3);
+  static const Color inputFill = Color(0xFFF1EFE9);
 
   // Typography
-  static const Color textPrimary = Color(0xFF15171A);
-  static const Color textSecondary = Color(0xFF565B61); // ~6.9:1 on white
-  static const Color textTertiary = Color(0xFF6B7076); // ~5.0:1 on white
+  static const Color textPrimary = Color(0xFF141618); // ~15.8:1 on inputFill
+  static const Color textSecondary = Color(0xFF52575C); // ~6.4:1 on inputFill
+  static const Color textTertiary = Color(0xFF6A6F75); // ~5.1:1 on white
 
-  static const Color border = Color(0xFFE4E4DF);
-  static const Color inputBorder = Color(0xFFD4D4CE);
-  static const Color divider = Color(0xFFECECE7);
+  static const Color border = Color(0xFFE5E2D9);
+  static const Color inputBorder = Color(0xFFD3CFC4);
+  static const Color divider = Color(0xFFECE9E1);
 }
 
 class AppColorsDark {
-  // Accent: light pine (~7.4:1 on the dialog surface)
-  static const Color primary = Color(0xFF66D1B9);
-  static const Color primaryLight = Color(0xFF1F3D37);
-  static const Color primaryContainer = Color(0xFF25493F);
+  // Accent: luminous sage-pine (~8.5:1 on dialogSurface, AAA)
+  static const Color primary = Color(0xFF62D4BA);
+  static const Color primaryLight = Color(0xFF17362F);
+  static const Color primaryContainer = Color(0xFF1F473E);
+
+  // Hero card surface: deep pine-obsidian distinct from neutral cards
+  static const Color heroSurface = Color(0xFF112B26);
+  static const Color heroBorder = Color(0xFF1F4A41);
+  static const Color heroTextPrimary = Color(0xFFF4F6F5);
+  static const Color heroTextSecondary = Color(0xFFA6C4BC);
+  static const Color heroAccent = Color(0xFF62D4BA);
+  static const Color heroTrack = Color(0xFF1D423B);
 
   // Savings & vault: steel blue
-  static const Color savings = Color(0xFF8DB8E0);
-  static const Color savingsLight = Color(0xFF22344A);
+  static const Color savings = Color(0xFF8BB8E2);
+  static const Color savingsLight = Color(0xFF1D2F44);
 
   // Financial states
-  static const Color income = Color(0xFF66D1B9);
-  static const Color incomeLight = Color(0xFF1F3D37);
+  static const Color income = Color(0xFF62D4BA);
+  static const Color incomeLight = Color(0xFF17362F);
 
-  static const Color expense = Color(0xFFAEB4BA);
-  static const Color expenseLight = Color(0xFF2A2E33);
+  static const Color expense = Color(0xFFDDA089);
+  static const Color expenseLight = Color(0xFF352520);
 
   static const Color overspent = Color(0xFFF07A6E);
-  static const Color overspentLight = Color(0xFF45241F);
+  static const Color overspentLight = Color(0xFF42201C);
 
   static const Color warning = Color(0xFFF0B157);
-  static const Color warningLight = Color(0xFF43331A);
+  static const Color warningLight = Color(0xFF3E2F18);
 
-  // Charcoal surfaces (soft, neutral, not blue-tinted, not near-black)
-  static const Color background = Color(0xFF1A1D20);
-  static const Color surface = Color(0xFF23272B);
-  static const Color dialogSurface = Color(0xFF2A2E33);
-  static const Color surfaceVariant = Color(0xFF30353A);
-  static const Color inputFill = Color(0xFF1E2124); // recessed well
+  // Obsidian-ink dark surfaces (crisp, calm, neutral)
+  static const Color background = Color(0xFF111315);
+  static const Color surface = Color(0xFF191C1F);
+  static const Color dialogSurface = Color(0xFF212529);
+  static const Color surfaceVariant = Color(0xFF282D32);
+  static const Color inputFill = Color(0xFF14171A); // recessed well (~18:1 white)
 
   // Typography
-  static const Color textPrimary = Color(0xFFEEF0F2);
-  static const Color textSecondary = Color(0xFFAEB4BA); // ~7.7:1 on inputFill
-  static const Color textTertiary = Color(0xFF959CA3); // ~5.8:1 on inputFill
+  static const Color textPrimary = Color(0xFFF0F2F4);
+  static const Color textSecondary = Color(0xFFB0B6BC); // ~8.8:1 on inputFill
+  static const Color textTertiary = Color(0xFF8E959D); // ~5.9:1 on inputFill
 
-  static const Color border = Color(0xFF363B40);
-  static const Color inputBorder = Color(0xFF474D53);
-  static const Color divider = Color(0xFF2E3237);
+  static const Color border = Color(0xFF2B3036);
+  static const Color inputBorder = Color(0xFF3D434B);
+  static const Color divider = Color(0xFF24292E);
 }
 
 /// One mode's colours, so both themes come out of the same builder.
@@ -177,8 +195,8 @@ const _dark = _Palette(
   inputBorder: AppColorsDark.inputBorder,
   divider: AppColorsDark.divider,
   error: AppColorsDark.overspent,
-  snackBackground: Color(0xFFEDEEEF),
-  snackText: Color(0xFF15171A),
+  snackBackground: Color(0xFFF0F2F4),
+  snackText: Color(0xFF141618),
   snackAction: AppColors.primary,
 );
 
@@ -186,10 +204,17 @@ class AppTheme {
   static const String fontFamily = 'Outfit';
   static const String arabicFontFamily = 'IBMPlexSansArabic';
 
-  /// Corner radii used across the app.
-  static const double radiusSmall = 10;
-  static const double radius = 14;
-  static const double radiusLarge = 20;
+  /// Locked corner radius scale across the app.
+  static const double radiusXs = 6;
+  static const double radiusSm = 10;
+  static const double radiusMd = 14;
+  static const double radiusLg = 20;
+  static const double radiusPill = 999;
+
+  /// Legacy aliases matching the locked scale.
+  static const double radiusSmall = radiusSm;
+  static const double radius = radiusMd;
+  static const double radiusLarge = radiusLg;
 
   static ThemeData get lightTheme => lightFor();
   static ThemeData get darkTheme => darkFor();
@@ -293,8 +318,8 @@ class AppTheme {
         textColor: p.textPrimary,
         iconColor: p.textSecondary,
         shape: roundedShape,
-        titleTextStyle: t(15.5, FontWeight.w600, p.textPrimary),
-        subtitleTextStyle: t(13.5, FontWeight.w400, p.textSecondary),
+        titleTextStyle: t(15, FontWeight.w600, p.textPrimary),
+        subtitleTextStyle: t(13, FontWeight.w400, p.textSecondary),
       ),
       dividerTheme: DividerThemeData(color: p.divider, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
@@ -304,16 +329,17 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: t(20, FontWeight.w700, p.textPrimary, spacing: -0.2),
+        titleTextStyle: t(20, FontWeight.w700, p.textPrimary, spacing: -0.3),
         iconTheme: IconThemeData(color: p.textPrimary),
         actionsIconTheme: IconThemeData(color: p.textPrimary),
       ),
       cardTheme: CardThemeData(
         color: p.surface,
         surfaceTintColor: Colors.transparent,
-        elevation: 0,
+        elevation: isDark ? 0 : 1,
+        shadowColor: Colors.black.withValues(alpha: isDark ? 0.0 : 0.06),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusLarge - 4),
+          borderRadius: BorderRadius.circular(radiusMd),
           side: BorderSide(color: p.border, width: 1),
         ),
         margin: EdgeInsets.zero,
@@ -326,7 +352,7 @@ class AppTheme {
           minimumSize: const Size(64, 50),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: roundedShape,
-          textStyle: t(15.5, FontWeight.w600, p.onPrimary),
+          textStyle: t(15, FontWeight.w600, p.onPrimary),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -336,7 +362,7 @@ class AppTheme {
           minimumSize: const Size(64, 50),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: roundedShape,
-          textStyle: t(15.5, FontWeight.w600, p.onPrimary),
+          textStyle: t(15, FontWeight.w600, p.onPrimary),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -355,7 +381,7 @@ class AppTheme {
         style: TextButton.styleFrom(
           foregroundColor: p.primary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusSmall),
+            borderRadius: BorderRadius.circular(radiusSm),
           ),
         ),
       ),
@@ -375,8 +401,8 @@ class AppTheme {
         labelStyle: t(15, FontWeight.w500, p.textSecondary),
         floatingLabelStyle: t(14, FontWeight.w600, p.primary),
         hintStyle: t(15, FontWeight.w400, p.textTertiary),
-        helperStyle: t(12.5, FontWeight.w400, p.textSecondary),
-        errorStyle: t(12.5, FontWeight.w500, p.error),
+        helperStyle: t(12, FontWeight.w400, p.textSecondary),
+        errorStyle: t(12, FontWeight.w500, p.error),
         prefixStyle: t(16, FontWeight.w600, p.textPrimary),
         suffixStyle: t(15, FontWeight.w600, p.textSecondary),
         prefixIconColor: p.textSecondary,
@@ -386,9 +412,9 @@ class AppTheme {
         backgroundColor: p.dialogSurface,
         surfaceTintColor: Colors.transparent,
         elevation: isDark ? 8 : 3,
-        shadowColor: Colors.black.withValues(alpha: isDark ? 0.6 : 0.12),
+        shadowColor: Colors.black.withValues(alpha: isDark ? 0.6 : 0.10),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusLarge + 4),
+          borderRadius: BorderRadius.circular(radiusLg),
           side: BorderSide(color: p.border, width: 1),
         ),
         titleTextStyle: t(19, FontWeight.w700, p.textPrimary, spacing: -0.2),
@@ -401,7 +427,7 @@ class AppTheme {
         showDragHandle: false,
         dragHandleColor: p.inputBorder,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(radiusLarge + 4)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(radiusLg)),
         ),
       ),
       popupMenuTheme: PopupMenuThemeData(
@@ -409,10 +435,10 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: isDark ? 6 : 3,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radius),
+          borderRadius: BorderRadius.circular(radiusMd),
           side: BorderSide(color: p.border),
         ),
-        textStyle: t(14.5, FontWeight.w500, p.textPrimary),
+        textStyle: t(14, FontWeight.w500, p.textPrimary),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.surface,
@@ -438,10 +464,10 @@ class AppTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: p.primary,
         foregroundColor: p.onPrimary,
-        elevation: isDark ? 2 : 1,
-        highlightElevation: 2,
+        elevation: isDark ? 2 : 2,
+        highlightElevation: 4,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusLarge - 2),
+          borderRadius: BorderRadius.circular(radiusMd),
         ),
       ),
       chipTheme: ChipThemeData(
@@ -449,11 +475,11 @@ class AppTheme {
         selectedColor: p.primaryLight,
         secondarySelectedColor: p.primaryLight,
         checkmarkColor: p.primary,
-        labelStyle: t(12.5, FontWeight.w500, p.textPrimary),
-        secondaryLabelStyle: t(12.5, FontWeight.w600, p.primary),
+        labelStyle: t(12, FontWeight.w500, p.textPrimary),
+        secondaryLabelStyle: t(12, FontWeight.w600, p.primary),
         side: BorderSide(color: p.border),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusSmall),
+          borderRadius: BorderRadius.circular(radiusSm),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       ),
@@ -466,7 +492,7 @@ class AppTheme {
           textStyle: t(13, FontWeight.w600, p.textPrimary),
           side: BorderSide(color: p.border),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radius - 2),
+            borderRadius: BorderRadius.circular(radiusSm),
           ),
         ),
       ),
@@ -491,7 +517,9 @@ class AppTheme {
         }),
         checkColor: WidgetStatePropertyAll(p.onPrimary),
         side: BorderSide(color: p.inputBorder, width: 1.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusXs),
+        ),
       ),
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
@@ -522,7 +550,7 @@ class AppTheme {
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
           color: p.snackBackground,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(radiusXs),
         ),
         textStyle: t(12, FontWeight.w500, p.snackText),
       ),
@@ -533,7 +561,7 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radius),
+          borderRadius: BorderRadius.circular(radiusMd),
         ),
       ),
       datePickerTheme: DatePickerThemeData(
@@ -542,35 +570,35 @@ class AppTheme {
         headerBackgroundColor: p.dialogSurface,
         headerForegroundColor: p.textPrimary,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusLarge + 4),
+          borderRadius: BorderRadius.circular(radiusLg),
         ),
       ),
       timePickerTheme: TimePickerThemeData(
         backgroundColor: p.dialogSurface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusLarge + 4),
+          borderRadius: BorderRadius.circular(radiusLg),
         ),
       ),
     );
   }
 
-  /// Category colours for charts: distinct hues at even lightness, no purple.
+  /// Category colours for charts: distinct editorial hues at even lightness.
   static const List<Color> chartPaletteLight = [
-    Color(0xFF0F6B5C), // pine
-    Color(0xFF2D5F8A), // steel blue
-    Color(0xFFC0762A), // ochre
-    Color(0xFFB5473A), // brick
-    Color(0xFF5E7D3A), // olive
-    Color(0xFF3C8DA8), // lagoon
-    Color(0xFF8A6D3B), // walnut
-    Color(0xFF6B7580), // slate
+    Color(0xFF0E4D42), // deep pine
+    Color(0xFF2B5B84), // steel blue
+    Color(0xFFBA732A), // ochre
+    Color(0xFF9E4A39), // terracotta
+    Color(0xFF5A7938), // olive
+    Color(0xFF3987A1), // lagoon
+    Color(0xFF84673A), // walnut
+    Color(0xFF646E78), // slate
   ];
 
   static const List<Color> chartPaletteDark = [
-    Color(0xFF66D1B9), // pine
-    Color(0xFF8DB8E0), // steel blue
+    Color(0xFF62D4BA), // sage pine
+    Color(0xFF8BB8E2), // steel blue
     Color(0xFFE8A867), // ochre
-    Color(0xFFEF8A7C), // brick
+    Color(0xFFDDA089), // terracotta
     Color(0xFFA9C77A), // olive
     Color(0xFF7CCBE3), // lagoon
     Color(0xFFD4B483), // walnut
@@ -639,6 +667,60 @@ extension ThemeContextExt on BuildContext {
 
   /// Interactive / highlight accent (same as [primaryColor]).
   Color get accentColor => primaryColor;
+
+  /// Hero card surface & ink tokens (deep editorial pine in both modes).
+  Color get heroSurfaceColor =>
+      isDark ? AppColorsDark.heroSurface : AppColors.heroSurface;
+  Color get heroBorderColor =>
+      isDark ? AppColorsDark.heroBorder : AppColors.heroBorder;
+  Color get heroTextPrimary =>
+      isDark ? AppColorsDark.heroTextPrimary : AppColors.heroTextPrimary;
+  Color get heroTextSecondary =>
+      isDark ? AppColorsDark.heroTextSecondary : AppColors.heroTextSecondary;
+  Color get heroAccentColor =>
+      isDark ? AppColorsDark.heroAccent : AppColors.heroAccent;
+  Color get heroTrackColor =>
+      isDark ? AppColorsDark.heroTrack : AppColors.heroTrack;
+
+  /// Subtle warm editorial lift for surface cards in light mode.
+  List<BoxShadow> get cardShadow => isDark
+      ? const []
+      : const [
+          BoxShadow(
+            color: Color(0x0A141618),
+            blurRadius: 12,
+            offset: Offset(0, 3),
+          ),
+        ];
+
+  /// Standard editorial card decoration using the locked radius & border scale.
+  BoxDecoration editorialCardDecoration({
+    Color? color,
+    Color? borderColor,
+    double radius = AppTheme.radiusMd,
+    bool elevated = true,
+  }) =>
+      BoxDecoration(
+        color: color ?? surfaceColor,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: borderColor ?? this.borderColor),
+        boxShadow: elevated ? cardShadow : null,
+      );
+
+  /// Tabular-figures numeric style backed by the active locale typography.
+  TextStyle amountStyle({
+    double fontSize = 15,
+    FontWeight fontWeight = FontWeight.w700,
+    Color? color,
+    double? letterSpacing,
+  }) =>
+      (textTheme.titleMedium ?? const TextStyle()).copyWith(
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color ?? textPrimary,
+        letterSpacing: letterSpacing == null ? null : tracking(letterSpacing),
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
 
   /// Savings & vault accent.
   Color get savingsColor => isDark ? AppColorsDark.savings : AppColors.savings;

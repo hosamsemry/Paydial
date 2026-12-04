@@ -265,7 +265,7 @@ class _SpendVarianceHeroCard extends StatelessWidget {
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         side: BorderSide(color: accent.withValues(alpha: 0.3)),
       ),
       color: accent.withValues(alpha: 0.08),

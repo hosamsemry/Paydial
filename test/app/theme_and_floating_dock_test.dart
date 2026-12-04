@@ -90,6 +90,46 @@ void main() {
       }
     });
 
+    test('Hero card surface & expense semantic colors achieve WCAG AA', () {
+      // Hero card contrast in light and dark modes
+      expect(
+        _contrastRatio(AppColors.heroTextPrimary, AppColors.heroSurface),
+        greaterThanOrEqualTo(7.0),
+      );
+      expect(
+        _contrastRatio(AppColors.heroTextSecondary, AppColors.heroSurface),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        _contrastRatio(AppColors.heroAccent, AppColors.heroSurface),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        _contrastRatio(AppColorsDark.heroTextPrimary, AppColorsDark.heroSurface),
+        greaterThanOrEqualTo(7.0),
+      );
+      expect(
+        _contrastRatio(AppColorsDark.heroTextSecondary, AppColorsDark.heroSurface),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        _contrastRatio(AppColorsDark.heroAccent, AppColorsDark.heroSurface),
+        greaterThanOrEqualTo(4.5),
+      );
+
+      // Expense semantic color is visually distinct from neutral muted text
+      expect(AppColors.expense, isNot(AppColors.textSecondary));
+      expect(AppColorsDark.expense, isNot(AppColorsDark.textSecondary));
+      expect(
+        _contrastRatio(AppColors.expense, AppColors.surface),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        _contrastRatio(AppColorsDark.expense, AppColorsDark.surface),
+        greaterThanOrEqualTo(4.5),
+      );
+    });
+
     test('SnackBarTheme achieves WCAG AA (>= 4.5:1) for action text in light and dark', () {
       for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
         final snack = theme.snackBarTheme;

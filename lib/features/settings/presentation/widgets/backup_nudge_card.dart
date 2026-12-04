@@ -31,14 +31,14 @@ class BackupNudgeCard extends StatelessWidget {
           warning.withValues(alpha: tintAlpha),
           context.surfaceColor,
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         border: Border.all(color: warning.withValues(alpha: borderAlpha)),
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           onTap: () {
             HapticFeedback.selectionClick();
             onBackUp();

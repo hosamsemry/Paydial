@@ -291,7 +291,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                         ),
                                       ),
                                       style: TextStyle(
-                                        fontSize: 13.5,
+                                        fontSize: 13,
                                         fontWeight: FontWeight.w600,
                                         color: context.textPrimary,
                                       ),
@@ -307,7 +307,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                         Text(
                           l10n.autoTuneReviewHeader,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: context.textSecondary,
                           ),
@@ -367,7 +367,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                       adj.categoryName,
                                     ),
                                     style: TextStyle(
-                                      fontSize: 14.5,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w700,
                                       color: context.textPrimary,
                                     ),
@@ -451,7 +451,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
                                 : '-${Money.fromMinorUnits(-selectedNetMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
                           ),
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: selectedNetMinor == 0
                           ? context.incomeColor
@@ -509,7 +509,7 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
           body,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 13.5,
+            fontSize: 13,
             height: 1.45,
             color: context.textSecondary,
           ),

@@ -60,7 +60,7 @@ class AccountsSummaryCard extends ConsumerWidget {
           ),
           color: context.surfaceColor,
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             onTap: () {
               HapticFeedback.lightImpact();
               Navigator.of(context).push(

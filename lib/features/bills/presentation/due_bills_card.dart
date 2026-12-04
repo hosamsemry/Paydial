@@ -34,7 +34,7 @@ class DueBillsCard extends ConsumerWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 8, 6),
           decoration: BoxDecoration(
             color: context.isDark ? accent.withValues(alpha: 0.08) : context.surfaceColor,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             border: Border.all(color: accent.withValues(alpha: context.isDark ? 0.35 : 0.45)),
           ),
           child: Column(

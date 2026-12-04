@@ -177,7 +177,7 @@ class _PaydayForecastCardState extends ConsumerState<PaydayForecastCard> {
                                 ),
                         ),
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: context.textPrimary,
                         ),

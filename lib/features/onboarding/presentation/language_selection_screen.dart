@@ -198,7 +198,7 @@ class _LanguageSelectionScreenState
         HapticFeedback.selectionClick();
         setState(() => _selectedLanguageCode = languageCode);
       },
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
       child: AnimatedContainer(
         duration: context.motionDuration(const Duration(milliseconds: 200)),
         padding: const EdgeInsets.all(18),
@@ -206,7 +206,7 @@ class _LanguageSelectionScreenState
           color: isChosen
               ? context.primaryColor.withValues(alpha: 0.08)
               : context.surfaceVariantColor.withValues(alpha: 0.4),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           border: Border.all(
             color: isChosen ? context.primaryColor : context.borderColor,
             width: isChosen ? 2 : 1,

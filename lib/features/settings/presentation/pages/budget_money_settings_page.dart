@@ -410,7 +410,7 @@ class _BudgetMoneySettingsPageState
                           label: Text(
                             currency.displayLabel(isArabic: isArabic),
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 12,
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,

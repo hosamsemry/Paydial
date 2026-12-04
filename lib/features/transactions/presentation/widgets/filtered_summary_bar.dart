@@ -37,7 +37,7 @@ class FilteredSummaryBar extends StatelessWidget {
             child: Text(
               l10n.matchingTransactionsCount(transactions.length),
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: context.textSecondary,
               ),
@@ -47,7 +47,7 @@ class FilteredSummaryBar extends StatelessWidget {
             Text(
               '+${Money.fromMinorUnits(incomeMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: context.incomeColor,
               ),
@@ -58,7 +58,7 @@ class FilteredSummaryBar extends StatelessWidget {
             Text(
               '-${Money.fromMinorUnits(expenseMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: context.textPrimary,
               ),

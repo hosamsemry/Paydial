@@ -169,7 +169,7 @@ class BalanceHeroCard extends StatelessWidget {
                                 color: !isNetPositive
                                     ? context.overspentLightColor
                                     : context.surfaceVariantColor,
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -516,7 +516,7 @@ class _PaceRingGauge extends StatelessWidget {
                 child: Text(
                   context.l10n.daysLeftLabel(daysRemaining),
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: subtextColor,
                   ),

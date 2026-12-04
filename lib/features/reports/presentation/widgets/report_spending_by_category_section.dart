@@ -387,7 +387,7 @@ class _FilteredCategoryTransactions extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
-                          fontSize: 13.5,
+                          fontSize: 13,
                           color: context.textPrimary,
                         ),
                       ),
@@ -404,7 +404,7 @@ class _FilteredCategoryTransactions extends ConsumerWidget {
                         '-${tx.amount.toFormattedString(includeCurrency: false)}',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 13.5,
+                          fontSize: 13,
                           color: context.textPrimary,
                         ),
                       ),

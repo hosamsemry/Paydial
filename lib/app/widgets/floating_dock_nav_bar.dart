@@ -70,7 +70,7 @@ class FloatingDockNavBar extends StatelessWidget {
                               color: isSelected
                                   ? context.primaryLightColor
                                   : Colors.transparent,
-                              borderRadius: BorderRadius.circular(15),
+                              borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                             ),
                             child: Icon(
                               isSelected ? item.selectedIcon : item.icon,

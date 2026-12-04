@@ -315,7 +315,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart> {
           height: 12,
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(3),
+            borderRadius: BorderRadius.circular(AppTheme.radiusXs),
           ),
         ),
         const SizedBox(width: 6),

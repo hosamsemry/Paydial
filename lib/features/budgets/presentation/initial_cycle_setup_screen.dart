@@ -232,7 +232,7 @@ class _InitialCycleSetupScreenState
                     _selectedMode = _CycleMode.calendarMonth;
                   });
                 },
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                 child: AnimatedContainer(
                   duration: context.motionDuration(
                     const Duration(milliseconds: 200),
@@ -242,7 +242,7 @@ class _InitialCycleSetupScreenState
                     color: _selectedMode == _CycleMode.calendarMonth
                         ? context.primaryColor.withValues(alpha: 0.08)
                         : context.surfaceVariantColor.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                     border: Border.all(
                       color: _selectedMode == _CycleMode.calendarMonth
                           ? context.primaryColor
@@ -309,7 +309,7 @@ class _InitialCycleSetupScreenState
                     _selectedCustomDay ??= 25; // Convenient initial day once mode selected
                   });
                 },
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                 child: AnimatedContainer(
                   duration: context.motionDuration(
                     const Duration(milliseconds: 200),
@@ -319,7 +319,7 @@ class _InitialCycleSetupScreenState
                     color: _selectedMode == _CycleMode.customPayday
                         ? context.primaryColor.withValues(alpha: 0.08)
                         : context.surfaceVariantColor.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                     border: Border.all(
                       color: _selectedMode == _CycleMode.customPayday
                           ? context.primaryColor
@@ -521,7 +521,7 @@ class _InitialCycleSetupScreenState
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: context.surfaceVariantColor.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                   border: Border.all(color: context.borderColor),
                 ),
                 child: Column(
@@ -573,7 +573,7 @@ class _InitialCycleSetupScreenState
                               isArabic: context.l10n.isArabic,
                             ),
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 12,
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,

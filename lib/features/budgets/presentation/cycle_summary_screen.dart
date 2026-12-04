@@ -45,7 +45,7 @@ class CycleSummaryScreen extends ConsumerWidget {
               Card(
                 color: isDark ? context.surfaceColor : context.primaryLightColor,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                   side: BorderSide(
                     color: context.accentColor.withValues(
                       alpha: isDark ? 0.32 : 0.42,
@@ -369,7 +369,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       fontWeight: FontWeight.w600,
-                                      fontSize: 13.5,
+                                      fontSize: 13,
                                       color: context.textPrimary,
                                     ),
                                   ),
@@ -383,7 +383,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                     ),
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w500,
                                       color: context.textSecondary,
                                     ),
@@ -398,7 +398,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                     ),
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       color: context.textPrimary,
                                     ),
@@ -414,7 +414,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                                     ),
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: isOver
                                           ? context.overspentColor
