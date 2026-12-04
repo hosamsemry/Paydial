@@ -4,6 +4,8 @@ import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/security/secure_credential_store.dart';
+import 'package:paydial/features/backup/data/backup_crypto.dart';
 import 'package:paydial/features/backup/data/backup_service.dart';
 import 'package:paydial/features/backup/data/safety_snapshot_store.dart';
 import 'package:paydial/features/backup/domain/backup_data.dart';
@@ -137,5 +139,39 @@ void main() {
         .map((f) => f.path)
         .where((p) => p.endsWith('.tmp'));
     expect(names, isEmpty);
+  });
+
+  test('safety snapshots are encrypted at rest when secureStore is provided', () async {
+    final secureStore = InMemorySecureCredentialStore();
+    final secureService = BackupService(
+      db,
+      safetySnapshots: store,
+      secureStore: secureStore,
+    );
+
+    await addCategory('secret', 'Private Salary');
+    final otherDb = AppDatabase(NativeDatabase.memory());
+    await otherDb.into(otherDb.categoriesTable).insert(
+          CategoriesTableCompanion.insert(
+            id: 'other',
+            name: 'Replaced Data',
+            type: const Value('expense'),
+            createdAt: DateTime(2026).toIso8601String(),
+            updatedAt: DateTime(2026).toIso8601String(),
+          ),
+        );
+    final incoming = await BackupService(otherDb).createBackupData();
+    await otherDb.close();
+
+    await secureService.restoreFromBackup(incoming);
+    final snap = await secureService.latestSafetySnapshot();
+    expect(snap, isNotNull);
+
+    final rawOnDisk = await snap!.file.readAsString();
+    expect(BackupCrypto.isEncrypted(rawOnDisk), isTrue);
+    expect(rawOnDisk, isNot(contains('Private Salary')));
+
+    await secureService.undoLastRestore();
+    expect(await categoryNames(), ['Private Salary']);
   });
 }

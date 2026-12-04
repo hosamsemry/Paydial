@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:intl/intl.dart';
 import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/database/database_encryption.dart';
+import 'package:paydial/core/security/secure_credential_store.dart';
 import 'package:paydial/core/security/security_service.dart';
 import 'package:paydial/features/backup/data/backup_crypto.dart';
 import 'package:paydial/features/backup/data/safety_snapshot_store.dart';
@@ -25,12 +27,14 @@ class BackupService {
   final BackupCrypto crypto;
   final ExportFileStore exportFiles;
   final SafetySnapshotStore safetySnapshots;
+  final SecureCredentialStore? secureStore;
 
   BackupService(
     this.db, {
     this.crypto = const BackupCrypto(),
     ExportFileStore? exportFiles,
     SafetySnapshotStore? safetySnapshots,
+    this.secureStore,
   }) : exportFiles = exportFiles ?? ExportFileStore(),
        safetySnapshots = safetySnapshots ?? SafetySnapshotStore();
 
@@ -220,6 +224,13 @@ class BackupService {
   /// back with [undoLastRestore].
   Future<SafetySnapshot?> latestSafetySnapshot() => safetySnapshots.latest();
 
+  /// Fast AES-256-GCM envelope crypto used for on-device safety snapshots,
+  /// keyed by the 256-bit random Keystore/Keychain database key.
+  static const BackupCrypto _snapshotCrypto = BackupCrypto(
+    iterations: 1,
+    runInBackground: false,
+  );
+
   /// Puts back the data from before the last restore exactly as it was
   /// (including the PIN), then discards that snapshot so a second undo goes
   /// one restore further back.
@@ -228,7 +239,18 @@ class BackupService {
     if (snapshot == null) {
       throw const BackupException('There is no restore to undo.');
     }
-    final data = parseBackupString(await snapshot.file.readAsString());
+    final raw = await snapshot.file.readAsString();
+    final BackupData data;
+    if (BackupCrypto.isEncrypted(raw)) {
+      if (secureStore == null) {
+        throw const BackupPasswordRequiredException();
+      }
+      final key = await DatabaseKeyManager(secureStore!).getOrCreateHexKey();
+      final decrypted = await _snapshotCrypto.decrypt(raw, key);
+      data = parseBackupString(decrypted);
+    } else {
+      data = parseBackupString(raw);
+    }
     await restoreFromBackup(
       data,
       keepCurrentPin: false,
@@ -283,7 +305,14 @@ class BackupService {
     bool takeSafetySnapshot = true,
   }) async {
     if (takeSafetySnapshot) {
-      await safetySnapshots.save(await encodeBackup(await createBackupData()));
+      final plainJson = await encodeBackup(await createBackupData());
+      final payload = secureStore != null
+          ? await _snapshotCrypto.encrypt(
+              plainJson,
+              await DatabaseKeyManager(secureStore!).getOrCreateHexKey(),
+            )
+          : plainJson;
+      await safetySnapshots.save(payload);
     }
     await db.transaction(() async {
       // 1. Capture current PIN settings if preservation is requested, plus onboarding fallback settings
@@ -594,5 +623,13 @@ class BackupService {
         }
       }
     });
+
+    // When overwriting the device PIN from a backup, drop cached secure-store
+    // credentials so any restored PIN settings migrate cleanly on next read.
+    if (!keepCurrentPin && secureStore != null) {
+      for (final key in pinCredentialSettingKeys) {
+        await secureStore!.delete(key);
+      }
+    }
   }
 }

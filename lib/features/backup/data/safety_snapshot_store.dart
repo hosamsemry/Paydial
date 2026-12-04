@@ -16,9 +16,9 @@ class SafetySnapshot {
 /// support folder (not Documents, never shared, and excluded from cloud
 /// backup and device transfer like the rest of the app's data).
 ///
-/// Snapshots are plain backup JSON: they sit in the same private sandbox as
-/// the database itself, so encrypting them with a key stored on the same
-/// device would add nothing.
+/// Snapshots are encrypted by [BackupService] using the device's Keystore /
+/// Keychain key before being written here so on-disk snapshots match the
+/// encrypted database's protection at rest.
 class SafetySnapshotStore {
   /// How many snapshots to keep; older ones are deleted on each save.
   static const int maxSnapshots = 3;
