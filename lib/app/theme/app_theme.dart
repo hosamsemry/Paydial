@@ -433,10 +433,10 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: p.surface,
         selectedColor: p.primaryLight,
-        secondarySelectedColor: p.primary,
+        secondarySelectedColor: p.primaryLight,
         checkmarkColor: p.primary,
         labelStyle: t(12.5, FontWeight.w500, p.textPrimary),
-        secondaryLabelStyle: t(12.5, FontWeight.w600, p.onPrimary),
+        secondaryLabelStyle: t(12.5, FontWeight.w600, p.primary),
         side: BorderSide(color: p.border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
