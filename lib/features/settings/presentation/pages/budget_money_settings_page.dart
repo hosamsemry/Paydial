@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
-import 'package:money_tracker/core/providers/currency_provider.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/providers/savings_providers.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
+import 'package:paydial/core/providers/currency_provider.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/savings_providers.dart';
 
-import 'package:money_tracker/features/settings/presentation/widgets/settings_page_scaffold.dart';
+import 'package:paydial/features/settings/presentation/widgets/settings_page_scaffold.dart';
 
 class BudgetMoneySettingsPage extends ConsumerStatefulWidget {
   const BudgetMoneySettingsPage({super.key});
@@ -60,7 +60,7 @@ class _BudgetMoneySettingsPageState
                 Expanded(
                   child: Text(
                     context.l10n.cycleStartDayDialogTitle,
-                    style: TextStyle(fontSize: 18),
+                    style: const TextStyle(fontSize: 18),
                   ),
                 ),
               ],

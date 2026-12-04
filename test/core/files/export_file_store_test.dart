@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/files/export_file_store.dart';
+import 'package:paydial/core/files/export_file_store.dart';
 import 'package:path/path.dart' as p;
 
 void main() {

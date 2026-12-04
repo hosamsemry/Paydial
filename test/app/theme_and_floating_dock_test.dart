@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/app/widgets/floating_dock_nav_bar.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/widgets/floating_dock_nav_bar.dart';
 
 double _contrastRatio(Color foreground, Color background) {
   final l1 = foreground.computeLuminance();

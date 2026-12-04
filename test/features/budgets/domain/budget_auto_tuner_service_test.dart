@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/budgets/domain/budget_auto_tuner_service.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
-import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/budgets/domain/budget_auto_tuner_service.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
+import 'package:paydial/features/budgets/domain/cycle_summary.dart';
 
 void main() {
   const service = BudgetAutoTunerService();

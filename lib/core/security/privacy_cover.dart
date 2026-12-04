@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
 
 /// Bridge to the native privacy helpers in `MainActivity`.
 class PrivacyChannel {

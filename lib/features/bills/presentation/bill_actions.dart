@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/math_expression_evaluator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/features/bills/domain/bill_service.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
-import 'package:money_tracker/features/bills/presentation/bill_form_sheet.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/math_expression_evaluator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/features/bills/domain/bill_service.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/features/bills/presentation/bill_form_sheet.dart';
 
 /// Amount text for a bill: "about 350.00 EGP" when it changes each time.
 String billAmountText(BuildContext context, RecurringBill bill) {

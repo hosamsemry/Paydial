@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/money/money.dart';
 
 void main() {
   group('Cycle-over-Cycle Comparative Insights Calculation Tests', () {
@@ -27,7 +27,7 @@ void main() {
 
     test('Handles zero previous spending safely without division by zero', () {
       final currentSpent = Money.fromMajorUnits(1500);
-      final prevSpent = Money.zero();
+      const prevSpent = Money.zero();
 
       final diffMinor = currentSpent.inMinorUnits - prevSpent.inMinorUnits;
       final double? pctChange = prevSpent.inMinorUnits > 0

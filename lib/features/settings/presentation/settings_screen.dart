@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/currency_provider.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/reminder_provider.dart';
-import 'package:money_tracker/core/providers/theme_provider.dart';
-import 'package:money_tracker/features/settings/presentation/settings_providers.dart';
-import 'package:money_tracker/features/settings/presentation/pages/about_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/pages/backup_export_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/pages/budget_money_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/pages/language_appearance_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/pages/reminders_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/pages/security_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/widgets/backup_nudge_card.dart';
-import 'package:money_tracker/features/settings/presentation/widgets/settings_nav_tile.dart';
-import 'package:money_tracker/features/settings/presentation/widgets/settings_page_scaffold.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/currency_provider.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/reminder_provider.dart';
+import 'package:paydial/core/providers/theme_provider.dart';
+import 'package:paydial/features/settings/presentation/settings_providers.dart';
+import 'package:paydial/features/settings/presentation/pages/about_settings_page.dart';
+import 'package:paydial/features/settings/presentation/pages/backup_export_settings_page.dart';
+import 'package:paydial/features/settings/presentation/pages/budget_money_settings_page.dart';
+import 'package:paydial/features/settings/presentation/pages/language_appearance_settings_page.dart';
+import 'package:paydial/features/settings/presentation/pages/reminders_settings_page.dart';
+import 'package:paydial/features/settings/presentation/pages/security_settings_page.dart';
+import 'package:paydial/features/settings/presentation/widgets/backup_nudge_card.dart';
+import 'package:paydial/features/settings/presentation/widgets/settings_nav_tile.dart';
+import 'package:paydial/features/settings/presentation/widgets/settings_page_scaffold.dart';
 
 /// Settings hub: a short list of groups, each opening its own page.
 class SettingsScreen extends ConsumerWidget {

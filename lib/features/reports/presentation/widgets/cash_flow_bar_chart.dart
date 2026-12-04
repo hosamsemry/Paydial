@@ -1,11 +1,11 @@
-import 'package:money_tracker/core/localization/app_localizations.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/budgets/domain/cycle_summary.dart';
 
 class CashFlowBarChart extends StatefulWidget {
   final List<CycleSummary> cycleSummaries;

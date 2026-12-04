@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/database/app_database.dart';
+import 'package:paydial/core/database/app_database.dart';
 import 'database_providers.dart';
 
 const String budgetCycleStartDayKey = 'budget_cycle_start_day';

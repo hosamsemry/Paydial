@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
 import '../../test_helper.dart';
 
 void main() {

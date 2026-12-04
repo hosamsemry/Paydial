@@ -1,7 +1,7 @@
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import 'category_budget.dart';
 import 'cycle_summary.dart';
 

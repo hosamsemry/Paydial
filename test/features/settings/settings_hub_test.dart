@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/features/settings/presentation/settings_screen.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/backup/data/backup_service.dart';
-import 'package:money_tracker/features/transactions/data/transaction_repository.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/features/settings/presentation/settings_screen.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/backup/data/backup_service.dart';
+import 'package:paydial/features/transactions/data/transaction_repository.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../test_helper.dart';
 
@@ -73,16 +73,16 @@ void main() {
       ProviderScope(
         key: UniqueKey(),
         overrides: [databaseProvider.overrideWithValue(db)],
-        child: MaterialApp(
-          locale: const Locale('en'),
-          supportedLocales: const [Locale('en'), Locale('ar')],
-          localizationsDelegates: const [
+        child: const MaterialApp(
+          locale: Locale('en'),
+          supportedLocales: [Locale('en'), Locale('ar')],
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: const SettingsScreen(),
+          home: SettingsScreen(),
         ),
       ),
     );

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/features/reports/domain/cycle_forecast_service.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/features/reports/domain/cycle_forecast_service.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 final cycleForecastServiceProvider = Provider<CycleForecastService>((ref) {
   return const CycleForecastService();

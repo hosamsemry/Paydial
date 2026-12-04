@@ -1,4 +1,4 @@
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/money/money.dart';
 
 /// Whether [name] is the auto-managed Savings category (English or Arabic).
 bool isSavingsCategoryName(String name) {

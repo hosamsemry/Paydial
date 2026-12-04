@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/features/backup/data/backup_service.dart';
-import 'package:money_tracker/features/backup/data/safety_snapshot_store.dart';
-import 'package:money_tracker/features/backup/domain/backup_data.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/features/backup/data/backup_service.dart';
+import 'package:paydial/features/backup/data/safety_snapshot_store.dart';
+import 'package:paydial/features/backup/domain/backup_data.dart';
 import '../../test_helper.dart';
 
 void main() {

@@ -1,8 +1,8 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/savings/data/savings_vault_repository.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/savings/data/savings_vault_repository.dart';
 import '../../test_helper.dart';
 
 void main() {

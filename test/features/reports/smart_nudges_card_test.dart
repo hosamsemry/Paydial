@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/transaction_providers.dart';
-import 'package:money_tracker/features/reports/domain/spending_pattern_service.dart';
-import 'package:money_tracker/features/reports/presentation/pattern_providers.dart';
-import 'package:money_tracker/features/reports/presentation/widgets/smart_nudges_card.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/transaction_providers.dart';
+import 'package:paydial/features/reports/domain/spending_pattern_service.dart';
+import 'package:paydial/features/reports/presentation/pattern_providers.dart';
+import 'package:paydial/features/reports/presentation/widgets/smart_nudges_card.dart';
 
 const _delegates = [
   AppLocalizations.delegate,

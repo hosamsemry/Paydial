@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/app/widgets/app_error_state.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/widgets/app_error_state.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
 
 const _delegates = [
   AppLocalizations.delegate,

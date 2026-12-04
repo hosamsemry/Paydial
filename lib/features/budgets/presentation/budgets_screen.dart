@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/app/widgets/app_error_state.dart';
-import 'package:money_tracker/app/widgets/app_skeleton.dart';
-import 'package:money_tracker/app/widgets/cycle_selector_bar.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/providers/savings_providers.dart';
-import 'package:money_tracker/features/bills/presentation/bills_screen.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
-import 'package:money_tracker/features/budgets/presentation/widgets/budget_auto_tune_sheet.dart';
-import 'package:money_tracker/features/budgets/presentation/widgets/category_budget_sheets.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/widgets/app_error_state.dart';
+import 'package:paydial/app/widgets/app_skeleton.dart';
+import 'package:paydial/app/widgets/cycle_selector_bar.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/savings_providers.dart';
+import 'package:paydial/features/bills/presentation/bills_screen.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
+import 'package:paydial/features/budgets/presentation/widgets/budget_auto_tune_sheet.dart';
+import 'package:paydial/features/budgets/presentation/widgets/category_budget_sheets.dart';
+import 'package:paydial/features/categories/domain/category.dart';
 
 /// Unified Category & Budget Envelope Management Screen.
 /// Combines category definition with budget cycle allocation and default monthly targets.

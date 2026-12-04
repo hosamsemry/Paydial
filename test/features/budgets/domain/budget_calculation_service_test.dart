@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/budgets/domain/budget_calculation_service.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/budgets/domain/budget_calculation_service.dart';
+import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 void main() {
   const service = BudgetCalculationService();
@@ -392,13 +392,13 @@ void main() {
             (b) => b.categoryName == 'Transportation (Deleted)',
           );
           expect(transBudget.spentAmount, Money.fromMajorUnits(150));
-          expect(transBudget.budgetedAmount, Money.zero());
+          expect(transBudget.budgetedAmount, const Money.zero());
 
           final subBudget = summary.categoryBudgets.firstWhere(
             (b) => b.categoryName == 'Subscriptions (Deleted)',
           );
           expect(subBudget.spentAmount, Money.fromMajorUnits(50));
-          expect(subBudget.budgetedAmount, Money.zero());
+          expect(subBudget.budgetedAmount, const Money.zero());
         },
       );
     },

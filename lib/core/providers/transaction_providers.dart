@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_service.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/features/transactions/domain/transaction_service.dart';
 import 'cycle_providers.dart';
 import 'database_providers.dart';
 import 'savings_providers.dart';

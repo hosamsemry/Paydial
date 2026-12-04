@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/preset_providers.dart';
-import 'package:money_tracker/core/providers/transaction_providers.dart';
-import 'package:money_tracker/features/bills/presentation/bill_form_sheet.dart';
-import 'package:money_tracker/features/reports/domain/spending_pattern_service.dart';
-import 'package:money_tracker/features/reports/presentation/pattern_providers.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/preset_providers.dart';
+import 'package:paydial/core/providers/transaction_providers.dart';
+import 'package:paydial/features/bills/presentation/bill_form_sheet.dart';
+import 'package:paydial/features/reports/domain/spending_pattern_service.dart';
+import 'package:paydial/features/reports/presentation/pattern_providers.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 /// Quiet, dismissible card showing locally detected spending patterns with
 /// 1-tap actions (add recurring bill, save preset, or inspect category).

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/app/widgets/app_error_state.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/math_expression_evaluator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/widgets/app_error_state.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/math_expression_evaluator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 /// Opens the add / edit bill sheet. [nextDue] is shown as the due date when
 /// editing, so the user sees the upcoming date rather than the first one.

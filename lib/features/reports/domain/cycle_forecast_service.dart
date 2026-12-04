@@ -1,9 +1,9 @@
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 /// Per-category burn-rate warning for an envelope that isn't overspent yet,
 /// but is burning fast enough to run out before payday.

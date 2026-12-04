@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:paydial/app/theme/app_theme.dart';
 
 void main() {
   // AnimatedTheme interpolates light <-> dark; a component text style that is

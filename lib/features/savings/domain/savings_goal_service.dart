@@ -1,8 +1,8 @@
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/savings/data/savings_goal_repository.dart';
-import 'package:money_tracker/features/savings/data/savings_vault_repository.dart';
-import 'package:money_tracker/features/savings/domain/savings_goal.dart';
-import 'package:money_tracker/features/savings/domain/savings_planner.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/savings/data/savings_goal_repository.dart';
+import 'package:paydial/features/savings/data/savings_vault_repository.dart';
+import 'package:paydial/features/savings/domain/savings_goal.dart';
+import 'package:paydial/features/savings/domain/savings_planner.dart';
 
 /// Result of a vault action: the group id to undo it with, and any goals
 /// that reached their target because of it (to celebrate).

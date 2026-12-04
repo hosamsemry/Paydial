@@ -1,13 +1,13 @@
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
-import 'package:money_tracker/features/budgets/domain/budget_alert_service.dart';
-import 'package:money_tracker/features/budgets/domain/budget_calculation_service.dart';
-import 'package:money_tracker/features/budgets/domain/threshold_monitor.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/savings/domain/savings_sync_service.dart';
-import 'package:money_tracker/features/transactions/data/transaction_repository.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
+import 'package:paydial/features/budgets/domain/budget_alert_service.dart';
+import 'package:paydial/features/budgets/domain/budget_calculation_service.dart';
+import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/savings/domain/savings_sync_service.dart';
+import 'package:paydial/features/transactions/data/transaction_repository.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 /// Single entry point for every ledger write (manual entry, presets, undo,
 /// confirmed bank alerts). Each operation persists the change and then runs

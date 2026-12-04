@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/app/widgets/floating_dock_nav_bar.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/features/budgets/presentation/budgets_screen.dart';
-import 'package:money_tracker/features/dashboard/presentation/dashboard_screen.dart';
-import 'package:money_tracker/features/reports/presentation/reports_screen.dart';
-import 'package:money_tracker/features/transactions/presentation/transactions_screen.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/widgets/floating_dock_nav_bar.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/features/budgets/presentation/budgets_screen.dart';
+import 'package:paydial/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:paydial/features/reports/presentation/reports_screen.dart';
+import 'package:paydial/features/transactions/presentation/transactions_screen.dart';
 
 class MainNavigationShell extends ConsumerStatefulWidget {
   const MainNavigationShell({super.key});

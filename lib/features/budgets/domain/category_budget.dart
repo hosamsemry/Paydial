@@ -1,4 +1,4 @@
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/money/money.dart';
 
 /// Represents the budget allocation, spending, and remaining amount
 /// for a single category within a specific budget cycle.

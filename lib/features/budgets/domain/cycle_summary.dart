@@ -1,5 +1,5 @@
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
 import 'category_budget.dart';
 
 /// Aggregated financial metrics for a specific budget cycle.

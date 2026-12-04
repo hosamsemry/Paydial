@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/providers/privacy_provider.dart';
-import 'package:money_tracker/features/bills/presentation/bill_actions.dart';
-import 'package:money_tracker/features/bills/presentation/bills_screen.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
+import 'package:paydial/features/bills/presentation/bill_actions.dart';
+import 'package:paydial/features/bills/presentation/bills_screen.dart';
 
 /// Dashboard card listing unpaid bills due within a week (overdue first),
 /// each with Skip and Paid. Hidden when nothing is due.

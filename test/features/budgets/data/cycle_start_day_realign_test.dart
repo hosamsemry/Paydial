@@ -1,12 +1,12 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/date/budget_cycle_timeline.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/date/budget_cycle_timeline.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/categories/domain/category.dart';
 import '../../../test_helper.dart';
 
 void main() {

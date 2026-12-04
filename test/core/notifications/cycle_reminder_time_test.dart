@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
 
 void main() {
   DateTime at(int startDay, DateTime now) =>

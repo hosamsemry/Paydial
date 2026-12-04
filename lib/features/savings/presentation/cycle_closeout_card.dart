@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/money/math_expression_evaluator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/privacy_provider.dart';
-import 'package:money_tracker/core/providers/savings_providers.dart';
-import 'package:money_tracker/features/savings/domain/savings_goal.dart';
-import 'package:money_tracker/features/savings/presentation/savings_actions.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/money/math_expression_evaluator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
+import 'package:paydial/core/providers/savings_providers.dart';
+import 'package:paydial/features/savings/domain/savings_goal.dart';
+import 'package:paydial/features/savings/presentation/savings_actions.dart';
 
 class CycleCloseoutCard extends ConsumerStatefulWidget {
   final CycleCloseoutInfo closeout;

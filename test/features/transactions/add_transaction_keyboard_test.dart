@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
-import 'package:money_tracker/features/transactions/presentation/add_edit_transaction_dialog.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
 import '../../test_helper.dart';
 
 void main() {

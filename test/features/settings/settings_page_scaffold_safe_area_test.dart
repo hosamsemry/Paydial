@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/security/security_service.dart';
-import 'package:money_tracker/features/settings/presentation/pages/security_settings_page.dart';
-import 'package:money_tracker/features/settings/presentation/widgets/settings_page_scaffold.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/security/security_service.dart';
+import 'package:paydial/features/settings/presentation/pages/security_settings_page.dart';
+import 'package:paydial/features/settings/presentation/widgets/settings_page_scaffold.dart';
 import '../../test_helper.dart';
 
 void main() {

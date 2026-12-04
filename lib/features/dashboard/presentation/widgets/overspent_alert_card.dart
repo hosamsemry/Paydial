@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
 
 /// Interactive alert card for categories that have exceeded 100% of their budget.
 /// Tapping opens a breakdown sheet with quick actions to view transactions or edit budgets.

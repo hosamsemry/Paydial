@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/security/security_service.dart';
-import 'package:money_tracker/features/backup/data/backup_crypto.dart';
-import 'package:money_tracker/features/backup/data/safety_snapshot_store.dart';
-import 'package:money_tracker/features/backup/domain/backup_data.dart';
-import 'package:money_tracker/core/files/export_file_store.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/security/security_service.dart';
+import 'package:paydial/features/backup/data/backup_crypto.dart';
+import 'package:paydial/features/backup/data/safety_snapshot_store.dart';
+import 'package:paydial/features/backup/domain/backup_data.dart';
+import 'package:paydial/core/files/export_file_store.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// When this device last exported a backup (ISO-8601). Device-local: kept as

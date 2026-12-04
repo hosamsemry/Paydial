@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
-import 'package:money_tracker/features/savings/data/savings_goal_repository.dart';
-import 'package:money_tracker/features/savings/data/savings_vault_repository.dart';
-import 'package:money_tracker/features/savings/domain/savings_goal.dart';
-import 'package:money_tracker/features/savings/domain/savings_goal_service.dart';
-import 'package:money_tracker/features/savings/domain/savings_planner.dart';
-import 'package:money_tracker/features/savings/domain/savings_sync_service.dart';
-import 'package:money_tracker/features/savings/domain/savings_vault.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/features/savings/data/savings_goal_repository.dart';
+import 'package:paydial/features/savings/data/savings_vault_repository.dart';
+import 'package:paydial/features/savings/domain/savings_goal.dart';
+import 'package:paydial/features/savings/domain/savings_goal_service.dart';
+import 'package:paydial/features/savings/domain/savings_planner.dart';
+import 'package:paydial/features/savings/domain/savings_sync_service.dart';
+import 'package:paydial/features/savings/domain/savings_vault.dart';
 
 /// Information about a closed cycle that has an unspent surplus eligible for sweeping.
 class CycleCloseoutInfo {

@@ -1,11 +1,11 @@
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/bills/data/bill_reminder_scheduler.dart';
-import 'package:money_tracker/features/bills/data/recurring_bill_repository.dart';
-import 'package:money_tracker/features/bills/domain/bill_schedule.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_service.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/bills/data/bill_reminder_scheduler.dart';
+import 'package:paydial/features/bills/data/recurring_bill_repository.dart';
+import 'package:paydial/features/bills/domain/bill_schedule.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/features/transactions/domain/transaction_service.dart';
 
 /// Thrown when an expense bill's category was deleted, so paying it would
 /// create an expense without a category.

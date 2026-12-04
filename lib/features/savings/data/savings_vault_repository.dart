@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/money/money.dart';
 import 'package:uuid/uuid.dart';
 import '../domain/savings_goal.dart';
 import '../domain/savings_vault.dart';

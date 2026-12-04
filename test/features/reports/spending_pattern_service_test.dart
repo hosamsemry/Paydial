@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
-import 'package:money_tracker/features/presets/domain/transaction_preset.dart';
-import 'package:money_tracker/features/reports/domain/spending_pattern_service.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/features/presets/domain/transaction_preset.dart';
+import 'package:paydial/features/reports/domain/spending_pattern_service.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 void main() {
   const service = SpendingPatternService();

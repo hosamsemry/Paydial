@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/providers/savings_providers.dart';
-import 'package:money_tracker/features/budgets/domain/budget_auto_tuner_service.dart';
-import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/savings_providers.dart';
+import 'package:paydial/features/budgets/domain/budget_auto_tuner_service.dart';
+import 'package:paydial/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 final budgetAutoTunerServiceProvider = Provider<BudgetAutoTunerService>((ref) {
   return const BudgetAutoTunerService();

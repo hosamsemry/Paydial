@@ -1,4 +1,4 @@
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/money/money.dart';
 
 /// Represents the state of the user's Lifetime Savings Vault.
 class SavingsVault {

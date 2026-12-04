@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/providers/database_providers.dart';
 
 const String biometricEnabledKey = 'biometrics_enabled';
 

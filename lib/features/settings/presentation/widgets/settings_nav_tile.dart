@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:paydial/app/theme/app_theme.dart';
 
 /// One row of the Settings hub: icon, title, optional current-value summary,
 /// and a chevron that opens the sub-page.

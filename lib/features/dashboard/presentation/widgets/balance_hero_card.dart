@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/daily_spending_provider.dart';
-import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/daily_spending_provider.dart';
+import 'package:paydial/features/budgets/domain/cycle_summary.dart';
 
 class BalanceHeroCard extends StatelessWidget {
   final BudgetCycle cycle;
@@ -542,7 +542,7 @@ class _RingGaugePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final strokeWidth = 5.5;
+    const strokeWidth = 5.5;
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - strokeWidth) / 2;
 

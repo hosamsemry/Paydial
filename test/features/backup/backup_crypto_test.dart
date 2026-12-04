@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/features/backup/data/backup_crypto.dart';
-import 'package:money_tracker/features/backup/domain/backup_data.dart';
+import 'package:paydial/features/backup/data/backup_crypto.dart';
+import 'package:paydial/features/backup/domain/backup_data.dart';
 
 void main() {
   // Low iteration count keeps the suite fast; production uses 600k.

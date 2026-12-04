@@ -3,19 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/features/bills/data/bill_reminder_scheduler.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
-import 'package:money_tracker/features/bills/presentation/bills_screen.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/features/bills/data/bill_reminder_scheduler.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/features/bills/presentation/bills_screen.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import '../../test_helper.dart';
 
 class _NoNotifications implements INotificationService {
@@ -112,7 +112,7 @@ void main() {
     expect(find.text('Bills per month'), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('bills_committed_total'))).data,
-      Money.fromMinorUnits(800000).toFormattedString(),
+      const Money.fromMinorUnits(800000).toFormattedString(),
     );
 
     final bill = (await db.select(db.recurringBillsTable).get()).single;

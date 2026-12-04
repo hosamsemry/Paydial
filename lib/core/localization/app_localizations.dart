@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/money/money.dart';
 
 /// Centralized localization dictionary for Paydial supporting English ('en') and Arabic ('ar').
 class AppLocalizations {

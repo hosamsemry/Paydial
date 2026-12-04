@@ -3,26 +3,26 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/currency_provider.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/providers/language_provider.dart';
-import 'package:money_tracker/core/providers/reminder_provider.dart';
-import 'package:money_tracker/core/providers/savings_providers.dart';
-import 'package:money_tracker/core/providers/theme_provider.dart';
-import 'package:money_tracker/core/providers/transaction_providers.dart';
-import 'package:money_tracker/features/backup/data/safety_snapshot_store.dart';
-import 'package:money_tracker/features/backup/domain/backup_data.dart';
-import 'package:money_tracker/features/backup/presentation/backup_password_dialogs.dart';
-import 'package:money_tracker/features/backup/presentation/backup_providers.dart';
-import 'package:money_tracker/features/export/data/csv_export_service.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/currency_provider.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/language_provider.dart';
+import 'package:paydial/core/providers/reminder_provider.dart';
+import 'package:paydial/core/providers/savings_providers.dart';
+import 'package:paydial/core/providers/theme_provider.dart';
+import 'package:paydial/core/providers/transaction_providers.dart';
+import 'package:paydial/features/backup/data/safety_snapshot_store.dart';
+import 'package:paydial/features/backup/domain/backup_data.dart';
+import 'package:paydial/features/backup/presentation/backup_password_dialogs.dart';
+import 'package:paydial/features/backup/presentation/backup_providers.dart';
+import 'package:paydial/features/export/data/csv_export_service.dart';
 
-import 'package:money_tracker/features/settings/presentation/widgets/settings_page_scaffold.dart';
+import 'package:paydial/features/settings/presentation/widgets/settings_page_scaffold.dart';
 
 class BackupExportSettingsPage extends ConsumerStatefulWidget {
   const BackupExportSettingsPage({super.key});
@@ -347,7 +347,7 @@ class _BackupExportSettingsPageState
                       ),
                       subtitle: Text(
                         context.l10n.preservePinSubtitle,
-                        style: TextStyle(fontSize: 12),
+                        style: const TextStyle(fontSize: 12),
                       ),
                       activeColor: context.primaryColor,
                       controlAffinity: ListTileControlAffinity.leading,

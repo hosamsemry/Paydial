@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/providers/savings_providers.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/savings_providers.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/categories/domain/category.dart';
 
 /// Opens a modal bottom sheet to create a new expense or income category.
 /// Returns the created [Category] if saved, or `null` if cancelled.

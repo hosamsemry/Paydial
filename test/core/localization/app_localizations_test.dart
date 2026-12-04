@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
 
 void main() {
   group('AppLocalizations Unit Tests', () {

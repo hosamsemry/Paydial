@@ -1,11 +1,11 @@
 import 'dart:ui';
 import 'package:drift/drift.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
-import 'package:money_tracker/features/reports/domain/cycle_forecast_service.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
+import 'package:paydial/features/reports/domain/cycle_forecast_service.dart';
 import 'package:uuid/uuid.dart';
 
 class ThresholdMonitor {

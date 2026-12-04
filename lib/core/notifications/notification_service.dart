@@ -1,10 +1,10 @@
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -158,7 +158,9 @@ class NotificationService implements INotificationService {
         // Request exact alarm permission if on Android 12+ (API 31+)
         try {
           await androidImpl?.requestExactAlarmsPermission();
-        } catch (_) {}
+        } catch (e) {
+          debugPrint('NotificationService.requestExactAlarmsPermission failed: $e');
+        }
 
         return granted;
       }
@@ -320,7 +322,9 @@ class NotificationService implements INotificationService {
             : 'Notifications are working! Did you spend anything today?',
         notificationDetails: const NotificationDetails(android: androidDetails),
       );
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('NotificationService.showTestNotification failed: $e');
+    }
   }
 
   @override

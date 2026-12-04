@@ -4,8 +4,8 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/security/security_service.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/security/security_service.dart';
 import '../../test_helper.dart';
 
 String _hex(List<int> bytes) =>

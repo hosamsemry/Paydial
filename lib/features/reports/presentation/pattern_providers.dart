@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/providers/bill_providers.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/providers/preset_providers.dart';
-import 'package:money_tracker/features/reports/domain/spending_pattern_service.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/preset_providers.dart';
+import 'package:paydial/features/reports/domain/spending_pattern_service.dart';
 
 const String dismissedSmartNudgesKey = 'dismissed_smart_nudges';
 

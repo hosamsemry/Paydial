@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/features/reports/domain/cycle_forecast_service.dart';
-import 'package:money_tracker/features/reports/presentation/forecast_providers.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/features/reports/domain/cycle_forecast_service.dart';
+import 'package:paydial/features/reports/presentation/forecast_providers.dart';
 
 /// Dashboard card showing the deterministic Payday Runway & Category Burn-Rate
 /// forecast for the active budget cycle.

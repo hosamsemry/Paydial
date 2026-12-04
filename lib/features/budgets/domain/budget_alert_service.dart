@@ -1,9 +1,9 @@
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
-import 'package:money_tracker/features/budgets/domain/budget_calculation_service.dart';
-import 'package:money_tracker/features/budgets/domain/threshold_monitor.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/transactions/data/transaction_repository.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
+import 'package:paydial/features/budgets/domain/budget_calculation_service.dart';
+import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/transactions/data/transaction_repository.dart';
 
 /// Re-checks 80% / over-budget alerts for a cycle from its current budgets
 /// and spending. Call after anything that changes either side: transaction

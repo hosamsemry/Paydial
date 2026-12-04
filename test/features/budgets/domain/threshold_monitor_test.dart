@@ -1,15 +1,15 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
-import 'package:money_tracker/features/bills/data/recurring_bill_repository.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
-import 'package:money_tracker/features/budgets/domain/threshold_monitor.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
-import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
+import 'package:paydial/features/bills/data/recurring_bill_repository.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
+import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
 import '../../../test_helper.dart';
 
 class FakeNotificationService implements INotificationService {

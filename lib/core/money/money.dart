@@ -248,7 +248,7 @@ class Money implements Comparable<Money> {
     if (input == null) return null;
     try {
       return Money.parse(input);
-    } catch (_) {
+    } on FormatException {
       return null;
     }
   }

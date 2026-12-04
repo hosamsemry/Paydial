@@ -1,9 +1,9 @@
 import 'package:drift/drift.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/date/budget_cycle_timeline.dart';
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/date/budget_cycle_timeline.dart';
+import 'package:paydial/core/money/money.dart';
 import 'package:uuid/uuid.dart';
 
 class BudgetCycleRepository {
@@ -31,7 +31,9 @@ class BudgetCycleRepository {
             endDate: Value(normEnd),
           ));
         }
-      } catch (_) {}
+      } on FormatException {
+        // Leave unparseable legacy rows untouched; cycle reads handle them safely.
+      }
     }
   }
 

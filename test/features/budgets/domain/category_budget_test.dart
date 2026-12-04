@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
 
 CategoryBudget _budget(int budgeted, int spent) => CategoryBudget(
       categoryId: 'c1',

@@ -2,12 +2,12 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/security/presentation/pin_lock_screen.dart';
-import 'package:money_tracker/core/security/security_service.dart';
-import 'package:money_tracker/features/settings/presentation/settings_screen.dart';
-import 'package:money_tracker/main.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/security/presentation/pin_lock_screen.dart';
+import 'package:paydial/core/security/security_service.dart';
+import 'package:paydial/features/settings/presentation/settings_screen.dart';
+import 'package:paydial/main.dart';
 import '../../test_helper.dart';
 
 void main() {

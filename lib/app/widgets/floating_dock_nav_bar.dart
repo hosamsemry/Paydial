@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
+import 'package:paydial/app/theme/app_theme.dart';
 
 class FloatingDockItem {
   final IconData icon;

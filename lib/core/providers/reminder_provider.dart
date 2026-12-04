@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/providers/database_providers.dart';
 
 const String _reminderEnabledKey = 'daily_reminder_enabled';
 const String _reminderTimeKey = 'daily_reminder_time';
@@ -54,7 +54,7 @@ class DailyReminderNotifier extends Notifier<DailyReminderSettings> {
       db.appSettingsTable,
     )..where((tbl) => tbl.key.equals(_reminderTimeKey))).getSingleOrNull();
 
-    bool isEnabled = enabledEntry?.value == 'true';
+    final bool isEnabled = enabledEntry?.value == 'true';
     int hour = 21;
     int minute = 0;
 

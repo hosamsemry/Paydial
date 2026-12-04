@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/features/backup/data/backup_crypto.dart';
-import 'package:money_tracker/features/backup/domain/backup_data.dart';
-import 'package:money_tracker/features/backup/presentation/backup_password_dialogs.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/features/backup/data/backup_crypto.dart';
+import 'package:paydial/features/backup/domain/backup_data.dart';
+import 'package:paydial/features/backup/presentation/backup_password_dialogs.dart';
 
 Widget _host(void Function(BuildContext) onTap, {Locale locale = const Locale('en')}) {
   return MaterialApp(

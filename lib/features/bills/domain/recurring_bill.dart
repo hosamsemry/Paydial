@@ -1,5 +1,5 @@
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 enum BillFrequency {
   weekly('weekly'),

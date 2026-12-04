@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/savings/domain/savings_goal.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/savings/domain/savings_goal.dart';
 import 'package:uuid/uuid.dart';
 
 /// Storage for savings goals. Money in and out of goals goes through

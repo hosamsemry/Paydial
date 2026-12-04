@@ -2,8 +2,8 @@ import 'package:drift/drift.dart' as drift;
 import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/database/pre_upgrade_snapshot.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/database/pre_upgrade_snapshot.dart';
 import 'package:uuid/uuid.dart';
 import '../../test_helper.dart';
 

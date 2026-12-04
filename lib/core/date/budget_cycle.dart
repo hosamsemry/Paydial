@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
 
 /// Represents a budget period with a defined start date and end date, inclusive.
 class BudgetCycle {

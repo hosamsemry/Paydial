@@ -1,18 +1,18 @@
 import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
-import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
-import 'package:money_tracker/features/budgets/domain/budget_calculation_service.dart';
-import 'package:money_tracker/features/budgets/domain/category_budget.dart';
-import 'package:money_tracker/features/budgets/domain/threshold_monitor.dart';
-import 'package:money_tracker/features/categories/data/category_repository.dart';
-import 'package:money_tracker/features/presets/data/preset_repository.dart';
-import 'package:money_tracker/features/transactions/data/transaction_repository.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
+import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
+import 'package:paydial/features/budgets/domain/budget_calculation_service.dart';
+import 'package:paydial/features/budgets/domain/category_budget.dart';
+import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
+import 'package:paydial/features/categories/data/category_repository.dart';
+import 'package:paydial/features/presets/data/preset_repository.dart';
+import 'package:paydial/features/transactions/data/transaction_repository.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import '../test_helper.dart';
 
 class MockNotificationService implements INotificationService {

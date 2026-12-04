@@ -1,9 +1,9 @@
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/date/budget_cycle_timeline.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/date/budget_cycle_timeline.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/features/categories/domain/category.dart';
 
 /// Pure date logic for recurring bills: when they fall due, which due dates
 /// are still unpaid, how much is committed before the cycle ends, and when to

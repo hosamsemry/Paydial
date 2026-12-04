@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/app/widgets/app_error_state.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/features/budgets/domain/budget_auto_tuner_service.dart';
-import 'package:money_tracker/features/budgets/presentation/auto_tune_providers.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/widgets/app_error_state.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/features/budgets/domain/budget_auto_tuner_service.dart';
+import 'package:paydial/features/budgets/presentation/auto_tune_providers.dart';
 
 /// Opens the Smart Budget Auto-Tuner review sheet for [cycle].
 Future<void> showBudgetAutoTuneSheet(
@@ -155,8 +155,13 @@ class _BudgetAutoTuneSheetState extends ConsumerState<BudgetAutoTuneSheet> {
             ),
           ),
         );
-    } catch (_) {
-      if (mounted) setState(() => _applying = false);
+    } on Exception catch (_) {
+      if (mounted) {
+        setState(() => _applying = false);
+        messenger
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong)));
+      }
     }
   }
 

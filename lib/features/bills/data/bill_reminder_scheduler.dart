@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/notifications/notification_service.dart';
-import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/notifications/notification_service.dart';
+import 'package:paydial/features/bills/domain/recurring_bill.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// Schedules one local notification per bill: the next due-date reminder.
@@ -91,6 +91,8 @@ class LocalBillReminderScheduler implements BillReminderScheduler {
   Future<void> cancel(String billId) async {
     try {
       await _plugin.cancel(id: billReminderNotificationId(billId));
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('BillReminderScheduler.cancel failed for $billId: $e');
+    }
   }
 }

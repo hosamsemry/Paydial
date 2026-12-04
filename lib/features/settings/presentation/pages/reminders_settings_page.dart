@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/reminder_provider.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/reminder_provider.dart';
 
-import 'package:money_tracker/features/settings/presentation/widgets/settings_page_scaffold.dart';
+import 'package:paydial/features/settings/presentation/widgets/settings_page_scaffold.dart';
 
 class RemindersSettingsPage extends ConsumerStatefulWidget {
   const RemindersSettingsPage({super.key});

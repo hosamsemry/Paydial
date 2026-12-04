@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/money/money.dart';
 
 void main() {
   group('Money Value Object', () {

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/security/biometric_service.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/core/security/security_service.dart';
-import 'package:money_tracker/features/backup/presentation/backup_providers.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/security/biometric_service.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/security/security_service.dart';
+import 'package:paydial/features/backup/presentation/backup_providers.dart';
 
 /// PIN / biometric state shown on the Settings hub. Invalidate after
 /// returning from the security page (it changes these without a refresh).

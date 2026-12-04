@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/core/date/budget_cycle.dart';
-import 'package:money_tracker/core/date/budget_cycle_timeline.dart';
-import 'package:money_tracker/features/budgets/domain/cycle_summary.dart';
-import 'package:money_tracker/features/categories/domain/category.dart';
+import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/core/date/budget_cycle_timeline.dart';
+import 'package:paydial/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/features/categories/domain/category.dart';
 import 'database_providers.dart';
 export 'budget_cycle_start_day_provider.dart';
 

@@ -62,7 +62,7 @@ class BackupMetadata {
     DateTime parsedDate;
     try {
       parsedDate = DateTime.parse(createdAtStr);
-    } catch (_) {
+    } on FormatException {
       throw const InvalidBackupFormatException('Invalid timestamp in backup metadata.');
     }
 

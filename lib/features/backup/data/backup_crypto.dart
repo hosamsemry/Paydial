@@ -3,8 +3,8 @@ import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
-import 'package:money_tracker/core/security/security_service.dart';
-import 'package:money_tracker/features/backup/domain/backup_data.dart';
+import 'package:paydial/core/security/security_service.dart';
+import 'package:paydial/features/backup/domain/backup_data.dart';
 
 /// The password is wrong, or the encrypted backup was modified or damaged
 /// (AES-GCM cannot tell these apart, by design).

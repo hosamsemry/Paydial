@@ -1,6 +1,6 @@
-import 'package:money_tracker/core/date/budget_cycle_calculator.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/savings/domain/savings_goal.dart';
+import 'package:paydial/core/date/budget_cycle_calculator.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/savings/domain/savings_goal.dart';
 
 enum GoalPace {
   /// Saving fast enough to reach the target by its date (or already there).

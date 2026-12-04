@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/app/widgets/app_error_state.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/core/providers/cycle_providers.dart';
-import 'package:money_tracker/core/providers/preset_providers.dart';
-import 'package:money_tracker/features/presets/domain/transaction_preset.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/app/widgets/app_error_state.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/preset_providers.dart';
+import 'package:paydial/features/presets/domain/transaction_preset.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 class PresetsManagementScreen extends ConsumerStatefulWidget {
   const PresetsManagementScreen({super.key});
@@ -93,7 +93,7 @@ class _PresetsManagementScreenState
                     const SizedBox(height: 16),
                     Text(
                       context.l10n.noPresetsCreatedYet,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:money_tracker/features/presets/data/preset_repository.dart';
-import 'package:money_tracker/features/presets/domain/transaction_preset.dart';
+import 'package:paydial/features/presets/data/preset_repository.dart';
+import 'package:paydial/features/presets/domain/transaction_preset.dart';
 import 'cycle_providers.dart';
 import 'database_providers.dart';
 

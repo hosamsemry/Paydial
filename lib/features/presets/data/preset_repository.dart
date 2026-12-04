@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/money/money.dart';
-import 'package:money_tracker/features/presets/domain/transaction_preset.dart';
-import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/presets/domain/transaction_preset.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import 'package:uuid/uuid.dart';
 
 class PresetRepository {

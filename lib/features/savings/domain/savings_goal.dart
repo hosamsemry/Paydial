@@ -1,4 +1,4 @@
-import 'package:money_tracker/core/money/money.dart';
+import 'package:paydial/core/money/money.dart';
 
 /// A named pocket inside the Savings Vault (Eid, Car, Emergency fund).
 class SavingsGoal {

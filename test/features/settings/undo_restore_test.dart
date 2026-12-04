@@ -7,13 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_tracker/core/database/app_database.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/core/providers/database_providers.dart';
-import 'package:money_tracker/features/backup/data/backup_service.dart';
-import 'package:money_tracker/features/backup/data/safety_snapshot_store.dart';
-import 'package:money_tracker/features/backup/presentation/backup_providers.dart';
-import 'package:money_tracker/features/settings/presentation/pages/backup_export_settings_page.dart';
+import 'package:paydial/core/database/app_database.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/features/backup/data/backup_service.dart';
+import 'package:paydial/features/backup/data/safety_snapshot_store.dart';
+import 'package:paydial/features/backup/presentation/backup_providers.dart';
+import 'package:paydial/features/settings/presentation/pages/backup_export_settings_page.dart';
 import '../../test_helper.dart';
 
 void main() {

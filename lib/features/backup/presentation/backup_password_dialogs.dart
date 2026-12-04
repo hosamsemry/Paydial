@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:money_tracker/app/theme/app_theme.dart';
-import 'package:money_tracker/core/localization/app_localizations.dart';
-import 'package:money_tracker/features/backup/data/backup_crypto.dart';
-import 'package:money_tracker/features/backup/domain/backup_data.dart';
+import 'package:paydial/app/theme/app_theme.dart';
+import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/features/backup/data/backup_crypto.dart';
+import 'package:paydial/features/backup/domain/backup_data.dart';
 
 /// What the user chose in [showExportBackupDialog].
 class BackupExportChoice {
