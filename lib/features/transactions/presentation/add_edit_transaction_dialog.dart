@@ -10,8 +10,11 @@ import 'package:paydial/app/widgets/app_error_state.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/money/math_expression_evaluator.dart';
 import 'package:paydial/core/money/money.dart';
+import 'package:paydial/core/providers/account_providers.dart';
+import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/transaction_providers.dart';
+import 'package:paydial/features/accounts/domain/account.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/presentation/widgets/category_budget_sheets.dart';
 import 'package:paydial/features/categories/domain/category.dart';
@@ -60,6 +63,7 @@ class _AddEditTransactionDialogState
   late TextEditingController _amountController;
   late TextEditingController _noteController;
   String? _selectedCategoryId;
+  String? _selectedAccountId;
   late DateTime _selectedDate;
   String? _amountError;
   String? _categoryError;
@@ -93,6 +97,7 @@ class _AddEditTransactionDialogState
     _noteController = TextEditingController(
       text: tx?.note ?? preset?.note ?? '',
     );
+    _selectedAccountId = tx?.accountId;
     _selectedCategoryId = tx?.categoryId ?? preset?.categoryId;
     _selectedDate = tx?.date ?? DateTime.now();
   }
@@ -240,11 +245,26 @@ class _AddEditTransactionDialogState
     try {
       final txService = ref.read(transactionServiceProvider);
       final note = _noteController.text;
+      final accounts = ref.read(activeAccountsProvider).asData?.value ?? const <Account>[];
+      Account? selectedAccount;
+      if (_selectedAccountId != null) {
+        for (final a in accounts) {
+          if (a.id == _selectedAccountId) {
+            selectedAccount = a;
+            break;
+          }
+        }
+      }
+      final currencyCode =
+          selectedAccount?.currencyCode ??
+          ref.read(primaryCurrencyProvider).code;
 
       if (widget.initialTransaction == null) {
         await txService.add(
           type: _type,
           amount: parsedAmount,
+          currencyCode: currencyCode,
+          accountId: _selectedAccountId,
           categoryId: _selectedCategoryId,
           date: _selectedDate,
           note: note,
@@ -254,6 +274,9 @@ class _AddEditTransactionDialogState
           id: widget.initialTransaction!.id,
           type: _type,
           amount: parsedAmount,
+          currencyCode: selectedAccount?.currencyCode,
+          accountId: _selectedAccountId,
+          updateAccountId: true,
           categoryId: _selectedCategoryId,
           date: _selectedDate,
           note: note,
@@ -641,6 +664,59 @@ class _AddEditTransactionDialogState
               ),
             ),
             const SizedBox(height: 16),
+
+            // Optional account selector (shown once user has created accounts)
+            Consumer(
+              builder: (context, ref, _) {
+                final accounts =
+                    ref.watch(activeAccountsProvider).asData?.value ?? const [];
+                if (accounts.isEmpty) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.l10n.accountLabel,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: context.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            ChoiceChip(
+                              label: Text(context.l10n.noneAccountOption),
+                              selected: _selectedAccountId == null,
+                              onSelected: (_) =>
+                                  setState(() => _selectedAccountId = null),
+                            ),
+                            ...accounts.map(
+                              (acc) => Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: 6,
+                                ),
+                                child: ChoiceChip(
+                                  label: Text(acc.name),
+                                  selected: _selectedAccountId == acc.id,
+                                  onSelected: (_) => setState(
+                                    () => _selectedAccountId = acc.id,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
 
             // Note field
             TextField(

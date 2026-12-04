@@ -2253,4 +2253,77 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get accountsTitle => 'Accounts & Wallets';
+
+  @override
+  String get addAccount => 'Add Account';
+
+  @override
+  String get editAccount => 'Edit Account';
+
+  @override
+  String get accountNameLabel => 'Account Name';
+
+  @override
+  String get accountTypeLabel => 'Account Type';
+
+  @override
+  String get accountTypeCash => 'Cash';
+
+  @override
+  String get accountTypeBank => 'Bank';
+
+  @override
+  String get accountTypeCard => 'Card';
+
+  @override
+  String get accountTypeWallet => 'E-Wallet';
+
+  @override
+  String get openingBalanceLabel => 'Opening Balance';
+
+  @override
+  String get transferBetweenAccounts => 'Transfer';
+
+  @override
+  String get fromAccountLabel => 'From Account';
+
+  @override
+  String get toAccountLabel => 'To Account';
+
+  @override
+  String get recentTransfers => 'Recent Transfers';
+
+  @override
+  String get noAccountsYet => 'No accounts yet';
+
+  @override
+  String get noAccountsDesc =>
+      'Track balances across cash, bank cards, and wallets like InstaPay or Vodafone Cash.';
+
+  @override
+  String get transferRecordedNotice => 'Transfer recorded';
+
+  @override
+  String get sameAccountTransferError => 'Choose two different accounts';
+
+  @override
+  String get accountLabel => 'Account';
+
+  @override
+  String get noneAccountOption => 'None';
+
+  @override
+  String get totalAccountsBalance => 'Total Balance';
+
+  @override
+  String get archiveAccount => 'Archive';
+
+  @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get enterAccountName => 'Please enter an account name';
 }

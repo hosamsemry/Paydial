@@ -3736,6 +3736,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{remaining, plural, =1{Incorrect PIN. 1 attempt remaining.} other{Incorrect PIN. {remaining} attempts remaining.}}'**
   String incorrectPinNotice(int remaining);
+
+  /// No description provided for @accountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts & Wallets'**
+  String get accountsTitle;
+
+  /// No description provided for @addAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Account'**
+  String get addAccount;
+
+  /// No description provided for @editAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Account'**
+  String get editAccount;
+
+  /// No description provided for @accountNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Name'**
+  String get accountNameLabel;
+
+  /// No description provided for @accountTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Type'**
+  String get accountTypeLabel;
+
+  /// No description provided for @accountTypeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get accountTypeCash;
+
+  /// No description provided for @accountTypeBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get accountTypeBank;
+
+  /// No description provided for @accountTypeCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get accountTypeCard;
+
+  /// No description provided for @accountTypeWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Wallet'**
+  String get accountTypeWallet;
+
+  /// No description provided for @openingBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Balance'**
+  String get openingBalanceLabel;
+
+  /// No description provided for @transferBetweenAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transferBetweenAccounts;
+
+  /// No description provided for @fromAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From Account'**
+  String get fromAccountLabel;
+
+  /// No description provided for @toAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To Account'**
+  String get toAccountLabel;
+
+  /// No description provided for @recentTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Transfers'**
+  String get recentTransfers;
+
+  /// No description provided for @noAccountsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get noAccountsYet;
+
+  /// No description provided for @noAccountsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Track balances across cash, bank cards, and wallets like InstaPay or Vodafone Cash.'**
+  String get noAccountsDesc;
+
+  /// No description provided for @transferRecordedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer recorded'**
+  String get transferRecordedNotice;
+
+  /// No description provided for @sameAccountTransferError.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different accounts'**
+  String get sameAccountTransferError;
+
+  /// No description provided for @accountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountLabel;
+
+  /// No description provided for @noneAccountOption.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get noneAccountOption;
+
+  /// No description provided for @totalAccountsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Balance'**
+  String get totalAccountsBalance;
+
+  /// No description provided for @archiveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archiveAccount;
+
+  /// No description provided for @currencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currencyLabel;
+
+  /// No description provided for @enterAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter an account name'**
+  String get enterAccountName;
 }
 
 class _AppLocalizationsDelegate

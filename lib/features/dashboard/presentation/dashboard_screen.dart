@@ -73,6 +73,14 @@ class DashboardScreen extends ConsumerWidget {
             },
           ),
           IconButton(
+            key: const ValueKey('dashboard_accounts_btn'),
+            icon: const Icon(Icons.account_balance_wallet_outlined),
+            tooltip: context.l10n.accountsTitle,
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.accounts);
+            },
+          ),
+          IconButton(
             icon: const Icon(Icons.settings_outlined),
             tooltip: context.l10n.settingsTitle,
             onPressed: () {

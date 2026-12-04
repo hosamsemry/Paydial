@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
+import 'package:paydial/features/accounts/presentation/accounts_screen.dart';
 import 'package:paydial/features/bills/presentation/bills_screen.dart';
 import 'package:paydial/features/budgets/presentation/cycle_summary_screen.dart';
 import 'package:paydial/features/presets/presentation/presets_management_screen.dart';
@@ -12,6 +13,7 @@ import 'package:paydial/features/settings/presentation/settings_screen.dart';
 /// lock overlay (`MaterialApp.builder`) covering every pushed route.
 abstract final class AppRoutes {
   static const String settings = '/settings';
+  static const String accounts = '/accounts';
   static const String presets = '/presets';
   static const String bills = '/bills';
   static const String goals = '/goals';
@@ -23,6 +25,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: routeSettings,
           builder: (_) => const SettingsScreen(),
+        );
+      case accounts:
+        return MaterialPageRoute<void>(
+          settings: routeSettings,
+          builder: (_) => const AccountsScreen(),
         );
       case presets:
         return MaterialPageRoute<void>(

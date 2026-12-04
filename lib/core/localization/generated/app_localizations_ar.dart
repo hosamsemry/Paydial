@@ -2276,4 +2276,77 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get accountsTitle => 'الحسابات والمحافظ';
+
+  @override
+  String get addAccount => 'إضافة حساب';
+
+  @override
+  String get editAccount => 'تعديل الحساب';
+
+  @override
+  String get accountNameLabel => 'اسم الحساب';
+
+  @override
+  String get accountTypeLabel => 'نوع الحساب';
+
+  @override
+  String get accountTypeCash => 'نقدي';
+
+  @override
+  String get accountTypeBank => 'حساب بنكي';
+
+  @override
+  String get accountTypeCard => 'بطاقة';
+
+  @override
+  String get accountTypeWallet => 'محفظة إلكترونية';
+
+  @override
+  String get openingBalanceLabel => 'الرصيد الافتتاحي';
+
+  @override
+  String get transferBetweenAccounts => 'تحويل بين الحسابات';
+
+  @override
+  String get fromAccountLabel => 'من حساب';
+
+  @override
+  String get toAccountLabel => 'إلى حساب';
+
+  @override
+  String get recentTransfers => 'أحدث التحويلات';
+
+  @override
+  String get noAccountsYet => 'لا توجد حسابات بعد';
+
+  @override
+  String get noAccountsDesc =>
+      'تابع أرصدتك عبر النقد والبطاقات البنكية والمحافظ مثل إنستا باي وفودافون كاش.';
+
+  @override
+  String get transferRecordedNotice => 'تم تسجيل التحويل';
+
+  @override
+  String get sameAccountTransferError => 'اختر حسابين مختلفين';
+
+  @override
+  String get accountLabel => 'الحساب';
+
+  @override
+  String get noneAccountOption => 'بدون';
+
+  @override
+  String get totalAccountsBalance => 'إجمالي الأرصدة';
+
+  @override
+  String get archiveAccount => 'أرشفة';
+
+  @override
+  String get currencyLabel => 'العملة';
+
+  @override
+  String get enterAccountName => 'يرجى إدخال اسم الحساب';
 }

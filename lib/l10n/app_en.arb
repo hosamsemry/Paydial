@@ -1643,5 +1643,29 @@
         "type": "int"
       }
     }
-  }
+  },
+  "accountsTitle": "Accounts & Wallets",
+  "addAccount": "Add Account",
+  "editAccount": "Edit Account",
+  "accountNameLabel": "Account Name",
+  "accountTypeLabel": "Account Type",
+  "accountTypeCash": "Cash",
+  "accountTypeBank": "Bank",
+  "accountTypeCard": "Card",
+  "accountTypeWallet": "E-Wallet",
+  "openingBalanceLabel": "Opening Balance",
+  "transferBetweenAccounts": "Transfer",
+  "fromAccountLabel": "From Account",
+  "toAccountLabel": "To Account",
+  "recentTransfers": "Recent Transfers",
+  "noAccountsYet": "No accounts yet",
+  "noAccountsDesc": "Track balances across cash, bank cards, and wallets like InstaPay or Vodafone Cash.",
+  "transferRecordedNotice": "Transfer recorded",
+  "sameAccountTransferError": "Choose two different accounts",
+  "accountLabel": "Account",
+  "noneAccountOption": "None",
+  "totalAccountsBalance": "Total Balance",
+  "archiveAccount": "Archive",
+  "currencyLabel": "Currency",
+  "enterAccountName": "Please enter an account name"
 }
