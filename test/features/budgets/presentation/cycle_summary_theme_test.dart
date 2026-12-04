@@ -114,4 +114,118 @@ void main() {
       expect(lightAnalysisHeading.style?.color, AppColors.textPrimary);
     },
   );
+
+  testWidgets(
+    'CycleSummaryScreen shows Planned Savings and short Overspent label without truncation',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+
+      await db.into(db.appSettingsTable).insert(
+            AppSettingsTableCompanion.insert(key: 'app_language', value: 'en'),
+          );
+      await db.into(db.appSettingsTable).insert(
+            AppSettingsTableCompanion.insert(
+              key: 'budget_cycle_start_day',
+              value: '1',
+            ),
+          );
+
+      final catRepo = CategoryRepository(db);
+      final salary = await catRepo.createCategory(
+        name: 'Salary',
+        type: CategoryType.income,
+        defaultBudget: const Money.zero(),
+      );
+      final food = await catRepo.createCategory(
+        name: 'Food',
+        type: CategoryType.expense,
+        defaultBudget: const Money.fromMinorUnits(200000),
+      );
+      await catRepo.createCategory(
+        name: 'Savings',
+        type: CategoryType.expense,
+        defaultBudget: const Money.fromMinorUnits(300000),
+      );
+
+      final cycleRepo = BudgetCycleRepository(db);
+      final cycle = await cycleRepo.getOrCreateCycleForDate(DateTime.now());
+
+      final txRepo = TransactionRepository(db);
+      await txRepo.addTransaction(
+        type: TransactionType.income,
+        amount: const Money.fromMinorUnits(500000),
+        categoryId: salary.id,
+        date: DateTime.now(),
+        note: 'Paycheck',
+      );
+      await txRepo.addTransaction(
+        type: TransactionType.expense,
+        amount: const Money.fromMinorUnits(250000),
+        categoryId: food.id,
+        date: DateTime.now(),
+        note: 'Overspent groceries',
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [databaseProvider.overrideWithValue(db)],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            locale: const Locale('en'),
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: CycleSummaryScreen(cycle: cycle),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Total Budgeted'), findsNothing);
+      expect(find.text('Overspent Categories'), findsNothing);
+
+      final plannedSavingsLabel = tester.widget<Text>(
+        find.text('Planned Savings'),
+      );
+      expect(plannedSavingsLabel.maxLines, 2);
+
+      final overspentLabel = tester.widget<Text>(find.text('Overspent'));
+      expect(overspentLabel.maxLines, 2);
+
+      final savingsCard = find.ancestor(
+        of: find.text('Planned Savings'),
+        matching: find.byType(Card),
+      );
+      final savingsAmountFinder = find.descendant(
+        of: savingsCard,
+        matching: find.text(
+          const Money.fromMinorUnits(300000).toFormattedString(),
+        ),
+      );
+      expect(savingsAmountFinder, findsOneWidget);
+      expect(
+        tester.widget<Text>(savingsAmountFinder).style?.color,
+        AppColors.savings,
+      );
+
+      final overspentCard = find.ancestor(
+        of: find.text('Overspent'),
+        matching: find.byType(Card),
+      );
+      expect(
+        find.descendant(of: overspentCard, matching: find.text('1')),
+        findsOneWidget,
+      );
+    },
+  );
 }

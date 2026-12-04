@@ -4,8 +4,10 @@ import 'package:money_tracker/app/theme/app_theme.dart';
 import 'package:money_tracker/app/widgets/app_error_state.dart';
 import 'package:money_tracker/core/date/budget_cycle.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
+import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/providers/currency_provider.dart';
 import 'package:money_tracker/core/providers/cycle_providers.dart';
+import 'package:money_tracker/features/categories/domain/category.dart';
 
 class CycleSummaryScreen extends ConsumerWidget {
   final BudgetCycle cycle;
@@ -27,6 +29,9 @@ class CycleSummaryScreen extends ConsumerWidget {
         ),
         data: (summary) {
           final isNetPositive = summary.netRemainingTotal.inMinorUnits >= 0;
+          final plannedSavings = summary.categoryBudgets
+              .where((b) => isSavingsCategoryName(b.categoryName))
+              .fold(const Money.zero(), (sum, b) => sum + b.budgetedAmount);
 
           return ListView(
             padding: EdgeInsets.fromLTRB(
@@ -98,55 +103,61 @@ class CycleSummaryScreen extends ConsumerWidget {
               const SizedBox(height: 16),
 
               // 2. Overview Grid Cards
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildMetricCard(
-                      context: context,
-                      title: context.l10n.totalIncomeLabel,
-                      amount: summary.totalIncome.toFormattedString(),
-                      color: context.incomeColor,
-                      icon: Icons.arrow_downward_rounded,
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: _buildMetricCard(
+                        context: context,
+                        title: context.l10n.totalIncomeLabel,
+                        amount: summary.totalIncome.toFormattedString(),
+                        color: context.incomeColor,
+                        icon: Icons.arrow_downward_rounded,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _buildMetricCard(
-                      context: context,
-                      title: context.l10n.totalExpensesLabel,
-                      amount: summary.totalSpent.toFormattedString(),
-                      color: context.expenseColor,
-                      icon: Icons.arrow_upward_rounded,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _buildMetricCard(
+                        context: context,
+                        title: context.l10n.totalExpensesLabel,
+                        amount: summary.totalSpent.toFormattedString(),
+                        color: context.expenseColor,
+                        icon: Icons.arrow_upward_rounded,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildMetricCard(
-                      context: context,
-                      title: context.l10n.totalBudgetedLabel,
-                      amount: summary.totalBudgeted.toFormattedString(),
-                      color: context.primaryColor,
-                      icon: Icons.account_balance_wallet_outlined,
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: _buildMetricCard(
+                        context: context,
+                        title: context.l10n.plannedSavingsLabel,
+                        amount: plannedSavings.toFormattedString(),
+                        color: context.savingsColor,
+                        icon: Icons.savings_rounded,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _buildMetricCard(
-                      context: context,
-                      title: context.l10n.overspentCategoriesLabel,
-                      amount: '${summary.overspentCategoriesCount}',
-                      color: summary.overspentCategoriesCount > 0
-                          ? context.overspentColor
-                          : context.incomeColor,
-                      icon: Icons.warning_amber_rounded,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _buildMetricCard(
+                        context: context,
+                        title: context.l10n.overspentShortLabel,
+                        amount: '${summary.overspentCategoriesCount}',
+                        color: summary.overspentCategoriesCount > 0
+                            ? context.overspentColor
+                            : context.incomeColor,
+                        icon: Icons.warning_amber_rounded,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
 
@@ -439,14 +450,16 @@ class CycleSummaryScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: Text(
                     title,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
