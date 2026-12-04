@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the release APK the one supported way (split arm64, obfuscated) and
-# copy it to the project root as Paydial-<version>-arm64.apk.
+# copy it to build/releases/Paydial-<version>-arm64.apk.
 #
 #   tool/build_release.sh
 #
@@ -20,6 +20,7 @@ flutter build apk --release \
   --split-per-abi \
   --obfuscate --split-debug-info=build/symbols
 
-out="Paydial-${version}-arm64.apk"
+mkdir -p build/releases
+out="build/releases/Paydial-${version}-arm64.apk"
 cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "$out"
 echo "Saved $out"
