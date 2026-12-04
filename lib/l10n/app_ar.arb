@@ -44,7 +44,7 @@
   "incomePrefix": "الدخل: {amt}",
   "navDashboard": "الرئيسية",
   "navTransactions": "العمليات",
-  "navBudgets": "الميزانيات",
+  "navBudgets": "إدارة",
   "navInsights": "التحليلات",
   "navSettings": "الإعدادات",
   "welcomeTitle": "مرحباً بك في باي دايل",
@@ -628,5 +628,9 @@
   "totalAccountsBalance": "إجمالي الأرصدة",
   "archiveAccount": "أرشفة",
   "currencyLabel": "العملة",
-  "enterAccountName": "يرجى إدخال اسم الحساب"
+  "enterAccountName": "يرجى إدخال اسم الحساب",
+  "manageToolBills": "الفواتير",
+  "manageToolGoals": "الأهداف",
+  "manageToolAccounts": "الحسابات",
+  "manageToolPresets": "الاختصارات"
 }

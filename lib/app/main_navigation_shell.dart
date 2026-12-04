@@ -99,8 +99,8 @@ class _MainNavigationShellState extends ConsumerState<MainNavigationShell> {
             label: context.l10n.navTransactions,
           ),
           FloatingDockItem(
-            icon: Icons.pie_chart_outline_rounded,
-            selectedIcon: Icons.pie_chart_rounded,
+            icon: Icons.account_balance_wallet_outlined,
+            selectedIcon: Icons.account_balance_wallet_rounded,
             label: context.l10n.navBudgets,
           ),
           FloatingDockItem(

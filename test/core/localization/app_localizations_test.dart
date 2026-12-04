@@ -11,7 +11,7 @@ void main() {
       expect(l10n.currencySymbol, 'EGP');
       expect(l10n.navDashboard, 'Dashboard');
       expect(l10n.navTransactions, 'Transactions');
-      expect(l10n.navBudgets, 'Budgets');
+      expect(l10n.navBudgets, 'Manage');
       expect(l10n.navSettings, 'Settings');
       expect(l10n.lifetimeSavingsVault, 'Lifetime Savings Vault');
       expect(l10n.autoBalancedBadge, 'Auto-balanced');
@@ -33,7 +33,7 @@ void main() {
       expect(l10n.currencySymbol, 'ج.م');
       expect(l10n.navDashboard, 'الرئيسية');
       expect(l10n.navTransactions, 'العمليات');
-      expect(l10n.navBudgets, 'الميزانيات');
+      expect(l10n.navBudgets, 'إدارة');
       expect(l10n.navSettings, 'الإعدادات');
       expect(l10n.lifetimeSavingsVault, 'صندوق المدخرات');
       expect(l10n.autoBalancedBadge, 'موازنة تلقائية');

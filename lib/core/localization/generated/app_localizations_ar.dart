@@ -145,7 +145,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navTransactions => 'العمليات';
 
   @override
-  String get navBudgets => 'الميزانيات';
+  String get navBudgets => 'إدارة';
 
   @override
   String get navInsights => 'التحليلات';
@@ -2349,4 +2349,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get enterAccountName => 'يرجى إدخال اسم الحساب';
+
+  @override
+  String get manageToolBills => 'الفواتير';
+
+  @override
+  String get manageToolGoals => 'الأهداف';
+
+  @override
+  String get manageToolAccounts => 'الحسابات';
+
+  @override
+  String get manageToolPresets => 'الاختصارات';
 }

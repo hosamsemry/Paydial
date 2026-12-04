@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @navBudgets.
   ///
   /// In en, this message translates to:
-  /// **'Budgets'**
+  /// **'Manage'**
   String get navBudgets;
 
   /// No description provided for @navInsights.
@@ -3880,6 +3880,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter an account name'**
   String get enterAccountName;
+
+  /// No description provided for @manageToolBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get manageToolBills;
+
+  /// No description provided for @manageToolGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get manageToolGoals;
+
+  /// No description provided for @manageToolAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get manageToolAccounts;
+
+  /// No description provided for @manageToolPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets'**
+  String get manageToolPresets;
 }
 
 class _AppLocalizationsDelegate

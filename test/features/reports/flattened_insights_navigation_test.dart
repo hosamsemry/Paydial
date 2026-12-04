@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:paydial/app/main_navigation_shell.dart';
+import 'package:paydial/app/widgets/floating_dock_nav_bar.dart';
 import 'package:paydial/core/database/app_database.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/money/money.dart';
@@ -92,10 +93,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify all 4 primary bottom nav destinations exist
-      expect(find.text('Dashboard'), findsOneWidget);
-      expect(find.text('Transactions'), findsOneWidget);
-      expect(find.text('Budgets'), findsOneWidget);
-      expect(find.text('Insights'), findsOneWidget);
+      final navBar = find.byType(FloatingDockNavBar);
+      expect(find.descendant(of: navBar, matching: find.text('Dashboard')), findsOneWidget);
+      expect(find.descendant(of: navBar, matching: find.text('Transactions')), findsOneWidget);
+      expect(find.descendant(of: navBar, matching: find.text('Manage')), findsOneWidget);
+      expect(find.descendant(of: navBar, matching: find.text('Insights')), findsOneWidget);
 
       // Verify Settings is accessible from Dashboard header gear icon
       expect(find.byIcon(Icons.settings_outlined), findsOneWidget);

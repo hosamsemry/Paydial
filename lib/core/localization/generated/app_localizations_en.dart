@@ -145,7 +145,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navTransactions => 'Transactions';
 
   @override
-  String get navBudgets => 'Budgets';
+  String get navBudgets => 'Manage';
 
   @override
   String get navInsights => 'Insights';
@@ -2326,4 +2326,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterAccountName => 'Please enter an account name';
+
+  @override
+  String get manageToolBills => 'Bills';
+
+  @override
+  String get manageToolGoals => 'Goals';
+
+  @override
+  String get manageToolAccounts => 'Accounts';
+
+  @override
+  String get manageToolPresets => 'Presets';
 }

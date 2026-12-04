@@ -6,9 +6,11 @@ import 'package:paydial/app/widgets/app_skeleton.dart';
 import 'package:paydial/app/widgets/cycle_selector_bar.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/bill_providers.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/database_providers.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
+import 'package:paydial/features/accounts/presentation/accounts_screen.dart';
 import 'package:paydial/features/bills/presentation/bills_screen.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/presentation/widgets/budget_auto_tune_sheet.dart';
@@ -16,6 +18,8 @@ import 'package:paydial/features/budgets/presentation/widgets/category_budget_sh
 import 'package:paydial/features/budgets/presentation/widgets/expense_envelopes_list.dart';
 import 'package:paydial/features/budgets/presentation/widgets/income_sources_list.dart';
 import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/presets/presentation/presets_management_screen.dart';
+import 'package:paydial/features/savings/presentation/goals_screen.dart';
 
 /// Unified Category & Budget Envelope Management Screen.
 /// Combines category definition with budget cycle allocation and default monthly targets.
@@ -279,14 +283,6 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen>
               ),
             ),
           IconButton(
-            key: const ValueKey('budgets_open_bills'),
-            icon: const Icon(Icons.event_repeat_rounded),
-            tooltip: context.l10n.billsTitle,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const BillsScreen()),
-            ),
-          ),
-          IconButton(
             icon: const Icon(Icons.add_rounded),
             tooltip: context.l10n.addCategory,
             onPressed: _showAddCategoryDialog,
@@ -316,11 +312,14 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen>
               );
             },
           ),
+
+          // 2. Unified Quick-Access Strip (Bills, Goals, Accounts, Presets)
+          _buildManageToolsStrip(context),
           const Divider(height: 1),
 
-          // 2. Envelopes Type Segmented Switcher (Expenses vs Income)
+          // 3. Envelopes Type Segmented Switcher (Expenses vs Income)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
             child: SizedBox(
               width: double.infinity,
               child: SegmentedButton<CategoryType>(
@@ -374,6 +373,148 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen>
                   ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildManageToolsStrip(BuildContext context) {
+    final dueBillsCount =
+        ref.watch(billsDueSoonProvider).asData?.value.length ?? 0;
+    final l10n = context.l10n;
+
+    return Container(
+      width: double.infinity,
+      color: context.backgroundColor,
+      padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            _ManageToolPill(
+              key: const ValueKey('budgets_open_bills'),
+              icon: Icons.event_repeat_rounded,
+              label: l10n.manageToolBills,
+              badgeCount: dueBillsCount,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const BillsScreen()),
+              ),
+            ),
+            const SizedBox(width: 8),
+            _ManageToolPill(
+              key: const ValueKey('manage_open_goals'),
+              icon: Icons.savings_outlined,
+              iconColor: context.savingsColor,
+              label: l10n.manageToolGoals,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const GoalsScreen()),
+              ),
+            ),
+            const SizedBox(width: 8),
+            _ManageToolPill(
+              key: const ValueKey('manage_open_accounts'),
+              icon: Icons.account_balance_outlined,
+              label: l10n.manageToolAccounts,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const AccountsScreen()),
+              ),
+            ),
+            const SizedBox(width: 8),
+            _ManageToolPill(
+              key: const ValueKey('manage_open_presets'),
+              icon: Icons.bolt_rounded,
+              label: l10n.manageToolPresets,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const PresetsManagementScreen(),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ManageToolPill extends StatelessWidget {
+  final IconData icon;
+  final Color? iconColor;
+  final String label;
+  final int badgeCount;
+  final VoidCallback onTap;
+
+  const _ManageToolPill({
+    super.key,
+    required this.icon,
+    this.iconColor,
+    required this.label,
+    this.badgeCount = 0,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: context.surfaceColor,
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+        border: Border.all(color: context.borderColor),
+        boxShadow: context.cardShadow,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  icon,
+                  size: 16,
+                  color: iconColor ?? context.primaryColor,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: (context.textTheme.labelMedium ?? const TextStyle())
+                      .copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: context.textPrimary,
+                      ),
+                ),
+                if (badgeCount > 0) ...[
+                  const SizedBox(width: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 1,
+                    ),
+                    decoration: BoxDecoration(
+                      color: context.primaryLightColor,
+                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                    ),
+                    child: Text(
+                      '$badgeCount',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: context.primaryColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -58,7 +58,7 @@
   },
   "navDashboard": "Dashboard",
   "navTransactions": "Transactions",
-  "navBudgets": "Budgets",
+  "navBudgets": "Manage",
   "navInsights": "Insights",
   "navSettings": "Settings",
   "welcomeTitle": "Welcome to Paydial",
@@ -1667,5 +1667,9 @@
   "totalAccountsBalance": "Total Balance",
   "archiveAccount": "Archive",
   "currencyLabel": "Currency",
-  "enterAccountName": "Please enter an account name"
+  "enterAccountName": "Please enter an account name",
+  "manageToolBills": "Bills",
+  "manageToolGoals": "Goals",
+  "manageToolAccounts": "Accounts",
+  "manageToolPresets": "Presets"
 }

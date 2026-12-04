@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:paydial/app/widgets/floating_dock_nav_bar.dart';
 import 'package:paydial/core/database/app_database.dart';
 import 'package:paydial/core/money/money.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
@@ -87,24 +88,36 @@ void main() {
 
       // Verify transition into MainNavigationShell
       expect(find.text('Paydial'), findsOneWidget);
-      expect(find.text('CURRENT BUDGET CYCLE'), findsOneWidget);
+      expect(find.byKey(const ValueKey('cycle_selector_bar')), findsOneWidget);
       expect(find.text("TODAY'S SPENDING"), findsOneWidget);
 
-      // Verify default categories are visible
-      expect(find.text('Food'), findsWidgets);
-
-      // Navigate to Budgets tab
-      await tester.tap(find.text('Budgets'));
+      // Navigate to Manage tab
+      await tester.tap(
+        find.descendant(
+          of: find.byType(FloatingDockNavBar),
+          matching: find.text('Manage'),
+        ),
+      );
       await tester.pumpAndSettle();
 
-      // Verify unified envelopes management
+      // Verify unified quick-access tools strip and envelopes management
+      expect(find.byKey(const ValueKey('budgets_open_bills')), findsOneWidget);
+      expect(find.byKey(const ValueKey('manage_open_goals')), findsOneWidget);
+      expect(find.byKey(const ValueKey('manage_open_accounts')), findsOneWidget);
+      expect(find.byKey(const ValueKey('manage_open_presets')), findsOneWidget);
       expect(find.text('Expense Envelopes'), findsOneWidget);
       expect(find.text('Income Sources'), findsOneWidget);
 
       // Verify default categories are displayed
       expect(find.text('Food'), findsWidgets);
       expect(find.text('AI Subscription'), findsWidgets);
-      await tester.scrollUntilVisible(find.text('Transportation'), 100);
+      await tester.scrollUntilVisible(
+        find.text('Transportation'),
+        100,
+        scrollable: find.byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        ),
+      );
       expect(find.text('Social Life'), findsWidgets);
       expect(find.text('Savings'), findsWidgets);
       expect(find.text('Transportation'), findsWidgets);
@@ -429,7 +442,12 @@ void main() {
       expect(find.text('of 10,000.00 EGP'), findsOneWidget);
 
       // 3. Navigate to Budgets screen and set Food budget to 2,000 EGP via UI dialog
-      await tester.tap(find.text('Budgets'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(FloatingDockNavBar),
+          matching: find.text('Manage'),
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Tap edit icon on Food card in Cycle Budgets tab
@@ -595,7 +613,12 @@ void main() {
       expect(find.text('of 10,000.00 EGP'), findsOneWidget);
 
       // 4. Navigate to Budgets screen and verify restored category budgets are displayed
-      await tester.tap(find.text('Budgets'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(FloatingDockNavBar),
+          matching: find.text('Manage'),
+        ),
+      );
       await tester.pumpAndSettle();
 
       var summary2 = await container2.read(cycleSummaryProvider(restoredCycle).future);
