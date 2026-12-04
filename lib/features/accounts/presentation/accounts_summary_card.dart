@@ -53,12 +53,6 @@ class AccountsSummaryCard extends ConsumerWidget {
 
         return Card(
           key: const ValueKey('dashboard_accounts_card'),
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppTheme.radiusLarge - 4),
-            side: BorderSide(color: context.borderColor),
-          ),
-          color: context.surfaceColor,
           child: InkWell(
             borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             onTap: () {

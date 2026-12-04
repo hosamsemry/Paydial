@@ -132,8 +132,18 @@ void main() {
         findsOneWidget,
       );
 
-      // Tap anywhere on the hero card to hide all money numbers
-      await tester.tap(heroFinder);
+      // Tapping the body of the hero card should NOT accidentally mask numbers.
+      await tester.tap(find.textContaining('8,766'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: heroFinder, matching: find.textContaining('8,766')),
+        findsOneWidget,
+      );
+
+      // Tap the dedicated eye toggle button to hide all money numbers
+      final toggleBtn = find.byKey(const ValueKey('hero_privacy_toggle_btn'));
+      expect(toggleBtn, findsOneWidget);
+      await tester.tap(toggleBtn);
       await tester.pumpAndSettle();
 
       // None of the monetary figures should appear inside the hero card
@@ -183,8 +193,8 @@ void main() {
         findsNothing,
       );
 
-      // Tap again to reveal all numbers
-      await tester.tap(heroFinder);
+      // Tap the eye toggle button again to reveal all numbers
+      await tester.tap(toggleBtn);
       await tester.pumpAndSettle();
 
       expect(

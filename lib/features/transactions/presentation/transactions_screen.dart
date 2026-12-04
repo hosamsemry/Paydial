@@ -180,13 +180,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.navTransactions),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: context.l10n.addTransaction,
-            onPressed: () => AddEditTransactionDialog.show(context),
-          ),
-        ],
       ),
       body: Column(
         children: [

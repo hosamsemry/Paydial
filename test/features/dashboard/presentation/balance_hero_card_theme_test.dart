@@ -72,19 +72,19 @@ void main() {
     (
       'Light',
       AppTheme.lightTheme,
-      AppColors.textPrimary,
-      AppColors.textSecondary,
-      AppColors.primary,
+      AppColors.heroTextPrimary,
+      AppColors.heroTextSecondary,
+      AppColors.heroAccent,
     ),
     (
       'Dark',
       AppTheme.darkTheme,
-      AppColorsDark.textPrimary,
-      AppColorsDark.textSecondary,
-      AppColorsDark.primary,
+      AppColorsDark.heroTextPrimary,
+      AppColorsDark.heroTextSecondary,
+      AppColorsDark.heroAccent,
     ),
   ]) {
-    testWidgets('$mode mode uses theme ink for amounts and the accent for the cycle', (tester) async {
+    testWidgets('$mode mode uses deep editorial hero ink for amounts and luminous accent for the cycle', (tester) async {
       await tester.pumpWidget(buildThemedCard(theme));
       await tester.pumpAndSettle();
 
@@ -103,4 +103,42 @@ void main() {
       expect(days.style?.color, isNot(remaining.style?.color));
     });
   }
+
+  testWidgets('REMAINING BUDGET label is never truncated on a narrow 320px screen', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        locale: const Locale('en'),
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: Scaffold(
+          body: Padding(
+            padding: const EdgeInsets.all(16),
+            child: BalanceHeroCard(
+              cycle: cycle,
+              summary: summary,
+              daily: daily,
+              onToggleAmountsVisibility: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final headerFinder = find.text('REMAINING BUDGET');
+    expect(headerFinder, findsOneWidget);
+    final headerRender = tester.renderObject<RenderBox>(headerFinder);
+    // Label gets generous unobstructed horizontal space instead of colliding with the pace pill.
+    expect(headerRender.size.width, greaterThan(150));
+  });
 }

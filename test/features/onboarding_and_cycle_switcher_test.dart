@@ -154,19 +154,22 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Initially showing current cycle with switcher bar positioned ABOVE the Hero Card
-      // and NO redundant cycle range inside the Hero Card
-      final switcherFinder = find.byKey(
-        const ValueKey('dashboard_cycle_switcher_bar'),
-      );
+      // Initially showing current cycle with unified CycleSelectorBar pinned
+      // ABOVE the Hero Card and NO redundant cycle range inside the Hero Card
+      final switcherFinder = find.byKey(const ValueKey('cycle_selector_bar'));
       final heroFinder = find.byType(BalanceHeroCard);
       expect(switcherFinder, findsOneWidget);
       expect(
         tester.getTopLeft(switcherFinder).dy,
         lessThan(tester.getTopLeft(heroFinder).dy),
       );
-      expect(find.text('CURRENT BUDGET CYCLE'), findsOneWidget);
-      expect(find.text(currentCycle.formattedRange), findsOneWidget);
+      expect(
+        find.descendant(
+          of: switcherFinder,
+          matching: find.text(currentCycle.formattedRange),
+        ),
+        findsOneWidget,
+      );
       expect(
         find.descendant(
           of: heroFinder,
@@ -176,17 +179,14 @@ void main() {
       );
       expect(find.text('+900.00 EGP'), findsOneWidget);
       expect(find.text('Total Income'), findsNothing);
-      expect(find.byKey(const ValueKey('hero_prev_cycle_btn')), findsOneWidget);
-      expect(find.byKey(const ValueKey('hero_next_cycle_btn')), findsOneWidget);
+      expect(find.byKey(const ValueKey('cycle_selector_prev')), findsOneWidget);
+      expect(find.byKey(const ValueKey('cycle_selector_next')), findsOneWidget);
 
       // Tap < arrow in switcher above card to glance at previous cycle
-      await tester.tap(find.byKey(const ValueKey('hero_prev_cycle_btn')));
+      await tester.tap(find.byKey(const ValueKey('cycle_selector_prev')));
       await tester.pumpAndSettle();
 
       // Now showing historical cycle summary
-      expect(find.text('PAST BUDGET CYCLE'), findsOneWidget);
-      // The savings closeout card also names the previous cycle (it ended with
-      // a 600.00 surplus), so check the range inside the switcher bar.
       expect(
         find.descendant(
           of: switcherFinder,
@@ -200,11 +200,16 @@ void main() {
       expect(find.text('Completed'), findsOneWidget);
 
       // Tap > arrow to return to current cycle
-      await tester.tap(find.byKey(const ValueKey('hero_next_cycle_btn')));
+      await tester.tap(find.byKey(const ValueKey('cycle_selector_next')));
       await tester.pumpAndSettle();
 
-      expect(find.text('CURRENT BUDGET CYCLE'), findsOneWidget);
-      expect(find.text(currentCycle.formattedRange), findsOneWidget);
+      expect(
+        find.descendant(
+          of: switcherFinder,
+          matching: find.text(currentCycle.formattedRange),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('+900.00 EGP'), findsOneWidget);
     },
   );

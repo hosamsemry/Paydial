@@ -15,13 +15,13 @@ class AppColors {
   static const Color primaryLight = Color(0xFFE4EFEA); // Selected / tinted surfaces
   static const Color primaryContainer = Color(0xFFCDE2DA);
 
-  // Hero card surface: deep editorial pine with warm ivory ink
-  static const Color heroSurface = Color(0xFF0E4D42);
-  static const Color heroBorder = Color(0xFF1A6356);
-  static const Color heroTextPrimary = Color(0xFFFAF9F5);
-  static const Color heroTextSecondary = Color(0xFFC5DDD7);
-  static const Color heroAccent = Color(0xFF7BE0C8);
-  static const Color heroTrack = Color(0xFF1D6155);
+  // Hero card surface: airy soft pine-mist gradient with deep pine-ink contrast
+  static const Color heroSurface = Color(0xFFEDF5F2);
+  static const Color heroBorder = Color(0xFFC4DDD5);
+  static const Color heroTextPrimary = Color(0xFF102420);
+  static const Color heroTextSecondary = Color(0xFF3E5D55);
+  static const Color heroAccent = Color(0xFF0E4D42);
+  static const Color heroTrack = Color(0xFFD6E7E1);
 
   // Savings & vault: editorial steel blue
   static const Color savings = Color(0xFF2B5B84);

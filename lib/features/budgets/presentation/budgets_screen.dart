@@ -280,7 +280,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen>
             ),
           IconButton(
             key: const ValueKey('budgets_open_bills'),
-            icon: const Icon(Icons.receipt_long_rounded),
+            icon: const Icon(Icons.event_repeat_rounded),
             tooltip: context.l10n.billsTitle,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const BillsScreen()),

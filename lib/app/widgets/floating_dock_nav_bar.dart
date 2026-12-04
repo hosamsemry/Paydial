@@ -13,9 +13,8 @@ class FloatingDockItem {
   });
 }
 
-/// The app's bottom navigation: a flat bar on the surface colour with a
-/// hairline top border. The selected tab gets a small tinted indicator behind
-/// its icon and an accent-coloured label; nothing floats, blurs or glows.
+/// The app's bottom navigation bar: a quiet editorial surface anchored by a
+/// hairline top border, pill active indicator, and locale-aware label style.
 class FloatingDockNavBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
@@ -34,6 +33,15 @@ class FloatingDockNavBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.surfaceColor,
         border: Border(top: BorderSide(color: context.borderColor)),
+        boxShadow: context.isDark
+            ? null
+            : const [
+                BoxShadow(
+                  color: Color(0x08141618),
+                  blurRadius: 10,
+                  offset: Offset(0, -2),
+                ),
+              ],
       ),
       child: SafeArea(
         top: false,
@@ -52,7 +60,7 @@ class FloatingDockNavBar extends StatelessWidget {
                   button: true,
                   label: item.label,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(AppTheme.radius),
+                    borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                     onTap: () => onDestinationSelected(index),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -70,7 +78,9 @@ class FloatingDockNavBar extends StatelessWidget {
                               color: isSelected
                                   ? context.primaryLightColor
                                   : Colors.transparent,
-                              borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                              borderRadius: BorderRadius.circular(
+                                AppTheme.radiusPill,
+                              ),
                             ),
                             child: Icon(
                               isSelected ? item.selectedIcon : item.icon,
@@ -83,12 +93,15 @@ class FloatingDockNavBar extends StatelessWidget {
                             item.label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight:
-                                  isSelected ? FontWeight.w700 : FontWeight.w500,
-                              color: color,
-                            ),
+                            style: (context.textTheme.labelSmall ??
+                                    const TextStyle())
+                                .copyWith(
+                                  fontSize: 12,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: color,
+                                ),
                           ),
                         ],
                       ),

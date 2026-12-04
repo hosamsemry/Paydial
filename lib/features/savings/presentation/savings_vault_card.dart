@@ -26,12 +26,6 @@ class SavingsVaultCard extends ConsumerWidget {
         final balance = vault.balance;
 
         return Card(
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppTheme.radiusLarge - 4),
-            side: BorderSide(color: context.borderColor),
-          ),
-          color: context.surfaceColor,
           child: InkWell(
             borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             onTap: () {

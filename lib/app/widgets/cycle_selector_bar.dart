@@ -48,12 +48,13 @@ class CycleSelectorBar extends StatelessWidget {
         (index >= 0 && index < cycles.length - 1) ? cycles[index + 1] : null;
     final nextCycle = index > 0 ? cycles[index - 1] : null;
     final isCurrent = currentCycleId != null && selectedCycle.id == currentCycleId;
+    final isHistorical = currentCycleId != null && !isCurrent;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     return Container(
       key: const ValueKey('cycle_selector_bar'),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      color: context.isDark ? context.surfaceColor : context.backgroundColor,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      color: context.backgroundColor,
       child: Row(
         children: [
           IconButton(
@@ -74,54 +75,69 @@ class CycleSelectorBar extends StatelessWidget {
           ),
           Expanded(
             child: Center(
-              child: Material(
-                color: context.surfaceColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.radius),
-                  side: BorderSide(color: context.borderColor),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: context.surfaceColor,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                  border: Border.all(
+                    color: isHistorical
+                        ? context.primaryColor.withValues(alpha: 0.5)
+                        : context.borderColor,
+                  ),
+                  boxShadow: context.cardShadow,
                 ),
-                child: InkWell(
-                  key: const ValueKey('cycle_selector_pill'),
-                  borderRadius: BorderRadius.circular(AppTheme.radius),
-                  onTap: () => _showCyclePickerSheet(context),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (isCurrent) ...[
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: context.primaryColor,
-                              shape: BoxShape.circle,
+                child: Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                  child: InkWell(
+                    key: const ValueKey('cycle_selector_pill'),
+                    borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                    onTap: () => _showCyclePickerSheet(context),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (isCurrent) ...[
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: context.primaryColor,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 7),
+                          ],
+                          Flexible(
+                            child: Text(
+                              selectedCycle.formattedRange,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: (context.textTheme.labelLarge ??
+                                      const TextStyle())
+                                  .copyWith(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: isHistorical
+                                        ? context.primaryColor
+                                        : context.textPrimary,
+                                  ),
                             ),
                           ),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 4),
+                          Icon(
+                            Icons.keyboard_arrow_down_rounded,
+                            size: 18,
+                            color: isHistorical
+                                ? context.primaryColor
+                                : context.textSecondary,
+                          ),
                         ],
-                        Flexible(
-                          child: Text(
-                            selectedCycle.formattedRange,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: context.textPrimary,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Icon(
-                          Icons.keyboard_arrow_down_rounded,
-                          size: 18,
-                          color: context.textSecondary,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),

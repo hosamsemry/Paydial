@@ -64,17 +64,36 @@ class BalanceHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isNetPositive = summary.netRemainingTotal.inMinorUnits >= 0;
 
-    // Flat card on the surface colour with a hairline border. Colour is kept
-    // for meaning: the accent tracks the cycle, red only when overspent.
-    final accent = context.primaryColor;
-    final textPrimary = context.textPrimary;
-    final textSecondary = context.textSecondary;
-    final textMuted = context.textTertiary;
-    final overspentColor = context.overspentColor;
-    final warningColor = context.warningColor;
-    final dividerColor = context.dividerColor;
-    final separatorColor = context.borderColor;
-    final progressTrackColor = context.surfaceVariantColor;
+    // Light: airy soft pine-mist editorial hero card with deep pine-ink contrast.
+    // Dark: deep pine-obsidian hero card with warm ivory ink and luminous mint accent.
+    final isDark = context.isDark;
+    final heroBg = context.heroSurfaceColor;
+    final heroBorder = context.heroBorderColor;
+    final accent = context.heroAccentColor;
+    final textPrimary = context.heroTextPrimary;
+    final textSecondary = context.heroTextSecondary;
+    final textMuted = isDark
+        ? context.heroTextSecondary.withValues(alpha: 0.85)
+        : context.heroTextSecondary;
+    final overspentOnHero =
+        isDark ? const Color(0xFFFF9E94) : context.overspentColor;
+    final overspentPillBg =
+        isDark ? const Color(0x33FF8A80) : context.overspentLightColor;
+    final warningOnHero =
+        isDark ? const Color(0xFFFFD089) : context.warningColor;
+    final dividerColor = heroBorder.withValues(alpha: isDark ? 0.75 : 0.9);
+    final progressTrackColor = context.heroTrackColor;
+    final dockSurface = isDark
+        ? Colors.black.withValues(alpha: 0.22)
+        : const Color(0xFFE6F0EC);
+
+    final heroGradient = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: isDark
+          ? [const Color(0xFF15342E), heroBg]
+          : [heroBg, const Color(0xFFFFFFFF)],
+    );
 
     // Cycle days calculations
     final totalCycleDays = math.max(
@@ -93,369 +112,387 @@ class BalanceHeroCard extends StatelessWidget {
       (summary.totalSpent.inMinorUnits / totalCycleDays).round(),
     );
 
+    final showStatusPill =
+        isHistoricalCycle || daily.dailyPace != null || !isNetPositive;
+
     return Container(
       decoration: BoxDecoration(
-        color: context.surfaceColor,
-        borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
-        border: Border.all(color: context.borderColor),
+        color: heroBg,
+        gradient: heroGradient,
+        borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+        border: Border.all(color: heroBorder),
+        boxShadow: isDark
+            ? null
+            : const [
+                BoxShadow(
+                  color: Color(0x120E4D42),
+                  blurRadius: 18,
+                  offset: Offset(0, 6),
+                ),
+              ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppTheme.radiusLarge - 1),
-        child: Stack(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 3. Main Content
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                borderRadius:
-                    BorderRadius.circular(AppTheme.radiusLarge - 1),
-                splashColor: accent.withValues(alpha: 0.06),
-                highlightColor: accent.withValues(alpha: 0.03),
-                onTap: onToggleAmountsVisibility == null
-                    ? null
-                    : () {
+            // Top Row: Unobstructed "REMAINING BUDGET" header + dedicated right-aligned privacy button
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Text(
+                    context.overlineText(context.l10n.remainingBudget),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.overlineStyle(
+                      color: textSecondary,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                if (onToggleAmountsVisibility != null)
+                  Material(
+                    color: progressTrackColor,
+                    shape: CircleBorder(
+                      side: BorderSide(
+                        color: heroBorder.withValues(alpha: 0.9),
+                      ),
+                    ),
+                    child: InkWell(
+                      key: const ValueKey('hero_privacy_toggle_btn'),
+                      customBorder: const CircleBorder(),
+                      onTap: () {
                         HapticFeedback.selectionClick();
                         onToggleAmountsVisibility!();
                       },
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
+                      child: SizedBox(
+                        width: 32,
+                        height: 32,
+                        child: Icon(
+                          isAmountsHidden
+                              ? Icons.visibility_off_rounded
+                              : Icons.visibility_outlined,
+                          size: 16,
+                          color: isAmountsHidden ? accent : textSecondary,
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: progressTrackColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: heroBorder.withValues(alpha: 0.9),
+                      ),
+                    ),
+                    child: Icon(
+                      isAmountsHidden
+                          ? Icons.visibility_off_rounded
+                          : Icons.visibility_outlined,
+                      size: 16,
+                      color: isAmountsHidden ? accent : textSecondary,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+
+            // Center Row: Hero Balance + Subtitle + Pace Pill on Left, Paydial Ring on Right
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Top Row: Remaining Budget header (+ privacy eye) & Floating Pace Pill
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    context.overlineText(
-                                      context.l10n.remainingBudget,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: context.overlineStyle(
-                                      color: textSecondary,
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: 0.8,
-                                    ),
-                                  ),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: _buildPrivacyText(
+                          isAmountsHidden
+                              ? _maskedHero
+                              : summary.netRemainingTotal.toFormattedString(
+                                  showSign: true,
                                 ),
-                                const SizedBox(width: 6),
-                                Icon(
-                                  isAmountsHidden
-                                      ? Icons.visibility_off_rounded
-                                      : Icons.visibility_outlined,
-                                  size: 14,
-                                  color: isAmountsHidden ? accent : textMuted,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          // Pace / Status Pill Badge
-                          if (isHistoricalCycle ||
-                              daily.dailyPace != null ||
-                              !isNetPositive)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 9,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: !isNetPositive
-                                    ? context.overspentLightColor
-                                    : context.surfaceVariantColor,
-                                borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    width: 5,
-                                    height: 5,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: !isNetPositive
-                                          ? overspentColor
-                                          : (!isHistoricalCycle &&
-                                                  daily.isOverDailyPace)
-                                              ? warningColor
-                                              : context.incomeColor,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Text(
-                                    !isNetPositive
-                                        ? context.l10n.overBudget
-                                        : isHistoricalCycle
-                                            ? context.l10n.cycleCompleted
-                                            : daily.isOverDailyPace
-                                                ? context.l10n.overDailyPaceBadge(
-                                                    isAmountsHidden
-                                                        ? _maskedCompact
-                                                        : daily
-                                                            .overDailyPaceAmount
-                                                            .toFormattedString(
-                                                              decimalDigits: daily
-                                                                          .overDailyPaceAmount
-                                                                          .inMajorUnits >=
-                                                                      100
-                                                                  ? 0
-                                                                  : 2,
-                                                            ),
-                                                  )
-                                                : context.l10n.safeDailyPaceBadge(
-                                                    isAmountsHidden
-                                                        ? _maskedCompact
-                                                        : daily.dailyPace!
-                                                            .toFormattedString(
-                                                              decimalDigits: daily
-                                                                          .dailyPace!
-                                                                          .inMajorUnits >=
-                                                                      100
-                                                                  ? 0
-                                                                  : 2,
-                                                            ),
-                                                  ),
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: context.tracking(-0.2),
-                                      color: !isNetPositive
-                                          ? overspentColor
-                                          : textPrimary,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-
-                      // Center Row: Balance Metrics on Left + Circular Pace Gauge on Right
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          // Balance column
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                _buildPrivacyText(
-                                  isAmountsHidden
-                                      ? _maskedHero
-                                      : summary.netRemainingTotal
-                                          .toFormattedString(showSign: true),
-                                  keySuffix: 'remaining',
-                                  style: TextStyle(
-                                    fontSize: 30,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: isAmountsHidden ? 2.0 : -0.8,
-                                    color: isNetPositive
-                                        ? textPrimary
-                                        : overspentColor,
-                                  ),
-                                ),
-                                const SizedBox(height: 3),
-                                _buildPrivacyText(
-                                  context.l10n.ofTotal(
-                                    isAmountsHidden
-                                        ? _maskedCompact
-                                        : summary.totalBudgeted
-                                            .toFormattedString(),
-                                  ),
-                                  keySuffix: 'of_total',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          // Circular Pace Ring Gauge
-                          _PaceRingGauge(
-                            cycleProgress: cycleTimeProgress,
-                            daysRemaining: daysRemaining,
-                            progressColor: accent,
-                            trackColor: progressTrackColor,
-                            textColor: accent,
-                            subtextColor: textSecondary,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 18),
-
-                      // Linear Spending Progress Bar
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: Container(
-                          height: 6,
-                          color: progressTrackColor,
-                          child: FractionallySizedBox(
-                            alignment: AlignmentDirectional.centerStart,
-                            widthFactor: summary.totalBudgeted.inMinorUnits > 0
-                                ? (summary.totalSpent.inMinorUnits /
-                                        summary.totalBudgeted.inMinorUnits)
-                                    .clamp(0.0, 1.0)
-                                : (summary.totalSpent.inMinorUnits > 0
-                                    ? 1.0
-                                    : 0.0),
-                            child: ColoredBox(
-                              color: isNetPositive ? accent : overspentColor,
-                            ),
+                          keySuffix: 'remaining',
+                          style: context.amountStyle(
+                            fontSize: 34,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: isAmountsHidden ? 2.0 : -0.8,
+                            color:
+                                isNetPositive ? textPrimary : overspentOnHero,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
-
-                      // Divider
-                      Container(
-                        height: 1,
-                        color: dividerColor,
+                      const SizedBox(height: 3),
+                      _buildPrivacyText(
+                        context.l10n.ofTotal(
+                          isAmountsHidden
+                              ? _maskedCompact
+                              : summary.totalBudgeted.toFormattedString(),
+                        ),
+                        keySuffix: 'of_total',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: textSecondary,
+                        ),
                       ),
-                      const SizedBox(height: 14),
-
-                      // Bottom 2 Key Metrics Row (Today's Spending & Cycle Spent)
-                      Row(
-                        children: [
-                          // Metric 1: Today's Spent (or Avg / Day for historical cycles)
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  isHistoricalCycle
-                                      ? context.l10n.avgDailySpend
-                                      : context.l10n.todaysSpending,
+                      if (showStatusPill) ...[
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: !isNetPositive
+                                ? overspentPillBg
+                                : progressTrackColor,
+                            borderRadius: BorderRadius.circular(
+                              AppTheme.radiusPill,
+                            ),
+                            border: Border.all(
+                              color: !isNetPositive
+                                  ? overspentOnHero.withValues(alpha: 0.35)
+                                  : heroBorder.withValues(alpha: 0.8),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: !isNetPositive
+                                      ? overspentOnHero
+                                      : (!isHistoricalCycle &&
+                                              daily.isOverDailyPace)
+                                          ? warningOnHero
+                                          : accent,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  !isNetPositive
+                                      ? context.l10n.overBudget
+                                      : isHistoricalCycle
+                                          ? context.l10n.cycleCompleted
+                                          : daily.isOverDailyPace
+                                              ? context.l10n.overDailyPaceBadge(
+                                                  isAmountsHidden
+                                                      ? _maskedCompact
+                                                      : daily
+                                                          .overDailyPaceAmount
+                                                          .toFormattedString(
+                                                            decimalDigits: daily
+                                                                        .overDailyPaceAmount
+                                                                        .inMajorUnits >=
+                                                                    100
+                                                                ? 0
+                                                                : 2,
+                                                          ),
+                                                )
+                                              : context.l10n.safeDailyPaceBadge(
+                                                  isAmountsHidden
+                                                      ? _maskedCompact
+                                                      : daily.dailyPace!
+                                                          .toFormattedString(
+                                                            decimalDigits: daily
+                                                                        .dailyPace!
+                                                                        .inMajorUnits >=
+                                                                    100
+                                                                ? 0
+                                                                : 2,
+                                                          ),
+                                                ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: textSecondary,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                _buildPrivacyText(
-                                  isAmountsHidden
-                                      ? _maskedCompact
-                                      : (isHistoricalCycle
-                                          ? avgDailySpent.toFormattedString()
-                                          : daily.totalSpentToday
-                                              .toFormattedString()),
-                                  keySuffix: 'today_spent',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: (!isHistoricalCycle &&
-                                            daily.isOverDailyPace)
-                                        ? warningColor
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: context.tracking(-0.1),
+                                    color: !isNetPositive
+                                        ? overspentOnHero
                                         : textPrimary,
                                   ),
                                 ),
-                                const SizedBox(height: 1),
-                                Text(
-                                  isHistoricalCycle
-                                      ? context.l10n.cycleDaysCount(
-                                          totalCycleDays,
-                                        )
-                                      : daily.isOverDailyPace
-                                          ? context.l10n.overDailyPace
-                                          : (daily.dailyPace != null &&
-                                                  daily.dailyPace!.inMinorUnits >
-                                                      0
-                                              ? context.l10n.safeLeft(
-                                                  isAmountsHidden
-                                                      ? _maskedCompact
-                                                      : daily.remainingToday
-                                                          .toFormattedString(),
-                                                )
-                                              : (daily.transactionCountToday ==
-                                                      0
-                                                  ? context.l10n.expensesCount(
-                                                      0,
-                                                    )
-                                                  : context.l10n.expensesCount(
-                                                      daily
-                                                          .transactionCountToday,
-                                                    ))),
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: (!isHistoricalCycle &&
-                                            daily.isOverDailyPace)
-                                        ? warningColor
-                                        : textMuted,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-
-                          // Separator
-                          Container(
-                            width: 1,
-                            height: 32,
-                            color: separatorColor,
-                          ),
-                          const SizedBox(width: 16),
-
-                          // Metric 2: Cycle Spent
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.l10n.cycleSpent,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: textSecondary,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                _buildPrivacyText(
-                                  isAmountsHidden
-                                      ? _maskedCompact
-                                      : summary.totalSpent.toFormattedString(),
-                                  keySuffix: 'cycle_spent',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: textPrimary,
-                                  ),
-                                ),
-                                const SizedBox(height: 1),
-                                Text(
-                                  summary.totalBudgeted.inMinorUnits > 0
-                                      ? context.l10n.percentOfBudget(
-                                          ((summary.totalSpent.inMinorUnits /
-                                                      summary.totalBudgeted
-                                                          .inMinorUnits) *
-                                                  100)
-                                              .toStringAsFixed(0),
-                                        )
-                                      : context.l10n.noBudgetSetShort,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: textMuted,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
+                const SizedBox(width: 14),
+                _PaceRingGauge(
+                  cycleProgress: cycleTimeProgress,
+                  daysRemaining: daysRemaining,
+                  progressColor: isNetPositive ? accent : overspentOnHero,
+                  trackColor: progressTrackColor,
+                  textColor: isNetPositive ? accent : overspentOnHero,
+                  subtextColor: textSecondary,
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // Recessed Bottom Metrics Dock (Today's Spending & Cycle Spent)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: dockSurface,
+                borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                border: Border.all(
+                  color: heroBorder.withValues(alpha: 0.65),
+                ),
+              ),
+              child: Row(
+                children: [
+                  // Metric 1: Today's Spent (or Avg / Day for historical cycles)
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isHistoricalCycle
+                              ? context.l10n.avgDailySpend
+                              : context.l10n.todaysSpending,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: _buildPrivacyText(
+                            isAmountsHidden
+                                ? _maskedCompact
+                                : (isHistoricalCycle
+                                    ? avgDailySpent.toFormattedString()
+                                    : daily.totalSpentToday
+                                        .toFormattedString()),
+                            keySuffix: 'today_spent',
+                            style: context.amountStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: (!isHistoricalCycle &&
+                                      daily.isOverDailyPace)
+                                  ? warningOnHero
+                                  : textPrimary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          isHistoricalCycle
+                              ? context.l10n.cycleDaysCount(totalCycleDays)
+                              : daily.isOverDailyPace
+                                  ? context.l10n.overDailyPace
+                                  : (daily.dailyPace != null &&
+                                          daily.dailyPace!.inMinorUnits > 0
+                                      ? context.l10n.safeLeft(
+                                          isAmountsHidden
+                                              ? _maskedCompact
+                                              : daily.remainingToday
+                                                  .toFormattedString(),
+                                        )
+                                      : (daily.transactionCountToday == 0
+                                          ? context.l10n.expensesCount(0)
+                                          : context.l10n.expensesCount(
+                                              daily.transactionCountToday,
+                                            ))),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color:
+                                (!isHistoricalCycle && daily.isOverDailyPace)
+                                    ? warningOnHero
+                                    : textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Vertical Hairline Separator
+                  Container(
+                    width: 1,
+                    height: 38,
+                    margin: const EdgeInsets.symmetric(horizontal: 14),
+                    color: dividerColor,
+                  ),
+
+                  // Metric 2: Cycle Spent
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.l10n.cycleSpent,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: _buildPrivacyText(
+                            isAmountsHidden
+                                ? _maskedCompact
+                                : summary.totalSpent.toFormattedString(),
+                            keySuffix: 'cycle_spent',
+                            style: context.amountStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: textPrimary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          summary.totalBudgeted.inMinorUnits > 0
+                              ? context.l10n.percentOfBudget(
+                                  ((summary.totalSpent.inMinorUnits /
+                                              summary.totalBudgeted
+                                                  .inMinorUnits) *
+                                          100)
+                                      .toStringAsFixed(0),
+                                )
+                              : context.l10n.noBudgetSetShort,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -547,13 +584,25 @@ class _RingGaugePainter extends CustomPainter {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - strokeWidth) / 2;
 
-    // Track
+    // Dial track
     final trackPaint = Paint()
       ..color = trackColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth;
 
     canvas.drawCircle(center, radius, trackPaint);
+
+    // Subtle 12-o'clock cycle-start notch echoing the Paydial brand mark
+    final notchPaint = Paint()
+      ..color = progressColor.withValues(alpha: 0.45)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(center.dx, center.dy - radius + strokeWidth * 0.55),
+      Offset(center.dx, center.dy - radius + strokeWidth * 0.55 + 4),
+      notchPaint,
+    );
 
     // Progress arc
     final progressPaint = Paint()
