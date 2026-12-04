@@ -5,6 +5,7 @@ import 'package:money_tracker/core/database/app_database.dart';
 import 'package:money_tracker/core/localization/app_localizations.dart';
 import 'package:money_tracker/core/notifications/notification_service.dart';
 import 'package:money_tracker/features/budgets/domain/category_budget.dart';
+import 'package:money_tracker/features/reports/domain/cycle_forecast_service.dart';
 import 'package:uuid/uuid.dart';
 
 class ThresholdMonitor {
@@ -18,12 +19,52 @@ class ThresholdMonitor {
     Uuid? uuid,
   }) : _uuid = uuid ?? const Uuid();
 
+  /// Returns true when [categoryId] / [categoryName] represents a bill or fixed
+  /// obligation (e.g. Rent, Utilities, Subscriptions, or any category linked to
+  /// an active recurring bill). Paying such obligations is expected to reach
+  /// the full envelope, so they are excluded from budget alerts.
+  static bool isBillOrFixedCategory({
+    required String categoryId,
+    required String categoryName,
+    Set<String> billCategoryIds = const {},
+  }) {
+    return billCategoryIds.contains(categoryId) ||
+        CycleForecastService.isFixedExpenseCategoryName(categoryName);
+  }
+
+  Future<bool> _isLinkedToActiveBill(String categoryId) async {
+    final row =
+        await (db.select(db.recurringBillsTable)
+              ..where(
+                (t) =>
+                    t.isActive.equals(true) & t.categoryId.equals(categoryId),
+              )
+              ..limit(1))
+            .getSingleOrNull();
+    return row != null;
+  }
+
   /// Evaluates whether the updated [budget] crosses the 80% or over-budget threshold
   /// for [cycleId], records the event if new, and triggers the corresponding local notification.
   Future<void> evaluateAndNotify({
     required String cycleId,
     required CategoryBudget budget,
   }) async {
+    // Suppress budget threshold alerts for fixed/bill categories (e.g. Rent,
+    // Utilities, or categories linked to an active recurring bill) and clear
+    // any stale alert events for them.
+    if (CycleForecastService.isFixedExpenseCategoryName(budget.categoryName) ||
+        await _isLinkedToActiveBill(budget.categoryId)) {
+      await (db.delete(db.notificationEventsTable)
+            ..where(
+              (tbl) =>
+                  tbl.cycleId.equals(cycleId) &
+                  tbl.categoryId.equals(budget.categoryId),
+            ))
+          .go();
+      return;
+    }
+
     final code = Intl.defaultLocale ?? 'en';
     final l10n = AppLocalizations(Locale(code.startsWith('ar') ? 'ar' : 'en'));
     final localizedCat = l10n.localizedCategoryName(budget.categoryName);

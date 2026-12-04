@@ -3,9 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:money_tracker/core/database/app_database.dart';
 import 'package:money_tracker/core/money/money.dart';
 import 'package:money_tracker/core/notifications/notification_service.dart';
+import 'package:money_tracker/features/bills/data/recurring_bill_repository.dart';
+import 'package:money_tracker/features/bills/domain/recurring_bill.dart';
 import 'package:money_tracker/features/budgets/domain/category_budget.dart';
 import 'package:money_tracker/features/budgets/domain/threshold_monitor.dart';
 import 'package:money_tracker/features/categories/data/category_repository.dart';
+import 'package:money_tracker/features/transactions/domain/transaction_model.dart';
 import 'package:money_tracker/features/budgets/data/budget_cycle_repository.dart';
 import '../../../test_helper.dart';
 
@@ -177,6 +180,91 @@ void main() {
           fakeNotifications.shownNotifications.first['title'],
           contains('Exceeded'),
         );
+      },
+    );
+
+    test(
+      'Suppresses alerts for fixed/bill categories by name (Rent, Utilities, Arabic إيجار)',
+      () async {
+        final rent = await categoryRepo.createCategory(
+          name: 'Rent',
+          defaultBudget: Money.fromMajorUnits(5000),
+        );
+        final arabicRent = await categoryRepo.createCategory(
+          name: 'إيجار',
+          defaultBudget: Money.fromMajorUnits(5000),
+        );
+        final cycle = await cycleRepo.getOrCreateCycleForDate(
+          DateTime(2026, 10, 25),
+        );
+
+        await monitor.evaluateAndNotify(
+          cycleId: cycle.id,
+          budget: CategoryBudget(
+            categoryId: rent.id,
+            categoryName: rent.name,
+            budgetedAmount: Money.fromMajorUnits(5000),
+            spentAmount: Money.fromMajorUnits(5000),
+          ),
+        );
+        await monitor.evaluateAndNotify(
+          cycleId: cycle.id,
+          budget: CategoryBudget(
+            categoryId: arabicRent.id,
+            categoryName: arabicRent.name,
+            budgetedAmount: Money.fromMajorUnits(5000),
+            spentAmount: Money.fromMajorUnits(5200),
+          ),
+        );
+
+        expect(fakeNotifications.shownNotifications, isEmpty);
+      },
+    );
+
+    test(
+      'Suppresses alerts for custom categories linked to an active recurring bill',
+      () async {
+        final club = await categoryRepo.createCategory(
+          name: 'Club',
+          defaultBudget: Money.fromMajorUnits(1000),
+        );
+        final cycle = await cycleRepo.getOrCreateCycleForDate(
+          DateTime(2026, 10, 25),
+        );
+        final billRepo = RecurringBillRepository(db);
+        final bill = await billRepo.createBill(
+          title: 'Sports Club',
+          type: TransactionType.expense,
+          categoryId: club.id,
+          amount: Money.fromMajorUnits(1000),
+          isVariable: false,
+          frequency: BillFrequency.monthly,
+          anchorDate: DateTime(2026, 10, 1),
+        );
+
+        await monitor.evaluateAndNotify(
+          cycleId: cycle.id,
+          budget: CategoryBudget(
+            categoryId: club.id,
+            categoryName: club.name,
+            budgetedAmount: Money.fromMajorUnits(1000),
+            spentAmount: Money.fromMajorUnits(1000),
+          ),
+        );
+        expect(fakeNotifications.shownNotifications, isEmpty);
+
+        // Pausing the recurring bill resumes normal alerts for a non-fixed category name
+        await billRepo.setActive(bill.id, false, today: DateTime(2026, 10, 26));
+        await monitor.evaluateAndNotify(
+          cycleId: cycle.id,
+          budget: CategoryBudget(
+            categoryId: club.id,
+            categoryName: club.name,
+            budgetedAmount: Money.fromMajorUnits(1000),
+            spentAmount: Money.fromMajorUnits(1000),
+          ),
+        );
+        expect(fakeNotifications.shownNotifications, hasLength(1));
       },
     );
   });
