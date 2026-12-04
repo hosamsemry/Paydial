@@ -7,14 +7,14 @@ import 'package:paydial/app/widgets/app_error_state.dart';
 import 'package:paydial/app/widgets/app_skeleton.dart';
 import 'package:paydial/app/widgets/cycle_selector_bar.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
-import 'package:paydial/core/money/money.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
-import 'package:paydial/core/providers/daily_spending_provider.dart';
 import 'package:paydial/core/providers/transaction_providers.dart';
 import 'package:paydial/features/categories/domain/category.dart';
 import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import 'add_edit_transaction_dialog.dart';
+import 'widgets/filtered_summary_bar.dart';
 import 'widgets/transactions_filter_sheet.dart';
+import 'widgets/transactions_list_view.dart';
 
 class TransactionsScreen extends ConsumerStatefulWidget {
   const TransactionsScreen({super.key});
@@ -116,21 +116,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         ),
       ),
     );
-  }
-
-  String _formatDayHeader(BuildContext context, DateTime date) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final yesterday = DateTime(today.year, today.month, today.day - 1);
-    final d = DateTime(date.year, date.month, date.day);
-
-    if (d == today) {
-      return context.l10n.today;
-    } else if (d == yesterday) {
-      return context.l10n.yesterday;
-    } else {
-      return DateFormat('EEE, d MMM').format(date);
-    }
   }
 
   String _formatDateRangeLabel(BuildContext context, DateTimeRange range) {
@@ -426,33 +411,24 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                         ),
                         data: (transactions) {
                           if (transactions.isEmpty) {
-                            return _buildEmptyState(
-                              context,
+                            return TransactionsEmptyState(
                               hasAnyFiltering: hasAnyFiltering,
+                              onClearFilters: () =>
+                                  _clearAllFiltersWithUndo(context),
                             );
                           }
-
-                          final isAmountSort =
-                              sortOrder == TransactionSortOrder.highestAmount ||
-                                  sortOrder ==
-                                      TransactionSortOrder.lowestAmount;
 
                           return Column(
                             children: [
                               if (hasAnyFiltering)
-                                _FilteredSummaryBar(transactions: transactions),
+                                FilteredSummaryBar(transactions: transactions),
                               Expanded(
-                                child: isAmountSort
-                                    ? _buildFlatSortedList(
-                                        context,
-                                        transactions,
-                                      )
-                                    : _buildDayGroupedList(
-                                        context,
-                                        transactions,
-                                        descending: sortOrder ==
-                                            TransactionSortOrder.newestFirst,
-                                      ),
+                                child: TransactionsListView(
+                                  transactions: transactions,
+                                  sortOrder: sortOrder,
+                                  onDelete: (tx) =>
+                                      _deleteTransactionWithUndo(context, tx),
+                                ),
                               ),
                             ],
                           );
@@ -467,388 +443,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         heroTag: 'transactions_add_fab',
         onPressed: () => AddEditTransactionDialog.show(context),
         child: const Icon(Icons.add),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(
-    BuildContext context, {
-    required bool hasAnyFiltering,
-  }) {
-    final l10n = context.l10n;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              hasAnyFiltering
-                  ? Icons.search_off_rounded
-                  : Icons.receipt_long_outlined,
-              size: 56,
-              color: context.textTertiary,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              l10n.noTransactionsFound,
-              style: TextStyle(
-                color: context.textPrimary,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            if (hasAnyFiltering) ...[
-              const SizedBox(height: 6),
-              Text(
-                l10n.noMatchingTransactionsHint,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: context.textSecondary, fontSize: 13),
-              ),
-              const SizedBox(height: 14),
-              OutlinedButton.icon(
-                key: const ValueKey('empty_clear_filters_btn'),
-                onPressed: () => _clearAllFiltersWithUndo(context),
-                icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
-                label: Text(l10n.clearAllFilters),
-              ),
-            ] else ...[
-              const SizedBox(height: 8),
-              TextButton.icon(
-                onPressed: () => AddEditTransactionDialog.show(context),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.addTransaction),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFlatSortedList(
-    BuildContext context,
-    List<TransactionModel> transactions,
-  ) {
-    return ListView.builder(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: EdgeInsets.fromLTRB(
-        16,
-        8,
-        16,
-        96 + MediaQuery.of(context).padding.bottom,
-      ),
-      itemCount: transactions.length,
-      itemBuilder: (context, index) => _buildTransactionRow(
-        context,
-        transactions[index],
-        showDateInSubtitle: true,
-      ),
-    );
-  }
-
-  Widget _buildDayGroupedList(
-    BuildContext context,
-    List<TransactionModel> transactions, {
-    required bool descending,
-  }) {
-    final dayGroups = groupTransactionsByDay(
-      transactions,
-      descending: descending,
-    );
-
-    return ListView.builder(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: EdgeInsets.fromLTRB(
-        16,
-        8,
-        16,
-        // Room to scroll the last row clear of the add button.
-        96 + MediaQuery.of(context).padding.bottom,
-      ),
-      itemCount: dayGroups.length,
-      itemBuilder: (context, groupIndex) {
-        final group = dayGroups[groupIndex];
-        final hasExpenses = group.totalSpent.inMinorUnits > 0;
-        final hasIncome = group.totalIncome.inMinorUnits > 0;
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                4,
-                groupIndex == 0 ? 4 : 16,
-                4,
-                8,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.calendar_today_outlined,
-                        size: 13,
-                        color: context.textSecondary,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        _formatDayHeader(context, group.date),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.3,
-                          color: context.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        DateFormat('d MMM yyyy').format(group.date),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.textSecondary.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (hasExpenses)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.surfaceVariantColor,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        context.l10n.spentPrefix(
-                          group.totalSpent.toFormattedString(
-                            includeCurrency: false,
-                          ),
-                        ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: context.textPrimary,
-                        ),
-                      ),
-                    )
-                  else if (hasIncome)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.incomeLightColor,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        context.l10n.incomePrefix(
-                          group.totalIncome.toFormattedString(
-                            includeCurrency: false,
-                          ),
-                        ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: context.incomeColor,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            ...group.transactions.map(
-              (tx) => _buildTransactionRow(context, tx),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildTransactionRow(
-    BuildContext context,
-    TransactionModel tx, {
-    bool showDateInSubtitle = false,
-  }) {
-    final isIncome = tx.isIncome;
-    final hasNote = tx.note != null && tx.note!.isNotEmpty;
-    final dateText = showDateInSubtitle ? DateFormat('d MMM').format(tx.date) : null;
-    final subtitleText = [
-      ?dateText,
-      if (hasNote) tx.note!,
-    ].join(' · ');
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Dismissible(
-        key: ValueKey('tx_${tx.id}'),
-        direction: DismissDirection.endToStart,
-        background: Container(
-          alignment: AlignmentDirectional.centerEnd,
-          padding: const EdgeInsetsDirectional.only(end: 20),
-          decoration: BoxDecoration(
-            color: context.overspentColor,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.delete_outline, color: context.onOverspentColor),
-              const SizedBox(width: 8),
-              Text(
-                context.l10n.delete,
-                style: TextStyle(
-                  color: context.onOverspentColor,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-        onDismissed: (_) => _deleteTransactionWithUndo(context, tx),
-        child: Card(
-          margin: EdgeInsets.zero,
-          child: ListTile(
-            onTap: () => AddEditTransactionDialog.show(context, transaction: tx),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 6,
-            ),
-            leading: CircleAvatar(
-              backgroundColor: isIncome
-                  ? context.incomeLightColor
-                  : context.expenseLightColor,
-              child: Icon(
-                isIncome
-                    ? Icons.arrow_downward_rounded
-                    : Icons.arrow_upward_rounded,
-                color: isIncome ? context.incomeColor : context.expenseColor,
-              ),
-            ),
-            title: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    (tx.categoryName != null && tx.categoryName!.isNotEmpty)
-                        ? context.l10n.localizedCategoryName(tx.categoryName)
-                        : (isIncome
-                              ? context.l10n.income
-                              : context.l10n.expense),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                      color: context.textPrimary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '${isIncome ? '+' : '-'}${tx.amount.toFormattedString(includeCurrency: false)}',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                    color: isIncome ? context.incomeColor : context.textPrimary,
-                  ),
-                ),
-              ],
-            ),
-            subtitle: subtitleText.isNotEmpty
-                ? Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      subtitleText,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: context.textSecondary,
-                      ),
-                    ),
-                  )
-                : null,
-            trailing: IconButton(
-              icon: Icon(
-                Icons.delete_outline,
-                size: 20,
-                color: context.overspentColor,
-              ),
-              tooltip: context.l10n.delete,
-              onPressed: () => _deleteTransactionWithUndo(context, tx),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Live summary strip shown above the list whenever search or filters are active.
-class _FilteredSummaryBar extends StatelessWidget {
-  final List<TransactionModel> transactions;
-
-  const _FilteredSummaryBar({required this.transactions});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    var expenseMinor = 0;
-    var incomeMinor = 0;
-    for (final tx in transactions) {
-      if (tx.isIncome) {
-        incomeMinor += tx.amount.inMinorUnits;
-      } else {
-        expenseMinor += tx.amount.inMinorUnits;
-      }
-    }
-
-    return Container(
-      key: const ValueKey('filtered_summary_bar'),
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: context.surfaceVariantColor,
-        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              l10n.matchingTransactionsCount(transactions.length),
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: context.textSecondary,
-              ),
-            ),
-          ),
-          if (incomeMinor > 0) ...[
-            Text(
-              '+${Money.fromMinorUnits(incomeMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                color: context.incomeColor,
-              ),
-            ),
-            if (expenseMinor > 0) const SizedBox(width: 10),
-          ],
-          if (expenseMinor > 0)
-            Text(
-              '-${Money.fromMinorUnits(expenseMinor).toFormattedString(currencySymbol: l10n.currencySymbol)}',
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                color: context.textPrimary,
-              ),
-            ),
-        ],
       ),
     );
   }
