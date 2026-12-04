@@ -62,10 +62,10 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
             );
           },
         ),
-        const Divider(height: 1),
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          color: context.backgroundColor,
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -103,6 +103,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
             ),
           ),
         ),
+        const Divider(height: 1),
         Expanded(
           child: activeCycle == null
               ? const AppSkeletonList(itemCount: 4, itemHeight: 110)
@@ -162,15 +163,17 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     return FilterChip(
       selected: isSelected,
       showCheckmark: false,
+      visualDensity: VisualDensity.compact,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       avatar: Icon(
         icon,
-        size: 16,
+        size: 15,
         color: isSelected ? context.primaryColor : context.textSecondary,
       ),
       label: Text(label),
-      labelStyle: TextStyle(
+      labelStyle: (context.textTheme.labelMedium ?? const TextStyle()).copyWith(
         fontSize: 12,
-        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
         color: isSelected ? context.primaryColor : context.textPrimary,
       ),
       backgroundColor: context.surfaceColor,
@@ -178,7 +181,9 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
       side: BorderSide(
         color: isSelected ? context.primaryColor : context.borderColor,
       ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+      ),
       onSelected: (_) {
         setState(() => _selectedFilterIndex = index);
       },
@@ -187,18 +192,15 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
 
   Widget _buildSectionHeader(String title, IconData icon) {
     return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 12),
+      padding: const EdgeInsets.only(top: 6, bottom: 10),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: context.primaryColor),
+          Icon(icon, size: 19, color: context.primaryColor),
           const SizedBox(width: 8),
           Text(
             title,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: context.textPrimary,
-            ),
+            style: (context.textTheme.titleMedium ?? const TextStyle())
+                .copyWith(fontWeight: FontWeight.w700),
           ),
         ],
       ),

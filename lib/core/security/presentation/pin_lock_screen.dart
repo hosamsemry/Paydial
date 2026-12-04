@@ -244,30 +244,43 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
 
                       const Spacer(flex: 1),
 
-                      // Lock Icon & Header
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          color: primaryColor.withValues(alpha: 0.15),
-                          shape: BoxShape.circle,
+                      // Brand Emblem (unlock) or Security Badge (create/confirm)
+                      if (widget.mode == PinMode.unlock)
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: context.surfaceColor,
+                            border: Border.all(color: context.borderColor),
+                            boxShadow: context.cardShadow,
+                          ),
+                          child: Image.asset(
+                            'assets/images/logo_emblem.png',
+                            width: 60,
+                            height: 60,
+                          ),
+                        )
+                      else
+                        Container(
+                          width: 68,
+                          height: 68,
+                          decoration: BoxDecoration(
+                            color: context.primaryLightColor,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: context.borderColor),
+                          ),
+                          child: Icon(
+                            Icons.shield_outlined,
+                            size: 32,
+                            color: primaryColor,
+                          ),
                         ),
-                        child: Icon(
-                          widget.mode == PinMode.unlock
-                              ? Icons.lock_outline
-                              : Icons.security,
-                          size: 36,
-                          color: primaryColor,
-                        ),
-                      ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 22),
                       Text(
                         title,
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: textColor,
-                        ),
+                        style: (context.textTheme.headlineSmall ??
+                                const TextStyle())
+                            .copyWith(color: textColor),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -457,14 +470,19 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
   }
 
   Widget _buildKeypadButton(String digit) {
-    final btnBg = context.surfaceVariantColor;
     final textColor = context.textPrimary;
 
-    return SizedBox(
+    return Container(
       width: 72,
       height: 72,
+      decoration: BoxDecoration(
+        color: context.surfaceColor,
+        shape: BoxShape.circle,
+        border: Border.all(color: context.borderColor),
+        boxShadow: context.cardShadow,
+      ),
       child: Material(
-        color: btnBg,
+        color: Colors.transparent,
         shape: const CircleBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -472,7 +490,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen>
           child: Center(
             child: Text(
               digit,
-              style: TextStyle(
+              style: context.amountStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w500,
                 color: textColor,
