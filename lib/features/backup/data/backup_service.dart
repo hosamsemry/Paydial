@@ -51,6 +51,8 @@ class BackupService {
     final billOccurrences = await db.select(db.billOccurrencesTable).get();
     final savingsGoals = await db.select(db.savingsGoalsTable).get();
     final savingsMovements = await db.select(db.savingsMovementsTable).get();
+    final accounts = await db.select(db.accountsTable).get();
+    final accountTransfers = await db.select(db.accountTransfersTable).get();
 
     final metadata = BackupMetadata(
       version: 1,
@@ -92,6 +94,8 @@ class BackupService {
         'categoryId': t.categoryId,
         'categoryName': t.categoryName,
         'amountMinor': t.amountMinor,
+        'currencyCode': t.currencyCode,
+        'accountId': t.accountId,
         'transactionDate': t.transactionDate,
         'note': t.note,
         'type': t.type,
@@ -166,6 +170,29 @@ class BackupService {
         'groupId': m.groupId,
         'cycleId': m.cycleId,
         'createdAt': m.createdAt,
+      }).toList(),
+      accounts: accounts.map((a) => {
+        'id': a.id,
+        'name': a.name,
+        'type': a.type,
+        'currencyCode': a.currencyCode,
+        'openingBalanceMinor': a.openingBalanceMinor,
+        'icon': a.icon,
+        'isDefault': a.isDefault,
+        'isArchived': a.isArchived,
+        'createdAt': a.createdAt,
+        'updatedAt': a.updatedAt,
+      }).toList(),
+      accountTransfers: accountTransfers.map((tr) => {
+        'id': tr.id,
+        'fromAccountId': tr.fromAccountId,
+        'toAccountId': tr.toAccountId,
+        'amountMinor': tr.amountMinor,
+        'currencyCode': tr.currencyCode,
+        'transferDate': tr.transferDate,
+        'note': tr.note,
+        'createdAt': tr.createdAt,
+        'updatedAt': tr.updatedAt,
       }).toList(),
     );
   }
@@ -331,12 +358,14 @@ class BackupService {
           .getSingleOrNull();
 
       // 2. Clear all tables in reverse foreign key dependency order
+      await db.delete(db.accountTransfersTable).go();
       await db.delete(db.savingsMovementsTable).go();
       await db.delete(db.savingsGoalsTable).go();
       await db.delete(db.billOccurrencesTable).go();
       await db.delete(db.recurringBillsTable).go();
       await db.delete(db.notificationEventsTable).go();
       await db.delete(db.transactionsTable).go();
+      await db.delete(db.accountsTable).go();
       await db.delete(db.categoryBudgetsTable).go();
       await db.delete(db.transactionPresetsTable).go();
       await db.delete(db.budgetCyclesTable).go();
@@ -345,6 +374,28 @@ class BackupService {
 
       final restoredCategoryIds = <String>{};
       final restoredCycleIds = <String>{};
+      final restoredAccountIds = <String>{};
+
+      // 2b. Insert accounts (before transactions and transfers)
+      for (final row in backup.accounts) {
+        final nowIso = DateTime.now().toIso8601String();
+        final id = row['id'] as String;
+        await db.into(db.accountsTable).insert(
+          AccountsTableCompanion.insert(
+            id: id,
+            name: row['name'] as String,
+            type: row['type'] as String? ?? 'cash',
+            currencyCode: Value(row['currencyCode'] as String? ?? 'EGP'),
+            openingBalanceMinor: Value(row['openingBalanceMinor'] as int? ?? 0),
+            icon: Value(row['icon'] as String?),
+            isDefault: Value(row['isDefault'] as bool? ?? false),
+            isArchived: Value(row['isArchived'] as bool? ?? false),
+            createdAt: row['createdAt'] as String? ?? nowIso,
+            updatedAt: row['updatedAt'] as String? ?? nowIso,
+          ),
+        );
+        restoredAccountIds.add(id);
+      }
 
       // 3. Insert categories
       for (final row in backup.categories) {
@@ -418,11 +469,18 @@ class BackupService {
             (rawCatId != null && restoredCategoryIds.contains(rawCatId))
                 ? rawCatId
                 : null;
+        final rawAccountId = row['accountId'] as String?;
+        final validAccountId =
+            (rawAccountId != null && restoredAccountIds.contains(rawAccountId))
+                ? rawAccountId
+                : null;
         await db.into(db.transactionsTable).insert(
           TransactionsTableCompanion.insert(
             id: row['id'] as String,
             type: row['type'] as String? ?? 'expense',
             amountMinor: row['amountMinor'] as int? ?? 0,
+            currencyCode: Value(row['currencyCode'] as String?),
+            accountId: Value(validAccountId),
             categoryId: Value(validCatId),
             categoryName: Value(row['categoryName'] as String?),
             transactionDate: row['transactionDate'] as String,
@@ -606,10 +664,37 @@ class BackupService {
         );
       }
 
+      // Insert account transfers (both endpoints must exist)
+      for (final row in backup.accountTransfers) {
+        final fromId = row['fromAccountId'] as String;
+        final toId = row['toAccountId'] as String;
+        if (!restoredAccountIds.contains(fromId) ||
+            !restoredAccountIds.contains(toId) ||
+            fromId == toId) {
+          continue;
+        }
+        final nowIso = DateTime.now().toIso8601String();
+        await db.into(db.accountTransfersTable).insert(
+          AccountTransfersTableCompanion.insert(
+            id: row['id'] as String,
+            fromAccountId: fromId,
+            toAccountId: toId,
+            amountMinor: row['amountMinor'] as int,
+            currencyCode: Value(row['currencyCode'] as String? ?? 'EGP'),
+            transferDate: row['transferDate'] as String,
+            note: Value(row['note'] as String?),
+            createdAt: row['createdAt'] as String? ?? nowIso,
+            updatedAt: row['updatedAt'] as String? ?? nowIso,
+          ),
+        );
+      }
+
       // Backups from before schema 6 keep the vault as one number in settings.
       await migrateLegacyVaultBalance(db);
       // Backups from before schema 7 don't carry pause days or estimate dates.
       await backfillBillPauseAndEstimateDates(db);
+      // Backups from before schema 8 don't carry per-transaction currency codes.
+      await backfillTransactionCurrencies(db);
 
       // Restore onboarding fallback settings only if missing from backup
       for (final fallback in fallbackOnboardingSettings) {

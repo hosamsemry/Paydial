@@ -96,6 +96,8 @@ class BackupData {
   final List<Map<String, dynamic>> billOccurrences;
   final List<Map<String, dynamic>> savingsGoals;
   final List<Map<String, dynamic>> savingsMovements;
+  final List<Map<String, dynamic>> accounts;
+  final List<Map<String, dynamic>> accountTransfers;
 
   const BackupData({
     required this.metadata,
@@ -110,6 +112,8 @@ class BackupData {
     this.billOccurrences = const [],
     this.savingsGoals = const [],
     this.savingsMovements = const [],
+    this.accounts = const [],
+    this.accountTransfers = const [],
   });
 
   int get transactionCount => transactions.length;
@@ -118,6 +122,7 @@ class BackupData {
   int get presetCount => transactionPresets.length;
   int get billCount => recurringBills.length;
   int get savingsGoalCount => savingsGoals.length;
+  int get accountCount => accounts.length;
 
   Map<String, dynamic> toJson() => {
     'metadata': metadata.toJson(),
@@ -133,6 +138,8 @@ class BackupData {
       'billOccurrences': billOccurrences,
       'savingsGoals': savingsGoals,
       'savingsMovements': savingsMovements,
+      'accounts': accounts,
+      'accountTransfers': accountTransfers,
     },
   };
 
@@ -270,6 +277,24 @@ class BackupData {
           'id': String,
           'amountMinor': int,
           'kind': String,
+        },
+      ),
+      accounts: parseList(
+        'accounts',
+        requiredFields: const {
+          'id': String,
+          'name': String,
+          'type': String,
+        },
+      ),
+      accountTransfers: parseList(
+        'accountTransfers',
+        requiredFields: const {
+          'id': String,
+          'fromAccountId': String,
+          'toAccountId': String,
+          'amountMinor': int,
+          'transferDate': String,
         },
       ),
     );

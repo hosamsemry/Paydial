@@ -151,7 +151,10 @@ void main() {
 
       expect(backup.metadata.appName, equals('Paydial'));
       expect(backup.metadata.version, equals(1));
-      expect(backup.metadata.schemaVersion, equals(7));
+      expect(
+        backup.metadata.schemaVersion,
+        equals(AppDatabase.currentSchemaVersion),
+      );
 
       expect(backup.categoryCount, equals(2));
       expect(backup.budgetCycleCount, equals(1));
