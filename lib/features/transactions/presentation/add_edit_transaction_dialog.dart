@@ -19,17 +19,21 @@ import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/presentation/widgets/category_budget_sheets.dart';
 import 'package:paydial/features/categories/domain/category.dart';
 import 'package:paydial/features/presets/domain/transaction_preset.dart';
+import 'package:paydial/features/quick_add/domain/quick_add_draft.dart';
+import 'package:paydial/features/quick_add/presentation/quick_add_sheet.dart';
 import 'package:paydial/features/transactions/domain/transaction_model.dart';
 
 class AddEditTransactionDialog extends ConsumerStatefulWidget {
   final TransactionModel? initialTransaction;
   final TransactionPreset? initialPreset;
+  final QuickAddDraft? initialDraft;
   final TransactionType defaultType;
 
   const AddEditTransactionDialog({
     super.key,
     this.initialTransaction,
     this.initialPreset,
+    this.initialDraft,
     this.defaultType = TransactionType.expense,
   });
 
@@ -37,6 +41,7 @@ class AddEditTransactionDialog extends ConsumerStatefulWidget {
     BuildContext context, {
     TransactionModel? transaction,
     TransactionPreset? preset,
+    QuickAddDraft? draft,
     TransactionType defaultType = TransactionType.expense,
   }) {
     return showModalBottomSheet(
@@ -47,6 +52,7 @@ class AddEditTransactionDialog extends ConsumerStatefulWidget {
       builder: (ctx) => AddEditTransactionDialog(
         initialTransaction: transaction,
         initialPreset: preset,
+        initialDraft: draft,
         defaultType: defaultType,
       ),
     );
@@ -85,21 +91,44 @@ class _AddEditTransactionDialogState
     super.initState();
     final tx = widget.initialTransaction;
     final preset = widget.initialPreset;
-    _type = tx?.type ?? preset?.type ?? widget.defaultType;
+    final draft = widget.initialDraft;
+    _type = tx?.type ?? preset?.type ?? draft?.type ?? widget.defaultType;
     _amountController = TextEditingController(
       text: tx != null
           ? tx.amount.toFormattedString(includeCurrency: false)
           : preset != null
           ? preset.amount.toFormattedString(includeCurrency: false)
+          : draft?.amount != null
+          ? draft!.amount!.toFormattedString(includeCurrency: false)
           : '',
     );
     _amountController.addListener(_onAmountChanged);
     _noteController = TextEditingController(
-      text: tx?.note ?? preset?.note ?? '',
+      text: tx?.note ?? preset?.note ?? draft?.note ?? '',
     );
-    _selectedAccountId = tx?.accountId;
-    _selectedCategoryId = tx?.categoryId ?? preset?.categoryId;
-    _selectedDate = tx?.date ?? DateTime.now();
+    _selectedAccountId = tx?.accountId ?? draft?.accountId;
+    _selectedCategoryId = tx?.categoryId ?? preset?.categoryId ?? draft?.categoryId;
+    _selectedDate = tx?.date ?? draft?.date ?? DateTime.now();
+  }
+
+  void _applyDraft(QuickAddDraft draft) {
+    setState(() {
+      _type = draft.type;
+      if (draft.amount != null) {
+        _amountController.text =
+            draft.amount!.toFormattedString(includeCurrency: false);
+        _amountError = null;
+      }
+      if (draft.categoryId != null) {
+        _selectedCategoryId = draft.categoryId;
+        _categoryError = null;
+      }
+      _selectedAccountId = draft.accountId;
+      _selectedDate = draft.date;
+      if (draft.note != null && draft.note!.isNotEmpty) {
+        _noteController.text = draft.note!;
+      }
+    });
   }
 
   void _onAmountChanged() {
@@ -369,6 +398,22 @@ class _AddEditTransactionDialogState
                         .copyWith(color: context.textPrimary),
                   ),
                 ),
+                if (widget.initialTransaction == null)
+                  IconButton(
+                    key: const ValueKey('add_dialog_quick_add_btn'),
+                    icon: Icon(
+                      Icons.mic_rounded,
+                      color: context.primaryColor,
+                    ),
+                    tooltip: context.l10n.quickAddFabTooltip,
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () async {
+                      final draft = await QuickAddSheet.showForDraft(context);
+                      if (draft != null && mounted) {
+                        _applyDraft(draft);
+                      }
+                    },
+                  ),
                 IconButton(
                   icon: const Icon(Icons.close),
                   tooltip: context.l10n.close,

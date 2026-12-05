@@ -692,5 +692,94 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quickAddTitle": "إضافة سريعة",
+  "quickAddFabTooltip": "إضافة سريعة بالصوت أو الكتابة",
+  "quickAddInputHint": "اكتب أو اتكلم، مثال: \"180 أوبر من كاش امبارح\"",
+  "quickAddListening": "جاري الاستماع… اتكلم براحتك",
+  "quickAddTapMicToSpeak": "اضغط على الميكروفون للتحدث أو اكتب بالأعلى",
+  "quickAddMicUnavailable": "الإدخال الصوتي غير متاح على هذا الجهاز — يمكنك الكتابة بشكل طبيعي.",
+  "quickAddMicDenied": "تم رفض إذن الميكروفون — يمكنك الكتابة بشكل طبيعي.",
+  "quickAddMicNoMatch": "لم ألتقط الصوت بوضوح — اضغط على الميكروفون وحاول مجدداً.",
+  "quickAddMicLanguageUnavailable": "لغة الإملاء الصوتي غير مثبّتة على جهازك. نزّلها من إعدادات التعرف على الصوت بالنظام أو غيّر اللغة.",
+  "quickAddMicNetworkError": "التعرف على الصوت يحتاج إلى اتصال بالإنترنت أو حزمة لغة بدون إنترنت.",
+  "quickAddPreviewTitle": "معاينة",
+  "quickAddMissingAmount": "أضف المبلغ",
+  "quickAddMissingCategory": "اختر فئة",
+  "quickAddEditDetails": "تعديل التفاصيل",
+  "quickAddSaveNow": "حفظ",
+  "quickAddRefineWithAi": "تحسين بالذكاء الاصطناعي",
+  "quickAddAiParsing": "جاري التحليل بالذكاء الاصطناعي…",
+  "quickAddModeOffline": "بدون إنترنت",
+  "quickAddModeAiReady": "AI جاهز",
+  "quickAddModeAiBadge": "تم التحليل بـ AI",
+  "quickAddAiFallbackNotice": "الذكاء الاصطناعي غير متاح — تم التحليل محلياً",
+  "quickAddSavedNotice": "تم حفظ {amount}",
+  "@quickAddSavedNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSpeechLangAr": "عربي",
+  "quickAddSpeechLangEn": "EN",
+  "settingsQuickAddTitle": "الإضافة السريعة والذكاء الاصطناعي",
+  "settingsQuickAddSubtitleOffline": "تحليل صوتي ونصي بدون إنترنت",
+  "settingsQuickAddSubtitleAi": "محلي + {provider} AI مفعّل",
+  "@settingsQuickAddSubtitleAi": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsSpeechSection": "التعرف على الصوت",
+  "quickAddSettingsSpeechLanguage": "لغة الإملاء الصوتي",
+  "quickAddSpeechLocaleAuto": "نفس لغة التطبيق",
+  "quickAddSpeechLocaleArEg": "العربية (مصر)",
+  "quickAddSpeechLocaleArSa": "العربية (السعودية)",
+  "quickAddSpeechLocaleEnUs": "الإنجليزية (الولايات المتحدة)",
+  "quickAddSettingsAiSection": "تحسين اختياري بالذكاء الاصطناعي (مفتاحك الخاص)",
+  "quickAddSettingsProviderLabel": "مزوّد الذكاء الاصطناعي",
+  "quickAddSettingsAiToggleTitle": "تفعيل {provider} AI",
+  "@quickAddSettingsAiToggleTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsAiToggleSubtitle": "يحسّن فهم اللهجات العربية والجمل المركّبة عندما لا يكون التحليل المحلي متأكداً.",
+  "quickAddSettingsPrivacyBody": "الخصوصية أولاً: يُرسل فقط النص الذي تدخله مع أسماء الفئات والحسابات إلى {provider}. لا تغادر أرصدتك أو سجل معاملاتك أو قاعدة بياناتك هاتفك أبداً. يُحفظ مفتاحك مشفّراً على هذا الجهاز ولا يُضمّن في النسخ الاحتياطية.",
+  "@quickAddSettingsPrivacyBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsApiKeyLabel": "مفتاح {provider} API",
+  "@quickAddSettingsApiKeyLabel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsApiKeySaved": "تم حفظ المفتاح بشكل آمن على هذا الجهاز",
+  "quickAddSettingsSaveKey": "حفظ المفتاح",
+  "quickAddSettingsTestKey": "اختبار المفتاح",
+  "quickAddSettingsRemoveKey": "حذف المفتاح",
+  "quickAddSettingsTesting": "جاري اختبار الاتصال…",
+  "quickAddSettingsTestSuccess": "تم الاتصال بـ {provider} بنجاح",
+  "@quickAddSettingsTestSuccess": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsTestFailed": "تعذّر التحقق من المفتاح. تأكد من صحته ومن اتصالك بالإنترنت.",
+  "quickAddSettingsKeyRemoved": "تم حذف المفتاح وإيقاف الذكاء الاصطناعي"
 }

@@ -4162,6 +4162,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to step {step}'**
   String guideDotTooltip(int step);
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Add'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddFabTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice & text quick add'**
+  String get quickAddFabTooltip;
+
+  /// No description provided for @quickAddInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or speak, e.g. \"180 Uber from Cash yesterday\"'**
+  String get quickAddInputHint;
+
+  /// No description provided for @quickAddListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… speak naturally'**
+  String get quickAddListening;
+
+  /// No description provided for @quickAddTapMicToSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap mic to speak or type above'**
+  String get quickAddTapMicToSpeak;
+
+  /// No description provided for @quickAddMicUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input isn\'t available on this device — you can still type naturally.'**
+  String get quickAddMicUnavailable;
+
+  /// No description provided for @quickAddMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission denied — you can still type naturally.'**
+  String get quickAddMicDenied;
+
+  /// No description provided for @quickAddMicNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t catch that — tap the mic and try speaking again.'**
+  String get quickAddMicNoMatch;
+
+  /// No description provided for @quickAddMicLanguageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This speech language isn\'t installed on your device. Download it in system Speech settings or switch language.'**
+  String get quickAddMicLanguageUnavailable;
+
+  /// No description provided for @quickAddMicNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice recognition needs an internet connection or an offline speech pack.'**
+  String get quickAddMicNetworkError;
+
+  /// No description provided for @quickAddPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get quickAddPreviewTitle;
+
+  /// No description provided for @quickAddMissingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add amount'**
+  String get quickAddMissingAmount;
+
+  /// No description provided for @quickAddMissingCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick category'**
+  String get quickAddMissingCategory;
+
+  /// No description provided for @quickAddEditDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get quickAddEditDetails;
+
+  /// No description provided for @quickAddSaveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get quickAddSaveNow;
+
+  /// No description provided for @quickAddRefineWithAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine with AI'**
+  String get quickAddRefineWithAi;
+
+  /// No description provided for @quickAddAiParsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refining with AI…'**
+  String get quickAddAiParsing;
+
+  /// No description provided for @quickAddModeOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get quickAddModeOffline;
+
+  /// No description provided for @quickAddModeAiReady.
+  ///
+  /// In en, this message translates to:
+  /// **'AI ready'**
+  String get quickAddModeAiReady;
+
+  /// No description provided for @quickAddModeAiBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Parsed with AI'**
+  String get quickAddModeAiBadge;
+
+  /// No description provided for @quickAddAiFallbackNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'AI unavailable — used offline parser'**
+  String get quickAddAiFallbackNotice;
+
+  /// No description provided for @quickAddSavedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {amount}'**
+  String quickAddSavedNotice(String amount);
+
+  /// No description provided for @quickAddSpeechLangAr.
+  ///
+  /// In en, this message translates to:
+  /// **'AR'**
+  String get quickAddSpeechLangAr;
+
+  /// No description provided for @quickAddSpeechLangEn.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get quickAddSpeechLangEn;
+
+  /// No description provided for @settingsQuickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Add & AI'**
+  String get settingsQuickAddTitle;
+
+  /// No description provided for @settingsQuickAddSubtitleOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline voice & text parser'**
+  String get settingsQuickAddSubtitleOffline;
+
+  /// No description provided for @settingsQuickAddSubtitleAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline + {provider} AI enabled'**
+  String settingsQuickAddSubtitleAi(String provider);
+
+  /// No description provided for @quickAddSettingsSpeechSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Recognition'**
+  String get quickAddSettingsSpeechSection;
+
+  /// No description provided for @quickAddSettingsSpeechLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech language'**
+  String get quickAddSettingsSpeechLanguage;
+
+  /// No description provided for @quickAddSpeechLocaleAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Match app language'**
+  String get quickAddSpeechLocaleAuto;
+
+  /// No description provided for @quickAddSpeechLocaleArEg.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic (Egypt)'**
+  String get quickAddSpeechLocaleArEg;
+
+  /// No description provided for @quickAddSpeechLocaleArSa.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic (Saudi Arabia)'**
+  String get quickAddSpeechLocaleArSa;
+
+  /// No description provided for @quickAddSpeechLocaleEnUs.
+  ///
+  /// In en, this message translates to:
+  /// **'English (US)'**
+  String get quickAddSpeechLocaleEnUs;
+
+  /// No description provided for @quickAddSettingsAiSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional AI Enhancement (BYOK)'**
+  String get quickAddSettingsAiSection;
+
+  /// No description provided for @quickAddSettingsProviderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Provider'**
+  String get quickAddSettingsProviderLabel;
+
+  /// No description provided for @quickAddSettingsAiToggleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable {provider} AI'**
+  String quickAddSettingsAiToggleTitle(String provider);
+
+  /// No description provided for @quickAddSettingsAiToggleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Improves complex Arabic dialect and ambiguous phrasing when offline parsing isn\'t sure.'**
+  String get quickAddSettingsAiToggleSubtitle;
+
+  /// No description provided for @quickAddSettingsPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy first: only the sentence you enter plus your category and account names are sent to {provider}. Balances, amounts history, and your database never leave your phone. Your API key is stored encrypted on this device and never included in backups.'**
+  String quickAddSettingsPrivacyBody(String provider);
+
+  /// No description provided for @quickAddSettingsApiKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} API key'**
+  String quickAddSettingsApiKeyLabel(String provider);
+
+  /// No description provided for @quickAddSettingsApiKeySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'API key saved securely on this device'**
+  String get quickAddSettingsApiKeySaved;
+
+  /// No description provided for @quickAddSettingsSaveKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Save key'**
+  String get quickAddSettingsSaveKey;
+
+  /// No description provided for @quickAddSettingsTestKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Test key'**
+  String get quickAddSettingsTestKey;
+
+  /// No description provided for @quickAddSettingsRemoveKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove key'**
+  String get quickAddSettingsRemoveKey;
+
+  /// No description provided for @quickAddSettingsTesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing connection…'**
+  String get quickAddSettingsTesting;
+
+  /// No description provided for @quickAddSettingsTestSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {provider} successfully'**
+  String quickAddSettingsTestSuccess(String provider);
+
+  /// No description provided for @quickAddSettingsTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify key. Check your key and internet connection.'**
+  String get quickAddSettingsTestFailed;
+
+  /// No description provided for @quickAddSettingsKeyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'API key removed and AI disabled'**
+  String get quickAddSettingsKeyRemoved;
 }
 
 class _AppLocalizationsDelegate

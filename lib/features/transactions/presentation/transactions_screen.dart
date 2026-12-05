@@ -12,8 +12,8 @@ import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/core/providers/transaction_providers.dart';
 import 'package:paydial/features/categories/domain/category.dart';
 import 'package:paydial/features/onboarding/presentation/widgets/contextual_tip_card.dart';
+import 'package:paydial/features/quick_add/presentation/quick_add_fab_column.dart';
 import 'package:paydial/features/transactions/domain/transaction_model.dart';
-import 'add_edit_transaction_dialog.dart';
 import 'widgets/filtered_summary_bar.dart';
 import 'widgets/transactions_filter_sheet.dart';
 import 'widgets/transactions_list_view.dart';
@@ -442,11 +442,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'transactions_add_fab',
-        onPressed: () => AddEditTransactionDialog.show(context),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: const QuickAddFabColumn(heroPrefix: 'transactions'),
     );
   }
 }

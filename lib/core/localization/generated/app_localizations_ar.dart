@@ -2504,4 +2504,170 @@ class AppLocalizationsAr extends AppLocalizations {
   String guideDotTooltip(int step) {
     return 'الانتقال إلى الخطوة $step';
   }
+
+  @override
+  String get quickAddTitle => 'إضافة سريعة';
+
+  @override
+  String get quickAddFabTooltip => 'إضافة سريعة بالصوت أو الكتابة';
+
+  @override
+  String get quickAddInputHint =>
+      'اكتب أو اتكلم، مثال: \"180 أوبر من كاش امبارح\"';
+
+  @override
+  String get quickAddListening => 'جاري الاستماع… اتكلم براحتك';
+
+  @override
+  String get quickAddTapMicToSpeak =>
+      'اضغط على الميكروفون للتحدث أو اكتب بالأعلى';
+
+  @override
+  String get quickAddMicUnavailable =>
+      'الإدخال الصوتي غير متاح على هذا الجهاز — يمكنك الكتابة بشكل طبيعي.';
+
+  @override
+  String get quickAddMicDenied =>
+      'تم رفض إذن الميكروفون — يمكنك الكتابة بشكل طبيعي.';
+
+  @override
+  String get quickAddMicNoMatch =>
+      'لم ألتقط الصوت بوضوح — اضغط على الميكروفون وحاول مجدداً.';
+
+  @override
+  String get quickAddMicLanguageUnavailable =>
+      'لغة الإملاء الصوتي غير مثبّتة على جهازك. نزّلها من إعدادات التعرف على الصوت بالنظام أو غيّر اللغة.';
+
+  @override
+  String get quickAddMicNetworkError =>
+      'التعرف على الصوت يحتاج إلى اتصال بالإنترنت أو حزمة لغة بدون إنترنت.';
+
+  @override
+  String get quickAddPreviewTitle => 'معاينة';
+
+  @override
+  String get quickAddMissingAmount => 'أضف المبلغ';
+
+  @override
+  String get quickAddMissingCategory => 'اختر فئة';
+
+  @override
+  String get quickAddEditDetails => 'تعديل التفاصيل';
+
+  @override
+  String get quickAddSaveNow => 'حفظ';
+
+  @override
+  String get quickAddRefineWithAi => 'تحسين بالذكاء الاصطناعي';
+
+  @override
+  String get quickAddAiParsing => 'جاري التحليل بالذكاء الاصطناعي…';
+
+  @override
+  String get quickAddModeOffline => 'بدون إنترنت';
+
+  @override
+  String get quickAddModeAiReady => 'AI جاهز';
+
+  @override
+  String get quickAddModeAiBadge => 'تم التحليل بـ AI';
+
+  @override
+  String get quickAddAiFallbackNotice =>
+      'الذكاء الاصطناعي غير متاح — تم التحليل محلياً';
+
+  @override
+  String quickAddSavedNotice(String amount) {
+    return 'تم حفظ $amount';
+  }
+
+  @override
+  String get quickAddSpeechLangAr => 'عربي';
+
+  @override
+  String get quickAddSpeechLangEn => 'EN';
+
+  @override
+  String get settingsQuickAddTitle => 'الإضافة السريعة والذكاء الاصطناعي';
+
+  @override
+  String get settingsQuickAddSubtitleOffline => 'تحليل صوتي ونصي بدون إنترنت';
+
+  @override
+  String settingsQuickAddSubtitleAi(String provider) {
+    return 'محلي + $provider AI مفعّل';
+  }
+
+  @override
+  String get quickAddSettingsSpeechSection => 'التعرف على الصوت';
+
+  @override
+  String get quickAddSettingsSpeechLanguage => 'لغة الإملاء الصوتي';
+
+  @override
+  String get quickAddSpeechLocaleAuto => 'نفس لغة التطبيق';
+
+  @override
+  String get quickAddSpeechLocaleArEg => 'العربية (مصر)';
+
+  @override
+  String get quickAddSpeechLocaleArSa => 'العربية (السعودية)';
+
+  @override
+  String get quickAddSpeechLocaleEnUs => 'الإنجليزية (الولايات المتحدة)';
+
+  @override
+  String get quickAddSettingsAiSection =>
+      'تحسين اختياري بالذكاء الاصطناعي (مفتاحك الخاص)';
+
+  @override
+  String get quickAddSettingsProviderLabel => 'مزوّد الذكاء الاصطناعي';
+
+  @override
+  String quickAddSettingsAiToggleTitle(String provider) {
+    return 'تفعيل $provider AI';
+  }
+
+  @override
+  String get quickAddSettingsAiToggleSubtitle =>
+      'يحسّن فهم اللهجات العربية والجمل المركّبة عندما لا يكون التحليل المحلي متأكداً.';
+
+  @override
+  String quickAddSettingsPrivacyBody(String provider) {
+    return 'الخصوصية أولاً: يُرسل فقط النص الذي تدخله مع أسماء الفئات والحسابات إلى $provider. لا تغادر أرصدتك أو سجل معاملاتك أو قاعدة بياناتك هاتفك أبداً. يُحفظ مفتاحك مشفّراً على هذا الجهاز ولا يُضمّن في النسخ الاحتياطية.';
+  }
+
+  @override
+  String quickAddSettingsApiKeyLabel(String provider) {
+    return 'مفتاح $provider API';
+  }
+
+  @override
+  String get quickAddSettingsApiKeySaved =>
+      'تم حفظ المفتاح بشكل آمن على هذا الجهاز';
+
+  @override
+  String get quickAddSettingsSaveKey => 'حفظ المفتاح';
+
+  @override
+  String get quickAddSettingsTestKey => 'اختبار المفتاح';
+
+  @override
+  String get quickAddSettingsRemoveKey => 'حذف المفتاح';
+
+  @override
+  String get quickAddSettingsTesting => 'جاري اختبار الاتصال…';
+
+  @override
+  String quickAddSettingsTestSuccess(String provider) {
+    return 'تم الاتصال بـ $provider بنجاح';
+  }
+
+  @override
+  String get quickAddSettingsTestFailed =>
+      'تعذّر التحقق من المفتاح. تأكد من صحته ومن اتصالك بالإنترنت.';
+
+  @override
+  String get quickAddSettingsKeyRemoved =>
+      'تم حذف المفتاح وإيقاف الذكاء الاصطناعي';
 }

@@ -2487,4 +2487,166 @@ class AppLocalizationsEn extends AppLocalizations {
   String guideDotTooltip(int step) {
     return 'Go to step $step';
   }
+
+  @override
+  String get quickAddTitle => 'Quick Add';
+
+  @override
+  String get quickAddFabTooltip => 'Voice & text quick add';
+
+  @override
+  String get quickAddInputHint =>
+      'Type or speak, e.g. \"180 Uber from Cash yesterday\"';
+
+  @override
+  String get quickAddListening => 'Listening… speak naturally';
+
+  @override
+  String get quickAddTapMicToSpeak => 'Tap mic to speak or type above';
+
+  @override
+  String get quickAddMicUnavailable =>
+      'Voice input isn\'t available on this device — you can still type naturally.';
+
+  @override
+  String get quickAddMicDenied =>
+      'Microphone permission denied — you can still type naturally.';
+
+  @override
+  String get quickAddMicNoMatch =>
+      'Didn\'t catch that — tap the mic and try speaking again.';
+
+  @override
+  String get quickAddMicLanguageUnavailable =>
+      'This speech language isn\'t installed on your device. Download it in system Speech settings or switch language.';
+
+  @override
+  String get quickAddMicNetworkError =>
+      'Voice recognition needs an internet connection or an offline speech pack.';
+
+  @override
+  String get quickAddPreviewTitle => 'Preview';
+
+  @override
+  String get quickAddMissingAmount => 'Add amount';
+
+  @override
+  String get quickAddMissingCategory => 'Pick category';
+
+  @override
+  String get quickAddEditDetails => 'Edit details';
+
+  @override
+  String get quickAddSaveNow => 'Save';
+
+  @override
+  String get quickAddRefineWithAi => 'Refine with AI';
+
+  @override
+  String get quickAddAiParsing => 'Refining with AI…';
+
+  @override
+  String get quickAddModeOffline => 'Offline';
+
+  @override
+  String get quickAddModeAiReady => 'AI ready';
+
+  @override
+  String get quickAddModeAiBadge => 'Parsed with AI';
+
+  @override
+  String get quickAddAiFallbackNotice => 'AI unavailable — used offline parser';
+
+  @override
+  String quickAddSavedNotice(String amount) {
+    return 'Saved $amount';
+  }
+
+  @override
+  String get quickAddSpeechLangAr => 'AR';
+
+  @override
+  String get quickAddSpeechLangEn => 'EN';
+
+  @override
+  String get settingsQuickAddTitle => 'Quick Add & AI';
+
+  @override
+  String get settingsQuickAddSubtitleOffline => 'Offline voice & text parser';
+
+  @override
+  String settingsQuickAddSubtitleAi(String provider) {
+    return 'Offline + $provider AI enabled';
+  }
+
+  @override
+  String get quickAddSettingsSpeechSection => 'Voice Recognition';
+
+  @override
+  String get quickAddSettingsSpeechLanguage => 'Speech language';
+
+  @override
+  String get quickAddSpeechLocaleAuto => 'Match app language';
+
+  @override
+  String get quickAddSpeechLocaleArEg => 'Arabic (Egypt)';
+
+  @override
+  String get quickAddSpeechLocaleArSa => 'Arabic (Saudi Arabia)';
+
+  @override
+  String get quickAddSpeechLocaleEnUs => 'English (US)';
+
+  @override
+  String get quickAddSettingsAiSection => 'Optional AI Enhancement (BYOK)';
+
+  @override
+  String get quickAddSettingsProviderLabel => 'AI Provider';
+
+  @override
+  String quickAddSettingsAiToggleTitle(String provider) {
+    return 'Enable $provider AI';
+  }
+
+  @override
+  String get quickAddSettingsAiToggleSubtitle =>
+      'Improves complex Arabic dialect and ambiguous phrasing when offline parsing isn\'t sure.';
+
+  @override
+  String quickAddSettingsPrivacyBody(String provider) {
+    return 'Privacy first: only the sentence you enter plus your category and account names are sent to $provider. Balances, amounts history, and your database never leave your phone. Your API key is stored encrypted on this device and never included in backups.';
+  }
+
+  @override
+  String quickAddSettingsApiKeyLabel(String provider) {
+    return '$provider API key';
+  }
+
+  @override
+  String get quickAddSettingsApiKeySaved =>
+      'API key saved securely on this device';
+
+  @override
+  String get quickAddSettingsSaveKey => 'Save key';
+
+  @override
+  String get quickAddSettingsTestKey => 'Test key';
+
+  @override
+  String get quickAddSettingsRemoveKey => 'Remove key';
+
+  @override
+  String get quickAddSettingsTesting => 'Testing connection…';
+
+  @override
+  String quickAddSettingsTestSuccess(String provider) {
+    return 'Connected to $provider successfully';
+  }
+
+  @override
+  String get quickAddSettingsTestFailed =>
+      'Couldn\'t verify key. Check your key and internet connection.';
+
+  @override
+  String get quickAddSettingsKeyRemoved => 'API key removed and AI disabled';
 }

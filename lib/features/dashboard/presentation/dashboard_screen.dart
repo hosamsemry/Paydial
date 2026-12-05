@@ -19,6 +19,7 @@ import 'package:paydial/features/bills/presentation/due_bills_card.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
 import 'package:paydial/features/onboarding/presentation/widgets/contextual_tip_card.dart';
+import 'package:paydial/features/quick_add/presentation/quick_add_fab_column.dart';
 import 'package:paydial/features/reports/presentation/widgets/payday_forecast_card.dart';
 import 'package:paydial/features/reports/presentation/widgets/smart_nudges_card.dart';
 import 'package:paydial/features/savings/presentation/cycle_closeout_card.dart';
@@ -430,11 +431,7 @@ class DashboardScreen extends ConsumerWidget {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'dashboard_add_fab',
-        onPressed: () => AddEditTransactionDialog.show(context),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: const QuickAddFabColumn(heroPrefix: 'dashboard'),
     );
   }
 }

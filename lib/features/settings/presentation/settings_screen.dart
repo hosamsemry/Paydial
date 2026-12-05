@@ -5,6 +5,7 @@ import 'package:paydial/app/theme/app_theme.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/quick_add_providers.dart';
 import 'package:paydial/core/providers/reminder_provider.dart';
 import 'package:paydial/core/providers/theme_provider.dart';
 import 'package:paydial/features/settings/presentation/settings_providers.dart';
@@ -12,6 +13,7 @@ import 'package:paydial/features/settings/presentation/pages/about_settings_page
 import 'package:paydial/features/settings/presentation/pages/backup_export_settings_page.dart';
 import 'package:paydial/features/settings/presentation/pages/budget_money_settings_page.dart';
 import 'package:paydial/features/settings/presentation/pages/language_appearance_settings_page.dart';
+import 'package:paydial/features/settings/presentation/pages/quick_add_settings_page.dart';
 import 'package:paydial/features/settings/presentation/pages/reminders_settings_page.dart';
 import 'package:paydial/features/settings/presentation/pages/security_settings_page.dart';
 import 'package:paydial/features/settings/presentation/widgets/backup_nudge_card.dart';
@@ -84,6 +86,11 @@ class SettingsScreen extends ConsumerWidget {
         ? l10n.reminderSummary(reminder.formattedTime)
         : l10n.statusOff;
 
+    final quickAddConfig = ref.watch(quickAddConfigProvider).asData?.value;
+    final quickAddSummary = (quickAddConfig?.isAiReady ?? false)
+        ? l10n.settingsQuickAddSubtitleAi(quickAddConfig!.provider.displayName)
+        : l10n.settingsQuickAddSubtitleOffline;
+
     return SettingsPageScaffold(
       title: context.l10n.settingsTitle,
       children: [
@@ -128,6 +135,14 @@ class SettingsScreen extends ConsumerWidget {
                 title: context.l10n.settingsRemindersTitle,
                 summary: reminderSummary,
                 onTap: () => open(const RemindersSettingsPage()),
+              ),
+              const Divider(height: 1),
+              SettingsNavTile(
+                key: const ValueKey('settings_nav_quick_add'),
+                icon: Icons.mic_none_rounded,
+                title: context.l10n.settingsQuickAddTitle,
+                summary: quickAddSummary,
+                onTap: () => open(const QuickAddSettingsPage()),
               ),
               const Divider(height: 1),
               SettingsNavTile(

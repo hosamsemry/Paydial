@@ -1731,5 +1731,94 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quickAddTitle": "Quick Add",
+  "quickAddFabTooltip": "Voice & text quick add",
+  "quickAddInputHint": "Type or speak, e.g. \"180 Uber from Cash yesterday\"",
+  "quickAddListening": "Listening… speak naturally",
+  "quickAddTapMicToSpeak": "Tap mic to speak or type above",
+  "quickAddMicUnavailable": "Voice input isn't available on this device — you can still type naturally.",
+  "quickAddMicDenied": "Microphone permission denied — you can still type naturally.",
+  "quickAddMicNoMatch": "Didn't catch that — tap the mic and try speaking again.",
+  "quickAddMicLanguageUnavailable": "This speech language isn't installed on your device. Download it in system Speech settings or switch language.",
+  "quickAddMicNetworkError": "Voice recognition needs an internet connection or an offline speech pack.",
+  "quickAddPreviewTitle": "Preview",
+  "quickAddMissingAmount": "Add amount",
+  "quickAddMissingCategory": "Pick category",
+  "quickAddEditDetails": "Edit details",
+  "quickAddSaveNow": "Save",
+  "quickAddRefineWithAi": "Refine with AI",
+  "quickAddAiParsing": "Refining with AI…",
+  "quickAddModeOffline": "Offline",
+  "quickAddModeAiReady": "AI ready",
+  "quickAddModeAiBadge": "Parsed with AI",
+  "quickAddAiFallbackNotice": "AI unavailable — used offline parser",
+  "quickAddSavedNotice": "Saved {amount}",
+  "@quickAddSavedNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSpeechLangAr": "AR",
+  "quickAddSpeechLangEn": "EN",
+  "settingsQuickAddTitle": "Quick Add & AI",
+  "settingsQuickAddSubtitleOffline": "Offline voice & text parser",
+  "settingsQuickAddSubtitleAi": "Offline + {provider} AI enabled",
+  "@settingsQuickAddSubtitleAi": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsSpeechSection": "Voice Recognition",
+  "quickAddSettingsSpeechLanguage": "Speech language",
+  "quickAddSpeechLocaleAuto": "Match app language",
+  "quickAddSpeechLocaleArEg": "Arabic (Egypt)",
+  "quickAddSpeechLocaleArSa": "Arabic (Saudi Arabia)",
+  "quickAddSpeechLocaleEnUs": "English (US)",
+  "quickAddSettingsAiSection": "Optional AI Enhancement (BYOK)",
+  "quickAddSettingsProviderLabel": "AI Provider",
+  "quickAddSettingsAiToggleTitle": "Enable {provider} AI",
+  "@quickAddSettingsAiToggleTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsAiToggleSubtitle": "Improves complex Arabic dialect and ambiguous phrasing when offline parsing isn't sure.",
+  "quickAddSettingsPrivacyBody": "Privacy first: only the sentence you enter plus your category and account names are sent to {provider}. Balances, amounts history, and your database never leave your phone. Your API key is stored encrypted on this device and never included in backups.",
+  "@quickAddSettingsPrivacyBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsApiKeyLabel": "{provider} API key",
+  "@quickAddSettingsApiKeyLabel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsApiKeySaved": "API key saved securely on this device",
+  "quickAddSettingsSaveKey": "Save key",
+  "quickAddSettingsTestKey": "Test key",
+  "quickAddSettingsRemoveKey": "Remove key",
+  "quickAddSettingsTesting": "Testing connection…",
+  "quickAddSettingsTestSuccess": "Connected to {provider} successfully",
+  "@quickAddSettingsTestSuccess": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddSettingsTestFailed": "Couldn't verify key. Check your key and internet connection.",
+  "quickAddSettingsKeyRemoved": "API key removed and AI disabled"
 }
