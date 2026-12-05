@@ -34,7 +34,7 @@ tool/build_release.sh                        # same build, then copies it to bui
 - `*.apk` files are gitignored; `tool/build_release.sh` outputs to `build/releases/`.
 
 ## Stack
-Flutter (Material 3) · **Riverpod 3** (`flutter_riverpod`, using `Notifier`/`AsyncNotifier`/`FutureProvider`, no codegen) · **Drift** (`sqlcipher_flutter_libs` `>=0.6.0 <0.7.0` + `sqlite3`) · **Security**: `cryptography` (PBKDF2-HMAC-SHA256 & AES-256-GCM), `flutter_secure_storage` (Keystore/Keychain), `local_auth` (biometrics) · `flutter_local_notifications` + `timezone` · `share_plus`, `file_picker`, `path_provider` · `intl` + `flutter gen-l10n` (`.arb`) · `uuid`. Fonts: `Outfit` (EN) + `IBM Plex Sans Arabic` (AR).
+Flutter (Material 3) · **Riverpod 3** (`flutter_riverpod`, using `Notifier`/`AsyncNotifier`/`FutureProvider`, no codegen) · **Drift** (`sqlcipher_flutter_libs` `>=0.6.0 <0.7.0` + `sqlite3`) · **Security**: `cryptography` (PBKDF2-HMAC-SHA256 & AES-256-GCM), `flutter_secure_storage` (Keystore/Keychain), `local_auth` (biometrics) · **Voice & Optional BYOK AI**: `speech_to_text`, `http` · `flutter_local_notifications` + `timezone` · `share_plus`, `file_picker`, `path_provider` · `intl` + `flutter gen-l10n` (`.arb`) · `uuid`. Fonts: `Outfit` (EN) + `IBM Plex Sans Arabic` (AR).
 
 ## Layout (feature-sliced, "clean-ish" architecture)
 ```
@@ -70,13 +70,16 @@ lib/
     export/       `CsvExportService` (UTF-8 BOM, explicit `defaultCurrency` injection, per-row `Currency` column, formula-injection escaping)
     onboarding/   `LanguageSelectionScreen`
     presets/      1-tap transaction presets (`TransactionPreset`, `PresetRepository`, management screen)
+    quick_add/    Natural-language & voice quick-add (`QuickAddDraft`, `OfflineQuickAddParser` with EN/AR/dialect/quantity-vs-price scoring,
+                  `LocalCategoryPredictor`, opt-in BYOK `GeminiQuickAddParser` + `OpenAiCompatibleQuickAddParser` [OpenAI/DeepSeek/Groq],
+                  `HybridQuickAddParser`, `SpeechToTextCaptureService`, `AiQuickAddConfigRepository`, `QuickAddSheet`, `QuickAddFabColumn`)
     reports/      "Insights" tab: `SmartNudgeRepository` (data), `ReportsScreen` decomposed into `report_*.dart` section widgets,
                   cash-flow bar chart, animated category donut chart, cycle-over-cycle (hand-drawn, no chart lib),
                   `CycleForecastService` + `PaydayForecastCard`, `SpendingPatternService` + `SmartNudgesCard`
     savings/      `SavingsVaultRepository` (movement ledger), `SavingsGoalRepository`, `SavingsGoalService`, `SavingsPlanner` (pure),
                   `SavingsSyncService`, `CycleCloseoutCard`, `GoalsScreen`, `SavingsVaultCard`
     settings/     `SettingsScreen` = short hub (backup nudge card + live-summary rows opening `presentation/pages/*`:
-                  budget_money, language_appearance, security, reminders, backup_export, about)
+                  budget_money, language_appearance, security, reminders, quick_add, backup_export, about)
     transactions/ `TransactionModel` (with `currencyCode`, `accountId`), `TransactionRepository`, `TransactionService`,
                   `TransactionsScreen` (`TransactionsListView`, `FilteredSummaryBar`, `TransactionsFilterSheet`), editorial `AddEditTransactionDialog`
 android/app/src/main/kotlin/com/paydial/app/
@@ -109,9 +112,9 @@ Nav tabs (index order): 0 Dashboard, 1 Transactions, 2 Manage (Budgets), 3 Insig
 - **Restore is verbatim**: never substitute defaults for saved budgets, because past cycles are frozen snapshots. `syncCategoriesForCycle` only *adds* rows for missing categories and never changes existing budgets, including zeros.
 - **Restore is undoable**: `BackupService.restoreFromBackup` first saves the current data as an **AES-256-GCM encrypted safety snapshot** (`SafetySnapshotStore`, app support dir `safety_snapshots/`, keyed with the device Keystore/Keychain DB key when `secureStore` is provided, last 3 kept) and aborts if that fails. `undoLastRestore` decrypts and restores verbatim (`last_backup_at` kept) and deletes the snapshot. Separately, `openConnection` keeps a raw copy before any schema upgrade (`snapshotBeforeUpgrade`, `safety_snapshots/pre_upgrade_v<N>_<time>.sqlite`, last 2 kept, kept encrypted for SQLCipher DBs). Add-column upgrade steps must skip columns that already exist.
 
-`app_settings` keys (non-sensitive): `last_backup_at` (device-local, kept on restore), `app_language`, `theme_mode`, `primary_currency`, `budget_cycle_start_day`, `biometrics_enabled`, `daily_reminder_enabled`, `daily_reminder_time`, `category_selection_counts` (JSON map), `dismissed_smart_nudges` (JSON list of dismissed nudge IDs), `savings_vault_*` (`last_swept_cycle_id`, `last_sweep_amount_minor`, `last_swept_at`, `swept_cycles`, `dismissed_cycles`).
+`app_settings` keys (non-sensitive): `last_backup_at` (device-local, kept on restore), `app_language`, `theme_mode`, `primary_currency`, `budget_cycle_start_day`, `biometrics_enabled`, `daily_reminder_enabled`, `daily_reminder_time`, `category_selection_counts` (JSON map), `dismissed_smart_nudges` (JSON list of dismissed nudge IDs), `quick_add_ai_enabled`, `quick_add_ai_provider` (`gemini`|`openai`|`deepseek`|`groq`), `quick_add_speech_locale`, `savings_vault_*` (`last_swept_cycle_id`, `last_sweep_amount_minor`, `last_swept_at`, `swept_cycles`, `dismissed_cycles`).
 
-`SecureCredentialStore` keys (Keystore/Keychain — never persisted in SQLite): `db_encryption_key`, `pin_enabled`, `pin_hash`, `pin_failed_attempts`, `pin_lockout_until`, `pin_lockout_mono_start_ms`, `pin_lockout_mono_until_ms`. Legacy `pin_*` rows found in `app_settings` are transparently migrated and scrubbed on first read.
+`SecureCredentialStore` keys (Keystore/Keychain — never persisted in SQLite): `db_encryption_key`, `pin_enabled`, `pin_hash`, `pin_failed_attempts`, `pin_lockout_until`, `pin_lockout_mono_start_ms`, `pin_lockout_mono_until_ms`, `quick_add_gemini_api_key`, `quick_add_openai_api_key`, `quick_add_deepseek_api_key`, `quick_add_groq_api_key`. Legacy `pin_*` rows found in `app_settings` are transparently migrated and scrubbed on first read.
 
 ## Core domain rules (don't break these)
 - **Money is always int minor units** (`Money.fromMinorUnits`, `inMinorUnits`). Never use doubles for amounts. Max is 999,999,999 major units. `Money.parse` accepts Arabic digits and currency symbols.
@@ -123,6 +126,7 @@ Nav tabs (index order): 0 Dashboard, 1 Transactions, 2 Manage (Budgets), 3 Insig
   - Changing the start day calls `realignCyclesOnStartDayChange` (truncates straddling cycle and prorates its budgets, moves cycles starting inside the new current cycle, moves "every cycle" bill occurrences, deletes future cycles on the old schedule, then re-syncs Savings, alerts, and bill reminders).
   - "The previous cycle" is `getPreviousRecordedCycle` / `previousCycleProvider`; never `calculator.getPreviousCycle`. History comes from `BudgetCycleTimeline`.
 - **Savings auto-budget**: a "Savings"/"مدخرات" expense category gets budget = `max(0, totalIncome − Σ other budgets)`. `TransactionService` re-syncs it on transaction writes, including the old cycle when income moves cycles or changes type. Budget/category edits must call `SavingsSyncService.syncSavingsBudgetForCycle` themselves.
+- **Quick Add & opt-in BYOK AI**: always confirm-first (`QuickAddSheet` → 1-tap Save w/ Undo via `TransactionService.add` or handoff to `AddEditTransactionDialog(initialDraft: ...)`). Bare `cash`/`كاش`/`نقدي`/`none` and unmentioned accounts always resolve to `accountId: null` (*None*), matching `AddEditTransactionDialog`. BYOK cloud parsers (`GeminiQuickAddParser`, `OpenAiCompatibleQuickAddParser`) send only `{utterance, locale, today, defaultCurrency, expenseCategories, incomeCategories, accounts}` (never balances, history, DB IDs, or Savings), re-validate every amount through `Money.parse`, keep API keys strictly in `SecureCredentialStore`, and fall back silently to `OfflineQuickAddParser` on any error.
 - **Daily safe-to-spend** (`todaySpendingSummaryProvider`) excludes the Savings envelope (`isSavingsCategoryName`) and subtracts `committedBills` (unpaid expense bills due by cycle end, overdue included). The pace is as of the start of today, and today's spending leaves out transfers into Savings and bill payments (`getBillPaymentTransactionIds`). Always count days with `BudgetCycleCalculator.calendarDaysBetween` (UTC), never local `difference().inDays` (Egypt DST makes a local day 23h).
 - **Savings Vault & Goals**: balance is the sum of `savings_movements` (since schema 6; legacy `savings_vault_balance_minor` migrates via `migrateLegacyVaultBalance`). All goal/vault writes go through `SavingsGoalService`. No bucket may go below zero. **Taking money out of savings never writes a transaction or touches the cycle budget.**
 - **Threshold alerts**: `BudgetAlertService.reevaluate(cycle, categoryIds?)` wraps `ThresholdMonitor.evaluateAndNotify` (80% and >100%). Fixed/bill categories (`ThresholdMonitor.isBillOrFixedCategory`) are excluded from threshold notifications and Dashboard alert cards.

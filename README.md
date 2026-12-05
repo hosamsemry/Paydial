@@ -22,9 +22,9 @@
 
 ## 🌟 Key Highlights
 
-### 🔒 100% Offline & Private
-- **Zero Cloud Dependency**: Operates entirely offline with a local **SQLCipher-encrypted SQLite** database via [Drift](https://drift.simonbinder.eu). App data is excluded from Android cloud backup and device-to-device transfer.
-- **No Telemetry or Tracking**: Your financial data never leaves your device unless you export it. No analytics, no ads, no external servers, no internet permission.
+### 🔒 Offline-First & Private
+- **Zero Cloud Dependency**: Operates offline with a local **SQLCipher-encrypted SQLite** database via [Drift](https://drift.simonbinder.eu). App data is excluded from Android cloud backup and device-to-device transfer.
+- **No Telemetry or Tracking**: Your ledger stays on your device unless you export it. No analytics, no ads, and no Paydial backend servers. Optional BYOK AI Quick-Add is off by default and, when enabled, sends only the single typed/spoken phrase plus category/account names—never balances or transaction history.
 - **Biometric & PIN Lock**: PIN stored as a salted PBKDF2-HMAC-SHA256 hash (`package:cryptography`) inside **Android Keystore / iOS Keychain** (`flutter_secure_storage`) with device biometric (fingerprint / face) unlock. The lock covers every open screen, and after 5 wrong PINs an escalating lockout (30s doubling up to 1h) applies using the device's monotonic uptime clock—surviving app restarts and resisting system clock tampering.
 - **Private App Switcher & Hero Privacy Toggle**: Balances are hidden from the recent-apps preview while your own screenshots keep working, and a dedicated eye toggle on the Dashboard hero card masks monetary figures on demand.
 
@@ -57,6 +57,7 @@
 - **Priority Alert Deck & Wealth Summary**: Active alerts (Overspent, Due Bills, Cycle Closeout, Near Limit) consolidate into a single swipeable priority slot so the home screen stays calm, paired with a side-by-side Savings Vault and Accounts wealth row.
 - **Unified Manage Hub**: The **Manage** (`إدارة`) tab houses expense envelopes and income sources alongside a 1-tap quick-access strip for **Bills** (with live due count), **Goals**, **Accounts**, and **Presets**.
 - **Fast Editorial Logging & 1-Tap Presets**: Consistent bottom-right `+` FAB across Dashboard and Transactions opens a semantic terracotta/pine hero-amount sheet with inline math operators (`+ − × ÷`) and live envelope cues; frequent transactions can also be logged in 1 tap from Quick Presets.
+- **🎙️ Voice & Natural-Language Quick-Add (Offline-First + Optional BYOK AI)**: A compact mic button right above `+` (and inside the Add sheet) lets you speak or type naturally in English, Arabic (Egyptian/Gulf/MSA), or Franco-Arabic (*"انا رحت السوق واشتريت 2 كيلو موز ب 20 جنيه"* or *"paid 1,250.50 rent from CIB yesterday"*). Works offline out of the box with quantity-vs-price scoring, spoken Arabic numbers, `cash`/`كاش` → *None* account handling, and a local SQLite history learner—with confirm-first live preview chips and 1-tap Save + Undo. Optionally enable **Bring Your Own Key (BYOK)** AI in Settings (**Gemini**, **OpenAI**, **DeepSeek**, or **Groq**) for messy voice phrasing; keys stay encrypted in Keystore/Keychain (never in SQLite or backups), amounts are always re-validated through exact `Money` math, and any error falls back cleanly to the offline parser.
 - **Fast Search, Filtering & Sorting**: Unified search + filter bar with a dedicated filter sheet (Type toggle, category chips, 1-tap date presets like *Today* and *Last 7 days*, and sorting by date or amount), removable active-filter pills, and a live filtered totals bar.
 - **Instant SnackBar Undo**: Deleted transactions, preset logs, and budget rebalances can be instantly restored in a single tap.
 - **Proactive Threshold Alerts**: Local Android notifications when a category reaches 80% and 100% of its budget. Alerts are re-checked whenever a budget is edited, and fire again if spending drops back under a threshold and crosses it later.
@@ -126,6 +127,7 @@ lib/
     ├── export/           # Spreadsheet-ready CSV export engine
     ├── onboarding/       # Bilingual language selection and initial cycle/currency wizard
     ├── presets/          # User-defined transaction shortcuts with category cascades
+    ├── quick_add/        # Bilingual offline voice/text parser, local merchant learner, and opt-in BYOK AI (Gemini/OpenAI/DeepSeek/Groq)
     ├── reports/          # Insights charts, Payday Forecast engine, and offline Pattern Detector
     ├── savings/          # Savings vault ledger, goals, surplus closeout split, and income rebalancing
     ├── settings/         # Settings hub with live summaries and grouped sub-pages
@@ -138,6 +140,7 @@ lib/
 - **Database & Persistence**: [Drift](https://drift.simonbinder.eu) (SQLite) with `sqlcipher_flutter_libs`
 - **Security**: [cryptography](https://pub.dev/packages/cryptography) (PBKDF2-HMAC-SHA256 & AES-256-GCM backups), `flutter_secure_storage` & [local_auth](https://pub.dev/packages/local_auth)
 - **Notifications**: [flutter_local_notifications](https://pub.dev/packages/flutter_local_notifications)
+- **Voice & Optional AI**: [speech_to_text](https://pub.dev/packages/speech_to_text) & [http](https://pub.dev/packages/http) (used only when BYOK AI Quick-Add is opted in)
 - **Internationalization**: [intl](https://pub.dev/packages/intl) & `flutter_localizations`
 
 ---
