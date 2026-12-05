@@ -7,9 +7,9 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.10+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.0+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2F%20Offline--First-0F5132)](https://github.com)
-[![Database](https://img.shields.io/badge/SQLite-Drift%20ORM-003B57?logo=sqlite&logoColor=white)](https://drift.simonbinder.eu)
-[![Tests](https://img.shields.io/badge/Tests-419%20Passing%20(100%25)-16A34A?logo=checkmarx&logoColor=white)](test/)
-[![Security](https://img.shields.io/badge/Security-PBKDF2%20%2B%20AES--256--GCM%20%2B%20Biometrics-darkgreen)](lib/core/security/)
+[![Database](https://img.shields.io/badge/Database-SQLCipher%20%2B%20Drift%20ORM-003B57?logo=sqlite&logoColor=white)](https://drift.simonbinder.eu)
+[![Tests](https://img.shields.io/badge/Tests-Unit%20%26%20Widget%20Suite-16A34A?logo=checkmarx&logoColor=white)](test/)
+[![Security](https://img.shields.io/badge/Security-SQLCipher%20%2B%20PBKDF2%20%2B%20AES--256--GCM%20%2B%20Biometrics-darkgreen)](lib/core/security/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 ---
@@ -23,10 +23,10 @@
 ## 🌟 Key Highlights
 
 ### 🔒 100% Offline & Private
-- **Zero Cloud Dependency**: Operates entirely offline with a local SQLite database via [Drift](https://drift.simonbinder.eu). App data is excluded from Android cloud backup and device-to-device transfer.
+- **Zero Cloud Dependency**: Operates entirely offline with a local **SQLCipher-encrypted SQLite** database via [Drift](https://drift.simonbinder.eu). App data is excluded from Android cloud backup and device-to-device transfer.
 - **No Telemetry or Tracking**: Your financial data never leaves your device unless you export it. No analytics, no ads, no external servers, no internet permission.
 - **Biometric & PIN Lock**: PIN stored as a salted PBKDF2-HMAC-SHA256 hash, with device biometric (fingerprint / face) unlock. The lock covers every open screen, and after 5 wrong PINs an escalating lockout (30s doubling up to 1h) applies that survives app restarts.
-- **Private App Switcher**: Balances are hidden from the recent-apps preview while your own screenshots keep working.
+- **Private App Switcher & Hero Privacy Toggle**: Balances are hidden from the recent-apps preview while your own screenshots keep working, and a dedicated eye toggle on the Dashboard hero card masks monetary figures on demand.
 
 ### 📅 Discrete Budget Cycle Engine
 - **Payday Alignment**: Configure custom cycle start days (e.g., the 25th) or traditional calendar months (the 1st). Changing it later keeps your history consistent: the cycle it shortens keeps a fair share of its budget for its days, and bill payments stay matched to their cycles.
@@ -47,9 +47,16 @@
 - **Outside Your Budget**: Spending saved money doesn't count against the current cycle, because it was saved in earlier ones.
 - **Unallocated Income Rebalancing**: Automatically allocates unbudgeted income straight to your Savings category.
 
+### 💳 Accounts, Wallets & Transfers
+- **Multi-Wallet Tracking**: Track real balances across cash, bank accounts, cards, and mobile wallets (e.g., InstaPay, Vodafone Cash), including multi-currency totals.
+- **Account Transfers**: Record transfers between accounts without double-counting them as cycle spending or income.
+- **Optional Linking**: Tag transactions to an account directly from the add/edit transaction sheet while keeping zero-account simplicity for users who only want cycle budgeting.
+
 ### ⚡ Speed & Daily Workflow
-- **Daily Safe-to-Spend**: The dashboard shows how much you can spend today to finish the cycle on budget, with a pace gauge that warns when you are spending faster than planned. The Savings envelope is left out so it is never treated as spending money. Today's allowance is set as of the morning, so spending it doesn't shrink it, and moving money into Savings or paying a bill doesn't count as today's spending.
-- **1-Tap Quick Presets**: Pin frequent expenses and income sources (e.g., "Coffee", "Salary", "Metro") for rapid 1-tap logging directly from the dashboard.
+- **Editorial Hero & Daily Safe-to-Spend**: The dashboard opens directly on the hero balance card with a Paydial cycle-pace ring showing days remaining, today's spending allowance, and cycle progress. The Savings envelope is left out so it is never treated as spending money, and moving money into Savings or paying a bill doesn't count as today's spending.
+- **Priority Alert Deck & Wealth Summary**: Active alerts (Overspent, Due Bills, Cycle Closeout, Near Limit) consolidate into a single swipeable priority slot so the home screen stays calm, paired with a side-by-side Savings Vault and Accounts wealth row.
+- **Unified Manage Hub**: The **Manage** (`إدارة`) tab houses expense envelopes and income sources alongside a 1-tap quick-access strip for **Bills** (with live due count), **Goals**, **Accounts**, and **Presets**.
+- **Fast Editorial Logging & 1-Tap Presets**: Consistent bottom-right `+` FAB across Dashboard and Transactions opens a semantic terracotta/pine hero-amount sheet with inline math operators (`+ − × ÷`) and live envelope cues; frequent transactions can also be logged in 1 tap from Quick Presets.
 - **Fast Search, Filtering & Sorting**: Unified search + filter bar with a dedicated filter sheet (Type toggle, category chips, 1-tap date presets like *Today* and *Last 7 days*, and sorting by date or amount), removable active-filter pills, and a live filtered totals bar.
 - **Instant SnackBar Undo**: Deleted transactions, preset logs, and budget rebalances can be instantly restored in a single tap.
 - **Proactive Threshold Alerts**: Local Android notifications when a category reaches 80% and 100% of its budget. Alerts are re-checked whenever a budget is edited, and fire again if spending drops back under a threshold and crosses it later.
@@ -75,7 +82,7 @@ Paydial surfaces proactive, plain-language guidance using pure local math on you
 - **Cycle Over Cycle**: Compare each category against the previous cycle. All charts are drawn by the app, with no chart library.
 
 ### 🌍 Comprehensive Localization (العربية / English)
-- Complete bilingual UI with right-to-left (RTL) support and locale-aware typography.
+- Complete bilingual UI with right-to-left (RTL) support, native **Outfit** (English) and **IBM Plex Sans Arabic** (Arabic) typography, and RTL-safe tracking that keeps Arabic cursive ligatures intact.
 - Multi-currency: EGP, SAR, AED, USD, EUR, GBP, or plain numbers, with the symbol localized (`EGP` in English, `ج.م` in Arabic).
 - Pre-seeded starter categories customized by selected language.
 
@@ -87,8 +94,8 @@ Paydial surfaces proactive, plain-language guidance using pure local math on you
 - **CSV Spreadsheets**: Export clean transaction ledgers and category cycle breakdowns formatted for spreadsheet analysis (Excel, Google Sheets).
 
 ### 🎛️ Look, Accessibility & Settings
-- **Light & Dark Themes**: Quiet neutral surfaces with a single pine accent, in a soft off-white light mode and a soft charcoal dark mode, following the system or set by hand.
-- **Crafted Mobile Ergonomics**: Tabular numerals (`tnum`) for crisp aligned monetary columns, full Arabic RTL layout and chevron mirroring, 48dp touch targets and tooltips, Android reduced-motion support, smooth keyboard flows, and recoverable error states with Retry.
+- **Quiet Editorial Pine Themes**: Warm stone light mode with subtly lifted cards and an airy Soft Pine-Mist hero card, paired with a calm obsidian-ink dark mode and deep Pine-Obsidian hero surface — following the system or set manually.
+- **Crafted Mobile Ergonomics**: Unified `CycleSelectorBar` across all 4 tabs, `TextTheme`-backed typography with tabular numerals (`tnum`), locked corner-radius tokens, WCAG AA/AAA verified contrast pairs, full Arabic RTL layout and chevron mirroring, Android reduced-motion support, smooth keyboard flows, and recoverable error states with Retry.
 - **Settings at a Glance**: A short settings hub where each row shows its current value (cycle start and currency, language and theme, lock, reminders, last backup), with details on focused sub-pages.
 
 ---
@@ -99,9 +106,9 @@ Paydial is structured following **Clean Architecture** and **Domain-Driven Desig
 
 ```text
 lib/
-├── app/                  # Main navigation shell, floating dock, AppErrorState, and Pine theme system
+├── app/                  # Main navigation shell, unified CycleSelectorBar, nav bar, AppErrorState, and Quiet Editorial Pine theme
 ├── core/                 # Shared foundation across all feature modules
-│   ├── database/         # SQLite tables, connection layer, and Drift migrations (v1-v7)
+│   ├── database/         # SQLCipher-encrypted SQLite tables, connection layer, and Drift migrations (v1-v8)
 │   ├── date/             # BudgetCycle value object and cyclic calendar calculation engine
 │   ├── localization/     # Bilingual AppLocalizations dictionary (English & Arabic RTL)
 │   ├── money/            # Exact Money value object and BODMAS math expression parser
@@ -109,25 +116,26 @@ lib/
 │   ├── providers/        # Core Riverpod state management and lifecycle hooks
 │   └── security/         # PBKDF2 PIN hashing, lockout, biometrics and app-switcher privacy cover
 └── features/             # Independent, domain-isolated feature slices
-    ├── backup/           # JSON database export/import and schema validation
+    ├── accounts/         # Multi-wallet & bank accounts, live balances, and inter-account transfers
+    ├── backup/           # Encrypted JSON database export/import, safety snapshots, and schema validation
     ├── bills/            # Recurring bills & subscriptions, reminders, and the due-soon card
-    ├── budgets/          # Category budget tracking, Auto-Tuner, cycle summaries, and threshold monitoring
+    ├── budgets/          # Manage hub: expense envelopes, income sources, Auto-Tuner, and cycle summaries
     ├── categories/       # Category domain model, icon/color customization, and starter seeds
-    ├── dashboard/        # Dashboard overview, cycle progress, forecast/nudges, and 1-tap preset bar
+    ├── dashboard/        # Hero balance card, priority alert deck, forecast/nudges, presets, and wealth row
     ├── export/           # Spreadsheet-ready CSV export engine
-    ├── onboarding/       # Language selection, welcome tour, and initial cycle wizard
+    ├── onboarding/       # Bilingual language selection and initial cycle/currency wizard
     ├── presets/          # User-defined transaction shortcuts with category cascades
     ├── reports/          # Insights charts, Payday Forecast engine, and offline Pattern Detector
     ├── savings/          # Savings vault ledger, goals, surplus closeout split, and income rebalancing
     ├── settings/         # Settings hub with live summaries and grouped sub-pages
-    └── transactions/     # Transaction ledger, unified search/filter sheet, sorting, and add/edit modals
+    └── transactions/     # Transaction ledger, unified search/filter sheet, sorting, and editorial add/edit sheet
 ```
 
 ### Core Libraries
 - **Framework**: [Flutter](https://flutter.dev) (Material 3)
 - **State Management**: [Riverpod](https://riverpod.dev) (`flutter_riverpod`)
-- **Database & Persistence**: [Drift](https://drift.simonbinder.eu) (SQLite) with `sqlite3_flutter_libs`
-- **Security**: [crypto](https://pub.dev/packages/crypto) (PBKDF2-HMAC-SHA256), [cryptography](https://pub.dev/packages/cryptography) (AES-256-GCM backups) & [local_auth](https://pub.dev/packages/local_auth)
+- **Database & Persistence**: [Drift](https://drift.simonbinder.eu) (SQLite) with `sqlcipher_flutter_libs`
+- **Security**: [cryptography](https://pub.dev/packages/cryptography) (PBKDF2-HMAC-SHA256 & AES-256-GCM backups), `flutter_secure_storage` & [local_auth](https://pub.dev/packages/local_auth)
 - **Notifications**: [flutter_local_notifications](https://pub.dev/packages/flutter_local_notifications)
 - **Internationalization**: [intl](https://pub.dev/packages/intl) & `flutter_localizations`
 
@@ -207,7 +215,7 @@ Or run the same build through the release script, which also saves a named copy 
 ```bash
 tool/build_release.sh
 ```
-*Output: `Paydial-<version>-arm64.apk`, e.g. `Paydial-2.2.0+10-arm64.apk`*
+*Output: `Paydial-<version>-arm64.apk`, e.g. `Paydial-2.3.0+13-arm64.apk`*
 
 ---
 
@@ -215,13 +223,15 @@ tool/build_release.sh
 
 <img src="assets/images/logo_emblem.png" alt="Paydial emblem" width="96"/>
 
-The **Paydial** mark is a "P" whose bowl is a dial. Its gauge needle sits at half past one, creeping toward payday, and the notch at the top of the thin outer rim marks the start of each budget cycle. It is drawn from flat shapes only, so it stays legible at 24 px and works in a single colour. The Arabic name is «باي دايل».
+The **Paydial** mark is a refined architectural "P" whose bowl is a dial. Its gauge needle sits at half past one, creeping toward payday, and the 12-o'clock notch on the outer rim marks the start of each budget cycle. Drawn from crisp flat geometry inside the Android 66dp safe zone, it stays legible down to 24 px and works in monochrome. The Arabic name is «باي دايل».
 
-- **Pine**: `#0F6B5C` light / `#66D1B9` dark (the one accent: buttons, selection, income, cycle progress); `#0D5A4E` icon tile
-- **Neutrals**: off-white `#F6F6F3` / white cards in light mode, charcoal `#1A1D20` / `#23272B` in dark mode, near-black `#15171A` ink
-- **Meaning colours**: brick `#BF3A2C` for overspending, amber `#9E5700` for warnings, steel blue `#2D5F8A` for savings. No purple, no gradients or glows
+- **Canonical Pine**: `#0E4D42` light & icon tile / `#62D4BA` dark (brand accent, primary actions, selection, cycle progress)
+- **Surfaces & Ink**: Warm stone `#F5F4F0` / subtly lifted white cards and `#141618` ink in light mode; obsidian `#111315` / `#191C1F` cards and `#F0F2F4` ink in dark mode
+- **Hero Surfaces**: Airy Soft Pine-Mist (`#EDF5F2 → #FFFFFF`) with `#102420` ink in light mode; deep Pine-Obsidian (`#15342E → #112B26`) with `#F4F6F5` ink in dark mode
+- **Semantic Colours**: Pine emerald `#0E6B58` / `#62D4BA` for income, muted terracotta `#8A4B38` / `#DDA089` for expenses, brick crimson `#BF3A2C` / `#F07A6E` for overspending, amber ochre `#9E5700` / `#F0B157` for warnings, and steel blue `#2B5B84` / `#8BB8E2` for savings
+- **Typography**: `Outfit` (English) paired with `IBM Plex Sans Arabic` (Arabic), with tabular figures (`tnum`) and RTL-safe tracking
 
-The launcher icon is an Android adaptive icon with a monochrome layer for Android 13+ themed icons. Every icon, splash and logo PNG is rendered from the SVG sources in [`tool/branding/`](tool/branding/):
+The launcher icon is an Android adaptive icon with a monochrome layer for Android 13+ themed icons, paired with dedicated light and dark splash lockups (`drawable/` and `drawable-night/`). Every icon, splash, and logo PNG is rendered from the SVG sources in [`tool/branding/`](tool/branding/):
 
 ```bash
 python3 tool/branding/render.py   # needs Google Chrome and ImageMagick
