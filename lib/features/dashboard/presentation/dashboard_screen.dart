@@ -10,6 +10,7 @@ import 'package:paydial/core/providers/bill_providers.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/daily_spending_provider.dart';
+import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/core/providers/transaction_providers.dart';
@@ -17,10 +18,12 @@ import 'package:paydial/features/accounts/presentation/accounts_summary_card.dar
 import 'package:paydial/features/bills/presentation/due_bills_card.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/domain/threshold_monitor.dart';
+import 'package:paydial/features/onboarding/presentation/widgets/contextual_tip_card.dart';
 import 'package:paydial/features/reports/presentation/widgets/payday_forecast_card.dart';
 import 'package:paydial/features/reports/presentation/widgets/smart_nudges_card.dart';
 import 'package:paydial/features/savings/presentation/cycle_closeout_card.dart';
 import 'package:paydial/features/savings/presentation/savings_vault_card.dart';
+import 'package:paydial/features/settings/presentation/settings_providers.dart';
 import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
 import 'widgets/balance_hero_card.dart';
 import 'widgets/dashboard_alert_deck.dart';
@@ -146,6 +149,17 @@ class DashboardScreen extends ConsumerWidget {
                       96 + MediaQuery.of(context).padding.bottom,
                     ),
                     children: [
+                      ContextualTipCard(
+                        tipId: GuideTipId.dashboard,
+                        icon: Icons.lightbulb_outline_rounded,
+                        title: context.l10n.guideTipDashboardTitle,
+                        body: context.l10n.guideTipDashboardBody,
+                        autoHide:
+                            ref.watch(hasTransactionsProvider).asData?.value ??
+                            false,
+                        actionLabel: context.l10n.guideTipDashboardAction,
+                        onAction: () => AddEditTransactionDialog.show(context),
+                      ),
                       summaryAsync.when(
                         skipLoadingOnReload: true,
                         loading: () => const Column(

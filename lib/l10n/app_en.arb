@@ -1671,5 +1671,65 @@
   "manageToolBills": "Bills",
   "manageToolGoals": "Goals",
   "manageToolAccounts": "Accounts",
-  "manageToolPresets": "Presets"
+  "manageToolPresets": "Presets",
+  "guideSkip": "Skip",
+  "guideNext": "Next",
+  "guideBack": "Back",
+  "guideGetStarted": "Get Started",
+  "guideDone": "Done",
+  "guideStepCounter": "{current} of {total}",
+  "@guideStepCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideSlide1Title": "Track by Your Payday Cycle",
+  "guideSlide1Body": "Paydial organizes your budget around your chosen start day and calculates a live daily Safe-to-Spend pace.",
+  "guideSlide1Point1": "See remaining budget & daily pace on Dashboard",
+  "guideSlide1Point2": "Switch between past and current cycles anytime",
+  "guideSlide2Title": "Log in Seconds",
+  "guideSlide2Body": "Tap + anywhere to log expenses or income with built-in math, and save frequent items as 1-tap Presets.",
+  "guideSlide2Point1": "Built-in calculator for split or multi-item totals",
+  "guideSlide2Point2": "Delete with instant Undo if you make a mistake",
+  "guideSlide3Title": "Envelopes, Bills, Goals & Wallets",
+  "guideSlide3Body": "Open the Manage tab to customize category budgets, track recurring bills, grow savings goals, and keep accounts in sync.",
+  "guideSlide3Point1": "Auto-calculated Savings envelope from leftover income",
+  "guideSlide3Point2": "Transfers between accounts never skew your budgets",
+  "guideSlide4Title": "100% Private & Smart Insights",
+  "guideSlide4Body": "Everything stays encrypted on your phone with zero cloud tracking. Explore trends in Insights and create encrypted backups in Settings.",
+  "guideSlide4Point1": "Payday forecasts & spending pattern nudges offline",
+  "guideSlide4Point2": "Optional PIN, biometric lock & encrypted backups",
+  "guideTipDismissTooltip": "Dismiss tip",
+  "guideTipDashboardTitle": "Quick Start: Dashboard",
+  "guideTipDashboardBody": "Tap + below to log your first income or expense. Your daily Safe-to-Spend updates automatically as you log.",
+  "guideTipTransactionsTitle": "Tip: Search, Filter & Undo",
+  "guideTipTransactionsBody": "Filter by category, type, or date, and delete with instant Undo if you ever slip up.",
+  "guideTipManageTitle": "Tip: Your Financial Toolkit",
+  "guideTipManageBody": "Use the top pills for Bills, Savings Goals, Accounts, and 1-tap Presets. Tap any envelope below to adjust its cycle budget.",
+  "guideTipInsightsTitle": "Tip: Smarter Over Time",
+  "guideTipInsightsBody": "Charts, cycle comparisons, and offline spending patterns grow richer as you log transactions across cycles.",
+  "settingsAppGuideTitle": "App Guide",
+  "settingsAppGuideSubtitle": "Quick tour of how Paydial works",
+  "guidePreviewDailySafe": "SAFE TO SPEND TODAY",
+  "guidePreviewCoffee": "Coffee",
+  "guidePreviewRide": "Ride",
+  "guidePreviewOnDevice": "Encrypted on device",
+  "guidePreviewOfflineInsights": "100% offline insights",
+  "guideTipDashboardAction": "Log first transaction",
+  "guideTipManageAction": "Set up accounts",
+  "guideResetTips": "Show tab tips again",
+  "guideResetTipsNotice": "Tab tips restored",
+  "guideDotTooltip": "Go to step {step}",
+  "@guideDotTooltip": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  }
 }

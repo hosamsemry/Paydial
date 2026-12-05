@@ -2361,4 +2361,147 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get manageToolPresets => 'الاختصارات';
+
+  @override
+  String get guideSkip => 'تخطي';
+
+  @override
+  String get guideNext => 'التالي';
+
+  @override
+  String get guideBack => 'السابق';
+
+  @override
+  String get guideGetStarted => 'ابدأ الآن';
+
+  @override
+  String get guideDone => 'تم';
+
+  @override
+  String guideStepCounter(int current, int total) {
+    return '$current من $total';
+  }
+
+  @override
+  String get guideSlide1Title => 'تتبّع مصروفاتك حسب دورتك المالية';
+
+  @override
+  String get guideSlide1Body =>
+      'ينظّم باي دايل ميزانيتك حول يوم البداية الذي اخترته ويحسب لك الحد اليومي الآمن للإنفاق تلقائياً.';
+
+  @override
+  String get guideSlide1Point1 => 'تابع المتبقي والحد اليومي من الرئيسية';
+
+  @override
+  String get guideSlide1Point2 => 'تنقّل بين الدورات السابقة والحالية بسهولة';
+
+  @override
+  String get guideSlide2Title => 'سجّل معاملاتك في ثوانٍ';
+
+  @override
+  String get guideSlide2Body =>
+      'اضغط + لتسجيل المصروفات أو الدخل بحاسبة مدمجة، واحفظ مشترياتك المتكررة كاختصارات بلمسة واحدة.';
+
+  @override
+  String get guideSlide2Point1 => 'حاسبة مدمجة لجمع أو تقسيم المبالغ مباشرة';
+
+  @override
+  String get guideSlide2Point2 => 'تراجع فوراً عند حذف أي معاملة بالخطأ';
+
+  @override
+  String get guideSlide3Title => 'الميزانيات والفواتير والأهداف والحسابات';
+
+  @override
+  String get guideSlide3Body =>
+      'من تبويب الإدارة يمكنك تعديل ميزانيات الفئات، متابعة الفواتير المتكررة، بناء أهداف الادخار، وإدارة حساباتك ومحافظك.';
+
+  @override
+  String get guideSlide3Point1 => 'ميزانية ادخار تلقائية من فائض دخلك';
+
+  @override
+  String get guideSlide3Point2 =>
+      'التحويلات بين الحسابات لا تؤثر على ميزانياتك';
+
+  @override
+  String get guideSlide4Title => 'خصوصية تامة وتحليلات ذكية';
+
+  @override
+  String get guideSlide4Body =>
+      'كل بياناتك مشفّرة على جهازك بدون تتبع أو سحابة. استكشف أنماط إنفاقك في التحليلات وأنشئ نسخاً احتياطية مشفّرة من الإعدادات.';
+
+  @override
+  String get guideSlide4Point1 =>
+      'توقعات نهاية الدورة وتنبيهات الأنماط بدون إنترنت';
+
+  @override
+  String get guideSlide4Point2 => 'قفل برمز PIN وبصمة ونسخ احتياطي بكلمة مرور';
+
+  @override
+  String get guideTipDismissTooltip => 'إخفاء النصيحة';
+
+  @override
+  String get guideTipDashboardTitle => 'بداية سريعة: الرئيسية';
+
+  @override
+  String get guideTipDashboardBody =>
+      'اضغط + بالأسفل لتسجيل أول دخل أو مصروف، وسيتحدث الحد اليومي الآمن للإنفاق تلقائياً.';
+
+  @override
+  String get guideTipTransactionsTitle => 'نصيحة: البحث والتصفية والتراجع';
+
+  @override
+  String get guideTipTransactionsBody =>
+      'صفِّ معاملاتك حسب الفئة أو النوع أو التاريخ، ويمكنك التراجع فوراً عند الحذف.';
+
+  @override
+  String get guideTipManageTitle => 'نصيحة: أدوات إدارة أموالك';
+
+  @override
+  String get guideTipManageBody =>
+      'استخدم الأزرار العلوية للفواتير والأهداف والحسابات والاختصارات، واضغط على أي فئة لتعديل ميزانيتها.';
+
+  @override
+  String get guideTipInsightsTitle => 'نصيحة: تحليلات أذكى مع الوقت';
+
+  @override
+  String get guideTipInsightsBody =>
+      'الرسوم البيانية ومقارنات الدورات وأنماط الإنفاق تزداد دقة مع تسجيل معاملاتك عبر الدورات.';
+
+  @override
+  String get settingsAppGuideTitle => 'دليل التطبيق';
+
+  @override
+  String get settingsAppGuideSubtitle => 'جولة سريعة للتعرف على باي دايل';
+
+  @override
+  String get guidePreviewDailySafe => 'الحد اليومي الآمن اليوم';
+
+  @override
+  String get guidePreviewCoffee => 'قهوة';
+
+  @override
+  String get guidePreviewRide => 'مواصلات';
+
+  @override
+  String get guidePreviewOnDevice => 'مشفّر على جهازك';
+
+  @override
+  String get guidePreviewOfflineInsights => 'تحليلات بدون إنترنت';
+
+  @override
+  String get guideTipDashboardAction => 'سجّل أول معاملة';
+
+  @override
+  String get guideTipManageAction => 'إعداد الحسابات';
+
+  @override
+  String get guideResetTips => 'إظهار نصائح التبويبات مجدداً';
+
+  @override
+  String get guideResetTipsNotice => 'تمت إعادة تفعيل نصائح التبويبات';
+
+  @override
+  String guideDotTooltip(int step) {
+    return 'الانتقال إلى الخطوة $step';
+  }
 }

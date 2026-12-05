@@ -86,6 +86,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      // Skippable first-time guide appears after initial setup
+      expect(find.byKey(const ValueKey('guide_skip_btn')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('guide_skip_btn')));
+      await tester.pumpAndSettle();
+
       // Verify transition into MainNavigationShell
       expect(find.text('Paydial'), findsOneWidget);
       expect(find.byKey(const ValueKey('cycle_selector_bar')), findsOneWidget);
@@ -199,6 +204,10 @@ void main() {
       await tester.tap(
         find.widgetWithText(ElevatedButton, 'Confirm & Continue'),
       );
+      await tester.pumpAndSettle();
+
+      // Skip first-time guide
+      await tester.tap(find.byKey(const ValueKey('guide_skip_btn')));
       await tester.pumpAndSettle();
 
       // Main app reached
@@ -413,6 +422,10 @@ void main() {
       await tester.tap(find.widgetWithText(ElevatedButton, 'Confirm & Continue'));
       await tester.pumpAndSettle();
 
+      // Skip first-time guide
+      await tester.tap(find.byKey(const ValueKey('guide_skip_btn')));
+      await tester.pumpAndSettle();
+
       expect(find.text('Paydial'), findsOneWidget);
 
       // 2. Record Salary Income (10,000 EGP) and rebalance Savings
@@ -455,6 +468,8 @@ void main() {
         of: find.ancestor(of: find.text('Food'), matching: find.byType(Card)).first,
         matching: find.byIcon(Icons.edit_outlined),
       );
+      await tester.ensureVisible(foodEditFinder);
+      await tester.pumpAndSettle();
       await tester.tap(foodEditFinder);
       await tester.pumpAndSettle();
 
@@ -560,6 +575,10 @@ void main() {
         find.widgetWithText(ElevatedButton, 'Confirm & Continue'),
       );
       await tester.tap(find.widgetWithText(ElevatedButton, 'Confirm & Continue'));
+      await tester.pumpAndSettle();
+
+      // Skip first-time guide on Device 2
+      await tester.tap(find.byKey(const ValueKey('guide_skip_btn')));
       await tester.pumpAndSettle();
 
       // Before restore: Device 2 has 0.00 EGP budget and a fresh cycle UUID in Riverpod's cache

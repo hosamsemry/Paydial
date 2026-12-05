@@ -2338,4 +2338,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageToolPresets => 'Presets';
+
+  @override
+  String get guideSkip => 'Skip';
+
+  @override
+  String get guideNext => 'Next';
+
+  @override
+  String get guideBack => 'Back';
+
+  @override
+  String get guideGetStarted => 'Get Started';
+
+  @override
+  String get guideDone => 'Done';
+
+  @override
+  String guideStepCounter(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String get guideSlide1Title => 'Track by Your Payday Cycle';
+
+  @override
+  String get guideSlide1Body =>
+      'Paydial organizes your budget around your chosen start day and calculates a live daily Safe-to-Spend pace.';
+
+  @override
+  String get guideSlide1Point1 =>
+      'See remaining budget & daily pace on Dashboard';
+
+  @override
+  String get guideSlide1Point2 =>
+      'Switch between past and current cycles anytime';
+
+  @override
+  String get guideSlide2Title => 'Log in Seconds';
+
+  @override
+  String get guideSlide2Body =>
+      'Tap + anywhere to log expenses or income with built-in math, and save frequent items as 1-tap Presets.';
+
+  @override
+  String get guideSlide2Point1 =>
+      'Built-in calculator for split or multi-item totals';
+
+  @override
+  String get guideSlide2Point2 =>
+      'Delete with instant Undo if you make a mistake';
+
+  @override
+  String get guideSlide3Title => 'Envelopes, Bills, Goals & Wallets';
+
+  @override
+  String get guideSlide3Body =>
+      'Open the Manage tab to customize category budgets, track recurring bills, grow savings goals, and keep accounts in sync.';
+
+  @override
+  String get guideSlide3Point1 =>
+      'Auto-calculated Savings envelope from leftover income';
+
+  @override
+  String get guideSlide3Point2 =>
+      'Transfers between accounts never skew your budgets';
+
+  @override
+  String get guideSlide4Title => '100% Private & Smart Insights';
+
+  @override
+  String get guideSlide4Body =>
+      'Everything stays encrypted on your phone with zero cloud tracking. Explore trends in Insights and create encrypted backups in Settings.';
+
+  @override
+  String get guideSlide4Point1 =>
+      'Payday forecasts & spending pattern nudges offline';
+
+  @override
+  String get guideSlide4Point2 =>
+      'Optional PIN, biometric lock & encrypted backups';
+
+  @override
+  String get guideTipDismissTooltip => 'Dismiss tip';
+
+  @override
+  String get guideTipDashboardTitle => 'Quick Start: Dashboard';
+
+  @override
+  String get guideTipDashboardBody =>
+      'Tap + below to log your first income or expense. Your daily Safe-to-Spend updates automatically as you log.';
+
+  @override
+  String get guideTipTransactionsTitle => 'Tip: Search, Filter & Undo';
+
+  @override
+  String get guideTipTransactionsBody =>
+      'Filter by category, type, or date, and delete with instant Undo if you ever slip up.';
+
+  @override
+  String get guideTipManageTitle => 'Tip: Your Financial Toolkit';
+
+  @override
+  String get guideTipManageBody =>
+      'Use the top pills for Bills, Savings Goals, Accounts, and 1-tap Presets. Tap any envelope below to adjust its cycle budget.';
+
+  @override
+  String get guideTipInsightsTitle => 'Tip: Smarter Over Time';
+
+  @override
+  String get guideTipInsightsBody =>
+      'Charts, cycle comparisons, and offline spending patterns grow richer as you log transactions across cycles.';
+
+  @override
+  String get settingsAppGuideTitle => 'App Guide';
+
+  @override
+  String get settingsAppGuideSubtitle => 'Quick tour of how Paydial works';
+
+  @override
+  String get guidePreviewDailySafe => 'SAFE TO SPEND TODAY';
+
+  @override
+  String get guidePreviewCoffee => 'Coffee';
+
+  @override
+  String get guidePreviewRide => 'Ride';
+
+  @override
+  String get guidePreviewOnDevice => 'Encrypted on device';
+
+  @override
+  String get guidePreviewOfflineInsights => '100% offline insights';
+
+  @override
+  String get guideTipDashboardAction => 'Log first transaction';
+
+  @override
+  String get guideTipManageAction => 'Set up accounts';
+
+  @override
+  String get guideResetTips => 'Show tab tips again';
+
+  @override
+  String get guideResetTipsNotice => 'Tab tips restored';
+
+  @override
+  String guideDotTooltip(int step) {
+    return 'Go to step $step';
+  }
 }

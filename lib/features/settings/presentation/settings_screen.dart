@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:paydial/app/app_routes.dart';
 import 'package:paydial/app/theme/app_theme.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
@@ -142,13 +143,26 @@ class SettingsScreen extends ConsumerWidget {
         const SizedBox(height: 16),
         Card(
           clipBehavior: Clip.antiAlias,
-          child: SettingsNavTile(
-            key: const ValueKey('settings_nav_about'),
-            icon: Icons.info_outline_rounded,
-            iconColor: context.textSecondary,
-            title: l10n.aboutTitle,
-            summary: version == null ? null : l10n.versionLabel(version),
-            onTap: () => open(const AboutSettingsPage()),
+          child: Column(
+            children: [
+              SettingsNavTile(
+                key: const ValueKey('settings_nav_guide'),
+                icon: Icons.explore_outlined,
+                iconColor: context.primaryColor,
+                title: l10n.settingsAppGuideTitle,
+                summary: l10n.settingsAppGuideSubtitle,
+                onTap: () => Navigator.pushNamed(context, AppRoutes.guide),
+              ),
+              const Divider(height: 1),
+              SettingsNavTile(
+                key: const ValueKey('settings_nav_about'),
+                icon: Icons.info_outline_rounded,
+                iconColor: context.textSecondary,
+                title: l10n.aboutTitle,
+                summary: version == null ? null : l10n.versionLabel(version),
+                onTap: () => open(const AboutSettingsPage()),
+              ),
+            ],
           ),
         ),
       ],

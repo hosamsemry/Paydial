@@ -3904,6 +3904,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Presets'**
   String get manageToolPresets;
+
+  /// No description provided for @guideSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get guideSkip;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// No description provided for @guideBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get guideBack;
+
+  /// No description provided for @guideGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get guideGetStarted;
+
+  /// No description provided for @guideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get guideDone;
+
+  /// No description provided for @guideStepCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String guideStepCounter(int current, int total);
+
+  /// No description provided for @guideSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Track by Your Payday Cycle'**
+  String get guideSlide1Title;
+
+  /// No description provided for @guideSlide1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Paydial organizes your budget around your chosen start day and calculates a live daily Safe-to-Spend pace.'**
+  String get guideSlide1Body;
+
+  /// No description provided for @guideSlide1Point1.
+  ///
+  /// In en, this message translates to:
+  /// **'See remaining budget & daily pace on Dashboard'**
+  String get guideSlide1Point1;
+
+  /// No description provided for @guideSlide1Point2.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch between past and current cycles anytime'**
+  String get guideSlide1Point2;
+
+  /// No description provided for @guideSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in Seconds'**
+  String get guideSlide2Title;
+
+  /// No description provided for @guideSlide2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + anywhere to log expenses or income with built-in math, and save frequent items as 1-tap Presets.'**
+  String get guideSlide2Body;
+
+  /// No description provided for @guideSlide2Point1.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in calculator for split or multi-item totals'**
+  String get guideSlide2Point1;
+
+  /// No description provided for @guideSlide2Point2.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete with instant Undo if you make a mistake'**
+  String get guideSlide2Point2;
+
+  /// No description provided for @guideSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Envelopes, Bills, Goals & Wallets'**
+  String get guideSlide3Title;
+
+  /// No description provided for @guideSlide3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Manage tab to customize category budgets, track recurring bills, grow savings goals, and keep accounts in sync.'**
+  String get guideSlide3Body;
+
+  /// No description provided for @guideSlide3Point1.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-calculated Savings envelope from leftover income'**
+  String get guideSlide3Point1;
+
+  /// No description provided for @guideSlide3Point2.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers between accounts never skew your budgets'**
+  String get guideSlide3Point2;
+
+  /// No description provided for @guideSlide4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Private & Smart Insights'**
+  String get guideSlide4Title;
+
+  /// No description provided for @guideSlide4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays encrypted on your phone with zero cloud tracking. Explore trends in Insights and create encrypted backups in Settings.'**
+  String get guideSlide4Body;
+
+  /// No description provided for @guideSlide4Point1.
+  ///
+  /// In en, this message translates to:
+  /// **'Payday forecasts & spending pattern nudges offline'**
+  String get guideSlide4Point1;
+
+  /// No description provided for @guideSlide4Point2.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional PIN, biometric lock & encrypted backups'**
+  String get guideSlide4Point2;
+
+  /// No description provided for @guideTipDismissTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss tip'**
+  String get guideTipDismissTooltip;
+
+  /// No description provided for @guideTipDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Start: Dashboard'**
+  String get guideTipDashboardTitle;
+
+  /// No description provided for @guideTipDashboardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + below to log your first income or expense. Your daily Safe-to-Spend updates automatically as you log.'**
+  String get guideTipDashboardBody;
+
+  /// No description provided for @guideTipTransactionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Search, Filter & Undo'**
+  String get guideTipTransactionsTitle;
+
+  /// No description provided for @guideTipTransactionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by category, type, or date, and delete with instant Undo if you ever slip up.'**
+  String get guideTipTransactionsBody;
+
+  /// No description provided for @guideTipManageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Your Financial Toolkit'**
+  String get guideTipManageTitle;
+
+  /// No description provided for @guideTipManageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the top pills for Bills, Savings Goals, Accounts, and 1-tap Presets. Tap any envelope below to adjust its cycle budget.'**
+  String get guideTipManageBody;
+
+  /// No description provided for @guideTipInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Smarter Over Time'**
+  String get guideTipInsightsTitle;
+
+  /// No description provided for @guideTipInsightsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts, cycle comparisons, and offline spending patterns grow richer as you log transactions across cycles.'**
+  String get guideTipInsightsBody;
+
+  /// No description provided for @settingsAppGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App Guide'**
+  String get settingsAppGuideTitle;
+
+  /// No description provided for @settingsAppGuideSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick tour of how Paydial works'**
+  String get settingsAppGuideSubtitle;
+
+  /// No description provided for @guidePreviewDailySafe.
+  ///
+  /// In en, this message translates to:
+  /// **'SAFE TO SPEND TODAY'**
+  String get guidePreviewDailySafe;
+
+  /// No description provided for @guidePreviewCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get guidePreviewCoffee;
+
+  /// No description provided for @guidePreviewRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get guidePreviewRide;
+
+  /// No description provided for @guidePreviewOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted on device'**
+  String get guidePreviewOnDevice;
+
+  /// No description provided for @guidePreviewOfflineInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'100% offline insights'**
+  String get guidePreviewOfflineInsights;
+
+  /// No description provided for @guideTipDashboardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Log first transaction'**
+  String get guideTipDashboardAction;
+
+  /// No description provided for @guideTipManageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up accounts'**
+  String get guideTipManageAction;
+
+  /// No description provided for @guideResetTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tab tips again'**
+  String get guideResetTips;
+
+  /// No description provided for @guideResetTipsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tab tips restored'**
+  String get guideResetTipsNotice;
+
+  /// No description provided for @guideDotTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to step {step}'**
+  String guideDotTooltip(int step);
 }
 
 class _AppLocalizationsDelegate

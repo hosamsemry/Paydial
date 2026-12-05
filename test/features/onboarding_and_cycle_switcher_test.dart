@@ -69,6 +69,11 @@ void main() {
       await tester.tap(confirmBtn);
       await tester.pumpAndSettle();
 
+      // Skip the skippable first-time guide
+      expect(find.byKey(const ValueKey('guide_skip_btn')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('guide_skip_btn')));
+      await tester.pumpAndSettle();
+
       // Verify persisted in app_settings
       final savedCurrency = await (db.select(db.appSettingsTable)
             ..where((tbl) => tbl.key.equals(primaryCurrencyKey)))

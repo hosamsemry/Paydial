@@ -8,7 +8,9 @@ import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/features/budgets/domain/cycle_summary.dart';
+import 'package:paydial/features/onboarding/presentation/widgets/contextual_tip_card.dart';
 import 'package:paydial/features/reports/presentation/widgets/report_budget_vs_actual_section.dart';
 import 'package:paydial/features/reports/presentation/widgets/report_cash_flow_trend_section.dart';
 import 'package:paydial/features/reports/presentation/widgets/report_cycle_over_cycle_section.dart';
@@ -222,6 +224,12 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
         24 + MediaQuery.of(context).padding.bottom,
       ),
       children: [
+        ContextualTipCard(
+          tipId: GuideTipId.insights,
+          icon: Icons.insights_outlined,
+          title: context.l10n.guideTipInsightsTitle,
+          body: context.l10n.guideTipInsightsBody,
+        ),
         if (showAll) const SmartNudgesCard(maxVisible: 3),
         if (showAll || _selectedFilterIndex == 1) ...[
           _buildSectionHeader(

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:paydial/app/app_routes.dart';
 import 'package:paydial/app/theme/app_theme.dart';
 import 'package:paydial/app/widgets/app_error_state.dart';
 import 'package:paydial/app/widgets/app_skeleton.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 import 'package:paydial/features/budgets/presentation/widgets/budget_auto_tune_sheet.dart';
 import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/onboarding/presentation/widgets/contextual_tip_card.dart';
 
 class ExpenseEnvelopesList extends ConsumerWidget {
   final BudgetCycle activeCycle;
@@ -104,10 +107,23 @@ class ExpenseEnvelopesList extends ConsumerWidget {
           itemBuilder: (context, index) {
             if (index == 0) {
               final currentId = ref.watch(currentCycleProvider).value?.id;
-              if (currentId != null && activeCycle.id != currentId) {
-                return const SizedBox.shrink();
-              }
-              return BudgetAutoTuneBanner(cycle: activeCycle);
+              final showAutoTune =
+                  currentId == null || activeCycle.id == currentId;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ContextualTipCard(
+                    tipId: GuideTipId.manage,
+                    icon: Icons.account_balance_wallet_outlined,
+                    title: context.l10n.guideTipManageTitle,
+                    body: context.l10n.guideTipManageBody,
+                    actionLabel: context.l10n.guideTipManageAction,
+                    onAction: () =>
+                        Navigator.pushNamed(context, AppRoutes.accounts),
+                  ),
+                  if (showAutoTune) BudgetAutoTuneBanner(cycle: activeCycle),
+                ],
+              );
             }
             if (index == summary.categoryBudgets.length + 1) {
               return Padding(

@@ -8,6 +8,7 @@ import 'package:paydial/core/money/money.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/core/providers/language_provider.dart';
 
 class InitialCycleSetupScreen extends ConsumerStatefulWidget {
@@ -60,10 +61,11 @@ class _InitialCycleSetupScreenState
     setState(() => _isSaving = true);
 
     try {
-      // 1. Save start day & primary currency to app_settings via providers
+      // 1. Save start day, primary currency, and queue first-time guide before switching home
       await ref.read(primaryCurrencyProvider.notifier).setCurrency(
             _selectedCurrency,
           );
+      await ref.read(onboardingGuideProvider.notifier).markPending();
       await ref.read(budgetCycleStartDayProvider.notifier).setStartDay(day);
 
       // 2. Seed default categories if none exist and unarchive any inactive categories

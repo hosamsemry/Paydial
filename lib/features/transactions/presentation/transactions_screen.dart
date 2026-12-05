@@ -8,8 +8,10 @@ import 'package:paydial/app/widgets/app_skeleton.dart';
 import 'package:paydial/app/widgets/cycle_selector_bar.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/core/providers/transaction_providers.dart';
 import 'package:paydial/features/categories/domain/category.dart';
+import 'package:paydial/features/onboarding/presentation/widgets/contextual_tip_card.dart';
 import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import 'add_edit_transaction_dialog.dart';
 import 'widgets/filtered_summary_bar.dart';
@@ -382,6 +384,14 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                 ],
               ),
             ),
+
+          ContextualTipCard(
+            tipId: GuideTipId.transactions,
+            icon: Icons.filter_list_rounded,
+            title: context.l10n.guideTipTransactionsTitle,
+            body: context.l10n.guideTipTransactionsBody,
+            margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          ),
 
           // Transactions List (+ live filtered summary when filtered/searched)
           Expanded(

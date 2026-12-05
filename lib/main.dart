@@ -12,6 +12,7 @@ import 'package:paydial/core/providers/bill_providers.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/database_providers.dart';
+import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/core/providers/language_provider.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/core/providers/theme_provider.dart';
@@ -19,6 +20,7 @@ import 'package:paydial/core/security/presentation/pin_lock_screen.dart';
 import 'package:paydial/core/security/privacy_cover.dart';
 import 'package:paydial/core/security/security_service.dart';
 import 'package:paydial/features/budgets/presentation/initial_cycle_setup_screen.dart';
+import 'package:paydial/features/onboarding/presentation/first_time_guide_screen.dart';
 import 'package:paydial/features/onboarding/presentation/language_selection_screen.dart';
 
 void main() async {
@@ -168,6 +170,7 @@ class _MoneyTrackerAppState extends ConsumerState<MoneyTrackerApp>
     final isLocked = ref.watch(isAppLockedProvider);
     final languageAsync = ref.watch(appLanguageProvider);
     final startDayAsync = ref.watch(budgetCycleStartDayProvider);
+    final guideAsync = ref.watch(onboardingGuideProvider);
     ref.watch(primaryCurrencyProvider);
 
     final locale = languageAsync.asData?.value;
@@ -222,7 +225,20 @@ class _MoneyTrackerAppState extends ConsumerState<MoneyTrackerApp>
                     if (startDay == null) {
                       return const InitialCycleSetupScreen();
                     }
-                    return const MainNavigationShell();
+                    return guideAsync.when(
+                      data: (guideState) {
+                        if (guideState == OnboardingGuideState.pending) {
+                          return const FirstTimeGuideScreen();
+                        }
+                        return const MainNavigationShell();
+                      },
+                      loading: () => const Scaffold(
+                        body: Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      ),
+                      error: (err, stack) => const MainNavigationShell(),
+                    );
                   },
                   loading: () => const Scaffold(
                     body: Center(

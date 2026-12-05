@@ -632,5 +632,65 @@
   "manageToolBills": "الفواتير",
   "manageToolGoals": "الأهداف",
   "manageToolAccounts": "الحسابات",
-  "manageToolPresets": "الاختصارات"
+  "manageToolPresets": "الاختصارات",
+  "guideSkip": "تخطي",
+  "guideNext": "التالي",
+  "guideBack": "السابق",
+  "guideGetStarted": "ابدأ الآن",
+  "guideDone": "تم",
+  "guideStepCounter": "{current} من {total}",
+  "@guideStepCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideSlide1Title": "تتبّع مصروفاتك حسب دورتك المالية",
+  "guideSlide1Body": "ينظّم باي دايل ميزانيتك حول يوم البداية الذي اخترته ويحسب لك الحد اليومي الآمن للإنفاق تلقائياً.",
+  "guideSlide1Point1": "تابع المتبقي والحد اليومي من الرئيسية",
+  "guideSlide1Point2": "تنقّل بين الدورات السابقة والحالية بسهولة",
+  "guideSlide2Title": "سجّل معاملاتك في ثوانٍ",
+  "guideSlide2Body": "اضغط + لتسجيل المصروفات أو الدخل بحاسبة مدمجة، واحفظ مشترياتك المتكررة كاختصارات بلمسة واحدة.",
+  "guideSlide2Point1": "حاسبة مدمجة لجمع أو تقسيم المبالغ مباشرة",
+  "guideSlide2Point2": "تراجع فوراً عند حذف أي معاملة بالخطأ",
+  "guideSlide3Title": "الميزانيات والفواتير والأهداف والحسابات",
+  "guideSlide3Body": "من تبويب الإدارة يمكنك تعديل ميزانيات الفئات، متابعة الفواتير المتكررة، بناء أهداف الادخار، وإدارة حساباتك ومحافظك.",
+  "guideSlide3Point1": "ميزانية ادخار تلقائية من فائض دخلك",
+  "guideSlide3Point2": "التحويلات بين الحسابات لا تؤثر على ميزانياتك",
+  "guideSlide4Title": "خصوصية تامة وتحليلات ذكية",
+  "guideSlide4Body": "كل بياناتك مشفّرة على جهازك بدون تتبع أو سحابة. استكشف أنماط إنفاقك في التحليلات وأنشئ نسخاً احتياطية مشفّرة من الإعدادات.",
+  "guideSlide4Point1": "توقعات نهاية الدورة وتنبيهات الأنماط بدون إنترنت",
+  "guideSlide4Point2": "قفل برمز PIN وبصمة ونسخ احتياطي بكلمة مرور",
+  "guideTipDismissTooltip": "إخفاء النصيحة",
+  "guideTipDashboardTitle": "بداية سريعة: الرئيسية",
+  "guideTipDashboardBody": "اضغط + بالأسفل لتسجيل أول دخل أو مصروف، وسيتحدث الحد اليومي الآمن للإنفاق تلقائياً.",
+  "guideTipTransactionsTitle": "نصيحة: البحث والتصفية والتراجع",
+  "guideTipTransactionsBody": "صفِّ معاملاتك حسب الفئة أو النوع أو التاريخ، ويمكنك التراجع فوراً عند الحذف.",
+  "guideTipManageTitle": "نصيحة: أدوات إدارة أموالك",
+  "guideTipManageBody": "استخدم الأزرار العلوية للفواتير والأهداف والحسابات والاختصارات، واضغط على أي فئة لتعديل ميزانيتها.",
+  "guideTipInsightsTitle": "نصيحة: تحليلات أذكى مع الوقت",
+  "guideTipInsightsBody": "الرسوم البيانية ومقارنات الدورات وأنماط الإنفاق تزداد دقة مع تسجيل معاملاتك عبر الدورات.",
+  "settingsAppGuideTitle": "دليل التطبيق",
+  "settingsAppGuideSubtitle": "جولة سريعة للتعرف على باي دايل",
+  "guidePreviewDailySafe": "الحد اليومي الآمن اليوم",
+  "guidePreviewCoffee": "قهوة",
+  "guidePreviewRide": "مواصلات",
+  "guidePreviewOnDevice": "مشفّر على جهازك",
+  "guidePreviewOfflineInsights": "تحليلات بدون إنترنت",
+  "guideTipDashboardAction": "سجّل أول معاملة",
+  "guideTipManageAction": "إعداد الحسابات",
+  "guideResetTips": "إظهار نصائح التبويبات مجدداً",
+  "guideResetTipsNotice": "تمت إعادة تفعيل نصائح التبويبات",
+  "guideDotTooltip": "الانتقال إلى الخطوة {step}",
+  "@guideDotTooltip": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  }
 }
