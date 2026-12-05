@@ -25,7 +25,7 @@
 ### 🔒 100% Offline & Private
 - **Zero Cloud Dependency**: Operates entirely offline with a local **SQLCipher-encrypted SQLite** database via [Drift](https://drift.simonbinder.eu). App data is excluded from Android cloud backup and device-to-device transfer.
 - **No Telemetry or Tracking**: Your financial data never leaves your device unless you export it. No analytics, no ads, no external servers, no internet permission.
-- **Biometric & PIN Lock**: PIN stored as a salted PBKDF2-HMAC-SHA256 hash, with device biometric (fingerprint / face) unlock. The lock covers every open screen, and after 5 wrong PINs an escalating lockout (30s doubling up to 1h) applies that survives app restarts.
+- **Biometric & PIN Lock**: PIN stored as a salted PBKDF2-HMAC-SHA256 hash (`package:cryptography`) inside **Android Keystore / iOS Keychain** (`flutter_secure_storage`) with device biometric (fingerprint / face) unlock. The lock covers every open screen, and after 5 wrong PINs an escalating lockout (30s doubling up to 1h) applies using the device's monotonic uptime clock—surviving app restarts and resisting system clock tampering.
 - **Private App Switcher & Hero Privacy Toggle**: Balances are hidden from the recent-apps preview while your own screenshots keep working, and a dedicated eye toggle on the Dashboard hero card masks monetary figures on demand.
 
 ### 📅 Discrete Budget Cycle Engine
@@ -88,10 +88,10 @@ Paydial surfaces proactive, plain-language guidance using pure local math on you
 
 ### 💾 Open Data Portability
 - **Password-Protected Backups**: Full database snapshot export and restore, encrypted with AES-256-GCM (PBKDF2-derived key) when you set a password, with schema validation and PIN preservation options.
-- **Undoable Restore**: Before a restore replaces your data, Paydial keeps a safety copy of it (on by default), so **Undo last restore** can put everything back.
-- **Safe Upgrades**: A copy of the database is kept before every app update that changes its structure.
+- **Undoable Restore**: Before a restore replaces your data, Paydial keeps an **AES-256-GCM encrypted safety copy** of it (on by default, keyed from device secure storage), so **Undo last restore** can put everything back without leaving plaintext snapshots on disk.
+- **Safe Upgrades**: A copy of the database (kept encrypted for SQLCipher installs) is saved before every app update that changes its structure.
 - **Backup Reminder**: Settings shows when you last backed up and nudges you when a backup is overdue.
-- **CSV Spreadsheets**: Export clean transaction ledgers and category cycle breakdowns formatted for spreadsheet analysis (Excel, Google Sheets).
+- **CSV Spreadsheets**: Export clean transaction ledgers (preserving each transaction's recorded `Currency` code and neutralizing spreadsheet formula injection) and category cycle breakdowns formatted for Excel and Google Sheets.
 
 ### 🎛️ Look, Accessibility & Settings
 - **Quiet Editorial Pine Themes**: Warm stone light mode with subtly lifted cards and an airy Soft Pine-Mist hero card, paired with a calm obsidian-ink dark mode and deep Pine-Obsidian hero surface — following the system or set manually.
@@ -106,15 +106,16 @@ Paydial is structured following **Clean Architecture** and **Domain-Driven Desig
 
 ```text
 lib/
-├── app/                  # Main navigation shell, unified CycleSelectorBar, nav bar, AppErrorState, and Quiet Editorial Pine theme
+├── app/                  # Main navigation shell, AppRoutes registry, unified CycleSelectorBar, nav bar, AppErrorState, and Quiet Editorial Pine theme
 ├── core/                 # Shared foundation across all feature modules
-│   ├── database/         # SQLCipher-encrypted SQLite tables, connection layer, and Drift migrations (v1-v8)
+│   ├── database/         # SQLCipher-encrypted SQLite tables, key management/migration, connection layer, and Drift migrations (v1-v8)
 │   ├── date/             # BudgetCycle value object and cyclic calendar calculation engine
-│   ├── localization/     # Bilingual AppLocalizations dictionary (English & Arabic RTL)
+│   ├── localization/     # ARB-generated AppLocalizations (flutter gen-l10n) + bilingual RTL/currency helpers
 │   ├── money/            # Exact Money value object and BODMAS math expression parser
 │   ├── notifications/    # Local notification service and periodic cycle alarms
 │   ├── providers/        # Core Riverpod state management and lifecycle hooks
-│   └── security/         # PBKDF2 PIN hashing, lockout, biometrics and app-switcher privacy cover
+│   └── security/         # PBKDF2 PIN hashing, Keystore/Keychain credential store, monotonic lockout clock, biometrics, and privacy cover
+├── l10n/                 # ARB translation catalogs (app_en.arb, app_ar.arb) with ICU pluralization
 └── features/             # Independent, domain-isolated feature slices
     ├── accounts/         # Multi-wallet & bank accounts, live balances, and inter-account transfers
     ├── backup/           # Encrypted JSON database export/import, safety snapshots, and schema validation
@@ -153,8 +154,8 @@ lib/
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
-   cd money_tracker
+   git clone https://github.com/hosamsemry/Paydial.git
+   cd Paydial
    ```
 
 2. **Install dependencies**:
@@ -162,9 +163,10 @@ lib/
    flutter pub get
    ```
 
-3. **Run code generation** *(if modifying Drift database schemas)*:
+3. **Run code generation** *(if modifying Drift database schemas or ARB translations)*:
    ```bash
-   dart run build_runner build --delete-conflicting-outputs
+   dart run build_runner build --force-jit
+   flutter gen-l10n
    ```
 
 4. **Launch the application**:
@@ -205,17 +207,17 @@ flutter build apk --release --obfuscate --split-debug-info=build/symbols
 ```
 *Output: `build/app/outputs/flutter-apk/app-release.apk` (~62 MB)*
 
-### 2. ARM64 Optimized Split APK
+### 2. ARM64 Optimized Split APK (R8 Minified & Resource-Shrunk)
 ```bash
 flutter build apk --release --target-platform android-arm64 --split-per-abi --obfuscate --split-debug-info=build/symbols
 ```
-*Output: `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` (~23 MB)*
+*Output: `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` (~27 MB with bundled SQLCipher native libs)*
 
-Or run the same build through the release script, which also saves a named copy in the project root:
+Or run the same build through the release script, which saves a versioned copy under `build/releases/`:
 ```bash
 tool/build_release.sh
 ```
-*Output: `Paydial-<version>-arm64.apk`, e.g. `Paydial-2.3.0+13-arm64.apk`*
+*Output: `build/releases/Paydial-<version>-arm64.apk`, e.g. `build/releases/Paydial-2.3.0+13-arm64.apk`*
 
 ---
 
