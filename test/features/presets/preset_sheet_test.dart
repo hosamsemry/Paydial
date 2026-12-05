@@ -47,8 +47,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Open add preset bottom sheet (not AlertDialog)
-    await tester.tap(find.byType(FloatingActionButton));
+    // Empty state shows only the centered CTA (no duplicate FAB)
+    expect(find.byType(FloatingActionButton), findsNothing);
+    await tester.tap(find.text('Create First Preset'));
     await tester.pumpAndSettle();
 
     expect(find.byType(AlertDialog), findsNothing);

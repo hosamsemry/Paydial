@@ -20,17 +20,22 @@ class BillsScreen extends ConsumerWidget {
     final overviewAsync = ref.watch(billsOverviewProvider);
     final l10n = context.l10n;
 
+    final hasBills =
+        overviewAsync.asData?.value.items.isNotEmpty ?? false;
+
     return Scaffold(
       appBar: AppBar(title: Text(l10n.billsTitle)),
-      floatingActionButton: FloatingActionButton(
-        key: const ValueKey('bills_add_fab'),
-        heroTag: 'bills_add_fab',
-        tooltip: l10n.addBill,
-        backgroundColor: context.primaryColor,
-        foregroundColor: context.onPrimaryColor,
-        onPressed: () => showBillForm(context),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: !hasBills
+          ? null
+          : FloatingActionButton(
+              key: const ValueKey('bills_add_fab'),
+              heroTag: 'bills_add_fab',
+              tooltip: l10n.addBill,
+              backgroundColor: context.primaryColor,
+              foregroundColor: context.onPrimaryColor,
+              onPressed: () => showBillForm(context),
+              child: const Icon(Icons.add),
+            ),
       body: overviewAsync.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),

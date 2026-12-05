@@ -332,15 +332,18 @@ class AccountsScreen extends ConsumerWidget {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'accounts_add_fab',
-        onPressed: () => _showAccountFormSheet(
-          context,
-          ref,
-          defaultCurrency: primaryCurrency,
-        ),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton:
+          (accountsAsync.asData?.value.isNotEmpty ?? false)
+              ? FloatingActionButton(
+                  heroTag: 'accounts_add_fab',
+                  onPressed: () => _showAccountFormSheet(
+                    context,
+                    ref,
+                    defaultCurrency: primaryCurrency,
+                  ),
+                  child: const Icon(Icons.add),
+                )
+              : null,
     );
   }
 

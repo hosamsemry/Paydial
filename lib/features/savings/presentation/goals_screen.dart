@@ -31,16 +31,20 @@ class GoalsScreen extends ConsumerWidget {
     final overviewAsync = ref.watch(savingsOverviewProvider);
     final l10n = context.l10n;
 
+    final overview = overviewAsync.asData?.value;
+    final hasAnyGoals = overview != null &&
+        (overview.activeGoals.isNotEmpty || overview.achievedGoals.isNotEmpty);
+
     return Scaffold(
       appBar: AppBar(title: Text(l10n.savingsGoalsTitle)),
-      floatingActionButton: overviewAsync.value == null
+      floatingActionButton: !hasAnyGoals
           ? null
           : FloatingActionButton.extended(
               key: const ValueKey('goals_add_fab'),
               heroTag: 'goals_add_fab',
               backgroundColor: context.primaryColor,
               foregroundColor: context.onPrimaryColor,
-              onPressed: () => showGoalForm(context, unassigned: overviewAsync.value!.unassigned),
+              onPressed: () => showGoalForm(context, unassigned: overview.unassigned),
               icon: const Icon(Icons.add),
               label: Text(l10n.newGoal),
             ),

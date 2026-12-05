@@ -64,14 +64,18 @@ class _PresetsManagementScreenState
   Widget build(BuildContext context) {
     final presetsAsync = ref.watch(allPresetsProvider);
 
+    final hasPresets = presetsAsync.asData?.value.isNotEmpty ?? false;
+
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.quickTransactionPresets)),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'presets_add_fab',
-        tooltip: context.l10n.addPresetTooltip,
-        onPressed: () => _showAddEditPresetSheet(),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: !hasPresets
+          ? null
+          : FloatingActionButton(
+              heroTag: 'presets_add_fab',
+              tooltip: context.l10n.addPresetTooltip,
+              onPressed: () => _showAddEditPresetSheet(),
+              child: const Icon(Icons.add),
+            ),
       body: presetsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => AppErrorState(
