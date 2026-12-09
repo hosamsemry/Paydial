@@ -14,6 +14,7 @@ import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
 import 'package:paydial/features/categories/data/category_repository.dart';
 import 'package:paydial/features/categories/domain/category.dart';
 import 'package:paydial/features/quick_add/data/speech_capture_service.dart';
+import 'package:paydial/features/quick_add/presentation/quick_add_fab_column.dart';
 import 'package:paydial/features/quick_add/presentation/quick_add_sheet.dart';
 import 'package:paydial/features/transactions/data/transaction_repository.dart';
 import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
@@ -266,6 +267,61 @@ void main() {
 
     expect(find.byKey(const ValueKey('quick_add_preview_card')), findsOneWidget);
     expect(find.text('Transport'), findsOneWidget);
+  });
+
+  testWidgets('single + FAB supports long-press voice in English and Voice header pill is EN-only', (tester) async {
+    final (db, container) = await setupSeeded(speech: _FakeSpeechService());
+    addTearDown(() async {
+      container.dispose();
+      await db.close();
+    });
+
+    Widget hostWithFab(Locale locale) => UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(
+        theme: AppTheme.lightTheme,
+        locale: locale,
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: const Scaffold(
+          floatingActionButton: QuickAddFabColumn(heroPrefix: 'test'),
+        ),
+      ),
+    );
+
+    // English: single + FAB; tap opens Add dialog with prominent Voice pill.
+    await tester.pumpWidget(hostWithFab(const Locale('en')));
+    await tester.pumpAndSettle();
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('test_add_fab')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('add_dialog_quick_add_btn')), findsOneWidget);
+    expect(find.text('Voice'), findsOneWidget);
+
+    // Close dialog, then long-press + FAB -> opens QuickAddSheet directly.
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    await tester.longPress(find.byKey(const ValueKey('test_add_fab')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('quick_add_input')), findsOneWidget);
+
+    // Close sheet and switch to Arabic: single + FAB, no Voice pill in Add dialog.
+    Navigator.of(tester.element(find.byKey(const ValueKey('quick_add_input')))).pop();
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(hostWithFab(const Locale('ar')));
+    await tester.pumpAndSettle();
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('test_add_fab')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('add_dialog_quick_add_btn')), findsNothing);
   });
 
   test('resolveSpeechLocale preserves requested Arabic locale when Android only lists en_US', () {

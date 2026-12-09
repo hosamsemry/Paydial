@@ -122,6 +122,7 @@ void main() {
   testWidgets('hub and pages render in Arabic (RTL)', (tester) async {
     await pumpHub(tester, const Locale('ar'));
     expect(find.text('الخصوصية والأمان'), findsOneWidget);
+    expect(find.byKey(const ValueKey('settings_nav_quick_add')), findsNothing);
     for (final key in groups.keys) {
       final row = find.byKey(ValueKey(key));
       await tester.ensureVisible(row);

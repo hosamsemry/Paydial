@@ -2509,6 +2509,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAddTitle => 'إضافة سريعة';
 
   @override
+  String get quickAddVoiceButton => 'صوت';
+
+  @override
   String get quickAddFabTooltip => 'إضافة سريعة بالكتابة';
 
   @override

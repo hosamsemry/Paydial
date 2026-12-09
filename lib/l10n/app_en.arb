@@ -1733,6 +1733,7 @@
     }
   },
   "quickAddTitle": "Quick Add",
+  "quickAddVoiceButton": "Voice",
   "quickAddFabTooltip": "Voice & text quick add",
   "quickAddInputHint": "Type or speak, e.g. \"180 Uber from Cash yesterday\"",
   "quickAddListening": "Listening… speak naturally",

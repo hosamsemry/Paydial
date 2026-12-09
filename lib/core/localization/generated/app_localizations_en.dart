@@ -2492,6 +2492,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickAddTitle => 'Quick Add';
 
   @override
+  String get quickAddVoiceButton => 'Voice';
+
+  @override
   String get quickAddFabTooltip => 'Voice & text quick add';
 
   @override

@@ -4169,6 +4169,12 @@ abstract class AppLocalizations {
   /// **'Quick Add'**
   String get quickAddTitle;
 
+  /// No description provided for @quickAddVoiceButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get quickAddVoiceButton;
+
   /// No description provided for @quickAddFabTooltip.
   ///
   /// In en, this message translates to:

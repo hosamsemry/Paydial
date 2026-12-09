@@ -398,24 +398,53 @@ class _AddEditTransactionDialogState
                         .copyWith(color: context.textPrimary),
                   ),
                 ),
-                if (widget.initialTransaction == null)
-                  IconButton(
-                    key: const ValueKey('add_dialog_quick_add_btn'),
-                    icon: Icon(
-                      Localizations.localeOf(context).languageCode == 'en'
-                          ? Icons.mic_rounded
-                          : Icons.bolt_rounded,
-                      color: context.primaryColor,
+                if (widget.initialTransaction == null &&
+                    Localizations.localeOf(context).languageCode == 'en') ...[
+                  Material(
+                    color: context.primaryLightColor,
+                    shape: StadiumBorder(
+                      side: BorderSide(color: context.heroBorderColor),
                     ),
-                    tooltip: context.l10n.quickAddFabTooltip,
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () async {
-                      final draft = await QuickAddSheet.showForDraft(context);
-                      if (draft != null && mounted) {
-                        _applyDraft(draft);
-                      }
-                    },
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      key: const ValueKey('add_dialog_quick_add_btn'),
+                      onTap: () async {
+                        final draft = await QuickAddSheet.showForDraft(context);
+                        if (draft != null && mounted) {
+                          _applyDraft(draft);
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.mic_rounded,
+                              size: 16,
+                              color: context.primaryColor,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              context.l10n.quickAddVoiceButton,
+                              style:
+                                  (context.textTheme.labelMedium ??
+                                          const TextStyle())
+                                      .copyWith(
+                                        color: context.primaryColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
+                  const SizedBox(width: 4),
+                ],
                 IconButton(
                   icon: const Icon(Icons.close),
                   tooltip: context.l10n.close,

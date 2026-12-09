@@ -694,6 +694,7 @@
     }
   },
   "quickAddTitle": "إضافة سريعة",
+  "quickAddVoiceButton": "صوت",
   "quickAddFabTooltip": "إضافة سريعة بالكتابة",
   "quickAddInputHint": "اكتب بشكل طبيعي، مثال: \"180 أوبر من كاش امبارح\"",
   "quickAddListening": "جاري الاستماع… اتكلم براحتك",
