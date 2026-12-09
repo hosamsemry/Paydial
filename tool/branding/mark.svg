@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-  <!-- Paydial mark on the 108dp adaptive-icon grid: a refined P whose bowl is a dial, precision needle at 1:30 ("payday is coming"), and a 12-o'clock rim notch marking the cycle start. All shapes sit comfortably inside the 66dp safe zone. -->
-  <circle cx="54" cy="54" r="30" fill="none" stroke="#F4F2EC" stroke-width="3.6"/>
-  <path d="M54,24 V29.2" stroke="#F4F2EC" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M42.4,49.8 V73.2" stroke="#F4F2EC" stroke-width="5.6" stroke-linecap="round"/>
-  <circle cx="54.8" cy="49.8" r="12.4" fill="none" stroke="#F4F2EC" stroke-width="5.6"/>
-  <path d="M54.8,49.8 L59.4,45.2" stroke="#F4F2EC" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="54.8" cy="49.8" r="2.9" fill="#F4F2EC"/>
+  <!-- Paydial mark on the 108dp adaptive-icon grid: a refined borderless P whose bowl is a dial, precision needle at 1:30 ("payday is coming"). Optically centered inside the 66dp safe zone. -->
+  <path d="M39.73,47.82 V76.23" stroke="#F4F2EC" stroke-width="6.63" stroke-linecap="round"/>
+  <circle cx="54.89" cy="47.82" r="15.16" fill="none" stroke="#F4F2EC" stroke-width="6.63"/>
+  <path d="M54.89,47.82 L60.41,42.30" stroke="#F4F2EC" stroke-width="2.81" stroke-linecap="round"/>
+  <circle cx="54.89" cy="47.82" r="3.41" fill="#F4F2EC"/>
 </svg>
