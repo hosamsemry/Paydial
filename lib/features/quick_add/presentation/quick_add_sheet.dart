@@ -376,6 +376,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet>
     // Warm up local history predictor in background.
     ref.watch(localCategoryPredictorProvider);
 
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     final resolvedSpeechLocale = _resolvedSpeechLocaleId();
     final isSpeechArabic = resolvedSpeechLocale.toLowerCase().startsWith('ar');
     final draft = _draft;
@@ -393,7 +394,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Header row: Title, AR/EN speech toggle, Offline/AI badge, Close
+            // Header row: Title, optional speech toggle (EN only), Offline/AI badge, Close
             Row(
               children: [
                 Expanded(
@@ -403,31 +404,33 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet>
                         .copyWith(color: context.textPrimary),
                   ),
                 ),
-                InkWell(
-                  key: const ValueKey('quick_add_speech_lang_toggle'),
-                  onTap: _toggleSpeechLanguage,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.surfaceVariantColor,
-                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                      border: Border.all(color: context.borderColor),
-                    ),
-                    child: Text(
-                      isSpeechArabic
-                          ? l10n.quickAddSpeechLangAr
-                          : l10n.quickAddSpeechLangEn,
-                      style: context
-                          .captionStyle(color: context.textPrimary)
-                          .copyWith(fontWeight: FontWeight.w600),
+                if (isEnglish) ...[
+                  InkWell(
+                    key: const ValueKey('quick_add_speech_lang_toggle'),
+                    onTap: _toggleSpeechLanguage,
+                    borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.surfaceVariantColor,
+                        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                        border: Border.all(color: context.borderColor),
+                      ),
+                      child: Text(
+                        isSpeechArabic
+                            ? l10n.quickAddSpeechLangAr
+                            : l10n.quickAddSpeechLangEn,
+                        style: context
+                            .captionStyle(color: context.textPrimary)
+                            .copyWith(fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 8),
+                  const SizedBox(width: 8),
+                ],
                 InkWell(
                   key: const ValueKey('quick_add_mode_badge'),
                   onTap: _openSettings,
@@ -525,30 +528,33 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet>
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
-                _buildMicButton(context),
+                if (isEnglish) ...[
+                  const SizedBox(width: 10),
+                  _buildMicButton(context),
+                ],
               ],
             ),
 
-            // Helper / listening status line
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                _isListening
-                    ? l10n.quickAddListening
-                    : (_speechNotice ?? l10n.quickAddTapMicToSpeak),
-                style: context
-                    .captionStyle(
-                      color: _isListening
-                          ? context.primaryColor
-                          : context.textSecondary,
-                    )
-                    .copyWith(
-                      fontWeight:
-                          _isListening ? FontWeight.w600 : FontWeight.w400,
-                    ),
+            // Helper / listening status line (voice only shown in English)
+            if (isEnglish)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  _isListening
+                      ? l10n.quickAddListening
+                      : (_speechNotice ?? l10n.quickAddTapMicToSpeak),
+                  style: context
+                      .captionStyle(
+                        color: _isListening
+                            ? context.primaryColor
+                            : context.textSecondary,
+                      )
+                      .copyWith(
+                        fontWeight:
+                            _isListening ? FontWeight.w600 : FontWeight.w400,
+                      ),
+                ),
               ),
-            ),
 
             // Live parsed preview card
             if (draft != null) ...[

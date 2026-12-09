@@ -694,8 +694,8 @@
     }
   },
   "quickAddTitle": "إضافة سريعة",
-  "quickAddFabTooltip": "إضافة سريعة بالصوت أو الكتابة",
-  "quickAddInputHint": "اكتب أو اتكلم، مثال: \"180 أوبر من كاش امبارح\"",
+  "quickAddFabTooltip": "إضافة سريعة بالكتابة",
+  "quickAddInputHint": "اكتب بشكل طبيعي، مثال: \"180 أوبر من كاش امبارح\"",
   "quickAddListening": "جاري الاستماع… اتكلم براحتك",
   "quickAddTapMicToSpeak": "اضغط على الميكروفون للتحدث أو اكتب بالأعلى",
   "quickAddMicUnavailable": "الإدخال الصوتي غير متاح على هذا الجهاز — يمكنك الكتابة بشكل طبيعي.",
@@ -725,7 +725,7 @@
   "quickAddSpeechLangAr": "عربي",
   "quickAddSpeechLangEn": "EN",
   "settingsQuickAddTitle": "الإضافة السريعة والذكاء الاصطناعي",
-  "settingsQuickAddSubtitleOffline": "تحليل صوتي ونصي بدون إنترنت",
+  "settingsQuickAddSubtitleOffline": "تحليل نصي بدون إنترنت",
   "settingsQuickAddSubtitleAi": "محلي + {provider} AI مفعّل",
   "@settingsQuickAddSubtitleAi": {
     "placeholders": {

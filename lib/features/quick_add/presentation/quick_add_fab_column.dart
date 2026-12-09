@@ -17,6 +17,7 @@ class QuickAddFabColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -29,7 +30,7 @@ class QuickAddFabColumn extends StatelessWidget {
           foregroundColor: context.primaryColor,
           elevation: 2,
           onPressed: () => QuickAddSheet.show(context),
-          child: const Icon(Icons.mic_rounded),
+          child: Icon(isEnglish ? Icons.mic_rounded : Icons.bolt_rounded),
         ),
         const SizedBox(height: 10),
         FloatingActionButton(

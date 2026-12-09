@@ -117,6 +117,7 @@ class _QuickAddSettingsPageState extends ConsumerState<QuickAddSettingsPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final isArabic = l10n.isArabic;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     final configAsync = ref.watch(quickAddConfigProvider);
     final config = configAsync.asData?.value ?? const QuickAddConfig();
     final provider = config.provider;
@@ -124,49 +125,50 @@ class _QuickAddSettingsPageState extends ConsumerState<QuickAddSettingsPage> {
     return SettingsPageScaffold(
       title: l10n.settingsQuickAddTitle,
       children: [
-        // Section 1: Voice recognition language
-        Text(
-          l10n.quickAddSettingsSpeechSection,
-          style: context
-              .captionStyle(color: context.textSecondary)
-              .copyWith(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 8),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.quickAddSettingsSpeechLanguage,
-                  style: (context.textTheme.titleSmall ?? const TextStyle())
-                      .copyWith(color: context.textPrimary),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final locale in QuickAddSpeechLocale.values)
-                      ChoiceChip(
-                        label: Text(_speechLocaleLabel(context, locale)),
-                        selected: config.speechLocale == locale,
-                        onSelected: (_) {
-                          ref
-                              .read(quickAddConfigProvider.notifier)
-                              .setSpeechLocale(locale);
-                        },
-                      ),
-                  ],
-                ),
-              ],
+        // Section 1: Voice recognition language (English app language only)
+        if (isEnglish) ...[
+          Text(
+            l10n.quickAddSettingsSpeechSection,
+            style: context
+                .captionStyle(color: context.textSecondary)
+                .copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.quickAddSettingsSpeechLanguage,
+                    style: (context.textTheme.titleSmall ?? const TextStyle())
+                        .copyWith(color: context.textPrimary),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final locale in QuickAddSpeechLocale.values)
+                        ChoiceChip(
+                          label: Text(_speechLocaleLabel(context, locale)),
+                          selected: config.speechLocale == locale,
+                          onSelected: (_) {
+                            ref
+                                .read(quickAddConfigProvider.notifier)
+                                .setSpeechLocale(locale);
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-
-        const SizedBox(height: 20),
+          const SizedBox(height: 20),
+        ],
 
         // Section 2: Opt-in BYOK Cloud AI
         Text(

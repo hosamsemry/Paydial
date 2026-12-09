@@ -2509,11 +2509,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAddTitle => 'إضافة سريعة';
 
   @override
-  String get quickAddFabTooltip => 'إضافة سريعة بالصوت أو الكتابة';
+  String get quickAddFabTooltip => 'إضافة سريعة بالكتابة';
 
   @override
   String get quickAddInputHint =>
-      'اكتب أو اتكلم، مثال: \"180 أوبر من كاش امبارح\"';
+      'اكتب بشكل طبيعي، مثال: \"180 أوبر من كاش امبارح\"';
 
   @override
   String get quickAddListening => 'جاري الاستماع… اتكلم براحتك';
@@ -2591,7 +2591,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsQuickAddTitle => 'الإضافة السريعة والذكاء الاصطناعي';
 
   @override
-  String get settingsQuickAddSubtitleOffline => 'تحليل صوتي ونصي بدون إنترنت';
+  String get settingsQuickAddSubtitleOffline => 'تحليل نصي بدون إنترنت';
 
   @override
   String settingsQuickAddSubtitleAi(String provider) {

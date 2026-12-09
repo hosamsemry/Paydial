@@ -139,7 +139,7 @@ class SettingsScreen extends ConsumerWidget {
               const Divider(height: 1),
               SettingsNavTile(
                 key: const ValueKey('settings_nav_quick_add'),
-                icon: Icons.mic_none_rounded,
+                icon: isArabic ? Icons.bolt_rounded : Icons.mic_none_rounded,
                 title: context.l10n.settingsQuickAddTitle,
                 summary: quickAddSummary,
                 onTap: () => open(const QuickAddSettingsPage()),

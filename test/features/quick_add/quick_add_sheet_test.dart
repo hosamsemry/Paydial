@@ -111,12 +111,15 @@ void main() {
     return (db, container);
   }
 
-  Widget buildHost(ProviderContainer container) {
+  Widget buildHost(
+    ProviderContainer container, {
+    Locale locale = const Locale('en'),
+  }) {
     return UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
         theme: AppTheme.lightTheme,
-        locale: const Locale('en'),
+        locale: locale,
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
@@ -233,6 +236,36 @@ void main() {
       find.text('Microphone permission denied — you can still type naturally.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('hides voice controls when app language is Arabic while keeping text quick-add', (tester) async {
+    final (db, container) = await setupSeeded(speech: _FakeSpeechService());
+    addTearDown(() async {
+      container.dispose();
+      await db.close();
+    });
+
+    await tester.pumpWidget(buildHost(container, locale: const Locale('ar')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Open Quick Add'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('quick_add_mic_button')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('quick_add_speech_lang_toggle')),
+      findsNothing,
+    );
+
+    // Natural-language typing still works cleanly in Arabic.
+    await tester.enterText(
+      find.byKey(const ValueKey('quick_add_input')),
+      '180 uber',
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('quick_add_preview_card')), findsOneWidget);
+    expect(find.text('Transport'), findsOneWidget);
   });
 
   test('resolveSpeechLocale preserves requested Arabic locale when Android only lists en_US', () {

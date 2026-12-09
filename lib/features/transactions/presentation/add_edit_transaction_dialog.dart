@@ -402,7 +402,9 @@ class _AddEditTransactionDialogState
                   IconButton(
                     key: const ValueKey('add_dialog_quick_add_btn'),
                     icon: Icon(
-                      Icons.mic_rounded,
+                      Localizations.localeOf(context).languageCode == 'en'
+                          ? Icons.mic_rounded
+                          : Icons.bolt_rounded,
                       color: context.primaryColor,
                     ),
                     tooltip: context.l10n.quickAddFabTooltip,
