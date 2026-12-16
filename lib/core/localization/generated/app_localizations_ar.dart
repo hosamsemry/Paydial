@@ -443,7 +443,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String expectedIncomeText(String amt) {
-    return 'المتوقع: $amt';
+    return 'الافتراضي: $amt';
   }
 
   @override
@@ -538,7 +538,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get defaultIncomeDesc =>
-      'المبلغ المتوقع افتراضياً (مثل الراتب، اختياري)';
+      'يُعبّأ تلقائياً عند تسجيل هذا الدخل ولا يُضاف إلى رصيدك.';
 
   @override
   String get editingDefaultBudgetNote =>
@@ -594,7 +594,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String expectedIncomePrefix(String amt) {
-    return 'الدخل المتوقع: $amt';
+    return 'المبلغ الافتراضي: $amt';
+  }
+
+  @override
+  String autoFilledFromCategory(String category) {
+    return 'تمت التعبئة تلقائياً من $category · اضغط للتعديل';
   }
 
   @override

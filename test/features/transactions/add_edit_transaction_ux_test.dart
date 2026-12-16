@@ -170,4 +170,55 @@ void main() {
     );
     expect(coffeeChip.selected, isTrue);
   });
+
+  testWidgets('tapping income category auto-fills default amount and shows hint', (tester) async {
+    final (db, container) = await setupSeeded();
+    addTearDown(container.dispose);
+    addTearDown(db.close);
+
+    final catRepo = CategoryRepository(db);
+    await catRepo.createCategory(
+      name: 'Salary',
+      type: CategoryType.income,
+      defaultBudget: Money.fromMajorUnits(15000),
+    );
+    await catRepo.createCategory(
+      name: 'Bonus',
+      type: CategoryType.income,
+      defaultBudget: Money.fromMajorUnits(2000),
+    );
+
+    await tester.pumpWidget(buildHost(container));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    // Switch to Income
+    await tester.tap(find.text('Income'));
+    await tester.pumpAndSettle();
+
+    // Tap Salary -> auto-fills 15,000 and shows hint
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Salary'));
+    await tester.pumpAndSettle();
+
+    final amountField = tester.widget<TextField>(find.byType(TextField).first);
+    expect(amountField.controller!.text, '15,000.00');
+    expect(find.byKey(const ValueKey('amount_autofill_hint')), findsOneWidget);
+    expect(find.text('Auto-filled from Salary · tap to edit'), findsOneWidget);
+
+    // Switching to another income source while untouched updates the auto-fill
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Bonus'));
+    await tester.pumpAndSettle();
+    expect(amountField.controller!.text, '2,000.00');
+    expect(find.text('Auto-filled from Bonus · tap to edit'), findsOneWidget);
+
+    // Manually editing clears the hint and prevents overwriting on later taps
+    await tester.enterText(find.byType(TextField).first, '2500');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('amount_autofill_hint')), findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Salary'));
+    await tester.pumpAndSettle();
+    expect(amountField.controller!.text, '2500');
+    expect(find.byKey(const ValueKey('amount_autofill_hint')), findsNothing);
+  });
 }

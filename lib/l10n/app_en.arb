@@ -252,7 +252,7 @@
       }
     }
   },
-  "expectedIncomeText": "Expected: {amt}",
+  "expectedIncomeText": "Default: {amt}",
   "@expectedIncomeText": {
     "placeholders": {
       "amt": {
@@ -308,7 +308,7 @@
   "expenseCategoryNameLabel": "Expense Category Name",
   "incomeCategoryNameLabel": "Income Category Name",
   "defaultBudgetDesc": "Default monthly budget for future cycles",
-  "defaultIncomeDesc": "Default expected amount (e.g. Salary, optional)",
+  "defaultIncomeDesc": "Pre-fills when logging this income. Does not add to your balance.",
   "editingDefaultBudgetNote": "Editing the default allocation applies to upcoming cycles. To modify this month's budget, use the Budgets tab.",
   "editCategoryName": "Edit \"{name}\"",
   "@editCategoryName": {
@@ -344,10 +344,18 @@
       }
     }
   },
-  "expectedIncomePrefix": "Expected Income: {amt}",
+  "expectedIncomePrefix": "Default Amount: {amt}",
   "@expectedIncomePrefix": {
     "placeholders": {
       "amt": {
+        "type": "String"
+      }
+    }
+  },
+  "autoFilledFromCategory": "Auto-filled from {category} · tap to edit",
+  "@autoFilledFromCategory": {
+    "placeholders": {
+      "category": {
         "type": "String"
       }
     }

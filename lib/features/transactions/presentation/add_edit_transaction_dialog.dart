@@ -83,6 +83,8 @@ class _AddEditTransactionDialogState
   double _lastKeyboardInset = 0;
 
   Money? _liveExpressionPreview;
+  String? _autoFilledFromCategory;
+  bool _isAutoFillingAmount = false;
 
   static final RegExp _operatorPattern = RegExp(r'[+\-*/×÷]');
 
@@ -114,6 +116,7 @@ class _AddEditTransactionDialogState
   void _applyDraft(QuickAddDraft draft) {
     setState(() {
       _type = draft.type;
+      _autoFilledFromCategory = null;
       if (draft.amount != null) {
         _amountController.text =
             draft.amount!.toFormattedString(includeCurrency: false);
@@ -140,9 +143,30 @@ class _AddEditTransactionDialogState
         next = evaluated;
       }
     }
-    if (next != _liveExpressionPreview) {
-      setState(() => _liveExpressionPreview = next);
+    final clearAutoFill =
+        !_isAutoFillingAmount && _autoFilledFromCategory != null;
+    if (next != _liveExpressionPreview || clearAutoFill) {
+      setState(() {
+        _liveExpressionPreview = next;
+        if (clearAutoFill) _autoFilledFromCategory = null;
+      });
     }
+  }
+
+  void _maybeAutoFillIncomeAmount(Category category) {
+    if (!category.type.isIncome || category.defaultBudget.inMinorUnits <= 0) {
+      return;
+    }
+    final canReplace = _amountController.text.trim().isEmpty ||
+        _autoFilledFromCategory != null;
+    if (!canReplace) return;
+    _isAutoFillingAmount = true;
+    _amountController.text = category.defaultBudget.toFormattedString(
+      includeCurrency: false,
+    );
+    _isAutoFillingAmount = false;
+    _amountError = null;
+    _autoFilledFromCategory = context.l10n.localizedCategoryName(category.name);
   }
 
   void _insertMathOperator(String op) {
@@ -218,13 +242,7 @@ class _AddEditTransactionDialogState
       setState(() {
         _selectedCategoryId = created.id;
         _categoryError = null;
-        if (categoryType.isIncome &&
-            _amountController.text.trim().isEmpty &&
-            created.defaultBudget.inMinorUnits > 0) {
-          _amountController.text = created.defaultBudget.toFormattedString(
-            includeCurrency: false,
-          );
-        }
+        _maybeAutoFillIncomeAmount(created);
       });
     }
   }
@@ -588,6 +606,21 @@ class _AddEditTransactionDialogState
                         style: context.captionStyle(fontWeight: FontWeight.w600, color: context.overspentColor),
                       ),
                     ),
+                  ] else if (_autoFilledFromCategory != null) ...[
+                    const SizedBox(height: 4),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        context.l10n.autoFilledFromCategory(
+                          _autoFilledFromCategory!,
+                        ),
+                        key: const ValueKey('amount_autofill_hint'),
+                        style: context.captionStyle(
+                          fontWeight: FontWeight.w600,
+                          color: context.incomeColor,
+                        ),
+                      ),
+                    ),
                   ],
                   const SizedBox(height: 8),
                   // Slim inline math operator pill strip
@@ -737,14 +770,8 @@ class _AddEditTransactionDialogState
                                 setState(() {
                                   _selectedCategoryId = selected ? cat.id : null;
                                   _categoryError = null;
-                                  if (selected &&
-                                      cat.type.isIncome &&
-                                      _amountController.text.trim().isEmpty &&
-                                      cat.defaultBudget.inMinorUnits > 0) {
-                                    _amountController.text = cat.defaultBudget
-                                        .toFormattedString(
-                                          includeCurrency: false,
-                                        );
+                                  if (selected) {
+                                    _maybeAutoFillIncomeAmount(cat);
                                   }
                                 });
                               },
@@ -968,6 +995,7 @@ class _AddEditTransactionDialogState
                 _type = type;
                 _selectedCategoryId = null;
                 _categoryError = null;
+                _autoFilledFromCategory = null;
               });
             },
             child: Padding(

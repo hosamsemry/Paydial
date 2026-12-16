@@ -253,6 +253,10 @@ class _AddCategorySheetState extends ConsumerState<_AddCategorySheet> {
               labelText: _type == CategoryType.expense
                   ? context.l10n.defaultAllocationLabel
                   : context.l10n.expectedIncomeLabel,
+              helperText: _type == CategoryType.income
+                  ? context.l10n.defaultIncomeDesc
+                  : null,
+              helperMaxLines: 2,
               hintText: '0.00',
               suffixText: context.l10n.currencySymbol,
               errorText: _budgetError,
@@ -727,6 +731,8 @@ class _EditIncomeCategorySheetState
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
               labelText: context.l10n.expectedIncomeLabel,
+              helperText: context.l10n.defaultIncomeDesc,
+              helperMaxLines: 2,
               hintText: '0.00',
               suffixText: context.l10n.currencySymbol,
               errorText: _budgetError,

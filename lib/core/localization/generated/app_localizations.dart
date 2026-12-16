@@ -893,7 +893,7 @@ abstract class AppLocalizations {
   /// No description provided for @expectedIncomeText.
   ///
   /// In en, this message translates to:
-  /// **'Expected: {amt}'**
+  /// **'Default: {amt}'**
   String expectedIncomeText(String amt);
 
   /// No description provided for @editEnvelope.
@@ -1061,7 +1061,7 @@ abstract class AppLocalizations {
   /// No description provided for @defaultIncomeDesc.
   ///
   /// In en, this message translates to:
-  /// **'Default expected amount (e.g. Salary, optional)'**
+  /// **'Pre-fills when logging this income. Does not add to your balance.'**
   String get defaultIncomeDesc;
 
   /// No description provided for @editingDefaultBudgetNote.
@@ -1151,8 +1151,14 @@ abstract class AppLocalizations {
   /// No description provided for @expectedIncomePrefix.
   ///
   /// In en, this message translates to:
-  /// **'Expected Income: {amt}'**
+  /// **'Default Amount: {amt}'**
   String expectedIncomePrefix(String amt);
+
+  /// No description provided for @autoFilledFromCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-filled from {category} · tap to edit'**
+  String autoFilledFromCategory(String category);
 
   /// No description provided for @incomeCategorySubtitle.
   ///

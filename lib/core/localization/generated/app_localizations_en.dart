@@ -447,7 +447,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String expectedIncomeText(String amt) {
-    return 'Expected: $amt';
+    return 'Default: $amt';
   }
 
   @override
@@ -542,7 +542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultIncomeDesc =>
-      'Default expected amount (e.g. Salary, optional)';
+      'Pre-fills when logging this income. Does not add to your balance.';
 
   @override
   String get editingDefaultBudgetNote =>
@@ -598,7 +598,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String expectedIncomePrefix(String amt) {
-    return 'Expected Income: $amt';
+    return 'Default Amount: $amt';
+  }
+
+  @override
+  String autoFilledFromCategory(String category) {
+    return 'Auto-filled from $category · tap to edit';
   }
 
   @override

@@ -38,11 +38,9 @@ extension AppLocalizationsX on AppLocalizations {
             ? 'الميزانية الافتراضية ($currencySymbol)'
             : 'Default Allocation ($currencySymbol)');
 
-  String get expectedIncomeLabel => currencySymbol.isEmpty
-      ? (isArabic ? 'الدخل المتوقع / الافتراضي' : 'Expected / Default Income')
-      : (isArabic
-            ? 'الدخل المتوقع / الافتراضي ($currencySymbol)'
-            : 'Expected / Default Income ($currencySymbol)');
+  String get expectedIncomeLabel => isArabic
+      ? 'المبلغ الافتراضي (اختياري)'
+      : 'Default Amount (optional)';
 
   String get zeroDiffNotice => currencySymbol.isEmpty
       ? (isArabic ? 'لا يوجد فرق في المصروفات (0.00)' : '0.00 difference')
