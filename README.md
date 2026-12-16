@@ -55,7 +55,7 @@
 ### ⚡ Speed & Daily Workflow
 - **Editorial Hero & Daily Safe-to-Spend**: The dashboard opens directly on the hero balance card with a Paydial cycle-pace ring showing days remaining, today's spending allowance, and cycle progress. The Savings envelope is left out so it is never treated as spending money, and moving money into Savings or paying a bill doesn't count as today's spending.
 - **Priority Alert Deck & Wealth Summary**: Active alerts (Overspent, Due Bills, Cycle Closeout, Near Limit) consolidate into a single swipeable priority slot so the home screen stays calm, paired with a side-by-side Savings Vault and Accounts wealth row.
-- **Unified Manage Hub**: The **Manage** (`إدارة`) tab houses expense envelopes and income sources alongside a 1-tap quick-access strip for **Bills** (with live due count), **Goals**, **Accounts**, and **Presets**.
+- **Unified Manage Hub**: The **Manage** (`إدارة`) tab houses expense envelopes and income sources (with optional default amounts that auto-fill when logging income) alongside a 1-tap quick-access strip for **Recurring** (`المجدولة`, with live due count), **Goals**, **Accounts**, and **Presets**.
 - **Fast Editorial Logging & 1-Tap Presets**: Single bottom-right `+` FAB across Dashboard and Transactions opens a semantic terracotta/pine hero-amount sheet with inline math operators (`+ − × ÷`) and live envelope cues; frequent transactions can also be logged in 1 tap from Quick Presets.
 - **🎙️ Voice & Natural-Language Quick-Add (English · Offline-First + Optional BYOK AI)**: In English mode, tap the prominent **Voice** pill in the Add Transaction header—or **long-press `+`** from Dashboard/Transactions—to speak or type naturally (*"paid 1,250.50 rent from CIB yesterday"*). Works offline out of the box with quantity-vs-price scoring, `cash` → *None* account handling, and a local SQLite history learner—with confirm-first live preview chips and 1-tap Save + Undo. Optionally enable **Bring Your Own Key (BYOK)** AI in Settings (**Gemini**, **OpenAI**, **DeepSeek**, or **Groq**) for messy voice phrasing; keys stay encrypted in Keystore/Keychain (never in SQLite or backups), amounts are always re-validated through exact `Money` math, and any error falls back cleanly to the offline parser. Hidden in Arabic mode to keep the UI minimal and clutter-free.
 - **Fast Search, Filtering & Sorting**: Unified search + filter bar with a dedicated filter sheet (Type toggle, category chips, 1-tap date presets like *Today* and *Last 7 days*, and sorting by date or amount), removable active-filter pills, and a live filtered totals bar.
@@ -63,9 +63,9 @@
 - **Proactive Threshold Alerts**: Local Android notifications when a category reaches 80% and 100% of its budget. Alerts are re-checked whenever a budget is edited, and fire again if spending drops back under a threshold and crosses it later.
 - **Reminders**: An optional daily evening reminder to log the day's spending, and a reminder on your cycle start day.
 
-### 🧾 Bills & Subscriptions
+### 🧾 Recurring (Bills & Regular Income)
 - **Recurring Bills and Income**: Rent, subscriptions, phone and internet, or your salary, repeating weekly, monthly, yearly, or **every cycle** on your payday.
-- **Confirm-First**: Bills due this week appear on the dashboard with **Paid** and **Skip**. Nothing is logged without your tap, and every payment can be undone.
+- **Confirm-First**: Items due this week appear on the dashboard with **Paid** / **Received** and **Skip**. Nothing is logged without your tap, and every entry can be undone.
 - **Variable Amounts**: Electricity or mobile bills ask for the amount when you pay, pre-filled with last time's. Undoing or deleting a payment brings back the estimate from before it.
 - **Pause and Resume**: Pausing hides a bill from due lists, reminders and safe-to-spend. Resuming skips only the dates missed while it was paused; anything already overdue stays overdue.
 - **Safe to Spend After Bills**: Unpaid bills due before the cycle ends are set aside from your daily safe-to-spend, so money already promised is never shown as free.
@@ -120,7 +120,7 @@ lib/
 └── features/             # Independent, domain-isolated feature slices
     ├── accounts/         # Multi-wallet & bank accounts, live balances, and inter-account transfers
     ├── backup/           # Encrypted JSON database export/import, safety snapshots, and schema validation
-    ├── bills/            # Recurring bills & subscriptions, reminders, and the due-soon card
+    ├── bills/            # Recurring bills & income, reminders, and the due-soon card
     ├── budgets/          # Manage hub: expense envelopes, income sources, Auto-Tuner, and cycle summaries
     ├── categories/       # Category domain model, icon/color customization, and starter seeds
     ├── dashboard/        # Hero balance card, priority alert deck, forecast/nudges, presets, and wealth row
