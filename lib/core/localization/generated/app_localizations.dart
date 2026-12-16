@@ -1715,31 +1715,31 @@ abstract class AppLocalizations {
   /// No description provided for @billsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Bills & Subscriptions'**
+  /// **'Recurring'**
   String get billsTitle;
 
   /// No description provided for @addBill.
   ///
   /// In en, this message translates to:
-  /// **'Add bill'**
+  /// **'Add recurring'**
   String get addBill;
 
   /// No description provided for @newBill.
   ///
   /// In en, this message translates to:
-  /// **'New bill'**
+  /// **'New recurring'**
   String get newBill;
 
   /// No description provided for @editBill.
   ///
   /// In en, this message translates to:
-  /// **'Edit bill'**
+  /// **'Edit recurring'**
   String get editBill;
 
   /// No description provided for @noBillsYet.
   ///
   /// In en, this message translates to:
-  /// **'No bills yet'**
+  /// **'No recurring items yet'**
   String get noBillsYet;
 
   /// No description provided for @billsEmptyDescription.
@@ -1751,7 +1751,7 @@ abstract class AppLocalizations {
   /// No description provided for @addFirstBill.
   ///
   /// In en, this message translates to:
-  /// **'Add your first bill'**
+  /// **'Add your first recurring'**
   String get addFirstBill;
 
   /// No description provided for @monthlyBills.
@@ -1781,7 +1781,7 @@ abstract class AppLocalizations {
   /// No description provided for @allBills.
   ///
   /// In en, this message translates to:
-  /// **'All bills'**
+  /// **'All recurring'**
   String get allBills;
 
   /// No description provided for @billPaused.
@@ -1817,13 +1817,13 @@ abstract class AppLocalizations {
   /// No description provided for @billsDueSoon.
   ///
   /// In en, this message translates to:
-  /// **'Bills due soon'**
+  /// **'Due soon'**
   String get billsDueSoon;
 
   /// No description provided for @seeAllBills.
   ///
   /// In en, this message translates to:
-  /// **'All bills'**
+  /// **'All recurring'**
   String get seeAllBills;
 
   /// No description provided for @markBillPaid.
@@ -3890,7 +3890,7 @@ abstract class AppLocalizations {
   /// No description provided for @manageToolBills.
   ///
   /// In en, this message translates to:
-  /// **'Bills'**
+  /// **'Recurring'**
   String get manageToolBills;
 
   /// No description provided for @manageToolGoals.
@@ -3998,13 +3998,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideSlide3Title.
   ///
   /// In en, this message translates to:
-  /// **'Envelopes, Bills, Goals & Wallets'**
+  /// **'Envelopes, Recurring, Goals & Wallets'**
   String get guideSlide3Title;
 
   /// No description provided for @guideSlide3Body.
   ///
   /// In en, this message translates to:
-  /// **'Open the Manage tab to customize category budgets, track recurring bills, grow savings goals, and keep accounts in sync.'**
+  /// **'Open the Manage tab to customize category budgets, track recurring bills and income, grow savings goals, and keep accounts in sync.'**
   String get guideSlide3Body;
 
   /// No description provided for @guideSlide3Point1.
@@ -4082,7 +4082,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideTipManageBody.
   ///
   /// In en, this message translates to:
-  /// **'Use the top pills for Bills, Savings Goals, Accounts, and 1-tap Presets. Tap any envelope below to adjust its cycle budget.'**
+  /// **'Use the top pills for Recurring, Savings Goals, Accounts, and 1-tap Presets. Tap any envelope below to adjust its cycle budget.'**
   String get guideTipManageBody;
 
   /// No description provided for @guideTipInsightsTitle.

@@ -930,26 +930,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get billsTitle => 'Bills & Subscriptions';
+  String get billsTitle => 'Recurring';
 
   @override
-  String get addBill => 'Add bill';
+  String get addBill => 'Add recurring';
 
   @override
-  String get newBill => 'New bill';
+  String get newBill => 'New recurring';
 
   @override
-  String get editBill => 'Edit bill';
+  String get editBill => 'Edit recurring';
 
   @override
-  String get noBillsYet => 'No bills yet';
+  String get noBillsYet => 'No recurring items yet';
 
   @override
   String get billsEmptyDescription =>
       'Add rent, subscriptions, phone and internet, or your salary. Paydial reminds you before each one is due and sets the money aside in your daily safe-to-spend.';
 
   @override
-  String get addFirstBill => 'Add your first bill';
+  String get addFirstBill => 'Add your first recurring';
 
   @override
   String get monthlyBills => 'Bills per month';
@@ -966,7 +966,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get needsAttention => 'Needs attention';
 
   @override
-  String get allBills => 'All bills';
+  String get allBills => 'All recurring';
 
   @override
   String get billPaused => 'Paused';
@@ -988,10 +988,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get billsDueSoon => 'Bills due soon';
+  String get billsDueSoon => 'Due soon';
 
   @override
-  String get seeAllBills => 'All bills';
+  String get seeAllBills => 'All recurring';
 
   @override
   String get markBillPaid => 'Paid';
@@ -2333,7 +2333,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterAccountName => 'Please enter an account name';
 
   @override
-  String get manageToolBills => 'Bills';
+  String get manageToolBills => 'Recurring';
 
   @override
   String get manageToolGoals => 'Goals';
@@ -2395,11 +2395,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Delete with instant Undo if you make a mistake';
 
   @override
-  String get guideSlide3Title => 'Envelopes, Bills, Goals & Wallets';
+  String get guideSlide3Title => 'Envelopes, Recurring, Goals & Wallets';
 
   @override
   String get guideSlide3Body =>
-      'Open the Manage tab to customize category budgets, track recurring bills, grow savings goals, and keep accounts in sync.';
+      'Open the Manage tab to customize category budgets, track recurring bills and income, grow savings goals, and keep accounts in sync.';
 
   @override
   String get guideSlide3Point1 =>
@@ -2446,7 +2446,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideTipManageBody =>
-      'Use the top pills for Bills, Savings Goals, Accounts, and 1-tap Presets. Tap any envelope below to adjust its cycle budget.';
+      'Use the top pills for Recurring, Savings Goals, Accounts, and 1-tap Presets. Tap any envelope below to adjust its cycle budget.';
 
   @override
   String get guideTipInsightsTitle => 'Tip: Smarter Over Time';

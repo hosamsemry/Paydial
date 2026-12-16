@@ -923,26 +923,26 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get billsTitle => 'الفواتير والاشتراكات';
+  String get billsTitle => 'المجدولة';
 
   @override
-  String get addBill => 'إضافة فاتورة';
+  String get addBill => 'إضافة مجدولة';
 
   @override
-  String get newBill => 'فاتورة جديدة';
+  String get newBill => 'معاملة مجدولة جديدة';
 
   @override
-  String get editBill => 'تعديل الفاتورة';
+  String get editBill => 'تعديل المجدولة';
 
   @override
-  String get noBillsYet => 'لا توجد فواتير بعد';
+  String get noBillsYet => 'لا توجد معاملات مجدولة بعد';
 
   @override
   String get billsEmptyDescription =>
       'أضف الإيجار والاشتراكات وفواتير الهاتف والإنترنت أو راتبك. سيذكّرك باي دايل قبل موعد كل منها ويحجز مبلغها من المصروف اليومي الآمن.';
 
   @override
-  String get addFirstBill => 'أضف أول فاتورة';
+  String get addFirstBill => 'أضف أول معاملة مجدولة';
 
   @override
   String get monthlyBills => 'الفواتير شهرياً';
@@ -959,7 +959,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get needsAttention => 'تحتاج إلى إجراء';
 
   @override
-  String get allBills => 'كل الفواتير';
+  String get allBills => 'كل المجدولة';
 
   @override
   String get billPaused => 'متوقفة';
@@ -981,10 +981,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get billsDueSoon => 'فواتير مستحقة قريباً';
+  String get billsDueSoon => 'مستحق قريباً';
 
   @override
-  String get seeAllBills => 'كل الفواتير';
+  String get seeAllBills => 'كل المجدولة';
 
   @override
   String get markBillPaid => 'تم الدفع';
@@ -2356,7 +2356,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enterAccountName => 'يرجى إدخال اسم الحساب';
 
   @override
-  String get manageToolBills => 'الفواتير';
+  String get manageToolBills => 'المجدولة';
 
   @override
   String get manageToolGoals => 'الأهداف';
@@ -2414,11 +2414,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guideSlide2Point2 => 'تراجع فوراً عند حذف أي معاملة بالخطأ';
 
   @override
-  String get guideSlide3Title => 'الميزانيات والفواتير والأهداف والحسابات';
+  String get guideSlide3Title => 'الميزانيات والمجدولة والأهداف والحسابات';
 
   @override
   String get guideSlide3Body =>
-      'من تبويب الإدارة يمكنك تعديل ميزانيات الفئات، متابعة الفواتير المتكررة، بناء أهداف الادخار، وإدارة حساباتك ومحافظك.';
+      'من تبويب الإدارة يمكنك تعديل ميزانيات الفئات، متابعة الفواتير والدخل المجدول، بناء أهداف الادخار، وإدارة حساباتك ومحافظك.';
 
   @override
   String get guideSlide3Point1 => 'ميزانية ادخار تلقائية من فائض دخلك';
@@ -2463,7 +2463,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideTipManageBody =>
-      'استخدم الأزرار العلوية للفواتير والأهداف والحسابات والاختصارات، واضغط على أي فئة لتعديل ميزانيتها.';
+      'استخدم الأزرار العلوية للمجدولة والأهداف والحسابات والاختصارات، واضغط على أي فئة لتعديل ميزانيتها.';
 
   @override
   String get guideTipInsightsTitle => 'نصيحة: تحليلات أذكى مع الوقت';

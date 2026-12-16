@@ -84,7 +84,7 @@ void main() {
 
   testWidgets('add a bill, see it due today, and pay it in one tap', (tester) async {
     final db = await pumpBills(tester);
-    expect(find.text('No bills yet'), findsOneWidget);
+    expect(find.text('No recurring items yet'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('bills_add_first')));
     await tester.pumpAndSettle();
@@ -135,10 +135,12 @@ void main() {
 
   testWidgets('renders in Arabic with right-to-left layout', (tester) async {
     await pumpBills(tester, locale: const Locale('ar'));
-    expect(find.text('الفواتير والاشتراكات'), findsOneWidget);
-    expect(find.text('لا توجد فواتير بعد'), findsOneWidget);
+    expect(find.text('المجدولة'), findsOneWidget);
+    expect(find.text('لا توجد معاملات مجدولة بعد'), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('لا توجد فواتير بعد'))),
+      Directionality.of(
+        tester.element(find.text('لا توجد معاملات مجدولة بعد')),
+      ),
       TextDirection.rtl,
     );
   });
