@@ -448,13 +448,13 @@ class AccountsScreen extends ConsumerWidget {
       builder: (sheetCtx) => StatefulBuilder(
         builder: (ctx, setModalState) {
           final l10n = ctx.l10n;
+          final keyboardBottom = MediaQuery.viewInsetsOf(ctx).bottom;
+          final systemBottom = MediaQuery.viewPaddingOf(ctx).bottom;
+          final bottomPad =
+              20 +
+              (keyboardBottom > systemBottom ? keyboardBottom : systemBottom);
           return Padding(
-            padding: EdgeInsets.fromLTRB(
-              20,
-              4,
-              20,
-              20 + MediaQuery.viewInsetsOf(ctx).bottom,
-            ),
+            padding: EdgeInsets.fromLTRB(20, 4, 20, bottomPad),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -591,13 +591,13 @@ class AccountsScreen extends ConsumerWidget {
       builder: (sheetCtx) => StatefulBuilder(
         builder: (ctx, setModalState) {
           final l10n = ctx.l10n;
+          final keyboardBottom = MediaQuery.viewInsetsOf(ctx).bottom;
+          final systemBottom = MediaQuery.viewPaddingOf(ctx).bottom;
+          final bottomPad =
+              20 +
+              (keyboardBottom > systemBottom ? keyboardBottom : systemBottom);
           return Padding(
-            padding: EdgeInsets.fromLTRB(
-              20,
-              4,
-              20,
-              20 + MediaQuery.viewInsetsOf(ctx).bottom,
-            ),
+            padding: EdgeInsets.fromLTRB(20, 4, 20, bottomPad),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

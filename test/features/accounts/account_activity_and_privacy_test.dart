@@ -137,4 +137,51 @@ void main() {
       expect(find.text('••••'), findsWidgets);
     },
   );
+
+  testWidgets('add account sheet clears bottom system navigation safe area', (
+    tester,
+  ) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+
+    const navBarHeight = 48.0;
+    const screenHeight = 800.0;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(db)],
+        child: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(390, screenHeight),
+            padding: EdgeInsets.only(bottom: navBarHeight),
+            viewPadding: EdgeInsets.only(bottom: navBarHeight),
+          ),
+          child: MaterialApp(
+            locale: const Locale('en'),
+            theme: AppTheme.lightTheme,
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: const AccountsScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('empty_add_account_btn')));
+    await tester.pumpAndSettle();
+
+    final saveBtnRect = tester.getRect(
+      find.byKey(const ValueKey('account_save_btn')),
+    );
+    expect(
+      saveBtnRect.bottom,
+      lessThanOrEqualTo(screenHeight - navBarHeight),
+    );
+  });
 }
