@@ -12,6 +12,7 @@ import 'package:paydial/core/notifications/notification_service.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/database_providers.dart';
 import 'package:paydial/core/providers/language_provider.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/core/providers/reminder_provider.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/core/providers/theme_provider.dart';
@@ -91,6 +92,7 @@ class _BackupExportSettingsPageState
 
     ref.read(refreshTriggerProvider.notifier).trigger();
     ref.invalidate(themeModeProvider);
+    ref.invalidate(dashboardAmountsHiddenProvider);
     ref.invalidate(dailyReminderProvider);
     await _loadUndoSnapshot();
   }

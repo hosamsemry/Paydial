@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/features/budgets/domain/cycle_summary.dart';
 import 'package:paydial/features/reports/presentation/widgets/cash_flow_bar_chart.dart';
 
@@ -64,6 +65,7 @@ class ReportCashFlowTrendSection extends ConsumerWidget {
     return CashFlowBarChart(
       cycleSummaries: summaries,
       selectedCycleId: activeCycle?.id,
+      isAmountsHidden: ref.watch(dashboardAmountsHiddenProvider),
     );
   }
 }

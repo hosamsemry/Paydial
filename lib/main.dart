@@ -14,6 +14,7 @@ import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/database_providers.dart';
 import 'package:paydial/core/providers/guide_provider.dart';
 import 'package:paydial/core/providers/language_provider.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/core/providers/theme_provider.dart';
 import 'package:paydial/core/security/presentation/pin_lock_screen.dart';
@@ -82,7 +83,11 @@ class _MoneyTrackerAppState extends ConsumerState<MoneyTrackerApp>
 
   Future<void> _checkInitialSecurity() async {
     try {
-      final hasPin = await ref.read(securityServiceProvider).isPinEnabled();
+      final results = await Future.wait<Object?>([
+        ref.read(securityServiceProvider).isPinEnabled(),
+        ref.read(dashboardAmountsHiddenProvider.notifier).ensureLoaded(),
+      ]);
+      final hasPin = results[0] == true;
       if (hasPin && mounted) {
         ref.read(isAppLockedProvider.notifier).state = true;
       }

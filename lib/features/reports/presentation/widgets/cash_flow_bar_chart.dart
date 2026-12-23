@@ -12,11 +12,13 @@ enum _CashFlowChartMode { bars, trend }
 class CashFlowBarChart extends StatefulWidget {
   final List<CycleSummary> cycleSummaries;
   final String? selectedCycleId;
+  final bool isAmountsHidden;
 
   const CashFlowBarChart({
     super.key,
     required this.cycleSummaries,
     this.selectedCycleId,
+    this.isAmountsHidden = false,
   });
 
   @override
@@ -148,6 +150,20 @@ class _CashFlowBarChartState extends State<CashFlowBarChart>
         ? context.textPrimary
         : (isPositive ? incomeColor : expenseColor);
     final currencySymbol = context.l10n.currencySymbol;
+    final hidden = widget.isAmountsHidden;
+    final netText = hidden
+        ? '••••'
+        : Money.fromMinorUnits(
+            netMinor,
+          ).toFormattedString(showSign: true, currencySymbol: currencySymbol);
+    final incomeText = hidden
+        ? '••••'
+        : selected.totalIncome.toFormattedString(
+            currencySymbol: currencySymbol,
+          );
+    final expenseText = hidden
+        ? '••••'
+        : selected.totalSpent.toFormattedString(currencySymbol: currencySymbol);
 
     return Container(
       decoration: context.editorialCardDecoration(radius: AppTheme.radiusLg),
@@ -221,16 +237,13 @@ class _CashFlowBarChartState extends State<CashFlowBarChart>
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                Money.fromMinorUnits(netMinor).toFormattedString(
-                  showSign: true,
-                  currencySymbol: currencySymbol,
-                ),
+                netText,
                 maxLines: 1,
                 style: context.amountStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   color: netColor,
-                  letterSpacing: -0.4,
+                  letterSpacing: hidden ? 2.0 : -0.4,
                 ),
               ),
             ),
@@ -244,9 +257,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart>
               Expanded(
                 child: _FlowStatTile(
                   label: context.l10n.incomeLabel,
-                  amount: selected.totalIncome.toFormattedString(
-                    currencySymbol: currencySymbol,
-                  ),
+                  amount: incomeText,
                   accentColor: incomeColor,
                   badgeBackground: context.incomeLightColor,
                   icon: Icons.south_west_rounded,
@@ -256,9 +267,7 @@ class _CashFlowBarChartState extends State<CashFlowBarChart>
               Expanded(
                 child: _FlowStatTile(
                   label: context.l10n.expensesLabel,
-                  amount: selected.totalSpent.toFormattedString(
-                    currencySymbol: currencySymbol,
-                  ),
+                  amount: expenseText,
                   accentColor: expenseColor,
                   badgeBackground: context.expenseLightColor,
                   icon: Icons.north_east_rounded,
