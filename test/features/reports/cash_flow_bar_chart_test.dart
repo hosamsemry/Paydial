@@ -160,4 +160,37 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('syncs highlighted cycle with selectedCycleId prop', (
+    tester,
+  ) async {
+    Widget buildWithSelected(String? cycleId) => MaterialApp(
+      locale: const Locale('en'),
+      theme: AppTheme.lightTheme,
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      home: Scaffold(
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: CashFlowBarChart(
+            cycleSummaries: sampleSummaries,
+            selectedCycleId: cycleId,
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(buildWithSelected('nov'));
+    await tester.pumpAndSettle();
+    expect(find.text('-4,200.00 EGP'), findsOneWidget);
+
+    await tester.pumpWidget(buildWithSelected('oct'));
+    await tester.pumpAndSettle();
+    expect(find.text('+10,000.00 EGP'), findsOneWidget);
+  });
 }

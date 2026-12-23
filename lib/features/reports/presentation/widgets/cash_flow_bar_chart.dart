@@ -11,8 +11,13 @@ enum _CashFlowChartMode { bars, trend }
 
 class CashFlowBarChart extends StatefulWidget {
   final List<CycleSummary> cycleSummaries;
+  final String? selectedCycleId;
 
-  const CashFlowBarChart({super.key, required this.cycleSummaries});
+  const CashFlowBarChart({
+    super.key,
+    required this.cycleSummaries,
+    this.selectedCycleId,
+  });
 
   @override
   State<CashFlowBarChart> createState() => _CashFlowBarChartState();
@@ -27,9 +32,20 @@ class _CashFlowBarChartState extends State<CashFlowBarChart>
   late final Animation<double> _revealAnimation;
   bool _hasStartedReveal = false;
 
+  int? _indexForCycleId(String? cycleId, List<CycleSummary> rawSummaries) {
+    if (cycleId == null || rawSummaries.isEmpty) return null;
+    final chronological = rawSummaries.reversed.toList();
+    final idx = chronological.indexWhere((s) => s.cycle.id == cycleId);
+    return idx >= 0 ? idx : null;
+  }
+
   @override
   void initState() {
     super.initState();
+    _selectedCycleIndex = _indexForCycleId(
+      widget.selectedCycleId,
+      widget.cycleSummaries,
+    );
     _revealController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 520),
@@ -56,9 +72,19 @@ class _CashFlowBarChartState extends State<CashFlowBarChart>
   @override
   void didUpdateWidget(covariant CashFlowBarChart oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_selectedCycleIndex != null &&
+    if (widget.selectedCycleId != oldWidget.selectedCycleId ||
+        (oldWidget.cycleSummaries.isEmpty &&
+            widget.cycleSummaries.isNotEmpty)) {
+      _selectedCycleIndex = _indexForCycleId(
+        widget.selectedCycleId,
+        widget.cycleSummaries,
+      );
+    } else if (_selectedCycleIndex != null &&
         _selectedCycleIndex! >= widget.cycleSummaries.length) {
-      _selectedCycleIndex = null;
+      _selectedCycleIndex = _indexForCycleId(
+        widget.selectedCycleId,
+        widget.cycleSummaries,
+      );
     }
   }
 

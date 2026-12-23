@@ -236,7 +236,10 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
             context.l10n.cashFlowTrendSection,
             Icons.show_chart,
           ),
-          ReportCashFlowTrendSection(cycles: cycles),
+          ReportCashFlowTrendSection(
+            cycles: cycles,
+            activeCycle: activeCycle,
+          ),
           const SizedBox(height: 16),
         ],
         if (showAll || _selectedFilterIndex == 2) ...[
