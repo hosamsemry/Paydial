@@ -7,18 +7,22 @@ import 'package:paydial/core/money/money.dart';
 import 'package:paydial/features/savings/data/savings_vault_repository.dart';
 import 'package:uuid/uuid.dart';
 
-/// Counts of user-entered records associated with a specific [BudgetCycle].
+/// Counts and totals of user-entered records associated with a [BudgetCycle].
 class CycleDataCounts {
   final int transactionsCount;
   final int transfersCount;
   final int billOccurrencesCount;
   final int savingsSweepsCount;
+  final Money totalIncome;
+  final Money totalExpenses;
 
   const CycleDataCounts({
     required this.transactionsCount,
     required this.transfersCount,
     required this.billOccurrencesCount,
     required this.savingsSweepsCount,
+    this.totalIncome = const Money.zero(),
+    this.totalExpenses = const Money.zero(),
   });
 
   int get totalRecords =>
@@ -444,6 +448,15 @@ class BudgetCycleRepository {
           ))
         .get();
     final txIds = txRows.map((t) => t.id).toList();
+    var incomeMinor = 0;
+    var expenseMinor = 0;
+    for (final tx in txRows) {
+      if (tx.type == 'income') {
+        incomeMinor += tx.amountMinor;
+      } else {
+        expenseMinor += tx.amountMinor;
+      }
+    }
 
     final transferRows = await (db.select(db.accountTransfersTable)
           ..where(
@@ -477,6 +490,8 @@ class BudgetCycleRepository {
       transfersCount: transferRows.length,
       billOccurrencesCount: billRows.length,
       savingsSweepsCount: distinctSweepGroups.length,
+      totalIncome: Money.fromMinorUnits(incomeMinor),
+      totalExpenses: Money.fromMinorUnits(expenseMinor),
     );
   }
 

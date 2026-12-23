@@ -342,132 +342,243 @@ class _CycleManageCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final countsAsync = ref.watch(cycleDataCountsProvider(cycle));
     final l10n = context.l10n;
+    final currencySymbol = l10n.currencySymbol;
+    final counts = countsAsync.asData?.value;
+    final hasTotals =
+        counts != null &&
+        (counts.totalIncome.inMinorUnits > 0 ||
+            counts.totalExpenses.inMinorUnits > 0);
 
     return Container(
       key: ValueKey('manage_cycle_card_${cycle.id}'),
       decoration: context.editorialCardDecoration(radius: AppTheme.radiusMd),
       padding: const EdgeInsets.all(16),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      cycle.formattedRange,
-                      style: context.titleStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          cycle.formattedRange,
+                          style: context.titleStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if (isCurrent)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: context.primaryLightColor,
+                              borderRadius: BorderRadius.circular(
+                                AppTheme.radiusPill,
+                              ),
+                            ),
+                            child: Text(
+                              l10n.currentCycleBadge,
+                              style: context.captionStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: context.primaryColor,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    countsAsync.when(
+                      loading: () => Text(
+                        '…',
+                        style: context.captionStyle(
+                          color: context.textTertiary,
+                        ),
+                      ),
+                      error: (_, _) => Text(
+                        l10n.manageCyclesNoActivity,
+                        style: context.captionStyle(
+                          color: context.textTertiary,
+                        ),
+                      ),
+                      data: (data) => Text(
+                        _formatSummary(l10n, data),
+                        style: context.captionStyle(
+                          fontSize: 12.5,
+                          color: data.isEmpty
+                              ? context.textTertiary
+                              : context.textSecondary,
+                        ),
                       ),
                     ),
-                    if (isCurrent)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.primaryLightColor,
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.radiusPill,
-                          ),
-                        ),
-                        child: Text(
-                          l10n.currentCycleBadge,
-                          style: context.captionStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: context.primaryColor,
-                          ),
-                        ),
-                      ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                countsAsync.when(
-                  loading: () => Text(
-                    '…',
-                    style: context.captionStyle(color: context.textTertiary),
+              ),
+              const SizedBox(width: 12),
+              if (isBusy)
+                SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: context.overspentColor,
                   ),
-                  error: (_, _) => Text(
-                    l10n.manageCyclesNoActivity,
-                    style: context.captionStyle(color: context.textTertiary),
+                )
+              else
+                TextButton.icon(
+                  key: ValueKey('remove_cycle_button_${cycle.id}'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.overspentColor,
+                    backgroundColor: context.overspentLightColor,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                      side: BorderSide(
+                        color: context.overspentColor.withValues(alpha: 0.22),
+                      ),
+                    ),
+                    visualDensity: VisualDensity.compact,
                   ),
-                  data: (counts) => Text(
-                    _formatSummary(l10n, counts),
+                  onPressed: isAnyBusy
+                      ? null
+                      : () {
+                          final snapshot =
+                              counts ??
+                              const CycleDataCounts(
+                                transactionsCount: 0,
+                                transfersCount: 0,
+                                billOccurrencesCount: 0,
+                                savingsSweepsCount: 0,
+                              );
+                          onRemove(snapshot);
+                        },
+                  icon: Icon(
+                    isCurrent
+                        ? Icons.restart_alt_rounded
+                        : Icons.delete_outline_rounded,
+                    size: 16,
+                  ),
+                  label: Text(
+                    isCurrent ? l10n.clearCycleAction : l10n.deleteCycleAction,
                     style: context.captionStyle(
                       fontSize: 12.5,
-                      color: counts.isEmpty
-                          ? context.textTertiary
-                          : context.textSecondary,
+                      fontWeight: FontWeight.w700,
+                      color: context.overspentColor,
                     ),
+                  ),
+                ),
+            ],
+          ),
+          if (hasTotals) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _CycleTotalChip(
+                    label: l10n.incomeLabel,
+                    amount: counts.totalIncome.toFormattedString(
+                      currencySymbol: currencySymbol,
+                    ),
+                    color: context.incomeColor,
+                    icon: Icons.south_west_rounded,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _CycleTotalChip(
+                    label: l10n.expensesLabel,
+                    amount: counts.totalExpenses.toFormattedString(
+                      currencySymbol: currencySymbol,
+                    ),
+                    color: context.expenseColor,
+                    icon: Icons.north_east_rounded,
                   ),
                 ),
               ],
             ),
-          ),
-          const SizedBox(width: 12),
-          if (isBusy)
-            SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: context.overspentColor,
-              ),
-            )
-          else
-            TextButton.icon(
-              key: ValueKey('remove_cycle_button_${cycle.id}'),
-              style: TextButton.styleFrom(
-                foregroundColor: context.overspentColor,
-                backgroundColor: context.overspentLightColor,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                  side: BorderSide(
-                    color: context.overspentColor.withValues(alpha: 0.22),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _CycleTotalChip extends StatelessWidget {
+  final String label;
+  final String amount;
+  final Color color;
+  final IconData icon;
+
+  const _CycleTotalChip({
+    required this.label,
+    required this.amount,
+    required this.color,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDark;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: isDark
+            ? context.backgroundColor
+            : context.backgroundColor.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+        border: Border.all(
+          color: context.borderColor.withValues(alpha: isDark ? 0.85 : 0.75),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 12, color: color),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.captionStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: context.textSecondary,
                   ),
                 ),
-                visualDensity: VisualDensity.compact,
               ),
-              onPressed: isAnyBusy
-                  ? null
-                  : () {
-                      final counts =
-                          countsAsync.asData?.value ??
-                          const CycleDataCounts(
-                            transactionsCount: 0,
-                            transfersCount: 0,
-                            billOccurrencesCount: 0,
-                            savingsSweepsCount: 0,
-                          );
-                      onRemove(counts);
-                    },
-              icon: Icon(
-                isCurrent
-                    ? Icons.restart_alt_rounded
-                    : Icons.delete_outline_rounded,
-                size: 16,
-              ),
-              label: Text(
-                isCurrent ? l10n.clearCycleAction : l10n.deleteCycleAction,
-                style: context.captionStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: context.overspentColor,
-                ),
+            ],
+          ),
+          const SizedBox(height: 3),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              amount,
+              maxLines: 1,
+              style: context.amountStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w700,
+                color: color,
               ),
             ),
+          ),
         ],
       ),
     );

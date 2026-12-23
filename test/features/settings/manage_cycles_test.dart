@@ -195,6 +195,8 @@ void main() {
       expect(counts.transfersCount, 1);
       expect(counts.billOccurrencesCount, 1);
       expect(counts.savingsSweepsCount, 1);
+      expect(counts.totalIncome, const Money.fromMinorUnits(1000000));
+      expect(counts.totalExpenses, const Money.fromMinorUnits(40000));
 
       await env.cycleRepo.deleteCycleData(env.pastCycle, keepCycleShell: false);
 
@@ -310,6 +312,9 @@ void main() {
         find.byKey(ValueKey('manage_cycle_card_${env.pastCycle.id}')),
         findsOneWidget,
       );
+      // Income & Expenses totals are shown on the cycle card before deleting.
+      expect(find.text('10,000.00 EGP'), findsOneWidget);
+      expect(find.text('400.00 EGP'), findsOneWidget);
 
       // Tap Delete on past cycle -> shows confirmation dialog
       await tester.tap(
@@ -331,6 +336,9 @@ void main() {
         find.byKey(ValueKey('manage_cycle_card_${env.pastCycle.id}')),
         findsOneWidget,
       );
+      // Income & Expenses totals are shown on the cycle card before deleting.
+      expect(find.text('10,000.00 EGP'), findsOneWidget);
+      expect(find.text('400.00 EGP'), findsOneWidget);
 
       // Tap Delete again and confirm
       await tester.tap(
