@@ -26,3 +26,14 @@ final recentTransfersProvider = FutureProvider<List<AccountTransfer>>((
   ref.watch(refreshTriggerProvider);
   return ref.watch(accountRepositoryProvider).getRecentTransfers();
 });
+
+final accountActivityProvider =
+    FutureProvider.family<List<AccountActivityItem>, String>((
+      ref,
+      accountId,
+    ) async {
+      ref.watch(refreshTriggerProvider);
+      return ref
+          .watch(accountRepositoryProvider)
+          .getAccountActivity(accountId);
+    });

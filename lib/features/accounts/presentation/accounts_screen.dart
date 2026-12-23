@@ -10,7 +10,9 @@ import 'package:paydial/core/money/money.dart';
 import 'package:paydial/core/providers/account_providers.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/features/accounts/domain/account.dart';
+import 'package:paydial/features/transactions/presentation/add_edit_transaction_dialog.dart';
 
 class AccountsScreen extends ConsumerWidget {
   const AccountsScreen({super.key});
@@ -38,6 +40,7 @@ class AccountsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final primaryCurrency = ref.watch(primaryCurrencyProvider);
+    final isAmountsHidden = ref.watch(dashboardAmountsHiddenProvider);
     final accountsAsync = ref.watch(accountsWithBalancesProvider);
     final transfersAsync = ref.watch(recentTransfersProvider);
 
@@ -126,116 +129,169 @@ class AccountsScreen extends ConsumerWidget {
               96 + MediaQuery.of(context).padding.bottom,
             ),
             children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.totalAccountsBalance,
-                        style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
+              Container(
+                decoration: context.editorialCardDecoration(
+                  radius: AppTheme.radiusLg,
+                ),
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.totalAccountsBalance,
+                      style: context.captionStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: context.textSecondary,
                       ),
-                      const SizedBox(height: 6),
-                      ...totalsByCurrency.entries.map((entry) {
-                        final cur = AppCurrency.fromCode(entry.key);
-                        final symbol = cur.symbol(isArabic: l10n.isArabic);
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 2),
-                          child: Text(
-                            Money.fromMinorUnits(entry.value).toFormattedString(
+                    ),
+                    const SizedBox(height: 6),
+                    ...totalsByCurrency.entries.map((entry) {
+                      final cur = AppCurrency.fromCode(entry.key);
+                      final symbol = cur.symbol(isArabic: l10n.isArabic);
+                      final formatted = isAmountsHidden
+                          ? '••••'
+                          : Money.fromMinorUnits(entry.value).toFormattedString(
                               currencySymbol: symbol,
                               includeCurrency: symbol.isNotEmpty,
-                            ),
-                            style: (context.textTheme.headlineSmall ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold, color: entry.value < 0
+                            );
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            formatted,
+                            maxLines: 1,
+                            style: context.amountStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: isAmountsHidden ? 2.0 : -0.4,
+                              color: entry.value < 0 && !isAmountsHidden
                                   ? context.overspentColor
-                                  : context.textPrimary),
+                                  : context.textPrimary,
+                            ),
                           ),
-                        );
-                      }),
-                    ],
-                  ),
+                        ),
+                      );
+                    }),
+                  ],
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               ...accounts.map((item) {
                 final acc = item.account;
                 final symbol = acc.currency.symbol(isArabic: l10n.isArabic);
-                return Card(
+                final balanceText = isAmountsHidden
+                    ? '••••'
+                    : item.currentBalance.toFormattedString(
+                        currencySymbol: symbol,
+                        includeCurrency: symbol.isNotEmpty,
+                      );
+                return Container(
                   key: ValueKey('account_card_${acc.id}'),
                   margin: const EdgeInsets.only(bottom: 10),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    leading: CircleAvatar(
-                      backgroundColor: context.primaryLightColor,
-                      child: Icon(
-                        iconForType(acc.type),
-                        color: context.primaryColor,
-                        size: 20,
+                  decoration: context.editorialCardDecoration(
+                    radius: AppTheme.radiusMd,
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                    child: ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                       ),
-                    ),
-                    title: Text(
-                      acc.name,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: context.textPrimary,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
                       ),
-                    ),
-                    subtitle: Text(
-                      '${labelForType(context, acc.type)} · ${acc.currencyCode}',
-                      style: context.captionStyle(color: context.textSecondary),
-                    ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          item.currentBalance.toFormattedString(
-                            currencySymbol: symbol,
-                            includeCurrency: symbol.isNotEmpty,
+                      leading: CircleAvatar(
+                        backgroundColor: context.primaryLightColor,
+                        child: Icon(
+                          iconForType(acc.type),
+                          color: context.primaryColor,
+                          size: 20,
+                        ),
+                      ),
+                      title: Text(
+                        acc.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.bodyStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: context.textPrimary,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '${labelForType(context, acc.type)} · ${acc.currencyCode}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.captionStyle(
+                          color: context.textSecondary,
+                        ),
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 126),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: Text(
+                                balanceText,
+                                maxLines: 1,
+                                style: context.amountStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: isAmountsHidden ? 1.8 : 0,
+                                  color:
+                                      item.currentBalance.inMinorUnits < 0 &&
+                                          !isAmountsHidden
+                                      ? context.overspentColor
+                                      : context.textPrimary,
+                                ),
+                              ),
+                            ),
                           ),
-                          style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: item.currentBalance.inMinorUnits < 0
-                                ? context.overspentColor
-                                : context.textPrimary),
-                        ),
-                        PopupMenuButton<String>(
-                          onSelected: (action) async {
-                            if (action == 'edit') {
-                              await _showAccountFormSheet(
-                                context,
-                                ref,
-                                existing: acc,
-                                defaultCurrency: primaryCurrency,
-                              );
-                            } else if (action == 'archive') {
-                              await ref
-                                  .read(accountRepositoryProvider)
-                                  .archiveAccount(acc.id);
-                              ref
-                                  .read(refreshTriggerProvider.notifier)
-                                  .trigger();
-                            }
-                          },
-                          itemBuilder: (_) => [
-                            PopupMenuItem(
-                              value: 'edit',
-                              child: Text(l10n.edit),
-                            ),
-                            PopupMenuItem(
-                              value: 'archive',
-                              child: Text(l10n.archiveAccount),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    onTap: () => _showAccountFormSheet(
-                      context,
-                      ref,
-                      existing: acc,
-                      defaultCurrency: primaryCurrency,
+                          PopupMenuButton<String>(
+                            onSelected: (action) async {
+                              if (action == 'edit') {
+                                await _showAccountFormSheet(
+                                  context,
+                                  ref,
+                                  existing: acc,
+                                  defaultCurrency: primaryCurrency,
+                                );
+                              } else if (action == 'archive') {
+                                await ref
+                                    .read(accountRepositoryProvider)
+                                    .archiveAccount(acc.id);
+                                ref
+                                    .read(refreshTriggerProvider.notifier)
+                                    .trigger();
+                              }
+                            },
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: 'edit',
+                                child: Text(l10n.edit),
+                              ),
+                              PopupMenuItem(
+                                value: 'archive',
+                                child: Text(l10n.archiveAccount),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      onTap: () => _showAccountActivitySheet(
+                        context,
+                        ref,
+                        item: item,
+                        defaultCurrency: primaryCurrency,
+                      ),
                     ),
                   ),
                 );
@@ -295,12 +351,31 @@ class AccountsScreen extends ConsumerWidget {
                               trailing: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Text(
-                                    tr.amount.toFormattedString(
-                                      currencySymbol: sym,
-                                      includeCurrency: sym.isNotEmpty,
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 112,
                                     ),
-                                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.textPrimary),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: AlignmentDirectional.centerEnd,
+                                      child: Text(
+                                        isAmountsHidden
+                                            ? '••••'
+                                            : tr.amount.toFormattedString(
+                                                currencySymbol: sym,
+                                                includeCurrency: sym.isNotEmpty,
+                                              ),
+                                        maxLines: 1,
+                                        style: context.amountStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: isAmountsHidden
+                                              ? 1.5
+                                              : 0,
+                                          color: context.textPrimary,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                   IconButton(
                                     icon: Icon(
@@ -629,5 +704,281 @@ class AccountsScreen extends ConsumerWidget {
     );
     amountController.dispose();
     noteController.dispose();
+  }
+
+  Future<void> _showAccountActivitySheet(
+    BuildContext context,
+    WidgetRef ref, {
+    required AccountWithBalance item,
+    required AppCurrency defaultCurrency,
+  }) async {
+    HapticFeedback.selectionClick();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => _AccountActivitySheet(
+        item: item,
+        onEdit: () {
+          Navigator.pop(context);
+          _showAccountFormSheet(
+            context,
+            ref,
+            existing: item.account,
+            defaultCurrency: defaultCurrency,
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _AccountActivitySheet extends ConsumerWidget {
+  final AccountWithBalance item;
+  final VoidCallback onEdit;
+
+  const _AccountActivitySheet({required this.item, required this.onEdit});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final acc = item.account;
+    final symbol = acc.currency.symbol(isArabic: l10n.isArabic);
+    final isAmountsHidden = ref.watch(dashboardAmountsHiddenProvider);
+    final activityAsync = ref.watch(accountActivityProvider(acc.id));
+    final maxHeight = MediaQuery.sizeOf(context).height * 0.72;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom + 16;
+
+    final balanceText = isAmountsHidden
+        ? '••••'
+        : item.currentBalance.toFormattedString(
+            currencySymbol: symbol,
+            includeCurrency: symbol.isNotEmpty,
+          );
+
+    return ConstrainedBox(
+      key: ValueKey('account_activity_sheet_${acc.id}'),
+      constraints: BoxConstraints(maxHeight: maxHeight),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 12, 12),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: context.primaryLightColor,
+                  child: Icon(
+                    AccountsScreen.iconForType(acc.type),
+                    color: context.primaryColor,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        acc.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.titleStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          '${AccountsScreen.labelForType(context, acc.type)} · $balanceText',
+                          maxLines: 1,
+                          style: context.amountStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color:
+                                item.currentBalance.inMinorUnits < 0 &&
+                                    !isAmountsHidden
+                                ? context.overspentColor
+                                : context.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  key: ValueKey('account_activity_edit_${acc.id}'),
+                  tooltip: l10n.edit,
+                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  onPressed: onEdit,
+                ),
+                IconButton(
+                  tooltip: l10n.close,
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Flexible(
+            child: activityAsync.when(
+              loading: () => const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (_, _) => Padding(
+                padding: const EdgeInsets.all(24),
+                child: Center(
+                  child: Text(
+                    l10n.noTransactionsFound,
+                    style: context.bodyStyle(color: context.textSecondary),
+                  ),
+                ),
+              ),
+              data: (entries) {
+                if (entries.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.fromLTRB(20, 28, 20, bottomPadding + 8),
+                    child: Center(
+                      child: Text(
+                        l10n.noTransactionsFound,
+                        style: context.bodyStyle(color: context.textSecondary),
+                      ),
+                    ),
+                  );
+                }
+
+                return ListView.separated(
+                  shrinkWrap: true,
+                  padding: EdgeInsets.fromLTRB(12, 8, 12, bottomPadding),
+                  itemCount: entries.length,
+                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  itemBuilder: (context, index) {
+                    final entry = entries[index];
+                    final entrySym = entry.currencyCode != null
+                        ? AppCurrency.fromCode(
+                            entry.currencyCode,
+                          ).symbol(isArabic: l10n.isArabic)
+                        : symbol;
+
+                    final String title;
+                    if (entry.isTransfer) {
+                      final other = entry.counterpartyAccountName ?? '';
+                      title = entry.isInflow
+                          ? '$other → ${acc.name}'
+                          : '${acc.name} → $other';
+                    } else if (entry.note != null &&
+                        entry.note!.trim().isNotEmpty) {
+                      title = entry.note!.trim();
+                    } else if (entry.categoryName != null &&
+                        entry.categoryName!.isNotEmpty) {
+                      title = l10n.localizedCategoryName(entry.categoryName);
+                    } else {
+                      title = entry.isInflow ? l10n.income : l10n.expense;
+                    }
+
+                    final dateStr = DateFormat('d MMM yyyy').format(entry.date);
+                    final subtitle =
+                        entry.isTransfer &&
+                            entry.note != null &&
+                            entry.note!.trim().isNotEmpty
+                        ? '$dateStr · ${entry.note!.trim()}'
+                        : (!entry.isTransfer &&
+                                  entry.note != null &&
+                                  entry.note!.trim().isNotEmpty &&
+                                  entry.categoryName != null &&
+                                  entry.categoryName!.isNotEmpty
+                              ? '${l10n.localizedCategoryName(entry.categoryName)} · $dateStr'
+                              : dateStr);
+
+                    final amountStr = isAmountsHidden
+                        ? '••••'
+                        : '${entry.isInflow ? '+' : '-'}${entry.amount.toFormattedString(currencySymbol: entrySym, includeCurrency: entrySym.isNotEmpty)}';
+
+                    final iconData = entry.isTransfer
+                        ? Icons.swap_horiz_rounded
+                        : (entry.isInflow
+                              ? Icons.south_west_rounded
+                              : Icons.north_east_rounded);
+                    final badgeColor = entry.isTransfer
+                        ? context.primaryColor
+                        : (entry.isInflow
+                              ? context.incomeColor
+                              : context.expenseColor);
+                    final badgeBg = entry.isTransfer
+                        ? context.primaryLightColor
+                        : (entry.isInflow
+                              ? context.incomeLightColor
+                              : context.expenseLightColor);
+
+                    return ListTile(
+                      dense: true,
+                      onTap: entry.transaction == null
+                          ? null
+                          : () {
+                              Navigator.pop(context);
+                              AddEditTransactionDialog.show(
+                                context,
+                                transaction: entry.transaction,
+                              );
+                            },
+                      leading: CircleAvatar(
+                        radius: 16,
+                        backgroundColor: badgeBg,
+                        child: Icon(iconData, size: 15, color: badgeColor),
+                      ),
+                      title: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.bodyStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.captionStyle(
+                          color: context.textSecondary,
+                        ),
+                      ),
+                      trailing: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 118),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: Text(
+                            amountStr,
+                            maxLines: 1,
+                            style: context.amountStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: isAmountsHidden ? 1.5 : 0,
+                              color: isAmountsHidden
+                                  ? context.textPrimary
+                                  : (entry.isInflow
+                                        ? context.incomeColor
+                                        : context.textPrimary),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

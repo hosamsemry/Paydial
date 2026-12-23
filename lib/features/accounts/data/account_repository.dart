@@ -3,7 +3,37 @@ import 'package:paydial/core/database/app_database.dart';
 import 'package:paydial/core/date/budget_cycle_calculator.dart';
 import 'package:paydial/core/money/money.dart';
 import 'package:paydial/features/accounts/domain/account.dart';
+import 'package:paydial/features/transactions/domain/transaction_model.dart';
 import 'package:uuid/uuid.dart';
+
+/// A single transaction or transfer entry belonging to a specific [Account].
+class AccountActivityItem {
+  final String id;
+  final DateTime date;
+  final DateTime createdAt;
+  final Money amount;
+  final String? currencyCode;
+  final bool isInflow;
+  final bool isTransfer;
+  final String? categoryName;
+  final String? counterpartyAccountName;
+  final String? note;
+  final TransactionModel? transaction;
+
+  const AccountActivityItem({
+    required this.id,
+    required this.date,
+    required this.createdAt,
+    required this.amount,
+    this.currencyCode,
+    required this.isInflow,
+    required this.isTransfer,
+    this.categoryName,
+    this.counterpartyAccountName,
+    this.note,
+    this.transaction,
+  });
+}
 
 class AccountRepository {
   final AppDatabase db;
@@ -270,5 +300,119 @@ class AccountRepository {
     await (db.delete(
       db.accountTransfersTable,
     )..where((t) => t.id.equals(id))).go();
+  }
+
+  /// Returns recent transactions and transfers involving [accountId], merged
+  /// newest-first so the Account Activity sheet shows a unified history.
+  Future<List<AccountActivityItem>> getAccountActivity(
+    String accountId, {
+    int limit = 40,
+  }) async {
+    final txRows =
+        await (db.select(db.transactionsTable)
+              ..where((t) => t.accountId.equals(accountId))
+              ..orderBy([
+                (t) => OrderingTerm.desc(t.transactionDate),
+                (t) => OrderingTerm.desc(t.createdAt),
+              ])
+              ..limit(limit))
+            .get();
+
+    final transferRows =
+        await (db.select(db.accountTransfersTable)
+              ..where(
+                (t) =>
+                    t.fromAccountId.equals(accountId) |
+                    t.toAccountId.equals(accountId),
+              )
+              ..orderBy([
+                (t) => OrderingTerm.desc(t.transferDate),
+                (t) => OrderingTerm.desc(t.createdAt),
+              ])
+              ..limit(limit))
+            .get();
+
+    final catNameById = <String, String>{};
+    if (txRows.any(
+      (r) => (r.categoryName == null || r.categoryName!.isEmpty) &&
+          r.categoryId != null,
+    )) {
+      final cats = await db.select(db.categoriesTable).get();
+      for (final c in cats) {
+        catNameById[c.id] = c.name;
+      }
+    }
+
+    final accNameById = <String, String>{};
+    if (transferRows.isNotEmpty) {
+      final accs = await getAccounts(includeArchived: true);
+      for (final a in accs) {
+        accNameById[a.id] = a.name;
+      }
+    }
+
+    final items = <AccountActivityItem>[];
+    for (final r in txRows) {
+      final txType = TransactionType.fromString(r.type);
+      final resolvedCategoryName =
+          (r.categoryName != null && r.categoryName!.isNotEmpty)
+          ? r.categoryName
+          : (r.categoryId != null ? catNameById[r.categoryId!] : null);
+      final date = BudgetCycleCalculator.parseDate(r.transactionDate);
+      final createdAt = DateTime.parse(r.createdAt);
+      final model = TransactionModel(
+        id: r.id,
+        type: txType,
+        amount: Money.fromMinorUnits(r.amountMinor),
+        currencyCode: r.currencyCode,
+        accountId: r.accountId,
+        categoryId: r.categoryId,
+        categoryName: resolvedCategoryName,
+        date: date,
+        note: r.note,
+        createdAt: createdAt,
+        updatedAt: DateTime.parse(r.updatedAt),
+      );
+      items.add(
+        AccountActivityItem(
+          id: 'tx_${r.id}',
+          date: date,
+          createdAt: createdAt,
+          amount: model.amount,
+          currencyCode: r.currencyCode,
+          isInflow: txType == TransactionType.income,
+          isTransfer: false,
+          categoryName: resolvedCategoryName,
+          note: r.note,
+          transaction: model,
+        ),
+      );
+    }
+
+    for (final tr in transferRows) {
+      final isIncoming = tr.toAccountId == accountId;
+      final otherId = isIncoming ? tr.fromAccountId : tr.toAccountId;
+      items.add(
+        AccountActivityItem(
+          id: 'tr_${tr.id}',
+          date: BudgetCycleCalculator.parseDate(tr.transferDate),
+          createdAt: DateTime.parse(tr.createdAt),
+          amount: Money.fromMinorUnits(tr.amountMinor),
+          currencyCode: tr.currencyCode,
+          isInflow: isIncoming,
+          isTransfer: true,
+          counterpartyAccountName: accNameById[otherId] ?? '',
+          note: tr.note,
+        ),
+      );
+    }
+
+    items.sort((a, b) {
+      final dateCmp = b.date.compareTo(a.date);
+      if (dateCmp != 0) return dateCmp;
+      return b.createdAt.compareTo(a.createdAt);
+    });
+
+    return items.length > limit ? items.sublist(0, limit) : items;
   }
 }
