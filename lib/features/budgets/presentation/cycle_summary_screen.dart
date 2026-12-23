@@ -7,6 +7,7 @@ import 'package:paydial/core/localization/app_localizations.dart';
 import 'package:paydial/core/money/money.dart';
 import 'package:paydial/core/providers/currency_provider.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/features/categories/domain/category.dart';
 
 class CycleSummaryScreen extends ConsumerWidget {
@@ -17,8 +18,10 @@ class CycleSummaryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(primaryCurrencyProvider);
+    final isAmountsHidden = ref.watch(dashboardAmountsHiddenProvider);
     final summaryAsync = ref.watch(cycleSummaryProvider(cycle));
     final isDark = context.isDark;
+    final currencySymbol = context.l10n.currencySymbol;
 
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.cycleSummaryTitle)),
@@ -107,9 +110,14 @@ class CycleSummaryScreen extends ConsumerWidget {
                       child: _buildMetricCard(
                         context: context,
                         title: context.l10n.totalIncomeLabel,
-                        amount: summary.totalIncome.toFormattedString(),
+                        amount: isAmountsHidden
+                            ? '••••'
+                            : summary.totalIncome.toFormattedString(
+                                currencySymbol: currencySymbol,
+                              ),
                         color: context.incomeColor,
                         icon: Icons.arrow_downward_rounded,
+                        isMasked: isAmountsHidden,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -117,9 +125,14 @@ class CycleSummaryScreen extends ConsumerWidget {
                       child: _buildMetricCard(
                         context: context,
                         title: context.l10n.totalExpensesLabel,
-                        amount: summary.totalSpent.toFormattedString(),
+                        amount: isAmountsHidden
+                            ? '••••'
+                            : summary.totalSpent.toFormattedString(
+                                currencySymbol: currencySymbol,
+                              ),
                         color: context.expenseColor,
                         icon: Icons.arrow_upward_rounded,
+                        isMasked: isAmountsHidden,
                       ),
                     ),
                   ],
@@ -135,9 +148,14 @@ class CycleSummaryScreen extends ConsumerWidget {
                       child: _buildMetricCard(
                         context: context,
                         title: context.l10n.plannedSavingsLabel,
-                        amount: plannedSavings.toFormattedString(),
+                        amount: isAmountsHidden
+                            ? '••••'
+                            : plannedSavings.toFormattedString(
+                                currencySymbol: currencySymbol,
+                              ),
                         color: context.savingsColor,
                         icon: Icons.savings_rounded,
+                        isMasked: isAmountsHidden,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -166,7 +184,11 @@ class CycleSummaryScreen extends ConsumerWidget {
                     children: [
                       Text(
                         context.l10n.budgetBalanceAnalysis,
-                        style: context.titleStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.textPrimary),
+                        style: context.titleStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: context.textPrimary,
+                        ),
                       ),
                       const SizedBox(height: 16),
 
@@ -181,20 +203,43 @@ class CycleSummaryScreen extends ConsumerWidget {
                               children: [
                                 Text(
                                   context.l10n.positiveUnusedTotal,
-                                  style: context.bodyStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
+                                  style: context.bodyStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: context.textPrimary,
+                                  ),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   context.l10n.positiveUnusedDesc,
-                                  style: context.captionStyle(color: context.textSecondary),
+                                  style: context.captionStyle(
+                                    color: context.textSecondary,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
                           const SizedBox(width: 12),
-                          Text(
-                            summary.positiveUnusedTotal.toFormattedString(),
-                            style: context.titleStyle(fontWeight: FontWeight.w800, color: context.primaryColor),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 136),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: Text(
+                                isAmountsHidden
+                                    ? '••••'
+                                    : summary.positiveUnusedTotal
+                                          .toFormattedString(
+                                            currencySymbol: currencySymbol,
+                                          ),
+                                maxLines: 1,
+                                style: context.amountStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: isAmountsHidden ? 1.8 : 0,
+                                  color: context.primaryColor,
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -211,24 +256,46 @@ class CycleSummaryScreen extends ConsumerWidget {
                               children: [
                                 Text(
                                   context.l10n.netRemainingTotalLabel,
-                                  style: context.bodyStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
+                                  style: context.bodyStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: context.textPrimary,
+                                  ),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   context.l10n.netRemainingDesc,
-                                  style: context.captionStyle(color: context.textSecondary),
+                                  style: context.captionStyle(
+                                    color: context.textSecondary,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
                           const SizedBox(width: 12),
-                          Text(
-                            summary.netRemainingTotal.toFormattedString(
-                              showSign: true,
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 136),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: Text(
+                                isAmountsHidden
+                                    ? '••••'
+                                    : summary.netRemainingTotal
+                                          .toFormattedString(
+                                            showSign: true,
+                                            currencySymbol: currencySymbol,
+                                          ),
+                                maxLines: 1,
+                                style: context.amountStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: isAmountsHidden ? 1.8 : 0,
+                                  color: isNetPositive
+                                      ? context.incomeColor
+                                      : context.overspentColor,
+                                ),
+                              ),
                             ),
-                            style: context.titleStyle(fontWeight: FontWeight.w800, color: isNetPositive
-                                  ? context.incomeColor
-                                  : context.overspentColor),
                           ),
                         ],
                       ),
@@ -241,7 +308,10 @@ class CycleSummaryScreen extends ConsumerWidget {
               // 4. Per-Category Breakdown Table
               Text(
                 context.l10n.perCategoryBreakdown,
-                style: context.titleStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
+                style: context.titleStyle(
+                  fontWeight: FontWeight.bold,
+                  color: context.textPrimary,
+                ),
               ),
               const SizedBox(height: 12),
 
@@ -255,7 +325,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                         alpha: isDark ? 0.55 : 0.75,
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
+                        horizontal: 14,
                         vertical: 11,
                       ),
                       child: Row(
@@ -264,31 +334,46 @@ class CycleSummaryScreen extends ConsumerWidget {
                             flex: 3,
                             child: Text(
                               context.l10n.colCategory,
-                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
+                              style: context.captionStyle(
+                                fontWeight: FontWeight.w700,
+                                color: context.textSecondary,
+                              ),
                             ),
                           ),
+                          const SizedBox(width: 6),
                           Expanded(
                             flex: 2,
                             child: Text(
                               context.l10n.colBudget,
-                              textAlign: TextAlign.right,
-                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
+                              textAlign: TextAlign.end,
+                              style: context.captionStyle(
+                                fontWeight: FontWeight.w700,
+                                color: context.textSecondary,
+                              ),
                             ),
                           ),
+                          const SizedBox(width: 6),
                           Expanded(
                             flex: 2,
                             child: Text(
                               context.l10n.colSpent,
-                              textAlign: TextAlign.right,
-                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
+                              textAlign: TextAlign.end,
+                              style: context.captionStyle(
+                                fontWeight: FontWeight.w700,
+                                color: context.textSecondary,
+                              ),
                             ),
                           ),
+                          const SizedBox(width: 6),
                           Expanded(
                             flex: 2,
                             child: Text(
                               context.l10n.colRemaining,
-                              textAlign: TextAlign.right,
-                              style: context.captionStyle(fontWeight: FontWeight.w700, color: context.textSecondary),
+                              textAlign: TextAlign.end,
+                              style: context.captionStyle(
+                                fontWeight: FontWeight.w700,
+                                color: context.textSecondary,
+                              ),
                             ),
                           ),
                         ],
@@ -305,7 +390,7 @@ class CycleSummaryScreen extends ConsumerWidget {
                           final isOver = b.isOverspent;
                           return Padding(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
+                              horizontal: 14,
                               vertical: 12,
                             ),
                             child: Row(
@@ -316,44 +401,82 @@ class CycleSummaryScreen extends ConsumerWidget {
                                     context.l10n.localizedCategoryName(
                                       b.categoryName,
                                     ),
+                                    maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
+                                    style: context.bodyStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: context.textPrimary,
+                                    ),
                                   ),
                                 ),
+                                const SizedBox(width: 6),
                                 Expanded(
                                   flex: 2,
-                                  child: Text(
-                                    b.budgetedAmount.toFormattedString(
-                                      includeCurrency: false,
-                                      decimalDigits: 0,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Text(
+                                      isAmountsHidden
+                                          ? '•••'
+                                          : b.budgetedAmount.toFormattedString(
+                                              includeCurrency: false,
+                                              decimalDigits: 0,
+                                            ),
+                                      maxLines: 1,
+                                      style: context.amountStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        color: context.textSecondary,
+                                      ),
                                     ),
-                                    textAlign: TextAlign.right,
-                                    style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                                   ),
                                 ),
+                                const SizedBox(width: 6),
                                 Expanded(
                                   flex: 2,
-                                  child: Text(
-                                    b.spentAmount.toFormattedString(
-                                      includeCurrency: false,
-                                      decimalDigits: 0,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Text(
+                                      isAmountsHidden
+                                          ? '•••'
+                                          : b.spentAmount.toFormattedString(
+                                              includeCurrency: false,
+                                              decimalDigits: 0,
+                                            ),
+                                      maxLines: 1,
+                                      style: context.amountStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: context.textPrimary,
+                                      ),
                                     ),
-                                    textAlign: TextAlign.right,
-                                    style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
                                   ),
                                 ),
+                                const SizedBox(width: 6),
                                 Expanded(
                                   flex: 2,
-                                  child: Text(
-                                    b.remainingAmount.toFormattedString(
-                                      includeCurrency: false,
-                                      decimalDigits: 0,
-                                      showSign: true,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Text(
+                                      isAmountsHidden
+                                          ? '•••'
+                                          : b.remainingAmount.toFormattedString(
+                                              includeCurrency: false,
+                                              decimalDigits: 0,
+                                              showSign: true,
+                                            ),
+                                      maxLines: 1,
+                                      style: context.amountStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                        color: isOver
+                                            ? context.overspentColor
+                                            : context.incomeColor,
+                                      ),
                                     ),
-                                    textAlign: TextAlign.right,
-                                    style: context.captionStyle(fontWeight: FontWeight.w700, color: isOver
-                                          ? context.overspentColor
-                                          : context.incomeColor),
                                   ),
                                 ),
                               ],
@@ -378,6 +501,7 @@ class CycleSummaryScreen extends ConsumerWidget {
     required String amount,
     required Color color,
     required IconData icon,
+    bool isMasked = false,
   }) {
     return Card(
       child: Padding(
@@ -395,14 +519,19 @@ class CycleSummaryScreen extends ConsumerWidget {
                     title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: context.captionStyle(fontWeight: FontWeight.w600, color: context.textSecondary),
+                    style: context.captionStyle(
+                      fontWeight: FontWeight.w600,
+                      color: context.textSecondary,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 6),
                 Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: context.isDark ? 0.18 : 0.12),
+                    color: color.withValues(
+                      alpha: context.isDark ? 0.18 : 0.12,
+                    ),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(icon, size: 16, color: color),
@@ -415,7 +544,13 @@ class CycleSummaryScreen extends ConsumerWidget {
               alignment: AlignmentDirectional.centerStart,
               child: Text(
                 amount,
-                style: (context.textTheme.titleLarge ?? const TextStyle()).copyWith(fontSize: 17, fontWeight: FontWeight.w800, color: color),
+                maxLines: 1,
+                style: context.amountStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: isMasked ? 1.8 : 0,
+                  color: color,
+                ),
               ),
             ),
           ],
