@@ -2678,4 +2678,115 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get quickAddSettingsKeyRemoved =>
       'تم حذف المفتاح وإيقاف الذكاء الاصطناعي';
+
+  @override
+  String get manageCyclesTitle => 'إدارة الدورات';
+
+  @override
+  String get manageCyclesSubtitle => 'عرض الدورات المسجلة وحذف بيانات أي دورة';
+
+  @override
+  String get manageCyclesInfoBanner =>
+      'حذف دورة سابقة يزيل جميع سجلاتها ويمحوها من السجل. أما مسح الدورة الحالية فيزيل سجلاتها ويعيد الميزانيات إلى القيم الافتراضية.';
+
+  @override
+  String get manageCyclesNoActivity => 'لا توجد حركات مسجلة';
+
+  @override
+  String manageCyclesTransactionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count معاملة',
+      few: '$count معاملات',
+      two: 'معاملتان',
+      one: 'معاملة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String manageCyclesTransfersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تحويل',
+      few: '$count تحويلات',
+      two: 'تحويلان',
+      one: 'تحويل واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String manageCyclesRecurringCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل مجدول',
+      few: '$count سجلات مجدولة',
+      two: 'سجلان مجدولان',
+      one: 'سجل مجدول واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String manageCyclesSweepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تحويل ادخار',
+      few: '$count تحويلات ادخار',
+      two: 'تحويلا ادخار',
+      one: 'تحويل ادخار واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clearCycleAction => 'مسح البيانات';
+
+  @override
+  String get deleteCycleAction => 'حذف';
+
+  @override
+  String get deleteCycleDialogTitle => 'حذف الدورة؟';
+
+  @override
+  String get clearCycleDialogTitle => 'مسح بيانات الدورة الحالية؟';
+
+  @override
+  String deleteCycleDialogLead(String range) {
+    return 'هل أنت متأكد أنك تريد حذف دورة $range؟ سيؤدي هذا إلى حذف ما يلي نهائيًا:';
+  }
+
+  @override
+  String clearCycleDialogLead(String range) {
+    return 'هل أنت متأكد أنك تريد مسح بيانات دورة $range؟ ستُعاد الميزانيات للافتراضي وسيُحذف ما يلي نهائيًا:';
+  }
+
+  @override
+  String get deleteCycleBudgetsBullet =>
+      'الميزانيات المخصصة والتنبيهات وسجل الدورة';
+
+  @override
+  String get clearCycleBudgetsBullet =>
+      'الميزانيات المخصصة والتنبيهات (تُعاد للافتراضي)';
+
+  @override
+  String get deleteCycleCannotUndo => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get deleteCycleConfirmButton => 'حذف الدورة';
+
+  @override
+  String get clearCycleConfirmButton => 'مسح الدورة';
+
+  @override
+  String get cycleDeletedSnackbar => 'تم حذف بيانات الدورة.';
+
+  @override
+  String get cycleClearedSnackbar =>
+      'تم مسح بيانات الدورة الحالية وإعادة ضبطها.';
 }

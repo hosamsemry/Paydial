@@ -783,5 +783,68 @@
     }
   },
   "quickAddSettingsTestFailed": "تعذّر التحقق من المفتاح. تأكد من صحته ومن اتصالك بالإنترنت.",
-  "quickAddSettingsKeyRemoved": "تم حذف المفتاح وإيقاف الذكاء الاصطناعي"
+  "quickAddSettingsKeyRemoved": "تم حذف المفتاح وإيقاف الذكاء الاصطناعي",
+  "manageCyclesTitle": "إدارة الدورات",
+  "manageCyclesSubtitle": "عرض الدورات المسجلة وحذف بيانات أي دورة",
+  "manageCyclesInfoBanner": "حذف دورة سابقة يزيل جميع سجلاتها ويمحوها من السجل. أما مسح الدورة الحالية فيزيل سجلاتها ويعيد الميزانيات إلى القيم الافتراضية.",
+  "manageCyclesNoActivity": "لا توجد حركات مسجلة",
+  "manageCyclesTransactionsCount": "{count, plural, =1{معاملة واحدة} =2{معاملتان} few{{count} معاملات} other{{count} معاملة}}",
+  "@manageCyclesTransactionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageCyclesTransfersCount": "{count, plural, =1{تحويل واحد} =2{تحويلان} few{{count} تحويلات} other{{count} تحويل}}",
+  "@manageCyclesTransfersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageCyclesRecurringCount": "{count, plural, =1{سجل مجدول واحد} =2{سجلان مجدولان} few{{count} سجلات مجدولة} other{{count} سجل مجدول}}",
+  "@manageCyclesRecurringCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageCyclesSweepsCount": "{count, plural, =1{تحويل ادخار واحد} =2{تحويلا ادخار} few{{count} تحويلات ادخار} other{{count} تحويل ادخار}}",
+  "@manageCyclesSweepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearCycleAction": "مسح البيانات",
+  "deleteCycleAction": "حذف",
+  "deleteCycleDialogTitle": "حذف الدورة؟",
+  "clearCycleDialogTitle": "مسح بيانات الدورة الحالية؟",
+  "deleteCycleDialogLead": "هل أنت متأكد أنك تريد حذف دورة {range}؟ سيؤدي هذا إلى حذف ما يلي نهائيًا:",
+  "@deleteCycleDialogLead": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCycleDialogLead": "هل أنت متأكد أنك تريد مسح بيانات دورة {range}؟ ستُعاد الميزانيات للافتراضي وسيُحذف ما يلي نهائيًا:",
+  "@clearCycleDialogLead": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCycleBudgetsBullet": "الميزانيات المخصصة والتنبيهات وسجل الدورة",
+  "clearCycleBudgetsBullet": "الميزانيات المخصصة والتنبيهات (تُعاد للافتراضي)",
+  "deleteCycleCannotUndo": "لا يمكن التراجع عن هذا الإجراء.",
+  "deleteCycleConfirmButton": "حذف الدورة",
+  "clearCycleConfirmButton": "مسح الدورة",
+  "cycleDeletedSnackbar": "تم حذف بيانات الدورة.",
+  "cycleClearedSnackbar": "تم مسح بيانات الدورة الحالية وإعادة ضبطها."
 }

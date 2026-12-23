@@ -4,7 +4,31 @@ import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/date/budget_cycle_calculator.dart';
 import 'package:paydial/core/date/budget_cycle_timeline.dart';
 import 'package:paydial/core/money/money.dart';
+import 'package:paydial/features/savings/data/savings_vault_repository.dart';
 import 'package:uuid/uuid.dart';
+
+/// Counts of user-entered records associated with a specific [BudgetCycle].
+class CycleDataCounts {
+  final int transactionsCount;
+  final int transfersCount;
+  final int billOccurrencesCount;
+  final int savingsSweepsCount;
+
+  const CycleDataCounts({
+    required this.transactionsCount,
+    required this.transfersCount,
+    required this.billOccurrencesCount,
+    required this.savingsSweepsCount,
+  });
+
+  int get totalRecords =>
+      transactionsCount +
+      transfersCount +
+      billOccurrencesCount +
+      savingsSweepsCount;
+
+  bool get isEmpty => totalRecords == 0;
+}
 
 class BudgetCycleRepository {
   final AppDatabase db;
@@ -404,5 +428,171 @@ class BudgetCycleRepository {
             ),
           );
     }
+  }
+
+  /// Counts all user-entered records belonging to [cycle] so the UI can show
+  /// an exact preview before clearing or deleting it.
+  Future<CycleDataCounts> getCycleDataCounts(BudgetCycle cycle) async {
+    final startStr = cycle.startDateString;
+    final endStr = cycle.endDateString;
+
+    final txRows = await (db.select(db.transactionsTable)
+          ..where(
+            (tbl) =>
+                tbl.transactionDate.isBiggerOrEqualValue(startStr) &
+                tbl.transactionDate.isSmallerOrEqualValue(endStr),
+          ))
+        .get();
+    final txIds = txRows.map((t) => t.id).toList();
+
+    final transferRows = await (db.select(db.accountTransfersTable)
+          ..where(
+            (tbl) =>
+                tbl.transferDate.isBiggerOrEqualValue(startStr) &
+                tbl.transferDate.isSmallerOrEqualValue(endStr),
+          ))
+        .get();
+
+    final billRows = await (db.select(db.billOccurrencesTable)
+          ..where((tbl) {
+            final byDate = tbl.dueDate.isBiggerOrEqualValue(startStr) &
+                tbl.dueDate.isSmallerOrEqualValue(endStr);
+            if (txIds.isEmpty) return byDate;
+            return byDate | tbl.transactionId.isIn(txIds);
+          }))
+        .get();
+
+    final sweepGroupId = 'sweep:${cycle.id}';
+    final sweepRows = await (db.select(db.savingsMovementsTable)
+          ..where(
+            (tbl) =>
+                tbl.cycleId.equals(cycle.id) |
+                tbl.groupId.equals(sweepGroupId),
+          ))
+        .get();
+    final distinctSweepGroups = sweepRows.map((r) => r.groupId).toSet();
+
+    return CycleDataCounts(
+      transactionsCount: txRows.length,
+      transfersCount: transferRows.length,
+      billOccurrencesCount: billRows.length,
+      savingsSweepsCount: distinctSweepGroups.length,
+    );
+  }
+
+  /// Permanently removes all data belonging to [cycle]: transactions, account
+  /// transfers, recurring bill payment/skip records, savings vault sweeps and
+  /// closeout markers, notification events, and custom category budgets.
+  ///
+  /// When [keepCycleShell] is `true` (used for the live current cycle), the
+  /// `budget_cycles` row is kept and its category budgets are freshly re-seeded
+  /// from each active expense category's default allocation.
+  /// When [keepCycleShell] is `false` (past cycles), the cycle row itself is
+  /// also removed so it disappears from history and reports.
+  Future<CycleDataCounts> deleteCycleData(
+    BudgetCycle cycle, {
+    required bool keepCycleShell,
+  }) {
+    return db.transaction(() async {
+      final counts = await getCycleDataCounts(cycle);
+      final startStr = cycle.startDateString;
+      final endStr = cycle.endDateString;
+
+      final txRows = await (db.select(db.transactionsTable)
+            ..where(
+              (tbl) =>
+                  tbl.transactionDate.isBiggerOrEqualValue(startStr) &
+                  tbl.transactionDate.isSmallerOrEqualValue(endStr),
+            ))
+          .get();
+      final txIds = txRows.map((t) => t.id).toList();
+
+      await (db.delete(db.billOccurrencesTable)
+            ..where((tbl) {
+              final byDate = tbl.dueDate.isBiggerOrEqualValue(startStr) &
+                  tbl.dueDate.isSmallerOrEqualValue(endStr);
+              if (txIds.isEmpty) return byDate;
+              return byDate | tbl.transactionId.isIn(txIds);
+            }))
+          .go();
+
+      await (db.delete(db.transactionsTable)
+            ..where(
+              (tbl) =>
+                  tbl.transactionDate.isBiggerOrEqualValue(startStr) &
+                  tbl.transactionDate.isSmallerOrEqualValue(endStr),
+            ))
+          .go();
+
+      await (db.delete(db.accountTransfersTable)
+            ..where(
+              (tbl) =>
+                  tbl.transferDate.isBiggerOrEqualValue(startStr) &
+                  tbl.transferDate.isSmallerOrEqualValue(endStr),
+            ))
+          .go();
+
+      final sweepGroupId = 'sweep:${cycle.id}';
+      await (db.delete(db.savingsMovementsTable)
+            ..where(
+              (tbl) =>
+                  tbl.cycleId.equals(cycle.id) |
+                  tbl.groupId.equals(sweepGroupId),
+            ))
+          .go();
+
+      await _removeCycleFromCsvSetting(
+        SavingsVaultRepository.keySweptCycleIds,
+        cycle.id,
+      );
+      await _removeCycleFromCsvSetting(
+        SavingsVaultRepository.keyDismissedCycleIds,
+        cycle.id,
+      );
+      final lastSwept = await (db.select(db.appSettingsTable)
+            ..where(
+              (tbl) =>
+                  tbl.key.equals(SavingsVaultRepository.keyLastSweptCycleId),
+            ))
+          .getSingleOrNull();
+      if (lastSwept?.value == cycle.id) {
+        await (db.delete(db.appSettingsTable)
+              ..where(
+                (tbl) => tbl.key.isIn([
+                  SavingsVaultRepository.keyLastSweptCycleId,
+                  SavingsVaultRepository.keyLastSweepAmount,
+                  SavingsVaultRepository.keyLastSweptAt,
+                ]),
+              ))
+            .go();
+      }
+
+      await (db.delete(db.notificationEventsTable)
+            ..where((tbl) => tbl.cycleId.equals(cycle.id)))
+          .go();
+      await (db.delete(db.categoryBudgetsTable)
+            ..where((tbl) => tbl.cycleId.equals(cycle.id)))
+          .go();
+
+      if (keepCycleShell) {
+        await syncCategoriesForCycle(cycle.id);
+      } else {
+        await (db.delete(db.budgetCyclesTable)
+              ..where((tbl) => tbl.id.equals(cycle.id)))
+            .go();
+      }
+
+      return counts;
+    });
+  }
+
+  Future<void> _removeCycleFromCsvSetting(String key, String cycleId) async {
+    final row = await (db.select(db.appSettingsTable)
+          ..where((tbl) => tbl.key.equals(key)))
+        .getSingleOrNull();
+    if (row == null || row.value.isEmpty) return;
+    final ids = row.value.split(',').where((s) => s.isNotEmpty && s != cycleId);
+    await (db.update(db.appSettingsTable)..where((tbl) => tbl.key.equals(key)))
+        .write(AppSettingsTableCompanion(value: Value(ids.join(','))));
   }
 }

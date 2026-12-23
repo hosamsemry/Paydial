@@ -2657,4 +2657,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickAddSettingsKeyRemoved => 'API key removed and AI disabled';
+
+  @override
+  String get manageCyclesTitle => 'Manage Cycles';
+
+  @override
+  String get manageCyclesSubtitle =>
+      'View recorded cycles and remove cycle data';
+
+  @override
+  String get manageCyclesInfoBanner =>
+      'Deleting a past cycle removes all of its records and removes it from history. Clearing the current cycle removes its records and resets budgets to defaults.';
+
+  @override
+  String get manageCyclesNoActivity => 'No activity recorded';
+
+  @override
+  String manageCyclesTransactionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String manageCyclesTransfersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transfers',
+      one: '1 transfer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String manageCyclesRecurringCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recurring records',
+      one: '1 recurring record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String manageCyclesSweepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count savings sweeps',
+      one: '1 savings sweep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clearCycleAction => 'Clear data';
+
+  @override
+  String get deleteCycleAction => 'Delete';
+
+  @override
+  String get deleteCycleDialogTitle => 'Delete cycle?';
+
+  @override
+  String get clearCycleDialogTitle => 'Clear current cycle?';
+
+  @override
+  String deleteCycleDialogLead(String range) {
+    return 'Are you sure you want to delete $range? This will permanently remove:';
+  }
+
+  @override
+  String clearCycleDialogLead(String range) {
+    return 'Are you sure you want to clear $range? This will reset budgets to defaults and permanently remove:';
+  }
+
+  @override
+  String get deleteCycleBudgetsBullet =>
+      'Custom category budgets, alerts, and cycle history entry';
+
+  @override
+  String get clearCycleBudgetsBullet =>
+      'Custom category budgets and alerts (reset to defaults)';
+
+  @override
+  String get deleteCycleCannotUndo => 'This action cannot be undone.';
+
+  @override
+  String get deleteCycleConfirmButton => 'Delete cycle';
+
+  @override
+  String get clearCycleConfirmButton => 'Clear cycle';
+
+  @override
+  String get cycleDeletedSnackbar => 'Cycle data removed.';
+
+  @override
+  String get cycleClearedSnackbar => 'Current cycle cleared and reset.';
 }

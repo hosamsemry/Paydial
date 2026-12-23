@@ -1829,5 +1829,68 @@
     }
   },
   "quickAddSettingsTestFailed": "Couldn't verify key. Check your key and internet connection.",
-  "quickAddSettingsKeyRemoved": "API key removed and AI disabled"
+  "quickAddSettingsKeyRemoved": "API key removed and AI disabled",
+  "manageCyclesTitle": "Manage Cycles",
+  "manageCyclesSubtitle": "View recorded cycles and remove cycle data",
+  "manageCyclesInfoBanner": "Deleting a past cycle removes all of its records and removes it from history. Clearing the current cycle removes its records and resets budgets to defaults.",
+  "manageCyclesNoActivity": "No activity recorded",
+  "manageCyclesTransactionsCount": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@manageCyclesTransactionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageCyclesTransfersCount": "{count, plural, =1{1 transfer} other{{count} transfers}}",
+  "@manageCyclesTransfersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageCyclesRecurringCount": "{count, plural, =1{1 recurring record} other{{count} recurring records}}",
+  "@manageCyclesRecurringCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageCyclesSweepsCount": "{count, plural, =1{1 savings sweep} other{{count} savings sweeps}}",
+  "@manageCyclesSweepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearCycleAction": "Clear data",
+  "deleteCycleAction": "Delete",
+  "deleteCycleDialogTitle": "Delete cycle?",
+  "clearCycleDialogTitle": "Clear current cycle?",
+  "deleteCycleDialogLead": "Are you sure you want to delete {range}? This will permanently remove:",
+  "@deleteCycleDialogLead": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCycleDialogLead": "Are you sure you want to clear {range}? This will reset budgets to defaults and permanently remove:",
+  "@clearCycleDialogLead": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCycleBudgetsBullet": "Custom category budgets, alerts, and cycle history entry",
+  "clearCycleBudgetsBullet": "Custom category budgets and alerts (reset to defaults)",
+  "deleteCycleCannotUndo": "This action cannot be undone.",
+  "deleteCycleConfirmButton": "Delete cycle",
+  "clearCycleConfirmButton": "Clear cycle",
+  "cycleDeletedSnackbar": "Cycle data removed.",
+  "cycleClearedSnackbar": "Current cycle cleared and reset."
 }

@@ -4456,6 +4456,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'API key removed and AI disabled'**
   String get quickAddSettingsKeyRemoved;
+
+  /// No description provided for @manageCyclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Cycles'**
+  String get manageCyclesTitle;
+
+  /// No description provided for @manageCyclesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View recorded cycles and remove cycle data'**
+  String get manageCyclesSubtitle;
+
+  /// No description provided for @manageCyclesInfoBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting a past cycle removes all of its records and removes it from history. Clearing the current cycle removes its records and resets budgets to defaults.'**
+  String get manageCyclesInfoBanner;
+
+  /// No description provided for @manageCyclesNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity recorded'**
+  String get manageCyclesNoActivity;
+
+  /// No description provided for @manageCyclesTransactionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String manageCyclesTransactionsCount(int count);
+
+  /// No description provided for @manageCyclesTransfersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transfer} other{{count} transfers}}'**
+  String manageCyclesTransfersCount(int count);
+
+  /// No description provided for @manageCyclesRecurringCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recurring record} other{{count} recurring records}}'**
+  String manageCyclesRecurringCount(int count);
+
+  /// No description provided for @manageCyclesSweepsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 savings sweep} other{{count} savings sweeps}}'**
+  String manageCyclesSweepsCount(int count);
+
+  /// No description provided for @clearCycleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear data'**
+  String get clearCycleAction;
+
+  /// No description provided for @deleteCycleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteCycleAction;
+
+  /// No description provided for @deleteCycleDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete cycle?'**
+  String get deleteCycleDialogTitle;
+
+  /// No description provided for @clearCycleDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear current cycle?'**
+  String get clearCycleDialogTitle;
+
+  /// No description provided for @deleteCycleDialogLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {range}? This will permanently remove:'**
+  String deleteCycleDialogLead(String range);
+
+  /// No description provided for @clearCycleDialogLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to clear {range}? This will reset budgets to defaults and permanently remove:'**
+  String clearCycleDialogLead(String range);
+
+  /// No description provided for @deleteCycleBudgetsBullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom category budgets, alerts, and cycle history entry'**
+  String get deleteCycleBudgetsBullet;
+
+  /// No description provided for @clearCycleBudgetsBullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom category budgets and alerts (reset to defaults)'**
+  String get clearCycleBudgetsBullet;
+
+  /// No description provided for @deleteCycleCannotUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get deleteCycleCannotUndo;
+
+  /// No description provided for @deleteCycleConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete cycle'**
+  String get deleteCycleConfirmButton;
+
+  /// No description provided for @clearCycleConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cycle'**
+  String get clearCycleConfirmButton;
+
+  /// No description provided for @cycleDeletedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle data removed.'**
+  String get cycleDeletedSnackbar;
+
+  /// No description provided for @cycleClearedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Current cycle cleared and reset.'**
+  String get cycleClearedSnackbar;
 }
 
 class _AppLocalizationsDelegate

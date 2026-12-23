@@ -10,7 +10,7 @@ import 'package:paydial/core/providers/bill_providers.dart';
 import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/database_providers.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
-
+import 'package:paydial/features/settings/presentation/pages/manage_cycles_page.dart';
 import 'package:paydial/features/settings/presentation/widgets/settings_page_scaffold.dart';
 
 class BudgetMoneySettingsPage extends ConsumerStatefulWidget {
@@ -263,6 +263,7 @@ class _BudgetMoneySettingsPageState
   @override
   Widget build(BuildContext context) {
     final startDay = ref.watch(budgetCycleStartDayProvider).asData?.value ?? 1;
+    final cyclesCount = ref.watch(allCyclesProvider).asData?.value.length;
     return SettingsPageScaffold(
       title: context.l10n.settingsBudgetMoneyTitle,
       children: [
@@ -273,59 +274,135 @@ class _BudgetMoneySettingsPageState
         ),
         const SizedBox(height: 8),
         Card(
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundColor: context.primaryColor.withValues(alpha: 0.12),
-              child: Icon(
-                Icons.calendar_month_outlined,
-                color: context.primaryColor,
-              ),
-            ),
-            title: Text(
-              context.l10n.cycleStartDay,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: context.textPrimary,
-              ),
-            ),
-            subtitle: Text(
-              startDay == 1
-                  ? context.l10n.calendarMonthSubtitleSettings
-                  : startDay == 25
-                  ? context.l10n.paydaySubtitleSettings
-                  : context.l10n.customDaySubtitleSettings(
-                      startDay,
-                      startDay - 1,
+          child: Column(
+            children: [
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: context.primaryColor.withValues(alpha: 0.12),
+                  child: Icon(
+                    Icons.calendar_month_outlined,
+                    color: context.primaryColor,
+                  ),
+                ),
+                title: Text(
+                  context.l10n.cycleStartDay,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: context.textPrimary,
+                  ),
+                ),
+                subtitle: Text(
+                  startDay == 1
+                      ? context.l10n.calendarMonthSubtitleSettings
+                      : startDay == 25
+                      ? context.l10n.paydaySubtitleSettings
+                      : context.l10n.customDaySubtitleSettings(
+                          startDay,
+                          startDay - 1,
+                        ),
+                  style: context.bodyStyle(
+                    fontSize: 13,
+                    color: context.textSecondary,
+                  ),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.primaryColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        context.l10n.dayLabel(startDay),
+                        style: context.bodyStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: context.primaryColor,
+                        ),
+                      ),
                     ),
-              style: context.bodyStyle(fontSize: 13, color: context.textSecondary),
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: context.primaryColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    context.l10n.dayLabel(startDay),
-                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.primaryColor),
+                    const SizedBox(width: 4),
+                    Icon(
+                      Directionality.of(context) == TextDirection.rtl
+                          ? Icons.chevron_left
+                          : Icons.chevron_right,
+                      color: context.textSecondary,
+                    ),
+                  ],
+                ),
+                onTap: () => _showCycleStartDayDialog(context, startDay),
+              ),
+              const Divider(indent: 72, endIndent: 16, height: 1),
+              ListTile(
+                key: const ValueKey('manage_cycles_settings_tile'),
+                leading: CircleAvatar(
+                  backgroundColor: context.primaryColor.withValues(alpha: 0.12),
+                  child: Icon(
+                    Icons.history_rounded,
+                    color: context.primaryColor,
                   ),
                 ),
-                const SizedBox(width: 4),
-                Icon(
-                  Directionality.of(context) == TextDirection.rtl
-                      ? Icons.chevron_left
-                      : Icons.chevron_right,
-                  color: context.textSecondary,
+                title: Text(
+                  context.l10n.manageCyclesTitle,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: context.textPrimary,
+                  ),
                 ),
-              ],
-            ),
-            onTap: () => _showCycleStartDayDialog(context, startDay),
+                subtitle: Text(
+                  context.l10n.manageCyclesSubtitle,
+                  style: context.bodyStyle(
+                    fontSize: 13,
+                    color: context.textSecondary,
+                  ),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (cyclesCount != null && cyclesCount > 0) ...[
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: context.surfaceVariantColor,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '$cyclesCount',
+                          style: context.amountStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: context.textSecondary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                    ],
+                    Icon(
+                      Directionality.of(context) == TextDirection.rtl
+                          ? Icons.chevron_left
+                          : Icons.chevron_right,
+                      color: context.textSecondary,
+                    ),
+                  ],
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ManageCyclesPage(),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
 

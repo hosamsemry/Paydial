@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/date/budget_cycle_timeline.dart';
+import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
 import 'package:paydial/features/budgets/domain/cycle_summary.dart';
 import 'package:paydial/features/categories/domain/category.dart';
 import 'database_providers.dart';
@@ -190,4 +191,12 @@ final cycleSummaryProvider = FutureProvider.family<CycleSummary, BudgetCycle>((
     budgetMap: budgetMap,
     transactions: transactions,
   );
+});
+
+/// Counts of records belonging to a specific [BudgetCycle] for Manage Cycles.
+final cycleDataCountsProvider =
+    FutureProvider.family<CycleDataCounts, BudgetCycle>((ref, cycle) async {
+  ref.watch(refreshTriggerProvider);
+  final repo = ref.watch(budgetCycleRepositoryProvider);
+  return repo.getCycleDataCounts(cycle);
 });
