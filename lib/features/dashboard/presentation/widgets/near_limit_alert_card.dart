@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:paydial/app/theme/app_theme.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 
 class NearLimitAlertCard extends StatelessWidget {
@@ -38,8 +40,20 @@ class NearLimitAlertCard extends StatelessWidget {
     return '${formatted[0]} • ${formatted[1]} ${context.l10n.andMoreCount(remaining)}';
   }
 
+  bool _isPrivacyHidden(BuildContext context) {
+    try {
+      return ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(dashboardAmountsHiddenProvider);
+    } catch (_) {
+      return false;
+    }
+  }
+
   void _showBreakdownSheet(BuildContext context) {
     HapticFeedback.selectionClick();
+    final isAmountsHidden = _isPrivacyHidden(context);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -191,11 +205,11 @@ class NearLimitAlertCard extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                '${context.l10n.spent}: ${b.spentAmount.toFormattedString(includeCurrency: false)}',
+                                '${context.l10n.spent}: ${isAmountsHidden ? '••••' : b.spentAmount.toFormattedString(includeCurrency: false)}',
                                 style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                               Text(
-                                '${context.l10n.budget}: ${b.budgetedAmount.toFormattedString(includeCurrency: false)}',
+                                '${context.l10n.budget}: ${isAmountsHidden ? '••••' : b.budgetedAmount.toFormattedString(includeCurrency: false)}',
                                 style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                             ],

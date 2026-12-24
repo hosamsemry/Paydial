@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:paydial/app/theme/app_theme.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/localization/app_localizations.dart';
+import 'package:paydial/core/providers/privacy_provider.dart';
 import 'package:paydial/features/budgets/domain/category_budget.dart';
 
 /// Interactive alert card for categories that have exceeded 100% of their budget.
@@ -33,8 +35,20 @@ class OverspentAlertCard extends StatelessWidget {
     return '${names[0]} • ${names[1]} ${context.l10n.andMoreCount(remaining)}';
   }
 
+  bool _isPrivacyHidden(BuildContext context) {
+    try {
+      return ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(dashboardAmountsHiddenProvider);
+    } catch (_) {
+      return false;
+    }
+  }
+
   void _showBreakdownSheet(BuildContext context) {
     HapticFeedback.selectionClick();
+    final isAmountsHidden = _isPrivacyHidden(context);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -124,9 +138,21 @@ class OverspentAlertCard extends StatelessWidget {
                     final name = context.l10n.localizedCategoryName(
                       b.categoryName,
                     );
-                    final overBy = (-b.remainingAmount).toFormattedString(
-                      includeCurrency: false,
-                    );
+                    final overBy = isAmountsHidden
+                        ? '••••'
+                        : (-b.remainingAmount).toFormattedString(
+                            includeCurrency: false,
+                          );
+                    final spentText = isAmountsHidden
+                        ? '••••'
+                        : b.spentAmount.toFormattedString(
+                            includeCurrency: false,
+                          );
+                    final budgetText = isAmountsHidden
+                        ? '••••'
+                        : b.budgetedAmount.toFormattedString(
+                            includeCurrency: false,
+                          );
 
                     return Container(
                       padding: const EdgeInsets.all(14),
@@ -174,11 +200,11 @@ class OverspentAlertCard extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                '${context.l10n.spent}: ${b.spentAmount.toFormattedString(includeCurrency: false)}',
+                                '${context.l10n.spent}: $spentText',
                                 style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                               Text(
-                                '${context.l10n.budget}: ${b.budgetedAmount.toFormattedString(includeCurrency: false)}',
+                                '${context.l10n.budget}: $budgetText',
                                 style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                               ),
                             ],
