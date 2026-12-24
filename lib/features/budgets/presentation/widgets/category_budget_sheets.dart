@@ -170,9 +170,10 @@ class _AddCategorySheetState extends ConsumerState<_AddCategorySheet> {
 
   @override
   Widget build(BuildContext context) {
+    final keyboardBottom = MediaQuery.viewInsetsOf(context).bottom;
+    final systemBottom = MediaQuery.viewPaddingOf(context).bottom;
     final bottomInset =
-        MediaQuery.viewInsetsOf(context).bottom +
-        MediaQuery.paddingOf(context).bottom;
+        keyboardBottom > systemBottom ? keyboardBottom : systemBottom;
 
     return SingleChildScrollView(
       key: const ValueKey('add_category_sheet'),
@@ -233,7 +234,6 @@ class _AddCategorySheetState extends ConsumerState<_AddCategorySheet> {
             controller: _nameController,
             autofocus: true,
             textInputAction: TextInputAction.next,
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             decoration: InputDecoration(
               labelText: context.l10n.categoryNameLabel,
               hintText: _type == CategoryType.expense
@@ -247,7 +247,6 @@ class _AddCategorySheetState extends ConsumerState<_AddCategorySheet> {
             controller: _budgetController,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _save(),
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
               labelText: _type == CategoryType.expense
@@ -327,6 +326,9 @@ class _EditCategoryEnvelopeSheetState
               includeCurrency: false,
             ),
     );
+    _updateDefaultAllocation =
+        !_isSavings &&
+        widget.budget.budgetedAmount == widget.category.defaultBudget;
   }
 
   @override
@@ -375,17 +377,20 @@ class _EditCategoryEnvelopeSheetState
         await catRepo.updateCategory(id: widget.category.id, name: newName);
       }
 
-      await cycleRepo.updateCategoryBudget(
+      final shouldUpdateDefaults = !_isSavings && _updateDefaultAllocation;
+      final updatedFutureCycleIds = await cycleRepo.updateCategoryBudget(
         cycleId: widget.cycle.id,
         categoryId: widget.budget.categoryId,
         budgetAmount: parsed,
-        updateDefaultAllocation: _updateDefaultAllocation,
+        updateDefaultAllocation: shouldUpdateDefaults,
       );
 
       if (!_isSavings) {
-        await ref
-            .read(savingsSyncServiceProvider)
-            .syncSavingsBudgetForCycle(cycleId: widget.cycle.id);
+        final savingsSync = ref.read(savingsSyncServiceProvider);
+        await savingsSync.syncSavingsBudgetForCycle(cycleId: widget.cycle.id);
+        for (final futureCycleId in updatedFutureCycleIds) {
+          await savingsSync.syncSavingsBudgetForCycle(cycleId: futureCycleId);
+        }
       }
 
       await ref.read(budgetAlertServiceProvider).reevaluate(widget.cycle);
@@ -405,9 +410,10 @@ class _EditCategoryEnvelopeSheetState
 
   @override
   Widget build(BuildContext context) {
+    final keyboardBottom = MediaQuery.viewInsetsOf(context).bottom;
+    final systemBottom = MediaQuery.viewPaddingOf(context).bottom;
     final bottomInset =
-        MediaQuery.viewInsetsOf(context).bottom +
-        MediaQuery.paddingOf(context).bottom;
+        keyboardBottom > systemBottom ? keyboardBottom : systemBottom;
 
     return SingleChildScrollView(
       key: const ValueKey('edit_category_envelope_sheet'),
@@ -475,13 +481,13 @@ class _EditCategoryEnvelopeSheetState
             ),
 
           TextField(
+            key: const ValueKey('edit_envelope_budget_field'),
             controller: _cycleBudgetController,
             autofocus: true,
             textInputAction: _isSavings
                 ? TextInputAction.done
                 : TextInputAction.next,
             onSubmitted: _isSavings ? (_) => _save() : null,
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             style: (context.textTheme.headlineSmall ?? const TextStyle()).copyWith(fontWeight: FontWeight.w700, color: context.textPrimary),
             decoration: InputDecoration(
@@ -498,72 +504,75 @@ class _EditCategoryEnvelopeSheetState
             enabled: !_isSavings,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _save(),
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             style: context.titleStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
             decoration: InputDecoration(
               labelText: context.l10n.categoryNameLabel,
               errorText: _nameError,
             ),
           ),
-          const SizedBox(height: 14),
+          if (!_isSavings) ...[
+            const SizedBox(height: 14),
 
-          Row(
-            children: [
-              Icon(Icons.info_outline, size: 14, color: context.textSecondary),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  context.l10n.defaultAllocationText(
-                    widget.category.defaultBudget.toFormattedString(
-                      includeCurrency: false,
+            Row(
+              children: [
+                Icon(Icons.info_outline, size: 14, color: context.textSecondary),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    context.l10n.defaultAllocationText(
+                      widget.category.defaultBudget.toFormattedString(
+                        includeCurrency: false,
+                      ),
                     ),
+                    style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
                   ),
-                  style: context.captionStyle(fontWeight: FontWeight.w500, color: context.textSecondary),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+
+            CheckboxListTile(
+              key: const ValueKey('update_default_allocation_checkbox'),
+              contentPadding: EdgeInsets.zero,
+              value: _updateDefaultAllocation,
+              title: Text(
+                context.l10n.updateDefaultAllocationForFuture,
+                style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w500, color: context.textPrimary),
+              ),
+              controlAffinity: ListTileControlAffinity.leading,
+              activeColor: context.primaryColor,
+              onChanged: (val) {
+                HapticFeedback.selectionClick();
+                setState(() => _updateDefaultAllocation = val ?? false);
+              },
+            ),
+            const SizedBox(height: 8),
+
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: context.isDark
+                    ? context.warningLightColor.withValues(alpha: 0.65)
+                    : context.warningLightColor,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: context.warningColor.withValues(alpha: 0.45),
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            value: _updateDefaultAllocation,
-            title: Text(
-              context.l10n.updateDefaultAllocationForFuture,
-              style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w500, color: context.textPrimary),
-            ),
-            controlAffinity: ListTileControlAffinity.leading,
-            activeColor: context.primaryColor,
-            onChanged: (val) {
-              HapticFeedback.selectionClick();
-              setState(() => _updateDefaultAllocation = val ?? false);
-            },
-          ),
-          const SizedBox(height: 8),
-
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: context.isDark
-                  ? context.warningLightColor.withValues(alpha: 0.65)
-                  : context.warningLightColor,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: context.warningColor.withValues(alpha: 0.45),
+              child: Text(
+                _updateDefaultAllocation
+                    ? context.l10n.cycleAppliesUpcomingNote
+                    : context.l10n.cycleAppliesCurrentOnlyNote(
+                        widget.cycle.shortLabel,
+                      ),
+                style: context.captionStyle(fontWeight: FontWeight.w500, color: context.warningColor, height: 1.35),
               ),
             ),
-            child: Text(
-              _updateDefaultAllocation
-                  ? context.l10n.cycleAppliesUpcomingNote
-                  : context.l10n.cycleAppliesCurrentOnlyNote(
-                      widget.cycle.shortLabel,
-                    ),
-              style: context.captionStyle(fontWeight: FontWeight.w500, color: context.warningColor, height: 1.35),
-            ),
-          ),
+          ],
           const SizedBox(height: 20),
 
           ElevatedButton(
+            key: const ValueKey('edit_envelope_save_btn'),
             onPressed: _saving ? null : _save,
             child: _saving
                 ? SizedBox(
@@ -675,9 +684,10 @@ class _EditIncomeCategorySheetState
 
   @override
   Widget build(BuildContext context) {
+    final keyboardBottom = MediaQuery.viewInsetsOf(context).bottom;
+    final systemBottom = MediaQuery.viewPaddingOf(context).bottom;
     final bottomInset =
-        MediaQuery.viewInsetsOf(context).bottom +
-        MediaQuery.paddingOf(context).bottom;
+        keyboardBottom > systemBottom ? keyboardBottom : systemBottom;
 
     return SingleChildScrollView(
       key: const ValueKey('edit_income_category_sheet'),
@@ -716,7 +726,6 @@ class _EditIncomeCategorySheetState
           TextField(
             controller: _nameController,
             textInputAction: TextInputAction.next,
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             decoration: InputDecoration(
               labelText: context.l10n.categoryNameLabel,
               errorText: _nameError,
@@ -727,7 +736,6 @@ class _EditIncomeCategorySheetState
             controller: _expectedIncomeController,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _save(),
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
               labelText: context.l10n.expectedIncomeLabel,

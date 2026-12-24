@@ -345,8 +345,12 @@ class BudgetCycleRepository {
   /// Updates or inserts a specific category's budget amount for a given cycle.
   ///
   /// If [updateDefaultAllocation] is true, also updates the category's
-  /// `default_budget_minor` for future cycles.
-  Future<void> updateCategoryBudget({
+  /// `default_budget_minor` for future cycles AND propagates the new amount to
+  /// any already-recorded cycle starting after [cycleId] (e.g. when editing a
+  /// past cycle or when the upcoming cycle already exists).
+  ///
+  /// Returns the IDs of any subsequent recorded cycles that were also updated.
+  Future<List<String>> updateCategoryBudget({
     required String cycleId,
     required String categoryId,
     required Money budgetAmount,
@@ -357,42 +361,48 @@ class BudgetCycleRepository {
     }
 
     final now = DateTime.now().toIso8601String();
+    final updatedFutureCycleIds = <String>[];
 
     await db.transaction(() async {
-      // 1. Check if category_budget record exists
-      final existing =
-          await (db.select(db.categoryBudgetsTable)..where(
-                (tbl) =>
-                    tbl.cycleId.equals(cycleId) &
-                    tbl.categoryId.equals(categoryId),
-              ))
-              .getSingleOrNull();
+      Future<void> upsertForCycle(String targetCycleId) async {
+        final existing =
+            await (db.select(db.categoryBudgetsTable)..where(
+                  (tbl) =>
+                      tbl.cycleId.equals(targetCycleId) &
+                      tbl.categoryId.equals(categoryId),
+                ))
+                .getSingleOrNull();
 
-      if (existing != null) {
-        await (db.update(
-          db.categoryBudgetsTable,
-        )..where((tbl) => tbl.id.equals(existing.id))).write(
-          CategoryBudgetsTableCompanion(
-            budgetAmountMinor: Value(budgetAmount.inMinorUnits),
-            updatedAt: Value(now),
-          ),
-        );
-      } else {
-        await db
-            .into(db.categoryBudgetsTable)
-            .insert(
-              CategoryBudgetsTableCompanion.insert(
-                id: _uuid.v4(),
-                cycleId: cycleId,
-                categoryId: categoryId,
-                budgetAmountMinor: budgetAmount.inMinorUnits,
-                createdAt: now,
-                updatedAt: now,
-              ),
-            );
+        if (existing != null) {
+          await (db.update(
+            db.categoryBudgetsTable,
+          )..where((tbl) => tbl.id.equals(existing.id))).write(
+            CategoryBudgetsTableCompanion(
+              budgetAmountMinor: Value(budgetAmount.inMinorUnits),
+              updatedAt: Value(now),
+            ),
+          );
+        } else {
+          await db
+              .into(db.categoryBudgetsTable)
+              .insert(
+                CategoryBudgetsTableCompanion.insert(
+                  id: _uuid.v4(),
+                  cycleId: targetCycleId,
+                  categoryId: categoryId,
+                  budgetAmountMinor: budgetAmount.inMinorUnits,
+                  createdAt: now,
+                  updatedAt: now,
+                ),
+              );
+        }
       }
 
-      // 2. If requested, update category default allocation for future cycles
+      // 1. Upsert the edited cycle's budget
+      await upsertForCycle(cycleId);
+
+      // 2. If requested, update category default allocation and any already-recorded
+      // cycles starting after the edited cycle.
       if (updateDefaultAllocation) {
         await (db.update(
           db.categoriesTable,
@@ -402,8 +412,28 @@ class BudgetCycleRepository {
             updatedAt: Value(now),
           ),
         );
+
+        final editedCycle = await (db.select(
+          db.budgetCyclesTable,
+        )..where((tbl) => tbl.id.equals(cycleId))).getSingleOrNull();
+        if (editedCycle != null) {
+          final editedStart = BudgetCycleCalculator.parseDate(
+            editedCycle.startDate,
+          );
+          final allCycles = await db.select(db.budgetCyclesTable).get();
+          for (final other in allCycles) {
+            if (other.id == cycleId) continue;
+            final otherStart = BudgetCycleCalculator.parseDate(other.startDate);
+            if (otherStart.isAfter(editedStart)) {
+              await upsertForCycle(other.id);
+              updatedFutureCycleIds.add(other.id);
+            }
+          }
+        }
       }
     });
+
+    return updatedFutureCycleIds;
   }
 
   /// Ensures any active category created after the cycle was started
@@ -562,6 +592,10 @@ class BudgetCycleRepository {
       );
       await _removeCycleFromCsvSetting(
         SavingsVaultRepository.keyDismissedCycleIds,
+        cycle.id,
+      );
+      await _removeCycleFromCsvSetting(
+        'auto_tune_dismissed_cycles',
         cycle.id,
       );
       final lastSwept = await (db.select(db.appSettingsTable)

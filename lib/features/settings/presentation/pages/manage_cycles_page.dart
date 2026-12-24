@@ -11,6 +11,7 @@ import 'package:paydial/core/providers/cycle_providers.dart';
 import 'package:paydial/core/providers/database_providers.dart';
 import 'package:paydial/core/providers/savings_providers.dart';
 import 'package:paydial/features/budgets/data/budget_cycle_repository.dart';
+import 'package:paydial/features/budgets/presentation/auto_tune_providers.dart';
 import 'package:paydial/features/settings/presentation/widgets/settings_page_scaffold.dart';
 
 /// Lists every recorded budget cycle with a live summary of its records and
@@ -186,6 +187,7 @@ class _ManageCyclesPageState extends ConsumerState<ManageCyclesPage> {
       if (ref.read(dashboardCycleProvider)?.id == cycle.id) {
         ref.read(dashboardCycleProvider.notifier).select(null);
       }
+      ref.invalidate(autoTuneDismissedCyclesProvider);
       ref.read(refreshTriggerProvider.notifier).trigger();
 
       if (mounted) {

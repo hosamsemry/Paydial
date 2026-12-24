@@ -215,5 +215,61 @@ void main() {
       expect(budgets[food.id], const Money.zero(), reason: 'zero kept');
       expect(budgets[gym.id], Money.fromMajorUnits(300), reason: 'new category added');
     });
+
+    test(
+      'updateCategoryBudget with updateDefaultAllocation propagates to already-created future cycles without altering earlier history',
+      () async {
+        final food = await categoryRepo.createCategory(
+          name: 'Food',
+          defaultBudget: Money.fromMajorUnits(2000),
+        );
+
+        final oct = await cycleRepo.getOrCreateCycleForDate(
+          DateTime(2026, 10, 25),
+        );
+        final nov = await cycleRepo.getOrCreateCycleForDate(
+          DateTime(2026, 11, 25),
+        );
+        final dec = await cycleRepo.getOrCreateCycleForDate(
+          DateTime(2026, 12, 25),
+        );
+
+        // Edit Nov with updateDefaultAllocation: true while Dec already exists
+        final updatedFutureIds = await cycleRepo.updateCategoryBudget(
+          cycleId: nov.id,
+          categoryId: food.id,
+          budgetAmount: Money.fromMajorUnits(3500),
+          updateDefaultAllocation: true,
+        );
+
+        expect(updatedFutureIds, [dec.id]);
+        // Oct (earlier history) remains untouched at 2,000
+        expect(
+          (await cycleRepo.getCycleBudgets(oct.id))[food.id],
+          Money.fromMajorUnits(2000),
+        );
+        // Nov and already-recorded Dec both update to 3,500
+        expect(
+          (await cycleRepo.getCycleBudgets(nov.id))[food.id],
+          Money.fromMajorUnits(3500),
+        );
+        expect(
+          (await cycleRepo.getCycleBudgets(dec.id))[food.id],
+          Money.fromMajorUnits(3500),
+        );
+        // Category default and brand-new Jan cycle also use 3,500
+        expect(
+          (await categoryRepo.getCategoryById(food.id))!.defaultBudget,
+          Money.fromMajorUnits(3500),
+        );
+        final jan = await cycleRepo.getOrCreateCycleForDate(
+          DateTime(2027, 1, 25),
+        );
+        expect(
+          (await cycleRepo.getCycleBudgets(jan.id))[food.id],
+          Money.fromMajorUnits(3500),
+        );
+      },
+    );
   });
 }
