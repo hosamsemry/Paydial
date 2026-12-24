@@ -96,7 +96,7 @@ final billsOverviewProvider = FutureProvider<BillsOverview>((ref) async {
     bills: bills,
     handled: handled,
     today: today,
-    until: today.add(const Duration(days: 400)),
+    until: DateTime(today.year, today.month, today.day + 400),
   );
   final nextDueByBill = <String, DateTime>{};
   for (final due in unpaid) {
@@ -121,7 +121,7 @@ final billsOverviewProvider = FutureProvider<BillsOverview>((ref) async {
     }
   }
 
-  final weekAhead = today.add(const Duration(days: 7));
+  final weekAhead = DateTime(today.year, today.month, today.day + 7);
   return BillsOverview(
     items: items,
     needsAttention: unpaid.where((d) => !d.dueDate.isAfter(weekAhead)).toList(),

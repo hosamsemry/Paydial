@@ -61,7 +61,7 @@ class BillService {
       bills: await repo.getAllBills(),
       handled: await repo.getHandledDueDates(),
       today: today,
-      until: today.add(Duration(days: daysAhead)),
+      until: DateTime(today.year, today.month, today.day + daysAhead),
     );
   }
 
@@ -161,14 +161,17 @@ class BillService {
     final today = _today;
     if (isActive && !bill.isActive) {
       final handled = (await repo.getHandledDueDates())[bill.id] ?? const <String>{};
-      final lookback =
-          today.subtract(const Duration(days: BillSchedule.overdueLookbackDays));
+      final lookback = DateTime(
+        today.year,
+        today.month,
+        today.day - BillSchedule.overdueLookbackDays,
+      );
       final pausedOn = bill.pausedAt;
       final schedule = await scheduleFor();
       final missed = schedule.dueDatesBetween(
         bill,
         pausedOn != null && pausedOn.isAfter(lookback) ? pausedOn : lookback,
-        today.subtract(const Duration(days: 1)),
+        DateTime(today.year, today.month, today.day - 1),
       );
       for (final d in missed) {
         if (handled.contains(BillSchedule.dateKey(d))) continue;

@@ -100,7 +100,8 @@ class BillSchedule {
     required DateTime today,
     required DateTime until,
   }) {
-    final from = _day(today).subtract(const Duration(days: overdueLookbackDays));
+    final t = _day(today);
+    final from = DateTime(t.year, t.month, t.day - overdueLookbackDays);
     final dues = <BillDue>[];
     for (final bill in bills) {
       if (!bill.isActive) continue;

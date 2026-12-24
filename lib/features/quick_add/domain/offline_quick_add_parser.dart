@@ -126,7 +126,7 @@ class OfflineQuickAddParser implements TransactionTextParser {
       final m = pattern.firstMatch(norm);
       if (m != null) {
         return (
-          date: today.add(Duration(days: offset)),
+          date: DateTime(today.year, today.month, today.day + offset),
           confidence: FieldConfidence.high,
           remaining: _removeNormalizedSpan(input, m.start, m.end),
         );
@@ -139,7 +139,7 @@ class OfflineQuickAddParser implements TransactionTextParser {
       final days = int.tryParse(nDaysEn.group(1)!);
       if (days != null && days >= 0 && days <= 90) {
         return (
-          date: today.subtract(Duration(days: days)),
+          date: DateTime(today.year, today.month, today.day - days),
           confidence: FieldConfidence.high,
           remaining: _removeNormalizedSpan(input, nDaysEn.start, nDaysEn.end),
         );
@@ -151,7 +151,7 @@ class OfflineQuickAddParser implements TransactionTextParser {
       final days = int.tryParse(nDaysAr.group(1)!);
       if (days != null && days >= 0 && days <= 90) {
         return (
-          date: today.subtract(Duration(days: days)),
+          date: DateTime(today.year, today.month, today.day - days),
           confidence: FieldConfidence.high,
           remaining: _removeNormalizedSpan(input, nDaysAr.start, nDaysAr.end),
         );
@@ -183,7 +183,8 @@ class OfflineQuickAddParser implements TransactionTextParser {
           : today.year;
       if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
         var candidate = DateTime(y, mo, d);
-        if (slashMatch.group(3) == null && candidate.isAfter(today.add(const Duration(days: 7)))) {
+        final sevenDaysAhead = DateTime(today.year, today.month, today.day + 7);
+        if (slashMatch.group(3) == null && candidate.isAfter(sevenDaysAhead)) {
           candidate = DateTime(y - 1, mo, d);
         }
         return (
@@ -225,7 +226,7 @@ class OfflineQuickAddParser implements TransactionTextParser {
         var diff = today.weekday - entry.value;
         if (diff <= 0) diff += 7;
         return (
-          date: today.subtract(Duration(days: diff)),
+          date: DateTime(today.year, today.month, today.day - diff),
           confidence: FieldConfidence.high,
           remaining: _removeNormalizedSpan(input, m.start, m.end),
         );

@@ -855,7 +855,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet>
   String _formatDateLabel(BuildContext context, DateTime date) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final yesterday = today.subtract(const Duration(days: 1));
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
     final d = DateTime(date.year, date.month, date.day);
     if (d == today) return context.l10n.today;
     if (d == yesterday) return context.l10n.yesterday;
