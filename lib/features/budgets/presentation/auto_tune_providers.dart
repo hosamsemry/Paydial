@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:paydial/core/database/app_database.dart';
 import 'package:paydial/core/date/budget_cycle.dart';
 import 'package:paydial/core/date/budget_cycle_calculator.dart';
 import 'package:paydial/core/money/money.dart';
@@ -12,6 +14,61 @@ import 'package:paydial/features/transactions/domain/transaction_model.dart';
 final budgetAutoTunerServiceProvider = Provider<BudgetAutoTunerService>((ref) {
   return const BudgetAutoTunerService();
 });
+
+const String autoTuneDismissedCyclesKey = 'auto_tune_dismissed_cycles';
+
+/// Tracks budget cycle IDs for which the user dismissed [BudgetAutoTuneBanner],
+/// persisted in `app_settings` so dismissing it stays dismissed across restarts
+/// while upcoming cycles automatically surface fresh suggestions.
+class AutoTuneDismissedCyclesNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() {
+    final db = ref.watch(databaseProvider);
+    unawaited(_loadFromDb(db));
+    return const <String>{};
+  }
+
+  Future<void> _loadFromDb(AppDatabase db) async {
+    try {
+      final row = await (db.select(
+        db.appSettingsTable,
+      )..where((tbl) => tbl.key.equals(autoTuneDismissedCyclesKey)))
+          .getSingleOrNull();
+      if (!ref.mounted || row == null || row.value.isEmpty) return;
+      final loaded = row.value.split(',').where((id) => id.isNotEmpty).toSet();
+      if (loaded.isEmpty) return;
+      state = {...state, ...loaded};
+    } catch (_) {
+      // Ignore if DB is unavailable (e.g. isolated widget tests).
+    }
+  }
+
+  void dismissCycle(String cycleId) {
+    if (state.contains(cycleId)) return;
+    final next = {...state, cycleId};
+    state = next;
+    unawaited(_persist(next));
+  }
+
+  Future<void> _persist(Set<String> ids) async {
+    try {
+      final db = ref.read(databaseProvider);
+      await db.into(db.appSettingsTable).insertOnConflictUpdate(
+            AppSettingsTableCompanion.insert(
+              key: autoTuneDismissedCyclesKey,
+              value: ids.join(','),
+            ),
+          );
+    } catch (_) {
+      // Ignore if DB is closed or unavailable in isolated tests.
+    }
+  }
+}
+
+final autoTuneDismissedCyclesProvider =
+    NotifierProvider<AutoTuneDismissedCyclesNotifier, Set<String>>(
+      AutoTuneDismissedCyclesNotifier.new,
+    );
 
 /// Computes a [BudgetTunePlan] for [activeCycle] using up to 3 most recent
 /// closed recorded cycles.

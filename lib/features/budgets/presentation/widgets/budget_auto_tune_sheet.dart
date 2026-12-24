@@ -25,14 +25,23 @@ Future<void> showBudgetAutoTuneSheet(
 }
 
 /// Quiet 1-line banner displayed on the Budgets screen when auto-tune has
-/// actionable suggestions from recent closed cycles.
+/// actionable suggestions from recent closed cycles. Can be dismissed per cycle
+/// via swipe or the close button (auto-tune remains reachable from the AppBar).
 class BudgetAutoTuneBanner extends ConsumerWidget {
   final BudgetCycle cycle;
 
   const BudgetAutoTuneBanner({super.key, required this.cycle});
 
+  void _dismiss(WidgetRef ref) {
+    HapticFeedback.lightImpact();
+    ref.read(autoTuneDismissedCyclesProvider.notifier).dismissCycle(cycle.id);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final dismissedCycles = ref.watch(autoTuneDismissedCyclesProvider);
+    if (dismissedCycles.contains(cycle.id)) return const SizedBox.shrink();
+
     final planAsync = ref.watch(budgetAutoTunePlanProvider(cycle));
     return planAsync.when(
       skipLoadingOnReload: true,
@@ -41,47 +50,76 @@ class BudgetAutoTuneBanner extends ConsumerWidget {
       data: (plan) {
         if (!plan.hasSuggestions) return const SizedBox.shrink();
         final l10n = context.l10n;
-        return Card(
-          key: const ValueKey('budget_auto_tune_banner'),
-          margin: const EdgeInsets.only(bottom: 12),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(AppTheme.radius),
-            onTap: () {
-              HapticFeedback.selectionClick();
-              showBudgetAutoTuneSheet(context, cycle: cycle);
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: context.primaryLightColor,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      Icons.auto_fix_high_rounded,
-                      size: 16,
-                      color: context.primaryColor,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      l10n.autoTuneBannerText(
-                        plan.adjustments.length,
-                        plan.analyzedCycleCount,
+        return Dismissible(
+          key: ValueKey('budget_auto_tune_dismissible_${cycle.id}'),
+          direction: DismissDirection.horizontal,
+          onDismissed: (_) => _dismiss(ref),
+          child: Card(
+            key: const ValueKey('budget_auto_tune_banner'),
+            margin: const EdgeInsets.only(bottom: 12),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppTheme.radius),
+              onTap: () {
+                HapticFeedback.selectionClick();
+                showBudgetAutoTuneSheet(context, cycle: cycle);
+              },
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: context.primaryLightColor,
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
+                      child: Icon(
+                        Icons.auto_fix_high_rounded,
+                        size: 16,
+                        color: context.primaryColor,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    l10n.autoTuneReviewAction,
-                    style: context.bodyStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.primaryColor),
-                  ),
-                ],
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        l10n.autoTuneBannerText(
+                          plan.adjustments.length,
+                          plan.analyzedCycleCount,
+                        ),
+                        style: context.bodyStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: context.textPrimary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      l10n.autoTuneReviewAction,
+                      style: context.bodyStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: context.primaryColor,
+                      ),
+                    ),
+                    IconButton(
+                      key: const ValueKey('dismiss_auto_tune_banner_btn'),
+                      tooltip: l10n.close,
+                      visualDensity: VisualDensity.compact,
+                      constraints: const BoxConstraints(
+                        minWidth: 32,
+                        minHeight: 32,
+                      ),
+                      padding: EdgeInsets.zero,
+                      icon: Icon(
+                        Icons.close_rounded,
+                        size: 16,
+                        color: context.textTertiary,
+                      ),
+                      onPressed: () => _dismiss(ref),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
