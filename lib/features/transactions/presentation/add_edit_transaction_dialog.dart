@@ -360,8 +360,14 @@ class _AddEditTransactionDialogState
     }
     final categoriesAsync = ref.watch(categoriesProvider);
     final currentCycle = ref.watch(currentCycleProvider).asData?.value;
-    final activeSummary = currentCycle != null
-        ? ref.watch(cycleSummaryProvider(currentCycle)).asData?.value
+    final allCycles = ref.watch(allCyclesProvider).asData?.value ?? const [];
+    final targetCycle =
+        allCycles.where((c) => c.contains(_selectedDate)).firstOrNull ??
+        (currentCycle != null && currentCycle.contains(_selectedDate)
+            ? currentCycle
+            : null);
+    final activeSummary = targetCycle != null
+        ? ref.watch(cycleSummaryProvider(targetCycle)).asData?.value
         : null;
     CategoryBudget? selectedEnvelope;
     if (_type == TransactionType.expense &&
