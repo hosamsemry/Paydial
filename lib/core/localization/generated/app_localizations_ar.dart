@@ -2338,6 +2338,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sameAccountTransferError => 'اختر حسابين مختلفين';
 
   @override
+  String get differentCurrencyTransferError =>
+      'التحويل يتطلب حسابين بنفس العملة';
+
+  @override
   String get accountLabel => 'الحساب';
 
   @override

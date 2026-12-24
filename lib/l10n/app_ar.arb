@@ -624,6 +624,7 @@
   "noAccountsDesc": "تابع أرصدتك عبر النقد والبطاقات البنكية والمحافظ مثل إنستا باي وفودافون كاش.",
   "transferRecordedNotice": "تم تسجيل التحويل",
   "sameAccountTransferError": "اختر حسابين مختلفين",
+  "differentCurrencyTransferError": "التحويل يتطلب حسابين بنفس العملة",
   "accountLabel": "الحساب",
   "noneAccountOption": "بدون",
   "totalAccountsBalance": "إجمالي الأرصدة",

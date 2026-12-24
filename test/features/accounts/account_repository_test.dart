@@ -176,4 +176,33 @@ void main() {
     expect(restoredTx.currencyCode, 'USD');
     expect(restoredTx.accountId, bank.id);
   });
+
+  test('recordTransfer rejects cross-currency transfers', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repo = AccountRepository(db);
+
+    final egpAcc = await repo.createAccount(
+      name: 'EGP Wallet',
+      type: AccountType.cash,
+      currencyCode: 'EGP',
+      openingBalance: Money.fromMajorUnits(1000),
+    );
+    final usdAcc = await repo.createAccount(
+      name: 'USD Bank',
+      type: AccountType.bank,
+      currencyCode: 'USD',
+      openingBalance: Money.fromMajorUnits(500),
+    );
+
+    await expectLater(
+      () => repo.recordTransfer(
+        fromAccountId: egpAcc.id,
+        toAccountId: usdAcc.id,
+        amount: Money.fromMajorUnits(100),
+        date: DateTime(2026, 12, 25),
+      ),
+      throwsA(isA<ArgumentError>()),
+    );
+  });
 }

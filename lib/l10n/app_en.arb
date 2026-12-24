@@ -1670,6 +1670,7 @@
   "noAccountsDesc": "Track balances across cash, bank cards, and wallets like InstaPay or Vodafone Cash.",
   "transferRecordedNotice": "Transfer recorded",
   "sameAccountTransferError": "Choose two different accounts",
+  "differentCurrencyTransferError": "Transfers require accounts with the same currency",
   "accountLabel": "Account",
   "noneAccountOption": "None",
   "totalAccountsBalance": "Total Balance",

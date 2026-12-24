@@ -231,6 +231,11 @@ class AccountRepository {
     if (fromAcc == null || toAcc == null) {
       throw StateError('Both source and destination accounts must exist');
     }
+    if (fromAcc.currencyCode.toUpperCase() != toAcc.currencyCode.toUpperCase()) {
+      throw ArgumentError(
+        'Cannot transfer between accounts with different currencies',
+      );
+    }
 
     final id = _uuid.v4();
     final now = DateTime.now();

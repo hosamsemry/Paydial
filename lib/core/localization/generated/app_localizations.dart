@@ -3851,6 +3851,12 @@ abstract class AppLocalizations {
   /// **'Choose two different accounts'**
   String get sameAccountTransferError;
 
+  /// No description provided for @differentCurrencyTransferError.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers require accounts with the same currency'**
+  String get differentCurrencyTransferError;
+
   /// No description provided for @accountLabel.
   ///
   /// In en, this message translates to:

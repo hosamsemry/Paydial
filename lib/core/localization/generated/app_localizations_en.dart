@@ -2315,6 +2315,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sameAccountTransferError => 'Choose two different accounts';
 
   @override
+  String get differentCurrencyTransferError =>
+      'Transfers require accounts with the same currency';
+
+  @override
   String get accountLabel => 'Account';
 
   @override

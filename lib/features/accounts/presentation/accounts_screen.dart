@@ -668,6 +668,19 @@ class AccountsScreen extends ConsumerWidget {
                         );
                         return;
                       }
+                      final fromAccount = accounts.firstWhere(
+                        (a) => a.id == fromId,
+                      );
+                      final toAccount = accounts.firstWhere(
+                        (a) => a.id == toId,
+                      );
+                      if (fromAccount.currencyCode.toUpperCase() !=
+                          toAccount.currencyCode.toUpperCase()) {
+                        setModalState(
+                          () => error = l10n.differentCurrencyTransferError,
+                        );
+                        return;
+                      }
                       final parsed = Money.tryParse(
                         amountController.text.trim(),
                       );
