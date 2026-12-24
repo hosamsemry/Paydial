@@ -244,7 +244,6 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
               key: const ValueKey('goal_plan_field'),
               controller: _plan,
               textInputAction: TextInputAction.done,
-              onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 labelText: l10n.goalMonthlyPlanLabel,
@@ -271,7 +270,6 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
                 key: const ValueKey('goal_starting_field'),
                 controller: _starting,
                 textInputAction: TextInputAction.done,
-                onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(

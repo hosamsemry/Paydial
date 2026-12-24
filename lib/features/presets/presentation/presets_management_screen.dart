@@ -370,7 +370,6 @@ class _PresetFormSheetState extends ConsumerState<_PresetFormSheet> {
             controller: _titleController,
             autofocus: widget.preset == null,
             textInputAction: TextInputAction.next,
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             decoration: InputDecoration(
               labelText: context.l10n.presetTitleLabel,
               hintText: context.l10n.presetTitleHint,
@@ -381,7 +380,6 @@ class _PresetFormSheetState extends ConsumerState<_PresetFormSheet> {
           TextField(
             controller: _amountController,
             textInputAction: TextInputAction.next,
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
               labelText: context.l10n.amountLabelWithCurrency,
@@ -461,7 +459,6 @@ class _PresetFormSheetState extends ConsumerState<_PresetFormSheet> {
             controller: _noteController,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _save(),
-            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             decoration: InputDecoration(
               labelText: context.l10n.defaultNoteOptional,
               hintText: context.l10n.dailyCommuteHint,

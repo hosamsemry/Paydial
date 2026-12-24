@@ -268,7 +268,6 @@ class _BillFormSheetState extends ConsumerState<BillFormSheet> {
               key: const ValueKey('bill_amount_field'),
               controller: _amount,
               textInputAction: TextInputAction.done,
-              onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 labelText: l10n.amountLabelWithCurrency,
